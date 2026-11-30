@@ -74,6 +74,8 @@ def create_pipeline(pipeline_name: str = "estat", preserve_insertion_order: bool
     """
     catalog_url = f"sqlite:///{os.environ['FDL_WORKING']}"
     data_url = os.environ["FDL_DATA_PATH"]
+    if "://" in data_url:
+        raise SystemExit(f"{data_url} には書かない。shared/scripts/build-fdl.sh から HTTP のリポジトリに向けて実行する")
 
     # DuckLake へのコミットを直列化し、スナップショット採番の競合を防ぐ
     # (SQLite カタログは単一ライター前提)。
