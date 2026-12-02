@@ -7,5 +7,6 @@ sources:
     tables:
       - name: household_expenditure_monthly
       - name: household_expenditure_annual
+      - name: household_expenditure_age_annual
       - name: household_quantity_monthly
       - name: household_quantity_annual

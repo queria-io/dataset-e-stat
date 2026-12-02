@@ -4,6 +4,7 @@
 |---------|------|-----------|
 | expenditure | 二人以上の世帯の品目別支出金額。全国と県庁所在市等53地域の月次・年次 | cat01 / item_name / item_level / item_parent / cat02 / area / frequency / year / month / unit / value |
 | quantity | 二人以上の世帯の品目別購入数量。月次は全国のみ、年次は53地域 | 同上 |
+| expenditure_by_age | 二人以上の世帯の品目別支出金額を世帯主の年齢階級別に。全国の年次 | cat01 / item_name / cat02 / age_class_code / age_lower / age_upper / year / unit / value |
 
 家計調査 家計収支編 二人以上の世帯の品目分類（2025年改定）です。2025年改定の統計表は
 1985年1月まで遡って組み替えられているので、旧改定（平成17／22／27年・2020年）の表は
@@ -80,6 +81,24 @@ WHERE e.cat01 = '010110001' AND e.cat02 = '03' AND e.area = '00000'
 ORDER BY e.month;
 ```
 
+## 世帯主の年齢階級別
+
+expenditure_by_age は世帯主の年齢階級ごとの1世帯当たりの年間支出額です。全国の年次だけで、
+2000年からあります。品目コードは expenditure と同じです。
+
+年齢階級は3通りの刻みが重なって並びます。10歳刻み（29歳以下・30～39歳〜60～69歳・70歳以上）、
+5歳ずらした10歳刻み（25～34歳〜55～64歳）、65歳以上です。age_class_code で1つの刻みに絞ってから
+比べます。
+
+```sql
+-- 補習教育の年齢階級別の年間支出額（2024年・二人以上の世帯）
+SELECT age_class, value
+FROM e_stat.household.expenditure_by_age
+WHERE cat01 = '080300000' AND cat02 = '03' AND year = 2024
+  AND age_class_code IN ('430', '303', '304', '305', '306', '570')
+ORDER BY age_class_code;
+```
+
 出典: 総務省統計局 家計調査 家計収支編 二人以上の世帯 品目分類（2025年改定）。
 https://www.stat.go.jp/data/kakei/
 
@@ -98,3 +117,8 @@ cat02=01/02（農林漁家世帯を除く）は全国だけの1985年〜2017年�
 統計表全体では月次が1985年1月〜2026年6月、年次が1985年〜2025年だが、収録期間は世帯区分と品目で違う（cat02=01/02 は2017年まで、03/04 は2000年〜）。
 数量を調査している204品目だけで、支出金額（expenditure）より少ない。
 品目コードはexpenditure と同じ体系なので、単価は両表を cat01 で結合して求める。
+
+## 補足: household.expenditure_by_age
+
+1世帯当たりの年間の支出金額（12か月の合計）を、世帯主の年齢階級別に持つ。全国の年次だけ。
+年齢階級は10歳刻み・5歳ずらした10歳刻み・65歳以上が重なるので、age_class_code で1つの刻みに絞る。

@@ -5,7 +5,7 @@
 -- item_level と item_parent しかない。level が NULL で入ってきても行数も値も
 -- 変わらないので黙って通ってしまう。ここで落とす。
 
-{% set household_marts = ['expenditure', 'quantity'] %}
+{% set household_marts = ['expenditure', 'quantity', 'expenditure_by_age'] %}
 
 {% for mart in household_marts %}
 SELECT DISTINCT '{{ mart }}' AS model_name, cat01, item_name
