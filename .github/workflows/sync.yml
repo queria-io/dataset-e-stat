@@ -6,6 +6,12 @@ on:
   schedule:
     - cron: "0 19 * * *" # 毎日 04:00 JST
   workflow_dispatch:
+    inputs:
+      allow_empty:
+        description: テーブルの行が前のバージョンと同じでもバージョンを作る (行グループや並びだけを変えたとき)
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: sync
@@ -24,6 +30,7 @@ jobs:
       timeout_minutes: 300
       # dbt のスピル (migration_od_is_consistent で約 10GB、profiles.yml) と手元に置く新しいデータファイルの分を空ける
       free_disk: true
+      allow_empty: ${{ inputs.allow_empty == true }}
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       ESTAT_API_KEY: ${{ secrets.ESTAT_API_KEY }}
