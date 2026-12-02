@@ -134,6 +134,12 @@ tables:
     statsDataId: "0004023605"
     merge_keys: [tab, cat01, cat02, area, time]
     incremental: true
+  # 世帯主の年齢階級別は全国の年次だけ。品目コードは household_expenditure_annual と同じ体系。
+  - name: household_expenditure_age_annual
+    description: 家計調査 品目別支出金額（世帯主の年齢階級別・年次・全国）
+    statsDataId: "0004023609"
+    merge_keys: [tab, cat01, cat02, cat03, area, time]
+    incremental: true
   # 数量は月次が全国のみで、都道府県庁所在市別は年次にしか無い。
   - name: household_quantity_monthly
     description: 家計調査 品目別購入数量（月次・全国のみ）
