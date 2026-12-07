@@ -6,10 +6,11 @@
 -- セル数と軸の数が合うかで、コード変換（cat02 - 1 の都道府県コード、傷病分類の分解）の崩れを見る。
 --
 -- 受療率は人口10万対の整数に丸めた値なので、足し上げは丸め誤差の分だけずれる。
--- 傷病大分類（再掲を除く21区分）が全部載っているセルは、総数との差が 21 × 0.5 + 0.5 = 11 以内、
+-- 傷病大分類（再掲を除く21区分）の和は、総数との差が 21 × 0.5 + 0.5 = 11 以内、
 -- 入院・外来の総数は施設の種類の和との差が 3 × 0.5 + 0.5 = 2 以内に収まる。
 -- 再掲は大分類の内訳の一部なので、大分類の和には含めない（含めると二重に数える）。
--- 秘匿ではなく「該当なし」「調査していない区分」が NULL になるので、NULL を含む組は和を取らない。
+-- 「該当なし」「調査していない区分」は NULL になる。和は NULL を0として取る（実測では
+-- NULL を含む組も許容誤差に収まる）。
 
 WITH mart AS (
     SELECT * FROM {{ ref('rate_by_disease') }}
@@ -17,8 +18,7 @@ WITH mart AS (
 
 chapter_sums AS (
     SELECT prefecture_code, care_code,
-        SUM(rate_per_100k) AS chapter_sum,
-        COUNT(rate_per_100k) AS chapter_cells
+        SUM(rate_per_100k) AS chapter_sum
     FROM mart
     WHERE disease_kind = 'chapter'
     GROUP BY prefecture_code, care_code
@@ -33,8 +33,7 @@ totals AS (
 facility_sums AS (
     SELECT prefecture_code, disease_code, care_type,
         MAX(rate_per_100k) FILTER (WHERE facility_type = '総数') AS total,
-        SUM(rate_per_100k) FILTER (WHERE facility_type <> '総数') AS parts_sum,
-        COUNT(*) FILTER (WHERE facility_type <> '総数' AND rate_per_100k IS NULL) AS null_parts
+        SUM(rate_per_100k) FILTER (WHERE facility_type <> '総数') AS parts_sum
     FROM mart
     GROUP BY prefecture_code, disease_code, care_type
 )
@@ -96,11 +95,11 @@ SELECT '傷病大分類の和が総数と丸め誤差を超えてずれる',
     c.prefecture_code || ' ' || c.care_code || ' ' || CAST(c.chapter_sum AS VARCHAR) || ' ' || CAST(t.total AS VARCHAR)
 FROM chapter_sums c
 JOIN totals t USING (prefecture_code, care_code)
-WHERE c.chapter_cells = 21 AND t.total IS NOT NULL AND ABS(c.chapter_sum - t.total) > 11
+WHERE t.total IS NOT NULL AND ABS(c.chapter_sum - t.total) > 11
 
 UNION ALL
 
 SELECT '施設の種類の和が入院・外来の総数と丸め誤差を超えてずれる',
     prefecture_code || ' ' || disease_code || ' ' || care_type
 FROM facility_sums
-WHERE null_parts = 0 AND total IS NOT NULL AND ABS(parts_sum - total) > 2
+WHERE total IS NOT NULL AND ABS(parts_sum - total) > 2
