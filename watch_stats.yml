@@ -35,3 +35,5 @@ stats:
     title: 港湾調査
   - stats_code: "00600350"
     title: 鉄道輸送統計調査
+  - stats_code: "00450022"
+    title: 患者調査
