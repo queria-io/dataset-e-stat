@@ -398,6 +398,8 @@ schemas:
     title: 鉄道輸送統計調査
   - name: port
     title: 港湾調査
+  - name: patient_survey
+    title: 患者調査
   - name: population_estimates
     title: 人口推計
   - name: private_salary
