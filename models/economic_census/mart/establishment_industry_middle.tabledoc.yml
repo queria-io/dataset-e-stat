@@ -1,0 +1,51 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 市区町村別 産業中分類別の事業所数・従業者数（令和3年経済センサス）
+description: |-
+  令和3年経済センサス‐活動調査の、全国・都道府県・市区町村ごとの民営事業所数と従業者数を、産業中分類別に持つテーブルです。宿泊業・飲食店・持ち帰り・配達飲食サービス業のように、大分類より細かい区分で地域を比べられます。
+
+  - 事業所に関する集計の民営事業所数で、全国・全産業は 5,156,063 です
+  - 産業・地域の総数と内訳が同じ列に並ぶので、絞ってから合計してください
+topics:
+  - e-stat
+  - 経済センサス
+  - 事業所
+  - 従業者数
+  - 産業分類
+  - 市区町村
+  - 都道府県
+temporal_coverage: {start: "2021", end: "2021"}
+sources:
+  - id: statistics-00200553
+    url: https://www.e-stat.go.jp/statistics/00200553
+columns:
+  - name: area
+    title: 標準地域コード（5桁）
+    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。establishment_industry・census_municipality の area・soumu.code.municipality の area_code と同じ体系
+    entity: city
+  - name: area_name
+    title: 地域名
+    description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+  - name: area_level
+    title: 地域の粒度
+    description: 'area の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区・境界未定地域（199）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも全産業の事業所数が全国の 5,156,063 に一致する。ward は municipality の内訳で、足すと二重に数える'
+  - name: parent_area
+    title: 上位地域の標準地域コード
+    description: 1つ上の階層の area。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+  - name: industry_code
+    title: 産業分類コード
+    description: 産業分類のコード。AR=全産業（公務を除く）、AB=農林漁業、CR=非農林漁業、A〜R=大分類、G1・I1・M1 などの英字と数字=大分類の内訳、2桁の数字=中分類（日本標準産業分類の中分類コード。75=宿泊業、76=飲食店、77=持ち帰り・配達飲食サービス業 など）。総数と内訳が同じ列に混在する
+  - name: industry_name
+    title: 産業分類
+    description: industry_code に対応する産業の名称
+  - name: industry_level
+    title: 産業分類の階層
+    description: 産業分類の階層の深さ。1=全産業（AR）・農林漁業（AB）・非農林漁業（CR）、2=大分類18区分（A・B と C〜R）、3=大分類の内訳14区分、4=中分類95区分。AR = AB + CR、CR = その下の大分類の和、大分類 = 内訳の和が全行で成り立つ。中分類の和は親と一致せず、親より小さいことがある（全国の全産業で 1,190 事業所少ない）
+  - name: parent_industry
+    title: 上位産業のコード
+    description: 1つ上の階層の industry_code。中分類の親は大分類か大分類の内訳（76 飲食店の親は M2）。AR・AB・CR は NULL
+  - name: establishments
+    title: 民営事業所数
+    description: 民営事業所数（事業所）。2021年6月1日現在。原典が「-」（該当数字なし）の区分は 0
+  - name: employees
+    title: 従業者数
+    description: 従業者数（人、男女計）。2021年6月1日現在。原典が「-」（該当数字なし）の区分は 0。事業所があって従業者数が 0 の区分もある
