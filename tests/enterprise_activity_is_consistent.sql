@@ -49,27 +49,27 @@ coverage AS (
 
 duplicates AS (
     SELECT 'industry_finance duplicate' AS check_name, count(*)::VARCHAR AS actual, '0' AS expected
-    FROM (SELECT 1 FROM {{ ref('industry_finance') }} GROUP BY fiscal_year, industry_code, measure_code HAVING count(*) > 1)
+    FROM (SELECT 1 FROM {{ ref('enterprise_activity_financials_by_industry_annual') }} GROUP BY fiscal_year, industry_code, measure_code HAVING count(*) > 1)
     HAVING count(*) > 0
     UNION ALL
     SELECT 'prefecture_finance duplicate', count(*)::VARCHAR, '0'
-    FROM (SELECT 1 FROM {{ ref('prefecture_finance') }} GROUP BY fiscal_year, industry_code, area, measure_code HAVING count(*) > 1)
+    FROM (SELECT 1 FROM {{ ref('enterprise_activity_financials_by_prefecture_annual') }} GROUP BY fiscal_year, industry_code, area_code, measure_code HAVING count(*) > 1)
     HAVING count(*) > 0
     UNION ALL
     SELECT 'capital_size_finance duplicate', count(*)::VARCHAR, '0'
-    FROM (SELECT 1 FROM {{ ref('capital_size_finance') }} GROUP BY fiscal_year, industry_code, capital_size_code, measure HAVING count(*) > 1)
+    FROM (SELECT 1 FROM {{ ref('enterprise_activity_financials_by_capital_size_annual') }} GROUP BY fiscal_year, industry_code, capital_size_code, measure HAVING count(*) > 1)
     HAVING count(*) > 0
     UNION ALL
     SELECT 'research_development duplicate', count(*)::VARCHAR, '0'
-    FROM (SELECT 1 FROM {{ ref('research_development') }} GROUP BY fiscal_year, industry_code, measure_code HAVING count(*) > 1)
+    FROM (SELECT 1 FROM {{ ref('enterprise_activity_research_and_development_by_industry_annual') }} GROUP BY fiscal_year, industry_code, measure_code HAVING count(*) > 1)
     HAVING count(*) > 0
     UNION ALL
     SELECT 'foreign_affiliated_finance duplicate', count(*)::VARCHAR, '0'
-    FROM (SELECT 1 FROM {{ ref('foreign_affiliated_finance') }} GROUP BY fiscal_year, industry_code, measure_code HAVING count(*) > 1)
+    FROM (SELECT 1 FROM {{ ref('enterprise_activity_foreign_affiliate_financials_by_industry_annual') }} GROUP BY fiscal_year, industry_code, measure_code HAVING count(*) > 1)
     HAVING count(*) > 0
     UNION ALL
     SELECT 'subsidiary_count duplicate', count(*)::VARCHAR, '0'
-    FROM (SELECT 1 FROM {{ ref('subsidiary_count') }} GROUP BY fiscal_year, industry_code, subsidiary_industry_code, measure_code HAVING count(*) > 1)
+    FROM (SELECT 1 FROM {{ ref('enterprise_activity_subsidiaries_by_industry_annual') }} GROUP BY fiscal_year, industry_code, subsidiary_industry_code, measure_code HAVING count(*) > 1)
     HAVING count(*) > 0
 ),
 
@@ -80,7 +80,7 @@ industry AS (
         sum(value) FILTER (WHERE industry_code IN ('C', 'E', 'F', 'G', 'I1', 'I2', 'J1', 'K1', 'L', 'M', 'N', 'O', 'R1')) AS divisions,
         max(value) FILTER (WHERE industry_code = 'R2') AS r2,
         max(value) FILTER (WHERE industry_code = 'Z') AS z
-    FROM {{ ref('industry_finance') }}
+    FROM {{ ref('enterprise_activity_financials_by_industry_annual') }}
     WHERE measure = '企業数'
     GROUP BY fiscal_year
 ),
@@ -95,24 +95,24 @@ industry_sums AS (
 
 prefecture_sums AS (
     SELECT 'prefecture ' || fiscal_year || ' ' || measure AS check_name,
-        sum(value) FILTER (WHERE area <> '00000')::VARCHAR AS actual,
-        max(value) FILTER (WHERE area = '00000')::VARCHAR AS expected
-    FROM {{ ref('prefecture_finance') }}
+        sum(value) FILTER (WHERE area_code <> '00000')::VARCHAR AS actual,
+        max(value) FILTER (WHERE area_code = '00000')::VARCHAR AS expected
+    FROM {{ ref('enterprise_activity_financials_by_prefecture_annual') }}
     WHERE industry_code = '総合計' AND measure IN ('企業数', '事業所数')
     GROUP BY fiscal_year, measure
-    HAVING count(*) FILTER (WHERE area <> '00000') <> 47
+    HAVING count(*) FILTER (WHERE area_code <> '00000') <> 47
         -- 2019年以前の調査（2018年度まで）は秘匿で空欄の県がある（2013年度の事業所数）ので、空欄のある
         -- 組だけ和が全国を超えないことを見る。2019年度以降は空欄が無いので、いつも一致を見る
-        OR ((fiscal_year >= 2019 OR count(value) FILTER (WHERE area <> '00000') = 47)
-            AND sum(value) FILTER (WHERE area <> '00000') IS DISTINCT FROM max(value) FILTER (WHERE area = '00000'))
-        OR sum(value) FILTER (WHERE area <> '00000') > max(value) FILTER (WHERE area = '00000')
+        OR ((fiscal_year >= 2019 OR count(value) FILTER (WHERE area_code <> '00000') = 47)
+            AND sum(value) FILTER (WHERE area_code <> '00000') IS DISTINCT FROM max(value) FILTER (WHERE area_code = '00000'))
+        OR sum(value) FILTER (WHERE area_code <> '00000') > max(value) FILTER (WHERE area_code = '00000')
 ),
 
 capital_sums AS (
     SELECT 'capital ' || fiscal_year AS check_name,
         sum(value) FILTER (WHERE capital_size_code <> '00')::VARCHAR AS actual,
         max(value) FILTER (WHERE capital_size_code = '00')::VARCHAR AS expected
-    FROM {{ ref('capital_size_finance') }}
+    FROM {{ ref('enterprise_activity_financials_by_capital_size_annual') }}
     WHERE industry_code = '総合計' AND measure = '企業数'
     GROUP BY fiscal_year
     HAVING count(*) FILTER (WHERE capital_size_code <> '00') <> 8
@@ -122,12 +122,12 @@ capital_sums AS (
 year_counts AS (
     SELECT 'fiscal years ' || name AS check_name, n::VARCHAR AS actual, expected::VARCHAR AS expected
     FROM (
-        SELECT 'industry_finance' AS name, count(DISTINCT fiscal_year) AS n, {{ 20 if legacy else 10 }} AS expected FROM {{ ref('industry_finance') }}
-        UNION ALL SELECT 'prefecture_finance', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('prefecture_finance') }}
-        UNION ALL SELECT 'capital_size_finance', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('capital_size_finance') }}
-        UNION ALL SELECT 'research_development', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('research_development') }}
-        UNION ALL SELECT 'foreign_affiliated_finance', count(DISTINCT fiscal_year), {{ 11 if legacy else 6 }} FROM {{ ref('foreign_affiliated_finance') }}
-        UNION ALL SELECT 'subsidiary_count', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('subsidiary_count') }}
+        SELECT 'industry_finance' AS name, count(DISTINCT fiscal_year) AS n, {{ 20 if legacy else 10 }} AS expected FROM {{ ref('enterprise_activity_financials_by_industry_annual') }}
+        UNION ALL SELECT 'prefecture_finance', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('enterprise_activity_financials_by_prefecture_annual') }}
+        UNION ALL SELECT 'capital_size_finance', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('enterprise_activity_financials_by_capital_size_annual') }}
+        UNION ALL SELECT 'research_development', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('enterprise_activity_research_and_development_by_industry_annual') }}
+        UNION ALL SELECT 'foreign_affiliated_finance', count(DISTINCT fiscal_year), {{ 11 if legacy else 6 }} FROM {{ ref('enterprise_activity_foreign_affiliate_financials_by_industry_annual') }}
+        UNION ALL SELECT 'subsidiary_count', count(DISTINCT fiscal_year), {{ 16 if legacy else 6 }} FROM {{ ref('enterprise_activity_subsidiaries_by_industry_annual') }}
     )
     WHERE n <> expected
 )

@@ -1,7 +1,7 @@
-"""統計表ファイル (Excel・CSV) の取得の記録 (source_file)。
+"""統計表ファイル (Excel・CSV) の取得の記録 (source_files)。
 
 ファイルで配られる統計を取るパイプラインは、取得したファイルの一覧を主題ごとの
-source_file テーブルにし、raw の各行に元のファイルの sha256 (source_sha256) を持たせる。
+source_files テーブルにし、raw の各行に元のファイルの sha256 (source_sha256) を持たせる。
 1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行にする。前のバージョンの
 一覧に、今回取得して中身が変わったファイルの行を足していく。
 
@@ -42,7 +42,11 @@ SCHEMA = pa.schema(
 
 
 def previous_rows(schema: str) -> list[dict]:
-    """前のバージョンの <schema>.source_file。fdl checkout した作業中のカタログから読む。"""
+    """前のバージョンの <schema>.source_files。fdl checkout した作業中のカタログから読む。
+
+    移行用: 改名前のバージョンは <schema>.source_file (url 列) なので、source_files が無いときはそちらから読む。
+    公開中のバージョンがすべて source_files になった後の最初の変更で、この分岐を消す。
+    """
     working = os.environ.get("FDL_WORKING")
     if not working:
         logger.info(f"  {schema}: FDL_WORKING が無いので、前のバージョンのファイル一覧は引き継がない")
@@ -58,21 +62,33 @@ def previous_rows(schema: str) -> list[dict]:
         options = f", DATA_PATH '{data_path}', OVERRIDE_DATA_PATH true" if data_path else ""
         con.execute("SET TimeZone = 'UTC'")
         con.execute(f"ATTACH 'ducklake:sqlite:{escaped}' AS previous (READ_ONLY{options})")
-        exists = con.execute(
-            "SELECT count(*) FROM information_schema.tables "
-            "WHERE table_catalog = 'previous' AND table_schema = ? AND table_name = 'source_file'",
-            [schema],
-        ).fetchone()[0]
-        if not exists:
+        tables = {
+            name: url_column
+            for name, url_column in (("source_files", "source_url"), ("source_file", "url"))
+            if con.execute(
+                "SELECT count(*) FROM information_schema.tables "
+                "WHERE table_catalog = 'previous' AND table_schema = ? AND table_name = ?",
+                [schema, name],
+            ).fetchone()[0]
+        }
+        if not tables:
             return []
-        columns = ", ".join("strftime(retrieved_at, '%Y-%m-%dT%H:%M:%S+00:00') AS retrieved_at" if c == "retrieved_at" else c for c in SCHEMA.names)
-        return con.execute(f"SELECT {columns} FROM previous.{schema}.source_file").fetch_arrow_table().to_pylist()
+        table, url_column = next(iter(tables.items()))
+        columns = ", ".join(
+            "strftime(retrieved_at, '%Y-%m-%dT%H:%M:%S+00:00') AS retrieved_at"
+            if c == "retrieved_at"
+            else f"{url_column} AS url"
+            if c == "url"
+            else c
+            for c in SCHEMA.names
+        )
+        return con.execute(f"SELECT {columns} FROM previous.{schema}.{table}").fetch_arrow_table().to_pylist()
     finally:
         con.close()
 
 
 def fetch(url: str, path: Path, previous: list[dict], page_url: str | None = None) -> dict:
-    """url を path に取得し、source_file の 1 行を返す。"""
+    """url を path に取得し、source_files の 1 行を返す。"""
     last = max((r for r in previous if r["url"] == url), key=lambda r: r["retrieved_at"], default=None)
     for attempt in range(_NOT_FOUND_RETRIES):
         try:

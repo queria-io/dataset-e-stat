@@ -1,4 +1,4 @@
--- code.industry の階層が食い違っている行を検出。
+-- code.industries の階層が食い違っている行を検出。
 -- 結果が0行ならテスト成功。
 
 -- 改定の中でコードが重複している
@@ -6,7 +6,7 @@ SELECT
     'duplicate_code' AS violation,
     revision,
     code
-FROM {{ ref('industry') }}
+FROM {{ ref('code_industries') }}
 GROUP BY revision, code
 HAVING COUNT(*) > 1
 
@@ -17,7 +17,7 @@ SELECT
     'code_format_mismatch',
     revision,
     code
-FROM {{ ref('industry') }}
+FROM {{ ref('code_industries') }}
 WHERE NOT regexp_full_match(
     code,
     CASE level
@@ -35,8 +35,8 @@ SELECT
     'parent_not_found',
     c.revision,
     c.code
-FROM {{ ref('industry') }} c
-LEFT JOIN {{ ref('industry') }} p
+FROM {{ ref('code_industries') }} c
+LEFT JOIN {{ ref('code_industries') }} p
     ON p.revision = c.revision
     AND p.code = c.parent_code
     AND p.level = CASE c.level
@@ -54,8 +54,8 @@ SELECT
     'major_code_mismatch',
     c.revision,
     c.code
-FROM {{ ref('industry') }} c
-LEFT JOIN {{ ref('industry') }} p
+FROM {{ ref('code_industries') }} c
+LEFT JOIN {{ ref('code_industries') }} p
     ON p.revision = c.revision
     AND p.code = c.parent_code
 WHERE c.major_code IS DISTINCT FROM
@@ -69,11 +69,11 @@ SELECT
     'major_without_middle',
     j.revision,
     j.code
-FROM {{ ref('industry') }} j
+FROM {{ ref('code_industries') }} j
 WHERE j.level = 'major'
     AND NOT EXISTS (
         SELECT 1
-        FROM {{ ref('industry') }} m
+        FROM {{ ref('code_industries') }} m
         WHERE m.revision = j.revision
             AND m.level = 'middle'
             AND m.parent_code = j.code
@@ -87,4 +87,4 @@ SELECT
     r.revision,
     NULL
 FROM (VALUES (2002), (2007), (2013), (2023)) r (revision)
-WHERE r.revision NOT IN (SELECT revision FROM {{ ref('industry') }})
+WHERE r.revision NOT IN (SELECT revision FROM {{ ref('code_industries') }})

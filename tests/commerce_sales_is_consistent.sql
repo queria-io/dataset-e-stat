@@ -12,7 +12,7 @@
 -- 4. 販売額が今月と前年同月の両方にある業種は、前年同月比も空でない（前年比のシートの取り違えや遅れに気付く）
 
 WITH s AS (
-    SELECT * FROM {{ ref('sales_by_business_monthly') }}
+    SELECT * FROM {{ ref('commerce_sales_by_business_monthly') }}
 ),
 
 months AS (
@@ -78,4 +78,4 @@ UNION ALL
 SELECT 'yoy missing ' || c.time || ' ' || c.business, 'NULL', 'value'
 FROM s c
 JOIN s p ON p.business_order = c.business_order AND p.year = c.year - 1 AND p.month = c.month
-WHERE c.sales_billion_yen IS NOT NULL AND p.sales_billion_yen IS NOT NULL AND c.yoy_index IS NULL
+WHERE c.sales_billion_yen IS NOT NULL AND p.sales_billion_yen IS NOT NULL AND c.year_over_year_index IS NULL

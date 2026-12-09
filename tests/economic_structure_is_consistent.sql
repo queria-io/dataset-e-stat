@@ -16,15 +16,15 @@
 
 {% if local_source_loaded('economic_structure_enterprise_2025') %}
 WITH enterprise AS (
-    SELECT * FROM {{ ref('enterprise_industry') }}
+    SELECT * FROM {{ ref('economic_structure_enterprise_statistics_by_industry_annual') }}
 ),
 
 cost AS (
-    SELECT * FROM {{ ref('cost_composition') }}
+    SELECT * FROM {{ ref('economic_structure_cost_composition_by_business_annual') }}
 ),
 
 establishment AS (
-    SELECT * FROM {{ ref('establishment_prefecture') }}
+    SELECT * FROM {{ ref('economic_structure_establishments_by_prefecture_and_industry_annual') }}
 ),
 
 years AS (

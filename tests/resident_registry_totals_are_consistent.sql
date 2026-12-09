@@ -15,12 +15,12 @@ SELECT
     p.population_total AS actual
 FROM (
     SELECT year, resident_kind, population_total
-    FROM {{ ref('population') }}
+    FROM {{ ref('resident_registry_population_by_city_annual') }}
     WHERE area_level = 'national'
 ) n
 JOIN (
     SELECT year, resident_kind, SUM(population_total) AS population_total
-    FROM {{ ref('population') }}
+    FROM {{ ref('resident_registry_population_by_city_annual') }}
     WHERE area_level = 'prefecture'
     GROUP BY year, resident_kind
 ) p USING (year, resident_kind)
@@ -35,7 +35,7 @@ SELECT
     'total',
     MAX(population_total) FILTER (WHERE resident_kind = 'total'),
     SUM(population_total) FILTER (WHERE resident_kind <> 'total')
-FROM {{ ref('population') }}
+FROM {{ ref('resident_registry_population_by_city_annual') }}
 WHERE year >= 2013 AND area_level = 'national'
 GROUP BY year
 HAVING MAX(population_total) FILTER (WHERE resident_kind = 'total')
@@ -54,17 +54,17 @@ SELECT
     m.population_total
 FROM (
     SELECT year, resident_kind, population_total
-    FROM {{ ref('population') }}
+    FROM {{ ref('resident_registry_population_by_city_annual') }}
     WHERE area_level = 'national'
-        AND year = (SELECT MAX(year) FROM {{ ref('population') }})
+        AND year = (SELECT MAX(year) FROM {{ ref('resident_registry_population_by_city_annual') }})
 ) n
 JOIN (
     SELECT p.year, p.resident_kind, SUM(p.population_total) AS population_total
-    FROM {{ ref('population') }} p
+    FROM {{ ref('resident_registry_population_by_city_annual') }} p
     JOIN {{ ref('current_area') }} c ON c.area_code = p.area_code
     WHERE p.area_level = 'municipality'
         AND c.is_municipality
-        AND p.year = (SELECT MAX(year) FROM {{ ref('population') }})
+        AND p.year = (SELECT MAX(year) FROM {{ ref('resident_registry_population_by_city_annual') }})
     GROUP BY p.year, p.resident_kind
 ) m USING (year, resident_kind)
 WHERE n.population_total IS DISTINCT FROM m.population_total

@@ -21,25 +21,25 @@
 
 {% if local_source_loaded('economic_census_retail_city') and local_source_loaded('economic_census_retail_town') %}
 WITH r AS (
-    SELECT * FROM {{ ref('retail_municipality') }}
+    SELECT * FROM {{ ref('economic_census_retail_establishments_by_city') }}
 ),
 
 level_counts AS (
     SELECT
         'area_level ' || l.area_level AS check_name,
-        COUNT(DISTINCT r.area) AS actual,
+        COUNT(DISTINCT r.area_code) AS actual,
         l.expected
     FROM (VALUES ('national', 1), ('prefecture', 47), ('municipality', 1719), ('ward', 199))
         AS l (area_level, expected)
     LEFT JOIN r USING (area_level)
     GROUP BY ALL
-    HAVING COUNT(DISTINCT r.area) <> l.expected
+    HAVING COUNT(DISTINCT r.area_code) <> l.expected
 ),
 
 cells AS (
-    SELECT 'cells ' || area AS check_name, COUNT(*) AS actual, 7 AS expected
+    SELECT 'cells ' || area_code AS check_name, COUNT(*) AS actual, 7 AS expected
     FROM r
-    GROUP BY area
+    GROUP BY area_code
     HAVING COUNT(*) <> 7 OR COUNT(DISTINCT industry_code) <> 7
 ),
 
@@ -52,13 +52,13 @@ duplicates AS (
 ),
 
 orphan_wards AS (
-    SELECT 'ward parent ' || c.area || ' -> ' || COALESCE(c.parent_area, 'NULL') AS check_name,
+    SELECT 'ward parent ' || c.area_code || ' -> ' || COALESCE(c.parent_area, 'NULL') AS check_name,
         NULL::BIGINT AS actual, NULL::BIGINT AS expected
     FROM r AS c
     WHERE c.area_level = 'ward' AND c.industry_code = 'I2'
         AND NOT EXISTS (
             SELECT 1 FROM r AS p
-            WHERE p.area = c.parent_area AND p.area_level = 'municipality' AND p.industry_code = 'I2'
+            WHERE p.area_code = c.parent_area AND p.area_level = 'municipality' AND p.industry_code = 'I2'
         )
 ),
 
@@ -71,30 +71,30 @@ national AS (
             ('sales_million_yen', r.sales_million_yen, 133257457),
             ('floor_area_m2', r.floor_area_m2, 136952597)
         ) AS m (name, actual, expected)
-    WHERE r.area = '00000' AND r.industry_code = 'I2'
+    WHERE r.area_code = '00000' AND r.industry_code = 'I2'
         AND m.actual IS DISTINCT FROM m.expected
 ),
 
 -- 親と子の組。都道府県 ← 市町村、政令指定都市・特別区部 ← 区、小売業計 ← 中分類
 pairs AS (
-    SELECT 'pref' AS kind, p.area, p.industry_code, p, c
+    SELECT 'pref' AS kind, p.area_code, p.industry_code, p, c
     FROM r AS p
-    JOIN r AS c ON c.parent_area = p.area AND c.industry_code = p.industry_code
+    JOIN r AS c ON c.parent_area = p.area_code AND c.industry_code = p.industry_code
     WHERE p.area_level = 'prefecture' AND c.area_level = 'municipality'
     UNION ALL
-    SELECT 'ward', p.area, p.industry_code, p, c
+    SELECT 'ward', p.area_code, p.industry_code, p, c
     FROM r AS p
-    JOIN r AS c ON c.parent_area = p.area AND c.industry_code = p.industry_code
+    JOIN r AS c ON c.parent_area = p.area_code AND c.industry_code = p.industry_code
     WHERE c.area_level = 'ward'
     UNION ALL
-    SELECT 'industry', p.area, p.industry_code, p, c
+    SELECT 'industry', p.area_code, p.industry_code, p, c
     FROM r AS p
-    JOIN r AS c ON c.area = p.area AND c.parent_industry = p.industry_code
+    JOIN r AS c ON c.area_code = p.area_code AND c.parent_industry = p.industry_code
 ),
 
 sums AS (
     SELECT
-        kind, area, industry_code,
+        kind, area_code, industry_code,
         COUNT(*) AS n,
         ANY_VALUE(p).establishments AS p_est, SUM(c.establishments) AS c_est,
         ANY_VALUE(p).employees AS p_emp, SUM(c.employees) AS c_emp,
@@ -108,26 +108,26 @@ sums AS (
 ),
 
 mismatches AS (
-    SELECT kind || ' establishments ' || area || ' ' || industry_code AS check_name,
+    SELECT kind || ' establishments ' || area_code || ' ' || industry_code AS check_name,
         c_est AS actual, p_est AS expected
     FROM sums WHERE p_est <> c_est
     UNION ALL
-    SELECT kind || ' employees ' || area || ' ' || industry_code, c_emp, p_emp
+    SELECT kind || ' employees ' || area_code || ' ' || industry_code, c_emp, p_emp
     FROM sums WHERE p_emp <> c_emp
     UNION ALL
-    SELECT kind || ' sales ' || area || ' ' || industry_code, c_sales, p_sales
+    SELECT kind || ' sales ' || area_code || ' ' || industry_code, c_sales, p_sales
     FROM sums
     WHERE sales_null = 0 AND p_sales IS NOT NULL AND ABS(p_sales - c_sales) > (n + 1) * 0.5
     UNION ALL
-    SELECT kind || ' sales upper bound ' || area || ' ' || industry_code, c_sales, p_sales
+    SELECT kind || ' sales upper bound ' || area_code || ' ' || industry_code, c_sales, p_sales
     FROM sums
     WHERE sales_null > 0 AND c_sales - p_sales > (n - sales_null + 1) * 0.5
     UNION ALL
-    SELECT kind || ' floor ' || area || ' ' || industry_code, c_floor, p_floor
+    SELECT kind || ' floor ' || area_code || ' ' || industry_code, c_floor, p_floor
     FROM sums
     WHERE floor_null = 0 AND p_floor IS NOT NULL AND p_floor <> c_floor
     UNION ALL
-    SELECT kind || ' floor upper bound ' || area || ' ' || industry_code, c_floor, p_floor
+    SELECT kind || ' floor upper bound ' || area_code || ' ' || industry_code, c_floor, p_floor
     FROM sums
     WHERE floor_null > 0 AND c_floor > p_floor
 )

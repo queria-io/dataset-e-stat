@@ -1,4 +1,4 @@
--- kaigo_service の mart が、原典の集計構造どおりに読めていることを検証する。
+-- long_term_care_services の mart が、原典の集計構造どおりに読めていることを検証する。
 -- 結果が0行ならテスト成功。
 --
 -- 原典は行が地域、列が施設の種類 × 指標の集計表で、見出しの行の位置が年で変わる
@@ -59,7 +59,7 @@
 {% set municipality_kinds = ['municipality', 'designated_city'] %}
 
 WITH stats AS (
-    SELECT * FROM {{ ref('insurance_facility') }}
+    SELECT * FROM {{ ref('long_term_care_services_insurance_facilities_by_city_annual') }}
 ),
 
 -- 1) 市区町村の合計 = 全国
@@ -141,8 +141,8 @@ area_column_failures AS (
             COUNT(*) FILTER (WHERE prefecture_code IS NULL) AS null_rows
         FROM stats WHERE area_kind <> 'nationwide'
         UNION ALL
-        SELECT 'prefecture_name',
-            COUNT(*) FILTER (WHERE prefecture_name IS NULL)
+        SELECT 'prefecture',
+            COUNT(*) FILTER (WHERE prefecture IS NULL)
         FROM stats WHERE area_kind <> 'nationwide'
     )
     WHERE null_rows > 0

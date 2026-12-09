@@ -23,35 +23,35 @@
 ] %}
 
 WITH age_sum AS (
-    SELECT area, year, sex_code, nationality_code,
+    SELECT area_code, year, sex_code, nationality_code,
         COUNT(*) AS n,
         SUM(inflow) AS inflow,
         SUM(outflow) AS outflow,
         SUM(net_inflow) AS net_inflow,
         COUNT(*) FILTER (WHERE outflow IS NULL) AS outflow_nulls,
         COUNT(*) FILTER (WHERE net_inflow IS NULL) AS net_inflow_nulls
-    FROM {{ ref('municipality_migration_age') }}
-    GROUP BY area, year, sex_code, nationality_code
+    FROM {{ ref('migration_movers_by_age_and_city_annual') }}
+    GROUP BY area_code, year, sex_code, nationality_code
 ),
 
 compared AS (
-    SELECT t.area, t.year, t.sex_code, t.nationality_code,
+    SELECT t.area_code, t.year, t.sex_code, t.nationality_code,
         t.inflow AS in_total, t.outflow AS out_total, t.net_inflow AS net_total,
         a.n, a.inflow AS in_sum,
         -- 欠測が一部の階級だけに入ると SUM は残りの階級の和を返すので、総数の NULL と
         -- 突き合わせられるよう、1つでも欠けていれば NULL に寄せる。
         CASE WHEN a.outflow_nulls = 0 THEN a.outflow END AS out_sum,
         CASE WHEN a.net_inflow_nulls = 0 THEN a.net_inflow END AS net_sum
-    FROM {{ ref('municipality_migration') }} t
+    FROM {{ ref('migration_movers_by_city_annual') }} t
     LEFT JOIN age_sum a
-        ON a.area = t.area AND a.year = t.year
+        ON a.area_code = t.area_code AND a.year = t.year
         AND a.sex_code = t.sex_code AND a.nationality_code = t.nationality_code
     WHERE t.year >= 2014
 ),
 
 age_by_year AS (
     SELECT year, LIST_SORT(ARRAY_AGG(DISTINCT age_code)) AS codes
-    FROM {{ ref('municipality_migration_age') }}
+    FROM {{ ref('migration_movers_by_age_and_city_annual') }}
     GROUP BY year
 )
 
@@ -59,7 +59,7 @@ SELECT '行が無い、または収録が2014年から始まっていない' AS 
     COALESCE(CAST(min_year AS VARCHAR), 'empty') AS detail
 FROM (
     SELECT COUNT(*) AS rows, MIN(year) AS min_year
-    FROM {{ ref('municipality_migration_age') }}
+    FROM {{ ref('migration_movers_by_age_and_city_annual') }}
 )
 WHERE rows = 0 OR min_year <> 2014
 
@@ -73,7 +73,7 @@ WHERE codes <> LIST_SORT({{ age_codes }}::VARCHAR[])
 UNION ALL
 
 SELECT '総数の表にあって年齢の表に無い、または階級が19に揃っていない',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
         || ' 階級' || COALESCE(CAST(n AS VARCHAR), '0')
 FROM compared
 WHERE n IS DISTINCT FROM 19
@@ -81,42 +81,42 @@ WHERE n IS DISTINCT FROM 19
 UNION ALL
 
 SELECT '年齢の表にあって総数の表に無い',
-    a.area || ' ' || CAST(a.year AS VARCHAR) || ' ' || a.sex_code || ' ' || a.nationality_code
+    a.area_code || ' ' || CAST(a.year AS VARCHAR) || ' ' || a.sex_code || ' ' || a.nationality_code
 FROM age_sum a
-LEFT JOIN {{ ref('municipality_migration') }} t
-    ON t.area = a.area AND t.year = a.year
+LEFT JOIN {{ ref('migration_movers_by_city_annual') }} t
+    ON t.area_code = a.area_code AND t.year = a.year
     AND t.sex_code = a.sex_code AND t.nationality_code = a.nationality_code
-WHERE t.area IS NULL
+WHERE t.area_code IS NULL
 
 UNION ALL
 
 SELECT '地域×年×性別×国籍×年齢が一意でない',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' '
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' '
         || nationality_code || ' ' || age_code
-FROM {{ ref('municipality_migration_age') }}
-GROUP BY area, year, sex_code, nationality_code, age_code
+FROM {{ ref('migration_movers_by_age_and_city_annual') }}
+GROUP BY area_code, year, sex_code, nationality_code, age_code
 HAVING COUNT(*) > 1
 
 UNION ALL
 
 SELECT '転入超過数 <> 転入者数 - 転出者数',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' '
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' '
         || nationality_code || ' ' || age_code
-FROM {{ ref('municipality_migration_age') }}
+FROM {{ ref('migration_movers_by_age_and_city_annual') }}
 WHERE inflow IS NOT NULL AND outflow IS NOT NULL AND net_inflow IS NOT NULL
     AND net_inflow <> inflow - outflow
 
 UNION ALL
 
 SELECT '年齢階級の和 > 総数',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM compared
 WHERE n = 19 AND (in_sum > in_total OR out_sum > out_total)
 
 UNION ALL
 
 SELECT '総数との差が 転入 - 転出 = 転入超過 になっていない',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM compared
 WHERE n = 19
     AND (in_total - in_sum) - (out_total - out_sum) IS DISTINCT FROM net_total - net_sum
@@ -125,7 +125,7 @@ WHERE n = 19
 UNION ALL
 
 SELECT '欠測値が総数と年齢の表で揃っていない',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM compared
 WHERE n = 19
     AND ((out_total IS NULL) <> (out_sum IS NULL) OR (net_total IS NULL) <> (net_sum IS NULL))
@@ -137,5 +137,5 @@ SELECT '全国で年齢階級の和が総数から0.1%を超えて離れてい�
         || ' 転入' || CAST(in_total - in_sum AS VARCHAR)
         || ' 転出' || CAST(out_total - out_sum AS VARCHAR)
 FROM compared
-WHERE area = '00000' AND n = 19
+WHERE area_code = '00000' AND n = 19
     AND (in_total - in_sum > in_total * 0.001 OR out_total - out_sum > out_total * 0.001)

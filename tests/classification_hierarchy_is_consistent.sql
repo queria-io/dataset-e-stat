@@ -33,23 +33,23 @@ UNION ALL
 
 -- 根（親の無い行）が最上位の階層だけになっている
 SELECT 'occupation', 'root_not_major', revision, code
-FROM {{ ref('occupation') }}
+FROM {{ ref('code_occupations') }}
 WHERE (parent_code IS NULL) <> (level = 'major')
 
 UNION ALL
 
 SELECT 'commodity', 'root_not_major', revision, code
-FROM {{ ref('commodity') }}
+FROM {{ ref('code_commodities') }}
 WHERE (parent_code IS NULL) <> (level = 1)
 
 UNION ALL
 
 SELECT 'icd10', 'root_not_chapter', revision, code
-FROM {{ ref('icd10') }}
+FROM {{ ref('code_icd10_categories') }}
 WHERE (parent_code IS NULL) <> (level = 'chapter')
 
 UNION ALL
 
 SELECT 'industry_economic_census', 'root_not_major', revision, code
-FROM {{ ref('industry_economic_census') }}
+FROM {{ ref('code_economic_census_industries') }}
 WHERE (parent_code IS NULL) <> (level = 'major')

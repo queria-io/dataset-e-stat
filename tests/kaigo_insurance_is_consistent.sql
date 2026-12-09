@@ -1,4 +1,4 @@
--- 介護保険事業状況報告の保険者別の表 (kaigo_insurance.insured_persons・certified_persons)
+-- 介護保険事業状況報告の保険者別の表 (long_term_care_insurance.insured_persons_by_insurer_annual・certified_persons)
 -- の整合を検証する。結果が0行ならテスト成功。
 --
 -- 1. 保険者の行に都道府県コードが付いている (都道府県名の表記が変わると NULL が混ざる)
@@ -12,17 +12,17 @@
 --    同じ名前が 2 つあると行が増える)
 
 WITH insurers AS (
-    SELECT fiscal_year, prefecture_name, insurer_name, count(*) AS n
-    FROM {{ ref('kaigo_insurance_insurer') }}
+    SELECT fiscal_year, prefecture, insurer_name, count(*) AS n
+    FROM {{ ref('long_term_care_insurance_insurers') }}
     GROUP BY ALL
 ),
 
 insured AS (
-    SELECT * FROM {{ ref('insured_persons') }}
+    SELECT * FROM {{ ref('long_term_care_insurance_insured_persons_by_insurer_annual') }}
 ),
 
 certified AS (
-    SELECT * FROM {{ ref('certified_persons') }}
+    SELECT * FROM {{ ref('long_term_care_insurance_certified_persons_by_insurer_annual') }}
 ),
 
 latest AS (
@@ -54,7 +54,7 @@ certified_totals AS (
 levels AS (
     SELECT
         fiscal_year,
-        prefecture_name,
+        prefecture,
         insurer_name,
         insured_category,
         age_group,
@@ -67,7 +67,7 @@ levels AS (
 groups AS (
     SELECT
         fiscal_year,
-        prefecture_name,
+        prefecture,
         insurer_name,
         care_level,
         max(value) FILTER (WHERE insured_category = '総数') AS total,
@@ -94,18 +94,18 @@ FROM certified_totals
 WHERE fiscal_year > 2001 AND insurers IS DISTINCT FROM nationwide
 UNION ALL
 SELECT 'care levels do not add up to 合計', fiscal_year,
-    concat_ws(' ', prefecture_name, insurer_name, insured_category, age_group)
+    concat_ws(' ', prefecture, insurer_name, insured_category, age_group)
 FROM levels WHERE parts IS DISTINCT FROM total
 UNION ALL
-SELECT '総数 is not 第1号 + 第2号', fiscal_year, concat_ws(' ', prefecture_name, insurer_name, care_level)
+SELECT '総数 is not 第1号 + 第2号', fiscal_year, concat_ws(' ', prefecture, insurer_name, care_level)
 FROM groups WHERE total IS DISTINCT FROM first + second
 UNION ALL
-SELECT '第1号 is not the sum of age groups', fiscal_year, concat_ws(' ', prefecture_name, insurer_name, care_level)
+SELECT '第1号 is not the sum of age groups', fiscal_year, concat_ws(' ', prefecture, insurer_name, care_level)
 FROM groups WHERE first IS DISTINCT FROM ages
 UNION ALL
-SELECT 'latest municipal insurer has no area_code', i.fiscal_year, i.prefecture_name || ' ' || i.insurer_name
+SELECT 'latest municipal insurer has no area_code', i.fiscal_year, i.prefecture || ' ' || i.insurer_name
 FROM insured i JOIN latest l USING (fiscal_year)
 WHERE i.insurer_kind = 'municipality' AND i.area_code IS NULL AND i.category = '計'
 UNION ALL
-SELECT 'insurer matched more than once', fiscal_year, prefecture_name || ' ' || insurer_name
+SELECT 'insurer matched more than once', fiscal_year, prefecture || ' ' || insurer_name
 FROM insurers WHERE n > 1

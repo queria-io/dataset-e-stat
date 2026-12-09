@@ -1,4 +1,4 @@
--- kaigo_service.service_establishment が、原典の集計構造どおりに読めていることを検証する。
+-- long_term_care_services.service_establishments_by_prefecture_annual が、原典の集計構造どおりに読めていることを検証する。
 -- 結果が0行ならテスト成功。
 --
 -- 原典は行が地域、列がサービスの種類の表で、地域名から役割 (全国・都道府県・
@@ -29,7 +29,7 @@
 ] %}
 
 WITH stats AS (
-    SELECT * FROM {{ ref('service_establishment') }}
+    SELECT * FROM {{ ref('long_term_care_services_service_establishments_by_prefecture_annual') }}
 ),
 
 -- 1) 都道府県の合計 = 全国
@@ -78,8 +78,8 @@ area_column_failures AS (
             COUNT(*) FILTER (WHERE prefecture_code IS NULL) AS null_rows
         FROM stats WHERE area_kind <> 'nationwide'
         UNION ALL
-        SELECT 'prefecture_name',
-            COUNT(*) FILTER (WHERE prefecture_name IS NULL)
+        SELECT 'prefecture',
+            COUNT(*) FILTER (WHERE prefecture IS NULL)
         FROM stats WHERE area_kind <> 'nationwide'
     )
     WHERE null_rows > 0

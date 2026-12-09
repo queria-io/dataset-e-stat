@@ -1,4 +1,4 @@
-{# 全国家計構造調査 年間収入階級別の消費支出 (household_structure.income_class_expenditure) の検査。
+{# 全国家計構造調査 年間収入階級別の消費支出 (household_structure.expenditure_by_income_class) の検査。
    結果が0行ならテスト成功。
 
    - 行が1つも無い (取得の絞りのコードが変わって何も取れなかった)
@@ -19,7 +19,7 @@
     '210106', '210107', '210108', '210109', '210110'
 ] %}
 WITH t AS (
-    SELECT * FROM {{ ref('income_class_expenditure') }}
+    SELECT * FROM {{ ref('household_structure_expenditure_by_income_class') }}
 ),
 
 empty AS (
@@ -31,10 +31,10 @@ empty AS (
 duplicated AS (
     SELECT
         'duplicated' AS check_name,
-        year || '/' || area || '/' || income_class_code || '/' || item_code AS key,
+        year || '/' || area_code || '/' || income_class_code || '/' || item_code AS key,
         COUNT(*)::DOUBLE AS difference
     FROM t
-    GROUP BY year, area, income_class_code, item_code
+    GROUP BY year, area_code, income_class_code, item_code
     HAVING COUNT(*) > 1
 ),
 
@@ -49,8 +49,8 @@ item_codes AS (
 ),
 
 expected AS (
-    SELECT g.year, g.area, c.income_class_code, i.item_code
-    FROM (SELECT DISTINCT year, area FROM t) AS g
+    SELECT g.year, g.area_code, c.income_class_code, i.item_code
+    FROM (SELECT DISTINCT year, area_code FROM t) AS g
     CROSS JOIN class_codes AS c
     CROSS JOIN item_codes AS i
 ),
@@ -58,11 +58,11 @@ expected AS (
 missing AS (
     SELECT
         'missing' AS check_name,
-        e.year || '/' || e.area || '/' || e.income_class_code || '/' || e.item_code AS key,
+        e.year || '/' || e.area_code || '/' || e.income_class_code || '/' || e.item_code AS key,
         NULL::DOUBLE AS difference
     FROM expected AS e
     LEFT JOIN t
-        ON e.year = t.year AND e.area = t.area
+        ON e.year = t.year AND e.area_code = t.area_code
         AND e.income_class_code = t.income_class_code AND e.item_code = t.item_code
     WHERE t.expenditure IS NULL
 ),
@@ -70,11 +70,11 @@ missing AS (
 unexpected AS (
     SELECT
         'unexpected' AS check_name,
-        t.year || '/' || t.area || '/' || t.income_class_code || '/' || t.item_code AS key,
+        t.year || '/' || t.area_code || '/' || t.income_class_code || '/' || t.item_code AS key,
         NULL::DOUBLE AS difference
     FROM t
     LEFT JOIN expected AS e
-        ON e.year = t.year AND e.area = t.area
+        ON e.year = t.year AND e.area_code = t.area_code
         AND e.income_class_code = t.income_class_code AND e.item_code = t.item_code
     WHERE e.item_code IS NULL
 ),
@@ -82,36 +82,36 @@ unexpected AS (
 major_groups AS (
     SELECT
         'major_groups_sum' AS check_name,
-        year || '/' || area || '/' || income_class_code AS key,
+        year || '/' || area_code || '/' || income_class_code AS key,
         MAX(expenditure) FILTER (WHERE item_code = '2101')
             - SUM(expenditure) FILTER (WHERE item_code <> '2101') AS difference
     FROM t
-    GROUP BY year, area, income_class_code
+    GROUP BY year, area_code, income_class_code
     HAVING ABS(difference) > 5
 ),
 
 weighted AS (
     SELECT
         'weighted_mean' AS check_name,
-        year || '/' || area AS key,
+        year || '/' || area_code AS key,
         MAX(expenditure) FILTER (WHERE income_class_code = '00')
             - SUM(expenditure * households) FILTER (WHERE NOT is_reclassified AND income_class_code <> '00')
             / SUM(households) FILTER (WHERE NOT is_reclassified AND income_class_code <> '00') AS difference
     FROM t
     WHERE item_code = '2101'
-    GROUP BY year, area
+    GROUP BY year, area_code
     HAVING difference IS NULL OR ABS(difference) > 1
 ),
 
 households_total AS (
     SELECT
         'households_total' AS check_name,
-        year || '/' || area AS key,
+        year || '/' || area_code AS key,
         MAX(households) FILTER (WHERE income_class_code = '00')
             - SUM(households) FILTER (WHERE NOT is_reclassified AND income_class_code <> '00') AS difference
     FROM t
     WHERE item_code = '2101'
-    GROUP BY year, area
+    GROUP BY year, area_code
     HAVING difference IS NULL
         OR ABS(difference) > 20
         OR MAX(households) FILTER (WHERE income_class_code = '00') < 1000000
@@ -120,7 +120,7 @@ households_total AS (
 attributes_missing AS (
     SELECT
         'attributes_missing' AS check_name,
-        year || '/' || area || '/' || income_class_code AS key,
+        year || '/' || area_code || '/' || income_class_code AS key,
         NULL::DOUBLE AS difference
     FROM t
     WHERE item_code = '2101'

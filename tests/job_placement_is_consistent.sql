@@ -8,11 +8,11 @@
 -- 4. 年の平均は、その年の12か月の実数の平均に一致する（受理地別の有効求人数）。原典は人単位に丸めるので 1 まで許す
 
 WITH m AS (
-    SELECT * FROM {{ ref('labor_market_monthly') }}
+    SELECT * FROM {{ ref('job_placement_labor_market_by_prefecture_monthly') }}
 ),
 
 span AS (
-    SELECT basis, seasonally_adjusted,
+    SELECT basis, is_seasonally_adjusted,
         min(year * 100 + month) AS first_ym,
         count(DISTINCT year * 12 + month) AS n,
         max(year * 12 + month) - min(year * 12 + month) + 1 AS expected
@@ -20,46 +20,46 @@ span AS (
 ),
 
 areas AS (
-    SELECT basis, seasonally_adjusted, year, month, count(*) AS n
+    SELECT basis, is_seasonally_adjusted, year, month, count(*) AS n
     FROM m GROUP BY ALL
 ),
 
 totals AS (
     SELECT year, month,
-        sum(active_job_openings) FILTER (WHERE area <> '00000' AND (year >= 1973 OR area <> '47000')) AS openings_sum,
-        max(active_job_openings) FILTER (WHERE area = '00000') AS openings_total,
-        sum(new_applications) FILTER (WHERE area <> '00000' AND (year >= 1973 OR area <> '47000')) AS applications_sum,
-        max(new_applications) FILTER (WHERE area = '00000') AS applications_total
-    FROM m WHERE basis = '受理地' AND NOT seasonally_adjusted
+        sum(active_job_openings) FILTER (WHERE area_code <> '00000' AND (year >= 1973 OR area_code <> '47000')) AS openings_sum,
+        max(active_job_openings) FILTER (WHERE area_code = '00000') AS openings_total,
+        sum(new_applications) FILTER (WHERE area_code <> '00000' AND (year >= 1973 OR area_code <> '47000')) AS applications_sum,
+        max(new_applications) FILTER (WHERE area_code = '00000') AS applications_total
+    FROM m WHERE basis = '受理地' AND NOT is_seasonally_adjusted
     GROUP BY ALL
 ),
 
 ratios AS (
-    SELECT w.basis, w.year, w.month, w.area,
+    SELECT w.basis, w.year, w.month, w.area_code,
         w.active_openings_ratio AS ratio,
         w.active_job_openings / a.active_applicants AS computed
     FROM m w
-    JOIN m a ON a.basis = '受理地' AND a.seasonally_adjusted = w.seasonally_adjusted
-        AND a.year = w.year AND a.month = w.month AND a.area = w.area
-    WHERE NOT w.seasonally_adjusted
+    JOIN m a ON a.basis = '受理地' AND a.is_seasonally_adjusted = w.is_seasonally_adjusted
+        AND a.year = w.year AND a.month = w.month AND a.area_code = w.area_code
+    WHERE NOT w.is_seasonally_adjusted
 ),
 
 annual AS (
-    SELECT y.year, y.area, y.active_job_openings AS annual, avg(m.active_job_openings) AS monthly_avg
-    FROM {{ ref('labor_market_annual') }} y
-    JOIN m ON m.basis = y.basis AND NOT m.seasonally_adjusted AND m.year = y.year AND m.area = y.area
+    SELECT y.year, y.area_code, y.active_job_openings AS annual, avg(m.active_job_openings) AS monthly_avg
+    FROM {{ ref('job_placement_labor_market_by_prefecture_annual') }} y
+    JOIN m ON m.basis = y.basis AND NOT m.is_seasonally_adjusted AND m.year = y.year AND m.area_code = y.area_code
     WHERE y.period_type = 'calendar_year' AND y.basis = '受理地'
     GROUP BY ALL
     HAVING count(*) = 12
 )
 
-SELECT 'span ' || basis || ' ' || seasonally_adjusted AS check_name, n || ' from ' || first_ym AS actual,
+SELECT 'span ' || basis || ' ' || is_seasonally_adjusted AS check_name, n || ' from ' || first_ym AS actual,
     expected || ' from ' || CASE basis WHEN '受理地' THEN '196301' ELSE '200502' END AS expected
 FROM span
 WHERE n <> expected OR first_ym <> CASE basis WHEN '受理地' THEN 196301 ELSE 200502 END
 
 UNION ALL
-SELECT 'areas ' || basis || ' ' || seasonally_adjusted || ' ' || year || '-' || month, n::VARCHAR,
+SELECT 'areas ' || basis || ' ' || is_seasonally_adjusted || ' ' || year || '-' || month, n::VARCHAR,
     CASE basis WHEN '受理地' THEN '48' ELSE '47' END
 FROM areas WHERE n <> CASE basis WHEN '受理地' THEN 48 ELSE 47 END
 
@@ -72,9 +72,9 @@ SELECT 'applications total ' || year || '-' || month, applications_sum::VARCHAR,
 FROM totals WHERE applications_sum IS DISTINCT FROM applications_total
 
 UNION ALL
-SELECT 'ratio ' || basis || ' ' || year || '-' || month || ' ' || area, ratio::VARCHAR, round(computed, 2)::VARCHAR
+SELECT 'ratio ' || basis || ' ' || year || '-' || month || ' ' || area_code, ratio::VARCHAR, round(computed, 2)::VARCHAR
 FROM ratios WHERE NOT coalesce(abs(ratio - computed) <= 0.01, false)
 
 UNION ALL
-SELECT 'annual ' || year || ' ' || area, annual::VARCHAR, monthly_avg::VARCHAR
+SELECT 'annual ' || year || ' ' || area_code, annual::VARCHAR, monthly_avg::VARCHAR
 FROM annual WHERE abs(annual - monthly_avg) > 1

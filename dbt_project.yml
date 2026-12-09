@@ -7,274 +7,322 @@ model-paths: ["models"]
 macro-paths: ["macros", "shared/macros"]
 clean-targets: ["target", "dbt_packages"]
 
+vars:
+  # mart のテーブルの公開名から、層 (mart_)・スキーマ名・データセット名を外す (shared/macros/generate_alias_name.sql)
+  public_names: true
+
 seeds:
   e_stat:
     +database: e_stat
-    +schema: main
-    # kaigo_insurance_union_member: 介護保険の広域連合・一部事務組合を構成する市町村。介護保険事業状況報告の保険者別の表には
+    # long_term_care_insurance_union_members: 介護保険の広域連合・一部事務組合を構成する市町村。介護保険事業状況報告の保険者別の表には
     # 構成市町村が無いので、最新年度（2024年度末）の保険者の一覧から手で起こした。
-    # kaigo_insurance.union_member が読む。正しさは tests/kaigo_insurance_union_member_is_exhaustive.sql が押さえる。
-    kaigo_insurance_union_member:
+    # long_term_care_insurance.union_municipalities が読む。正しさは tests/long_term_care_insurance_union_members_is_exhaustive.sql が押さえる。
+    long_term_care_insurance_union_members:
+      +schema: long_term_care_insurance
       +column_types:
         area_code: varchar
         insurer_name: varchar
+    seed_stats_field:
+      +schema: catalog
 
 models:
   e_stat:
     +database: e_stat
     +materialized: view
+    # raw と stg は出荷しないので ephemeral にする (dataset-shared の README「層の切り方」)。
     # mart は table にする。view だと fdl が profile (列の値の範囲) を作れない。
     # 行数が多くて view にしている mart は、ファイルの config で view を指定する
     boundary:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
-      mart:
-        +materialized: table
-    business_outlook:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     building_starts:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
-    construction:
+    business_outlook:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
-    rail_transport:
+    catalog:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
-      mart:
-        +materialized: table
-    port:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
-      mart:
-        +materialized: table
-    patient_survey:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
-      mart:
-        +materialized: table
-    population_estimates:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     census:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     code:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
+    commerce:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    construction:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     corporate_finance:
+      raw:
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     cpi:
+      raw:
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     crop:
       raw:
-        +materialized: table
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     economic_census:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     economic_structure:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
-      mart:
-        +materialized: table
-    enterprise_activity:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
-      mart:
-        +materialized: table
-    energy_consumption:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     employment_structure:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
+    energy_consumption:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    enterprise_activity:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    household:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     household_structure:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     housing_survey:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
-    kaigo_insurance:
+    job_placement:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
-    kaigo_service:
+    labor:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     local_finance:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
+    long_term_care_insurance:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    long_term_care_services:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     manufacture:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     medical_facility:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     migration:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
-    resident_registry:
+    patient_survey:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
+    population_estimates:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    port:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     private_salary:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
+    production:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    rail_transport:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    resident_registry:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     retail_price:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     school:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     school_health:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
-    wage_structure:
+    social_demographic_statistics:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
+    trade:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     vital_statistics:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
+    wage_structure:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     welfare_facility:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
-      mart:
-        +materialized: table
-    commerce:
-      mart:
-        +materialized: table
-    household:
-      mart:
-        +materialized: table
-    job_placement:
-      mart:
-        +materialized: table
-    labor:
-      mart:
-        +materialized: table
-    production:
-      mart:
-        +materialized: table
-    ssds:
-      mart:
-        +materialized: table
-    trade:
+        +materialized: ephemeral
       mart:
         +materialized: table

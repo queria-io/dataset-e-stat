@@ -1,4 +1,4 @@
--- エネルギー消費統計調査の都道府県別の表 (energy_consumption.prefecture_industry・
+-- エネルギー消費統計調査の都道府県別の表 (energy_consumption.consumption_by_prefecture_and_industry_annual・
 -- prefecture_energy_type) の整合を検証する。結果が0行ならテスト成功。
 --
 -- 計と内訳が同じ列に並ぶ表なので、次の足し算がどの年度でもそろう。値は実数なので
@@ -13,48 +13,48 @@
 -- 最新年度まで年度が連続し、各年度に全国+47都道府県 × 46業種・37種別がそろうことも見る。
 
 WITH ind AS (
-    SELECT * FROM {{ ref('prefecture_industry') }}
+    SELECT * FROM {{ ref('energy_consumption_consumption_by_prefecture_and_industry_annual') }}
 ),
 
 en AS (
-    SELECT * FROM {{ ref('prefecture_energy_type') }}
+    SELECT * FROM {{ ref('energy_consumption_consumption_by_prefecture_and_energy_type_annual') }}
 ),
 
 prefecture_sums AS (
     SELECT 'industry' AS tbl, fiscal_year, industry_code AS item,
-        sum(energy_tj) FILTER (WHERE area <> '00000') AS prefectures,
-        max(energy_tj) FILTER (WHERE area = '00000') AS nationwide
+        sum(energy_tj) FILTER (WHERE area_code <> '00000') AS prefectures,
+        max(energy_tj) FILTER (WHERE area_code = '00000') AS nationwide
     FROM ind GROUP BY ALL
     UNION ALL
     SELECT 'energy_type', fiscal_year, energy_type,
-        sum(energy_tj) FILTER (WHERE area <> '00000'),
-        max(energy_tj) FILTER (WHERE area = '00000')
+        sum(energy_tj) FILTER (WHERE area_code <> '00000'),
+        max(energy_tj) FILTER (WHERE area_code = '00000')
     FROM en GROUP BY ALL
 ),
 
 child_sums AS (
-    SELECT 'industry' AS tbl, c.fiscal_year, c.area, c.parent_industry_code AS item,
+    SELECT 'industry' AS tbl, c.fiscal_year, c.area_code, c.parent_industry_code AS item,
         sum(c.energy_tj) AS children, max(p.energy_tj) AS parent
     FROM ind c
     LEFT JOIN ind p
-        ON p.fiscal_year = c.fiscal_year AND p.area = c.area AND p.industry_code = c.parent_industry_code
+        ON p.fiscal_year = c.fiscal_year AND p.area_code = c.area_code AND p.industry_code = c.parent_industry_code
     WHERE c.parent_industry_code IS NOT NULL
     GROUP BY ALL
     UNION ALL
-    SELECT 'energy_type', c.fiscal_year, c.area, c.parent_energy_type,
+    SELECT 'energy_type', c.fiscal_year, c.area_code, c.parent_energy_type,
         sum(c.energy_tj), max(p.energy_tj)
     FROM en c
     LEFT JOIN en p
-        ON p.fiscal_year = c.fiscal_year AND p.area = c.area AND p.energy_type = c.parent_energy_type
+        ON p.fiscal_year = c.fiscal_year AND p.area_code = c.area_code AND p.energy_type = c.parent_energy_type
     WHERE c.parent_energy_type IS NOT NULL
     GROUP BY ALL
 ),
 
 counts AS (
-    SELECT 'industry' AS tbl, fiscal_year, count(DISTINCT area) AS areas, count(DISTINCT industry_code) AS items, count(*) AS n
+    SELECT 'industry' AS tbl, fiscal_year, count(DISTINCT area_code) AS areas, count(DISTINCT industry_code) AS items, count(*) AS n
     FROM ind GROUP BY ALL
     UNION ALL
-    SELECT 'energy_type', fiscal_year, count(DISTINCT area), count(DISTINCT energy_type), count(*)
+    SELECT 'energy_type', fiscal_year, count(DISTINCT area_code), count(DISTINCT energy_type), count(*)
     FROM en GROUP BY ALL
 ),
 
@@ -69,16 +69,16 @@ WHERE nationwide IS NULL OR abs(prefectures - nationwide) > 0.01
 
 UNION ALL
 
-SELECT 'children do not sum to parent', tbl, fiscal_year, area || ' ' || item
+SELECT 'children do not sum to parent', tbl, fiscal_year, area_code || ' ' || item
 FROM child_sums
 WHERE parent IS NULL OR abs(children - parent) > 0.01
 
 UNION ALL
 
-SELECT 'industry total differs from energy type total', 'both', i.fiscal_year, i.area
+SELECT 'industry total differs from energy type total', 'both', i.fiscal_year, i.area_code
 FROM ind i
 LEFT JOIN en e
-    ON e.fiscal_year = i.fiscal_year AND e.area = i.area AND e.energy_type = '合計'
+    ON e.fiscal_year = i.fiscal_year AND e.area_code = i.area_code AND e.energy_type = '合計'
 WHERE i.industry_code = 'A~S' AND (e.energy_tj IS NULL OR abs(i.energy_tj - e.energy_tj) > 0.01)
 
 UNION ALL

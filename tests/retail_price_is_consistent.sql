@@ -32,12 +32,12 @@
 ] %}
 
 WITH expected_years AS (
-    SELECT UNNEST(RANGE(2000, (SELECT MAX(year) FROM {{ ref('item_price') }}) + 1))
+    SELECT UNNEST(RANGE(2000, (SELECT MAX(year) FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}) + 1))
         AS year
 ),
 
 ratio_items AS (
-    SELECT DISTINCT cat02 FROM {{ ref('item_price') }}
+    SELECT DISTINCT cat02 FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}
     WHERE item_note LIKE '%表章単位%'
 ),
 
@@ -50,7 +50,7 @@ known_ratio_items AS (
 ),
 
 negative_items AS (
-    SELECT DISTINCT cat02 FROM {{ ref('item_price') }} WHERE value < 0
+    SELECT DISTINCT cat02 FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }} WHERE value < 0
 ),
 
 known_negative_items AS (
@@ -76,9 +76,9 @@ unexpected_negative_items AS (
 ),
 
 unresolved_areas AS (
-    SELECT DISTINCT p.area
-    FROM {{ ref('item_price') }} p
-    LEFT JOIN {{ ref('current_area') }} m ON m.area_code = p.area
+    SELECT DISTINCT p.area_code
+    FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }} p
+    LEFT JOIN {{ ref('current_area') }} m ON m.area_code = p.area_code
     WHERE m.area_code IS NULL
 ),
 
@@ -87,7 +87,7 @@ known_historical_areas AS (
         {%- for code in known_historical_areas %}
         ('{{ code }}'){{ "," if not loop.last }}
         {%- endfor %}
-    ) AS t(area)
+    ) AS t(area_code)
 ),
 
 unexpected_unresolved_areas AS (
@@ -101,7 +101,7 @@ resolved_historical_areas AS (
 SELECT '年平均価格の行が無い、または収録が2000年から始まっていない' AS violation,
     COALESCE(CAST(min_year AS VARCHAR), 'empty') AS detail
 FROM (
-    SELECT COUNT(*) AS rows, MIN(year) AS min_year FROM {{ ref('item_price') }}
+    SELECT COUNT(*) AS rows, MIN(year) AS min_year FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}
 )
 WHERE rows = 0 OR min_year <> 2000
 
@@ -109,14 +109,14 @@ UNION ALL
 
 SELECT '収録されていない年がある', CAST(e.year AS VARCHAR)
 FROM expected_years e
-LEFT JOIN (SELECT DISTINCT year FROM {{ ref('item_price') }}) y USING (year)
+LEFT JOIN (SELECT DISTINCT year FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}) y USING (year)
 WHERE y.year IS NULL
 
 UNION ALL
 
-SELECT '品目×市×年が一意でない', cat02 || ' ' || area || ' ' || CAST(year AS VARCHAR)
-FROM {{ ref('item_price') }}
-GROUP BY cat02, area, year
+SELECT '品目×市×年が一意でない', cat02 || ' ' || area_code || ' ' || CAST(year AS VARCHAR)
+FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}
+GROUP BY cat02, area_code, year
 HAVING COUNT(*) > 1
 
 UNION ALL
@@ -124,16 +124,16 @@ UNION ALL
 -- 県庁所在市はどの年もすべての都道府県にあるので、47そろわない年は市が丸ごと
 -- 落ちている。市の数そのものは調査市の入れ替えで年ごとに動くので見ない。
 SELECT '都道府県が47そろわない年がある',
-    CAST(year AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT LEFT(area, 2)) AS VARCHAR)
-FROM {{ ref('item_price') }}
+    CAST(year AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT LEFT(area_code, 2)) AS VARCHAR)
+FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}
 GROUP BY year
-HAVING COUNT(DISTINCT LEFT(area, 2)) <> 47
+HAVING COUNT(DISTINCT LEFT(area_code, 2)) <> 47
 
 UNION ALL
 
-SELECT '地域コードが5桁の標準地域コードの形をしていない', area
-FROM (SELECT DISTINCT area FROM {{ ref('item_price') }})
-WHERE NOT regexp_matches(area, '^[0-4][0-9][0-9]{3}$')
+SELECT '地域コードが5桁の標準地域コードの形をしていない', area_code
+FROM (SELECT DISTINCT area_code FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }})
+WHERE NOT regexp_matches(area_code, '^[0-4][0-9][0-9]{3}$')
 
 UNION ALL
 
@@ -152,18 +152,18 @@ FROM unexpected_negative_items
 
 UNION ALL
 
-SELECT '標準地域コードに無い地域コードが既知の7つ以外にある', area
+SELECT '標準地域コードに無い地域コードが既知の7つ以外にある', area_code
 FROM unexpected_unresolved_areas
 
 UNION ALL
 
-SELECT '既知の旧コードが標準地域コードに現れている（名指しを外す）', area
+SELECT '既知の旧コードが標準地域コードに現れている（名指しを外す）', area_code
 FROM resolved_historical_areas
 
 UNION ALL
 
 SELECT '年の非 NULL の割合が5割を切っている',
     CAST(year AS VARCHAR) || ' ' || CAST(ROUND(100.0 * COUNT(value) / COUNT(*), 1) AS VARCHAR) || '%'
-FROM {{ ref('item_price') }}
+FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}
 GROUP BY year
 HAVING COUNT(value) * 2 < COUNT(*)

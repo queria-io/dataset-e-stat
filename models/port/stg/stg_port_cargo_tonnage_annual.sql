@@ -41,7 +41,7 @@ SELECT
     cat04 AS area_code,
     TRY_CAST(cat04_metadata->>'$.level' AS INTEGER) AS area_level,
     SUBSTR(cat04, 1, 2) AS prefecture_code,
-    SPLIT_PART(cat04_metadata->>'$.name', '_', 1) AS prefecture_name,
+    SPLIT_PART(cat04_metadata->>'$.name', '_', 1) AS prefecture,
     CASE WHEN cat04_metadata->>'$.level' = '3'
         THEN SUBSTR(cat04_metadata->>'$.name', STRPOS(cat04_metadata->>'$.name', '_') + 1)
     END AS port_name,
@@ -54,7 +54,7 @@ SELECT
         WHEN general_tons IS NOT NULL OR ferry_tons IS NOT NULL
             THEN COALESCE(general_tons, 0) + COALESCE(ferry_tons, 0)
     END AS BIGINT) AS cargo_tons,
-    total_rows = 0 AND (general_tons IS NOT NULL OR ferry_tons IS NOT NULL) AS cargo_tons_is_derived,
+    total_rows = 0 AND (general_tons IS NOT NULL OR ferry_tons IS NOT NULL) AS is_cargo_tons_derived,
     CAST(general_tons AS BIGINT) AS general_tons,
     CAST(ferry_tons AS BIGINT) AS ferry_tons,
     CAST(transshipment_tons AS BIGINT) AS transshipment_tons

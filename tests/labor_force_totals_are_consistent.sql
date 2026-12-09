@@ -18,16 +18,16 @@ WITH pivoted AS (
         frequency,
         sex_code,
         age_class_code,
-        area,
+        area_code,
         time,
         MAX(value) FILTER (WHERE labor_status_code = '01') AS labor_force,
         MAX(value) FILTER (WHERE labor_status_code = '02') AS employed,
         MAX(value) FILTER (WHERE labor_status_code = '08') AS unemployed,
         MAX(value) FILTER (WHERE labor_status_code = '03') AS at_work,
         MAX(value) FILTER (WHERE labor_status_code = '07') AS on_leave
-    FROM {{ ref('labor_force') }}
+    FROM {{ ref('labor_population_by_labor_status') }}
     WHERE industry_code = '000'
-    GROUP BY frequency, sex_code, age_class_code, area, time
+    GROUP BY frequency, sex_code, age_class_code, area_code, time
 ),
 
 -- e-Stat の公表値そのものが恒等式を満たさないセル。丸めでは説明できない 3～4万人の
@@ -41,12 +41,12 @@ known_gaps AS (
         ('月次', '0', '06', '00000', '1974000606', -3.0),  -- 1389 vs 1373 + 19
         ('月次', '0', '06', '00000', '1974000808', -4.0),  -- 1386 vs 1366 + 24
         ('月次', '1', '01', '00000', '1975000707',  3.0)   --  443 vs  429 + 11
-    ) AS t(frequency, sex_code, age_class_code, area, time, difference)
+    ) AS t(frequency, sex_code, age_class_code, area_code, time, difference)
 )
 
 SELECT
     'labor_force_mismatch' AS check_name,
-    p.frequency, p.area, p.time,
+    p.frequency, p.area_code, p.time,
     p.labor_force - (p.employed + p.unemployed) AS difference
 FROM pivoted AS p
 WHERE p.labor_force IS NOT NULL AND p.employed IS NOT NULL AND p.unemployed IS NOT NULL
@@ -57,7 +57,7 @@ WHERE p.labor_force IS NOT NULL AND p.employed IS NOT NULL AND p.unemployed IS N
       WHERE g.frequency = p.frequency
         AND g.sex_code = p.sex_code
         AND g.age_class_code = p.age_class_code
-        AND g.area = p.area
+        AND g.area_code = p.area_code
         AND g.time = p.time
         AND g.difference = p.labor_force - (p.employed + p.unemployed)
   )
@@ -66,7 +66,7 @@ UNION ALL
 
 SELECT
     'employed_mismatch' AS check_name,
-    frequency, area, time,
+    frequency, area_code, time,
     employed - (at_work + on_leave) AS difference
 FROM pivoted
 WHERE employed IS NOT NULL AND at_work IS NOT NULL AND on_leave IS NOT NULL
@@ -76,7 +76,7 @@ UNION ALL
 
 SELECT
     'no_comparable_rows' AS check_name,
-    NULL AS frequency, NULL AS area, NULL AS time, NULL AS difference
+    NULL AS frequency, NULL AS area_code, NULL AS time, NULL AS difference
 FROM pivoted
 HAVING COUNT(*) FILTER (
     WHERE labor_force IS NOT NULL AND employed IS NOT NULL AND unemployed IS NOT NULL

@@ -1,10 +1,9 @@
 {# 令和2年国勢調査 250mメッシュ別の人口・世帯。値を数にし、区分に名前を付ける #}
-{{ config(materialized='ephemeral') }}
 
 SELECT
     area AS mesh_code,
     SUBSTR(area, 1, 8) AS mesh_1km_code,
-    SUBSTR(area, 1, 4) AS mesh1_code,
+    SUBSTR(area, 1, 4) AS mesh_80km_code,
     cat01,
     TRIM(cat01_metadata->>'$.name', '　 ') AS category,
     cat02,

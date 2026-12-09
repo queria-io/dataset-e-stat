@@ -10,7 +10,7 @@ def drop_stat_inf(table: pa.Table) -> pa.Table:
 
     estat_api_dlt_helper は全行に同一の TABLE_INF struct (統計表名・調査日等、
     約670バイト/行で 1 行の約8割) を複製して載せる。この情報は別リソース由来の
-    main.stats_catalog / main.stg_stats_list に統計表単位で完全に含まれており、
+    catalog.statistics_tables / main.stg_stats_list に統計表単位で完全に含まれており、
     stg / mart からは一切参照されない冗長な列。ロード時の DuckDB メモリを支配し
     巨大テーブルでは OOM の原因になるため、SSDS と census 系の全テーブルで除去する。
     """

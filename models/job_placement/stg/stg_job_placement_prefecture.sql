@@ -8,7 +8,7 @@ SELECT
     year::INTEGER AS year,
     month::INTEGER AS month,
     basis,
-    seasonally_adjusted,
+    seasonally_adjusted AS is_seasonally_adjusted,
     area,
     area_name,
     CASE WHEN area <> '00000' THEN left(area, 2) END AS prefecture_code,

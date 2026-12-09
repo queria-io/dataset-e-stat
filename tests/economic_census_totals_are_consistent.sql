@@ -30,7 +30,7 @@
 WITH by_industry AS (
     -- 産業の恒等式は経営組織の総数の面で見る。
     SELECT
-        area,
+        area_code,
         LIST_SORT(ARRAY_AGG(DISTINCT industry_code)) AS category_codes,
         COALESCE(MAX(establishments) FILTER (WHERE industry_code = 'AR'), 0) AS total,
         COALESCE(SUM(establishments) FILTER (
@@ -44,32 +44,32 @@ WITH by_industry AS (
         COALESCE(SUM(employees) FILTER (
             WHERE industry_code IN ('AB', 'CR')
         ), 0) AS employee_top_level_sum
-    FROM {{ ref('establishment_industry') }}
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
     WHERE organization_code = '0'
-    GROUP BY area
+    GROUP BY area_code
 ),
 
 -- 内訳を持つ大分類(G/O/Q/R)は、その内訳の和に一致する。
 by_subdivision AS (
     SELECT
-        p.area,
+        p.area_code,
         p.industry_code,
         COALESCE(p.establishments, 0) AS parent_establishments,
         COALESCE(SUM(c.establishments), 0) AS child_establishments,
         COALESCE(p.employees, 0) AS parent_employees,
         COALESCE(SUM(c.employees), 0) AS child_employees
-    FROM {{ ref('establishment_industry') }} p
-    JOIN {{ ref('establishment_industry') }} c
-        ON c.area = p.area
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }} p
+    JOIN {{ ref('economic_census_establishments_by_industry_and_city') }} c
+        ON c.area_code = p.area_code
         AND c.organization_code = p.organization_code
         AND c.parent_industry = p.industry_code
     WHERE p.organization_code = '0' AND p.industry_level = 2
-    GROUP BY p.area, p.industry_code, p.establishments, p.employees
+    GROUP BY p.area_code, p.industry_code, p.establishments, p.employees
 ),
 
 by_organization AS (
     SELECT
-        area,
+        area_code,
         industry_code,
         LIST_SORT(ARRAY_AGG(DISTINCT organization_code)) AS category_codes,
         COALESCE(MAX(establishments) FILTER (WHERE organization_code = '0'), 0) AS total,
@@ -80,35 +80,35 @@ by_organization AS (
         COALESCE(SUM(employees) FILTER (
             WHERE organization_code IN ('1', '2', '3')
         ), 0) AS employee_breakdown_sum
-    FROM {{ ref('establishment_industry') }}
-    GROUP BY area, industry_code
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
+    GROUP BY area_code, industry_code
 )
 
-SELECT '産業の区分が原典と違う' AS violation, area, ARRAY_TO_STRING(category_codes, ',') AS detail
+SELECT '産業の区分が原典と違う' AS violation, area_code, ARRAY_TO_STRING(category_codes, ',') AS detail
 FROM by_industry
 WHERE category_codes <> LIST_SORT({{ industry_codes }}::VARCHAR[])
 UNION ALL
-SELECT '全産業 <> 農林漁業 + 非農林漁業（事業所数）', area, NULL
+SELECT '全産業 <> 農林漁業 + 非農林漁業（事業所数）', area_code, NULL
 FROM by_industry WHERE total <> top_level_sum
 UNION ALL
-SELECT '全産業 <> 農林漁業 + 非農林漁業（従業者数）', area, NULL
+SELECT '全産業 <> 農林漁業 + 非農林漁業（従業者数）', area_code, NULL
 FROM by_industry WHERE employee_total <> employee_top_level_sum
 UNION ALL
-SELECT '非農林漁業 <> 大分類16区分の和（事業所数）', area, NULL
+SELECT '非農林漁業 <> 大分類16区分の和（事業所数）', area_code, NULL
 FROM by_industry WHERE non_primary <> major_sum
 UNION ALL
-SELECT '大分類 <> その内訳の和（事業所数）', area, industry_code
+SELECT '大分類 <> その内訳の和（事業所数）', area_code, industry_code
 FROM by_subdivision WHERE parent_establishments <> child_establishments
 UNION ALL
-SELECT '大分類 <> その内訳の和（従業者数）', area, industry_code
+SELECT '大分類 <> その内訳の和（従業者数）', area_code, industry_code
 FROM by_subdivision WHERE parent_employees <> child_employees
 UNION ALL
-SELECT '経営組織の区分が原典と違う', area, ARRAY_TO_STRING(category_codes, ',')
+SELECT '経営組織の区分が原典と違う', area_code, ARRAY_TO_STRING(category_codes, ',')
 FROM by_organization
 WHERE category_codes <> LIST_SORT({{ organization_codes }}::VARCHAR[])
 UNION ALL
-SELECT '総数 <> 個人 + 会社 + 会社以外の法人（事業所数）', area, industry_code
+SELECT '総数 <> 個人 + 会社 + 会社以外の法人（事業所数）', area_code, industry_code
 FROM by_organization WHERE total <> breakdown_sum
 UNION ALL
-SELECT '総数 <> 個人 + 会社 + 会社以外の法人（従業者数）', area, industry_code
+SELECT '総数 <> 個人 + 会社 + 会社以外の法人（従業者数）', area_code, industry_code
 FROM by_organization WHERE employee_total <> employee_breakdown_sum

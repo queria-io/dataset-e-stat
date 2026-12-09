@@ -8,11 +8,11 @@
 
 {% set ssds_marts = e_stat_ssds_marts() %}
 
-{% for mart, stg in ssds_marts %}
+{% for model, table, stg in ssds_marts %}
 SELECT
-    '{{ mart }}' AS model_name,
-    (SELECT COUNT(*) FROM {{ ref(mart) }}) AS mart_rows,
+    '{{ table }}' AS table_name,
+    (SELECT COUNT(*) FROM {{ ref(model) }}) AS mart_rows,
     (SELECT COUNT(*) FROM {{ ref(stg) }}) AS stg_rows
-WHERE (SELECT COUNT(*) FROM {{ ref(mart) }}) <> (SELECT COUNT(*) FROM {{ ref(stg) }})
+WHERE (SELECT COUNT(*) FROM {{ ref(model) }}) <> (SELECT COUNT(*) FROM {{ ref(stg) }})
 {% if not loop.last %}UNION ALL{% endif %}
 {% endfor %}

@@ -9,15 +9,15 @@ WITH labels AS (
 ),
 
 prefecture AS (
-    SELECT pref_code, pref_name
+    SELECT prefecture_code, prefecture
     FROM {{ ref('current_area') }}
     WHERE area_kind = 'prefecture'
 )
 
 SELECT
     l.prefecture_name AS label,
-    CASE WHEN l.prefecture_name = '全国計' THEN '00000' ELSE p.pref_code || '000' END AS area,
-    CASE WHEN l.prefecture_name = '全国計' THEN '全国' ELSE p.pref_name END AS area_name,
-    p.pref_code AS prefecture_code
+    CASE WHEN l.prefecture_name = '全国計' THEN '00000' ELSE p.prefecture_code || '000' END AS area,
+    CASE WHEN l.prefecture_name = '全国計' THEN '全国' ELSE p.prefecture END AS area_name,
+    p.prefecture_code AS prefecture_code
 FROM labels l
-LEFT JOIN prefecture p ON p.pref_name = l.prefecture_name
+LEFT JOIN prefecture p ON p.prefecture = l.prefecture_name

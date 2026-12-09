@@ -15,15 +15,15 @@ WITH s AS (
         cat03,
         cat03_metadata->>'$.name' AS sex,
         time,
-        MAX(value) FILTER (WHERE tab = '0100') AS avg_age,
-        MAX(value) FILTER (WHERE tab = '0110') AS avg_tenure_years,
+        MAX(value) FILTER (WHERE tab = '0100') AS average_age,
+        MAX(value) FILTER (WHERE tab = '0110') AS average_tenure_years,
         MAX(value) FILTER (WHERE tab = '0120') AS earners,
         MAX(value) FILTER (WHERE tab = '0130') AS wages_total,
-        MAX(value) FILTER (WHERE tab = '0140') AS wages_avg,
+        MAX(value) FILTER (WHERE tab = '0140') AS wages_average,
         MAX(value) FILTER (WHERE tab = '0150') AS bonus_total,
-        MAX(value) FILTER (WHERE tab = '0160') AS bonus_avg,
+        MAX(value) FILTER (WHERE tab = '0160') AS bonus_average,
         MAX(value) FILTER (WHERE tab = '0170') AS pay_total,
-        MAX(value) FILTER (WHERE tab = '0180') AS pay_avg
+        MAX(value) FILTER (WHERE tab = '0180') AS pay_average
     FROM {{ ref('raw_private_salary_industry') }}
     GROUP BY cat01, industry, cat02, salary_class, cat03, sex, time
 ),
@@ -47,14 +47,14 @@ SELECT
     b.salary_class_upper,
     s.cat03 AS sex_code,
     s.sex,
-    s.avg_age,
-    s.avg_tenure_years,
+    s.average_age,
+    s.average_tenure_years,
     CAST(s.earners AS BIGINT) AS earners,
     CAST(s.wages_total AS BIGINT) AS wages_total,
-    CAST(s.wages_avg AS BIGINT) AS wages_avg,
+    CAST(s.wages_average AS BIGINT) AS wages_average,
     CAST(s.bonus_total AS BIGINT) AS bonus_total,
-    CAST(s.bonus_avg AS BIGINT) AS bonus_avg,
+    CAST(s.bonus_average AS BIGINT) AS bonus_average,
     CAST(s.pay_total AS BIGINT) AS pay_total,
-    CAST(s.pay_avg AS BIGINT) AS pay_avg
+    CAST(s.pay_average AS BIGINT) AS pay_average
 FROM s
 LEFT JOIN bounds b ON b.salary_class_code = s.cat02

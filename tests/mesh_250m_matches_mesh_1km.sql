@@ -16,8 +16,8 @@ cells AS (
         (ST_YMax(m.geometry) - ST_YMin(b.geometry)) * 480 AS y1,
         h.dx * 2 + q.dx AS x,
         h.dy * 2 + q.dy AS y
-    FROM {{ ref('mesh_250m') }} AS m
-    INNER JOIN {{ ref('mesh_1km') }} AS b ON b.mesh_code = m.mesh_1km_code
+    FROM {{ ref('boundary_mesh_250m_boundaries') }} AS m
+    INNER JOIN {{ ref('boundary_mesh_1km_boundaries') }} AS b ON b.mesh_code = m.mesh_1km_code
     INNER JOIN expected AS h ON h.digit = CAST(SUBSTR(m.mesh_code, 9, 1) AS INTEGER)
     INNER JOIN expected AS q ON q.digit = CAST(SUBSTR(m.mesh_code, 10, 1) AS INTEGER)
 )
@@ -33,7 +33,7 @@ UNION ALL
 
 -- 1kmメッシュごとに 16 区画がそろっていること (9桁目・10桁目が 1〜4 以外の区画も落ちる)
 SELECT b.mesh_code
-FROM {{ ref('mesh_1km') }} AS b
+FROM {{ ref('boundary_mesh_1km_boundaries') }} AS b
 LEFT JOIN cells AS c ON c.mesh_1km_code = b.mesh_code
 GROUP BY b.mesh_code
 HAVING COUNT(DISTINCT c.mesh_code) <> 16

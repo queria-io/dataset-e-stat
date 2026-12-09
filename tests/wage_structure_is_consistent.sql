@@ -15,38 +15,38 @@
 -- 2020年から最新年まで年が連続し、各年に全国+47都道府県 × 3つの性がそろうことも見る。
 
 WITH p AS (
-    SELECT * FROM {{ ref('prefecture_wage') }}
+    SELECT * FROM {{ ref('wage_structure_wages_by_prefecture_annual') }}
 ),
 
 i AS (
-    SELECT * FROM {{ ref('prefecture_industry_wage') }}
+    SELECT * FROM {{ ref('wage_structure_wages_by_prefecture_and_industry_annual') }}
 ),
 
 labels AS (
-    SELECT DISTINCT 'prefecture_wage' AS t, s.year, s.area, m.area_name, s.area_label
+    SELECT DISTINCT 'prefecture_wage' AS t, s.year, s.area AS area_code, m.area_name, s.area_label
     FROM {{ ref('stg_wage_structure_prefecture') }} s
-    JOIN (SELECT DISTINCT year, area, area_name FROM {{ ref('prefecture_wage') }}) m USING (year, area)
+    JOIN (SELECT DISTINCT year, area_code, area_name FROM {{ ref('wage_structure_wages_by_prefecture_annual') }}) m ON m.year = s.year AND m.area_code = s.area
     UNION ALL
-    SELECT DISTINCT 'prefecture_industry_wage', s.year, s.area, m.area_name, s.area_label
+    SELECT DISTINCT 'prefecture_industry_wage', s.year, s.area AS area_code, m.area_name, s.area_label
     FROM {{ ref('stg_wage_structure_prefecture_industry') }} s
-    JOIN (SELECT DISTINCT year, area, area_name FROM {{ ref('prefecture_industry_wage') }}) m USING (year, area)
+    JOIN (SELECT DISTINCT year, area_code, area_name FROM {{ ref('wage_structure_wages_by_prefecture_and_industry_annual') }}) m ON m.year = s.year AND m.area_code = s.area
 ),
 
 by_sex AS (
     SELECT
-        year, area,
+        year, area_code,
         MAX(workers) FILTER (WHERE sex_code = '0') AS total,
         MAX(workers) FILTER (WHERE sex_code = '1') AS male,
         MAX(workers) FILTER (WHERE sex_code = '2') AS female
     FROM p
-    GROUP BY year, area
+    GROUP BY year, area_code
 ),
 
 by_area AS (
     SELECT
         year, sex_code,
-        MAX(workers) FILTER (WHERE area = '00000') AS national,
-        SUM(workers) FILTER (WHERE area <> '00000') AS prefectures
+        MAX(workers) FILTER (WHERE area_code = '00000') AS national,
+        SUM(workers) FILTER (WHERE area_code <> '00000') AS prefectures
     FROM p
     GROUP BY year, sex_code
 ),
@@ -59,23 +59,23 @@ shape AS (
     FROM i GROUP BY year
 )
 
-SELECT 'duplicate_key' AS check_name, year, area, COUNT(*) AS difference
+SELECT 'duplicate_key' AS check_name, year, area_code, COUNT(*) AS difference
 FROM p
-GROUP BY year, area, sex_code
+GROUP BY year, area_code, sex_code
 HAVING COUNT(*) > 1
 
 UNION ALL
 
-SELECT 'duplicate_key', year, area, COUNT(*)
+SELECT 'duplicate_key', year, area_code, COUNT(*)
 FROM i
-GROUP BY year, area, industry_code, sex_code
+GROUP BY year, area_code, industry_code, sex_code
 HAVING COUNT(*) > 1
 
 UNION ALL
 
-SELECT 'prefecture_label_mismatch', year, area, NULL
+SELECT 'prefecture_label_mismatch', year, area_code, NULL
 FROM labels
-WHERE area <> '00000' AND NOT starts_with(area_name, area_label)
+WHERE area_code <> '00000' AND NOT starts_with(area_name, area_label)
 
 UNION ALL
 
@@ -85,7 +85,7 @@ WHERE n <> expected
 
 UNION ALL
 
-SELECT 'sex_total_mismatch', year, area, total - (male + female)
+SELECT 'sex_total_mismatch', year, area_code, total - (male + female)
 FROM by_sex
 WHERE ABS(total - (male + female)) > 10
 
@@ -97,7 +97,7 @@ WHERE ABS(national - prefectures) > 50
 
 UNION ALL
 
-SELECT 'unexpected_null', year, area, NULL
+SELECT 'unexpected_null', year, area_code, NULL
 FROM p
 WHERE age IS NULL OR tenure_years IS NULL OR scheduled_hours IS NULL OR overtime_hours IS NULL
    OR contractual_earnings IS NULL OR scheduled_earnings IS NULL
@@ -105,14 +105,14 @@ WHERE age IS NULL OR tenure_years IS NULL OR scheduled_hours IS NULL OR overtime
 
 UNION ALL
 
-SELECT 'unexpected_null', year, area, NULL
+SELECT 'unexpected_null', year, area_code, NULL
 FROM i
 WHERE (scheduled_earnings IS NULL OR annual_special_earnings IS NULL)
   AND (industry_code <> 'C' OR (scheduled_earnings IS NULL) <> (annual_special_earnings IS NULL))
 
 UNION ALL
 
-SELECT 'scheduled_exceeds_contractual', year, area, scheduled_earnings - contractual_earnings
+SELECT 'scheduled_exceeds_contractual', year, area_code, scheduled_earnings - contractual_earnings
 FROM p
 WHERE scheduled_earnings > contractual_earnings
 

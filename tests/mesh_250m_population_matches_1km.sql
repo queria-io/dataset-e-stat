@@ -7,21 +7,21 @@
 -- 0 行の view と1kmメッシュを比べて落とすと、他のテーブルの更新まで止まるため。
 {% if local_source_loaded('mesh_population_250m') %}
 WITH m250 AS (
-    SELECT mesh1_code, SUM(value) AS population
-    FROM {{ ref('population_mesh_250m') }}
-    WHERE cat01 = '0010'
+    SELECT mesh_80km_code, SUM(value) AS population
+    FROM {{ ref('census_population_by_mesh_250m') }}
+    WHERE item_code = '0010'
     GROUP BY 1
 ),
 m1k AS (
-    SELECT mesh1_code, SUM(value) AS population
-    FROM {{ ref('population_mesh_1km') }}
-    WHERE cat01 = '0010'
+    SELECT mesh_80km_code, SUM(value) AS population
+    FROM {{ ref('census_population_by_mesh_1km') }}
+    WHERE item_code = '0010'
     GROUP BY 1
 )
-SELECT mesh1_code, m1k.population AS population_1km, m250.population AS population_250m
+SELECT mesh_80km_code, m1k.population AS population_1km, m250.population AS population_250m
 FROM m1k
-FULL OUTER JOIN m250 USING (mesh1_code)
+FULL OUTER JOIN m250 USING (mesh_80km_code)
 WHERE m250.population IS DISTINCT FROM m1k.population
 {% else %}
-SELECT NULL AS mesh1_code WHERE FALSE
+SELECT NULL AS mesh_80km_code WHERE FALSE
 {% endif %}

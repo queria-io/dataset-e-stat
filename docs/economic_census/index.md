@@ -2,13 +2,13 @@
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| establishment_industry | 全国・都道府県・市区町村別、産業大分類別・経営組織別の民営事業所数・従業者数・売上（収入）金額 | area / industry_code / organization_code / establishments / employees / sales_million_yen |
-| establishment_mesh_1km | 1kmメッシュ別、産業大分類別の事業所数・従業者数（平成28年経済センサス・縦持ち） | mesh_code / mesh1_code / cat01 / category / value |
-| retail_municipality | 全国・都道府県・市区町村別、小売業の産業中分類別の事業所数・従業者数・年間商品販売額・売場面積 | area / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
-| shopping_district | 商業集積地区（商店街）別、小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上（収入）金額・売場面積 | district_code / district_name / district_level / area / district_type_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
+| establishments_by_industry_and_city | 全国・都道府県・市区町村別、産業大分類別・経営組織別の民営事業所数・従業者数・売上（収入）金額 | area_code / industry_code / organization_code / establishments / employees / sales_million_yen |
+| establishments_by_industry_and_mesh_1km | 1kmメッシュ別、産業大分類別の事業所数・従業者数（平成28年経済センサス・縦持ち） | mesh_code / mesh1_code / item_code / category / value |
+| retail_establishments_by_city | 全国・都道府県・市区町村別、小売業の産業中分類別の事業所数・従業者数・年間商品販売額・売場面積 | area_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
+| establishments_by_shopping_district | 商業集積地区（商店街）別、小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上（収入）金額・売場面積 | district_code / district_name / district_level / area_code / district_type_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
 
 令和3年経済センサス‐活動調査（2021年6月1日現在）の産業横断的集計「売上（収入）金額等」
-第2-1表です。国勢調査の census_small_area_industry が常住地ベース（住民がどの産業で働くか）
+第2-1表です。国勢調査の employed_persons_by_industry_and_small_area が常住地ベース（住民がどの産業で働くか）
 なのに対し、こちらは従業地ベース（事業所がどの産業か）です。
 
 事業所数の母数がほかの表と違います。全国・全産業の事業所数は 4,870,898 で、事業所に関する
@@ -27,7 +27,7 @@ AB（農林漁業）と industry_level = 2 の16区分を合わせた17区分で
 経営組織（organization_code）は 0（総数）= 1（個人）+ 2（会社）+ 3（会社以外の法人）です。
 S1・S2 は内数の別掲なので is_reprint で落とします。
 
-地域（area）は area_level で判別します。
+地域（area_code）は area_level で判別します。
 
 | area_level | 内容 | 地域数 | 事業所数の合計 |
 |-----------|------|-------:|--------------:|
@@ -42,8 +42,8 @@ S1・S2 は内数の別掲なので is_reprint で落とします。
 ```sql
 -- 全国の産業別 事業所数・従業者数（重複なく数える17区分）
 SELECT industry_code, industry_name, establishments, employees
-FROM e_stat.economic_census.establishment_industry
-WHERE area = '00000' AND organization_code = '0'
+FROM e_stat.economic_census.establishments_by_industry_and_city
+WHERE area_code = '00000' AND organization_code = '0'
   AND (industry_code = 'AB' OR industry_level = 2)
 ORDER BY establishments DESC;
 ```
@@ -65,7 +65,7 @@ ORDER BY establishments DESC;
 ```sql
 -- 市区町村別 卸売業，小売業の従業者1人当たり売上（万円）
 SELECT area_name, employees, sales_per_employee_10k_yen
-FROM e_stat.economic_census.establishment_industry
+FROM e_stat.economic_census.establishments_by_industry_and_city
 WHERE industry_code = 'I' AND organization_code = '0'
   AND area_level = 'municipality' AND employees >= 10000
 ORDER BY sales_per_employee_10k_yen DESC
@@ -78,13 +78,13 @@ LIMIT 10;
 出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 事業所に関する集計
 産業横断的集計 売上（収入）金額等（第2-1表）。https://www.e-stat.go.jp/
 
-## 小売業の市区町村別の表（retail_municipality）
+## 小売業の市区町村別の表（retail_establishments_by_city）
 
-establishment_industry は卸売業と小売業が1つの大分類（I）にまとまっています。小売業だけの
+establishments_by_industry_and_city は卸売業と小売業が1つの大分類（I）にまとまっています。小売業だけの
 年間商品販売額と売場面積は、卸売業，小売業に関する集計 産業編（市区町村表）の
-retail_municipality にあります。1地域につき小売業計（I2）と中分類6区分（56 各種商品・
+retail_establishments_by_city にあります。1地域につき小売業計（I2）と中分類6区分（56 各種商品・
 57 織物衣服身の回り品・58 飲食料品・59 機械器具・60 その他・61 無店舗）の7行で、
-地域の段（area_level）は establishment_industry と同じです。
+地域の段（area_level）は establishments_by_industry_and_city と同じです。
 
 この集計は管理，補助的経済活動のみを行う事業所・格付不能の事業所などを除くので、全国の
 小売業計は事業所数 755,015・年間商品販売額 133兆2,575億円です。同じ調査の総括表
@@ -96,8 +96,8 @@ retail_municipality にあります。1地域につき小売業計（I2）と中
 
 ```sql
 -- 市区町村別 飲食料品小売業の年間商品販売額（全域を覆い、重複しない）
-SELECT area, area_name, establishments, sales_million_yen, floor_area_m2
-FROM e_stat.economic_census.retail_municipality
+SELECT area_code, area_name, establishments, sales_million_yen, floor_area_m2
+FROM e_stat.economic_census.retail_establishments_by_city
 WHERE area_level = 'municipality' AND industry_code = '58'
 ORDER BY sales_million_yen DESC NULLS LAST
 LIMIT 10;
@@ -109,7 +109,7 @@ LIMIT 10;
 出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 卸売業，小売業に関する集計
 産業編（市区町村表）第1表・第2表。https://www.e-stat.go.jp/statistics/00200553
 
-## 商業集積地区（商店街）別の表（shopping_district）
+## 商業集積地区（商店街）別の表（establishments_by_shopping_district）
 
 立地環境特性編の、商業集積地区（商店街）12,535地区ごとの表です。商業集積地区は、小売業・飲食店・
 サービス業の事業所が近接して30店舗以上集まる商店街を概ね1つずつ区切った地区で、駅ビルや
@@ -118,12 +118,12 @@ LIMIT 10;
 市区町村・区ごとの計の行があります。地区のある市区町村は1,334です。
 
 地区の位置（座標・境界・町丁目）は原典にありません。地区は名前（銀座地域、新宿駅西口など）と、
-それが計上された市区町村（area）だけで特定します。同じ名前の地区が別の市区町村にもあります
+それが計上された市区町村（area_code）だけで特定します。同じ名前の地区が別の市区町村にもあります
 （本町商店街は94地区）。
 
 全国の地区の小売業は事業所数 259,039・売上（収入）金額 49兆8,238億円・売場面積 54,794,283m2 です。
 小売業の金額は年間商品販売額ではなく売上（収入）金額で、従業者数は臨時雇用者を含むので、
-retail_municipality の値とは比べられません。
+retail_establishments_by_city の値とは比べられません。
 
 事業所数・大規模小売店舗内事業所数・従業者数は秘匿が無く、地区の和が市区町村の計に一致します。
 売上（収入）金額と売場面積は秘匿の地区が NULL になります（事業所のある地区のうち、小売業で4.9%、
@@ -133,9 +133,9 @@ retail_municipality の値とは比べられません。
 
 ```sql
 -- 小売業の売上（収入）金額が大きい商業集積地区
-SELECT district_code, district_name, area, district_type,
+SELECT district_code, district_name, area_code, district_type,
        establishments, sales_million_yen, floor_area_m2
-FROM e_stat.economic_census.shopping_district
+FROM e_stat.economic_census.establishments_by_shopping_district
 WHERE district_level = 'district' AND industry_code = 'I2'
 ORDER BY sales_million_yen DESC NULLS LAST
 LIMIT 10;
@@ -147,7 +147,7 @@ LIMIT 10;
 出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 立地環境特性編
 商業集積地区（商店街）別の表。https://www.e-stat.go.jp/statistics/00200553
 
-## 補足: economic_census.establishment_industry
+## 補足: economic_census.establishments_by_industry_and_city
 
 1地域につき 産業27区分 × 経営組織6区分 = 162行の縦持ちで、地域は1,966。
 事業所数をほかの統計表と突き合わせる用途には使えない。
@@ -157,15 +157,15 @@ LIMIT 10;
 特別区は 'ward' に入り、その親「特別区部」（13100）が'municipality' に立つ。
 中央値で約3.4%大きい）。
 
-## 補足: economic_census.establishment_mesh_1km
+## 補足: economic_census.establishments_by_industry_and_mesh_1km
 
 平成28年経済センサス‐活動調査の地域メッシュ統計のうち、1kmメッシュ（3次メッシュ）別の産業大分類別の事業所数と従業者数を縦持ちで収録する。
 事業所の所在地で数えるので、どこで人が働いているか（従業地ベース）の分布になる。
-cat01 に産業と「事業所数／従業者数」の別が入る。
+item_code に産業と「事業所数／従業者数」の別が入る。
 0010 が全産業の事業所数、0200 が全産業の従業者数で、全産業は A～R（S 公務を除く）。
 経済センサスのメッシュ統計は、e-Stat の API には平成28年までしか登録されていない。
 
-## 補足: economic_census.retail_municipality
+## 補足: economic_census.retail_establishments_by_city
 
 2021年6月1日現在、年間商品販売額は2020年1年間。
 1地域につき 小売業計と中分類6区分（各種商品・織物衣服身の回り品・飲食料品・機械器具・その他・無店舗）の7行で、地域は1,966。
@@ -184,15 +184,15 @@ cat01 に産業と「事業所数／従業者数」の別が入る。
 原典は市・区の表（産業小分類別）と町村の表（産業中分類別）の2つに分かれている。
 市・特別区部・区は前者、町村は後者から取り、産業は中分類の粒度にそろえている。
 
-## 補足: economic_census.shopping_district
+## 補足: economic_census.establishments_by_shopping_district
 
 2021年6月1日現在、売上（収入）金額は2020年1年間。
 地区のほかに、全国・都道府県・市区町村・区ごとの商業集積地区の計の行もある。
 商業集積地区は商店街を形成している地区で、概ね1つの商店街（小売業・飲食店・サービス業の事業所が近接して30店舗以上集積しているもの）を1地区とする。
 ショッピングセンターや駅ビルも原則として1地区になる。
 district_type_code は立地環境特性の細分類（11 駅周辺型・12 市街地型・13 住宅地背景型・14 ロードサイド型・15 その他）。
-地区は名前（銀座地域・新宿駅西口・本町商店街など）と、それが計上された市区町村（area）でしか特定できない。
-同じ名前の地区がほかの市区町村にもある（本町商店街は94地区）ので、名前で結合するときは area もそろえる。
+地区は名前（銀座地域・新宿駅西口・本町商店街など）と、それが計上された市区町村（area_code）でしか特定できない。
+同じ名前の地区がほかの市区町村にもある（本町商店街は94地区）ので、名前で結合するときは area_code もそろえる。
 市区町村を跨ぐ地区も、どれか1つの市区町村に計上されている。
 全国の地区の計は、小売業が事業所数 259,039・従業者数 2,316,334・売上（収入）金額 49兆8,238億円・売場面積 54,794,283m2、飲食サービス業が事業所数 188,254・売上（収入）金額 5兆7,371億円、生活関連サービス業が事業所数 93,803・売上（収入）金額2兆5,367億円。
 立地環境特性編の小売業全体（事業所数 755,015・売上（収入）金額 146兆5,317億円）のうち、商業集積地区にある分を表す。

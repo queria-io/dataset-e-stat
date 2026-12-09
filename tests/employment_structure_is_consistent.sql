@@ -1,4 +1,4 @@
--- employment_structure.employment_status の整合を検証する。結果が0行ならテスト成功。
+-- employment_structure.population_by_employment_status の整合を検証する。結果が0行ならテスト成功。
 --
 -- 値は百人単位に丸めた推定値なので、内訳の足し算は丸めの幅を許す。実測の最大ずれは
 -- 男女の合計と総数で100人、年齢階級の合計と総数で200人。
@@ -11,39 +11,39 @@
 -- 調査年が2つそろうこと、比較できた組が1つも無い場合も落とす。
 
 WITH s AS (
-    SELECT * FROM {{ ref('employment_status') }}
+    SELECT * FROM {{ ref('employment_structure_population_by_employment_status') }}
 ),
 
 keys AS (
-    SELECT 'duplicate_key' AS check_name, year, area, COUNT(*) AS n
+    SELECT 'duplicate_key' AS check_name, year, area_code, COUNT(*) AS n
     FROM s
-    GROUP BY year, area, sex_code, marital_status_code, education_code, status_code, age_class_code
+    GROUP BY year, area_code, sex_code, marital_status_code, education_code, status_code, age_class_code
     HAVING COUNT(*) > 1
 ),
 
 by_sex AS (
     SELECT
-        year, area,
+        year, area_code,
         MAX(value) FILTER (WHERE sex_code = '0') AS total,
         MAX(value) FILTER (WHERE sex_code = '1') AS male,
         MAX(value) FILTER (WHERE sex_code = '2') AS female
     FROM s
-    GROUP BY year, area, marital_status_code, education_code, status_code, age_class_code
+    GROUP BY year, area_code, marital_status_code, education_code, status_code, age_class_code
 ),
 
 by_age AS (
     SELECT
-        year, area,
+        year, area_code,
         MAX(value) FILTER (WHERE age_class_code = '0') AS total,
         SUM(value) FILTER (WHERE age_class_code <> '0') AS parts,
         COUNT(value) FILTER (WHERE age_class_code <> '0') AS n_parts
     FROM s
-    GROUP BY year, area, sex_code, marital_status_code, education_code, status_code
+    GROUP BY year, area_code, sex_code, marital_status_code, education_code, status_code
 ),
 
 by_status AS (
     SELECT
-        year, area,
+        year, area_code,
         MAX(value) FILTER (WHERE status_code = '0') AS total,
         MAX(value) FILTER (WHERE status_code = '1') AS employed,
         MAX(value) FILTER (WHERE status_code = '11') AS employees,
@@ -51,26 +51,26 @@ by_status AS (
         MAX(value) FILTER (WHERE status_code = '112') AS non_regular,
         MAX(value) FILTER (WHERE status_code = '1121') AS part_time
     FROM s
-    GROUP BY year, area, sex_code, marital_status_code, education_code, age_class_code
+    GROUP BY year, area_code, sex_code, marital_status_code, education_code, age_class_code
 )
 
-SELECT check_name, year, area, n AS difference FROM keys
+SELECT check_name, year, area_code, n AS difference FROM keys
 
 UNION ALL
 
-SELECT 'sex_total_mismatch', year, area, total - (male + female)
+SELECT 'sex_total_mismatch', year, area_code, total - (male + female)
 FROM by_sex
 WHERE ABS(total - (male + female)) > 100
 
 UNION ALL
 
-SELECT 'age_total_mismatch', year, area, total - parts
+SELECT 'age_total_mismatch', year, area_code, total - parts
 FROM by_age
 WHERE n_parts = 4 AND ABS(total - parts) > 200
 
 UNION ALL
 
-SELECT 'status_nesting_violated', year, area, NULL
+SELECT 'status_nesting_violated', year, area_code, NULL
 FROM by_status
 WHERE employed > total
    OR employees > employed
@@ -85,7 +85,7 @@ HAVING COUNT(DISTINCT year) FILTER (WHERE year IN (2017, 2022)) <> 2
 
 UNION ALL
 
-SELECT 'area_kind_unknown', year, area, NULL
+SELECT 'area_kind_unknown', year, area_code, NULL
 FROM s
 WHERE area_kind = 'city' AND (area_name IS NULL OR area_name LIKE '%市部')
 
