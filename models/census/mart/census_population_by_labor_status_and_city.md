@@ -104,7 +104,7 @@ ORDER BY e.area_name, e.sex
 
 ## 他のテーブルとつなぐ
 
-`area_code` は標準地域コード（5桁）です。`population_and_households_by_city_2020` の `area_code`、`soumu.code.municipality` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
+`area_code` は標準地域コード（5桁）です。`population_and_households_by_city_2020` の `area_code`、`soumu.code.municipalities` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
 
 ```sql
 -- 人口10万人以上の市区町村で、完全失業率の高い順

@@ -39,12 +39,12 @@ ORDER BY year
 
 ## 都道府県を付けて見る
 
-`area_code` は5桁の標準地域コードそのものなので、`soumu.code.municipality` と直接つなげます。
+`area_code` は5桁の標準地域コードそのものなので、`soumu.code.municipalities` と直接つなげます。
 
 ```sql
-SELECT m.pref_name, p.area_name, p.value
+SELECT m.prefecture, p.area_name, p.value
 FROM e_stat.retail_price.average_prices_by_item_and_city_annual p
-JOIN soumu.code.municipality m ON m.area_code = p.area_code
+JOIN soumu.code.municipalities m ON m.area_code = p.area_code
 WHERE p.cat02 = '01021' AND p.year = 2024 AND p.value IS NOT NULL
 ORDER BY p.value DESC
 ```
@@ -63,14 +63,14 @@ ORDER BY p.value DESC
 
 ## 市のコードは政令指定都市への移行で変わる
 
-`soumu.code.municipality` とつながるのは95コード中88件です。つながらない7件は政令指定都市になる前のコードで、`area_note` に有効期間が入ります。
+`soumu.code.municipalities` とつながるのは95コード中88件です。つながらない7件は政令指定都市になる前のコードで、`area_note` に有効期間が入ります。
 
 ```
 浦和市 11204（〜2001年4月） → さいたま市 11244（2001年5月〜2003年3月） → さいたま市 11100
 新潟市 15201（〜2007年3月） → 新潟市 15100
 ```
 
-市の時系列を通して見るときは、コードではなく市の名称で寄せるか `code.municipality_change` で対応させます。
+市の時系列を通して見るときは、コードではなく市の名称で寄せるか `code.municipality_changes` で対応させます。
 
 ## cpi.price_indexes_by_item との違い
 

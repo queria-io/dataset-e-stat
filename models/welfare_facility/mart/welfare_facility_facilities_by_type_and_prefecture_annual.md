@@ -139,7 +139,7 @@ ORDER BY occupants / capacity DESC
 
 特別養護老人ホーム（介護老人福祉施設）・介護老人保健施設・訪問介護事業所などの介護保険の施設は、この調査ではなく介護サービス施設・事業所調査の対象です。介護保険施設の施設数と定員は[介護保険施設の施設数・定員](../../../docs/kaigo_service/index.md)にあります。
 
-事業所1件ごとの名簿が必要なときは mhlw データセットの `kaigo.establishment` と `shougai.shougai_establishment` を参照してください。あちらは現時点の一覧で、年次の増減はこの表でしか追えません。
+事業所1件ごとの名簿が必要なときは mhlw データセットの `long_term_care.establishments` と `disability_welfare.establishments` を参照してください。あちらは現時点の一覧で、年次の増減はこの表でしか追えません。
 
 ## 値が NULL の行
 

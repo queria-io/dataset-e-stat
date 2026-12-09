@@ -71,13 +71,13 @@ ORDER BY survey_year, facility_type
 
 ## 地域コードは調査時点のもの
 
-`area_code` は調査した年の標準地域コードです。平成の大合併で消えたコードも入っているので、2001年〜2024年調査に出る3,785コードのうち、現行の `soumu.code.municipality` に残るのは1,960です。
+`area_code` は調査した年の標準地域コードです。平成の大合併で消えたコードも入っているので、2001年〜2024年調査に出る3,785コードのうち、現行の `soumu.code.municipalities` に残るのは1,960です。
 
 ```sql
 -- 現行の市区町村だけに絞る
 SELECT f.area_name, f.value
 FROM e_stat.long_term_care_services.insurance_facilities_by_city_annual f
-JOIN soumu.code.municipality m ON m.area_code = f.area_code
+JOIN soumu.code.municipalities m ON m.area_code = f.area_code
 WHERE f.survey_year = 2024
   AND f.facility_type = '介護老人保健施設'
   AND f.measure = 'capacity'
@@ -86,7 +86,7 @@ ORDER BY f.value DESC
 LIMIT 10
 ```
 
-年をまたいで同じ市区町村を追うときは `code.municipality_change` で新旧のコードをつなぎます。収録は2007年4月2日以降の変更だけなので、平成の大合併のピーク（1999年〜2006年）はつながりません。
+年をまたいで同じ市区町村を追うときは `code.municipality_changes` で新旧のコードをつなぎます。収録は2007年4月2日以降の変更だけなので、平成の大合併のピーク（1999年〜2006年）はつながりません。
 
 全国の行があるのは2004年調査からです。2001年〜2003年調査は都道府県から始まります。
 
@@ -100,7 +100,7 @@ LIMIT 10
 
 訪問介護・通所介護などの居宅サービス事業所と地域密着型サービスの事業所数は、下の `service_establishments_by_prefecture_annual` にあります。
 
-事業所1件ごとの名簿が必要なときは mhlw データセットの `kaigo.establishment` を参照してください。あちらは現時点の一覧で、年次の増減はこの表でしか追えません。
+事業所1件ごとの名簿が必要なときは mhlw データセットの `long_term_care.establishments` を参照してください。あちらは現時点の一覧で、年次の増減はこの表でしか追えません。
 
 ## 値が NULL の行
 
@@ -133,7 +133,7 @@ LIMIT 10
 
 行は全国・47都道府県と、その再掲の指定都市・中核市までで、市区町村の粒度はありません。足し合わせて全国になるのは `area_kind = 'prefecture'` の行だけです。指定都市と中核市は都道府県の内数なので、混ぜると二重に数えます。中核市は年とともに増えます（2013年調査42市 → 2024年調査62市）。
 
-原典の行見出しは地域名だけなので、`area_code` は `soumu.code.municipality` の現行の名前から当てています。
+原典の行見出しは地域名だけなので、`area_code` は `soumu.code.municipalities` の現行の名前から当てています。
 
 ### 通所介護は2016年に半分が地域密着型へ移る
 

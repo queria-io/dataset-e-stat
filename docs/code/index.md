@@ -20,8 +20,8 @@ WHERE prefecture = '静岡県' AND name LIKE '浜松市%';
 ```
 
 総務省の「統計に用いる標準地域コード」の現行の一覧（郡・振興局の集計行、`is_municipality` を含む）と
-2007 年 4 月以降のコードの変更の履歴は、soumu データセットの `soumu.code.municipality`・
-`soumu.code.municipality_change` にあります。
+2007 年 4 月以降のコードの変更の履歴は、soumu データセットの `soumu.code.municipalities`・
+`soumu.code.municipality_changes` にあります。
 
 ## 日本標準産業分類
 

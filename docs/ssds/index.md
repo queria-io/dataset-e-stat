@@ -37,15 +37,15 @@ GROUP BY year
 ORDER BY year
 ```
 
-市区町村テーブルは政令指定都市の合計行（`01100` 札幌市）と行政区（`01101` 中央区）が同居します。市区町村単位で数えるときは `soumu.code.municipality` の `is_municipality` で絞ります。
+市区町村テーブルは政令指定都市の合計行（`01100` 札幌市）と行政区（`01101` 中央区）が同居します。市区町村単位で数えるときは `soumu.code.municipalities` の `is_municipality` で絞ります。
 
 ```sql
 -- 政令市を1団体として数え、行政区は数えない
-SELECT m.pref_name, COUNT(*) AS municipalities
+SELECT m.prefecture, COUNT(*) AS municipalities
 FROM e_stat.social_demographic_statistics.population_and_households_by_city_annual p
-JOIN soumu.code.municipality m ON p.area_code = m.area_code
+JOIN soumu.code.municipalities m ON p.area_code = m.area_code
 WHERE p.item_code = 'A1101' AND p.year = 2020 AND m.is_municipality
-GROUP BY m.pref_name
+GROUP BY m.prefecture
 ORDER BY municipalities DESC
 LIMIT 5
 ```
@@ -173,7 +173,7 @@ J1102 のように「うち」項目だけが並んでいて親に届かない�
 
 地域も同様に、都道府県版は全国計（area_code = 00000）を、市区町村版は政令指定都市の
 合計行と行政区をどちらも含みます。市区町村単位で数えるときは
-`soumu.code.municipality` の `is_municipality` で絞ります。
+`soumu.code.municipalities` の `is_municipality` で絞ります。
 
 ## 補足: 指標別の収録年（social_demographic_statistics.series_coverages）
 

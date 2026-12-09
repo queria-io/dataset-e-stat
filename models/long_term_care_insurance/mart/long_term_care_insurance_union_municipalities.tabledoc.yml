@@ -37,4 +37,4 @@ columns:
     entity: city
   - name: city_and_county
     title: 市町村名
-    description: "構成市町村の名前。soumu.code.municipality の名前"
+    description: "構成市町村の名前。soumu.code.municipalities の名前"

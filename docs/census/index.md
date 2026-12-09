@@ -104,15 +104,15 @@ LIMIT 20
 
 ## 市区町村コードで他のデータとつなぐ
 
-`area_code` の先頭5桁が標準地域コードです。`soumu.code.municipality` や SSDS の市区町村テーブルと突き合わせられます。
+`area_code` の先頭5桁が標準地域コードです。`soumu.code.municipalities` や SSDS の市区町村テーブルと突き合わせられます。
 
 ```sql
 -- 小地域の人口を市区町村名付きで
-SELECT m.pref_name, m.municipality_name, SUM(c.value) AS population
+SELECT m.prefecture, m.city_and_county, SUM(c.value) AS population
 FROM e_stat.census.population_by_age_and_small_area c
-JOIN soumu.code.municipality m ON SUBSTR(c.area_code, 1, 5) = m.area_code
+JOIN soumu.code.municipalities m ON SUBSTR(c.area_code, 1, 5) = m.area_code
 WHERE c.item_code = '0010' AND c.area_level = 'small_area'
-GROUP BY m.pref_name, m.municipality_name
+GROUP BY m.prefecture, m.city_and_county
 ORDER BY population DESC
 LIMIT 10
 ```

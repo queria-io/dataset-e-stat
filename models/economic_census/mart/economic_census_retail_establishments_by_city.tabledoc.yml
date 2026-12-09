@@ -30,7 +30,7 @@ sources: [statistics-00200553]
 columns:
   - name: area_code
     title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。establishments_by_industry_and_city・population_and_households_by_city_2020 の area_code・soumu.code.municipality の area_code と同じ体系
+    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。establishments_by_industry_and_city・population_and_households_by_city_2020 の area_code・soumu.code.municipalities の area_code と同じ体系
     entity: city
   - name: area_name
     title: 地域名

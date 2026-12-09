@@ -99,7 +99,7 @@ LIMIT 10
 
 ## 人口と並べる
 
-area_code は `soumu.code.municipality` の `area_code` や census 系の `area_code` と同じ標準地域コード（5桁）です。`census.population_and_households_by_city_2020` と結合すると人口あたりの転入超過を出せます。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` と結合するときは桁を揃えます。
+area_code は `soumu.code.municipalities` の `area_code` や census 系の `area_code` と同じ標準地域コード（5桁）です。`census.population_and_households_by_city_2020` と結合すると人口あたりの転入超過を出せます。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` と結合するときは桁を揃えます。
 
 ```sql
 SELECT m.area_name, c.population, m.net_inflow,
