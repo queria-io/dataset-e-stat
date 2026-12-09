@@ -3,6 +3,7 @@
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
 | establishments_by_industry_and_city | 全国・都道府県・市区町村別、産業大分類別・経営組織別の民営事業所数・従業者数・売上（収入）金額 | area_code / industry_code / organization_code / establishments / employees / sales_million_yen |
+| establishments_by_industry_middle_and_city | 全国・都道府県・市区町村別、産業中分類別の民営事業所数・従業者数 | area_code / industry_code / industry_level / establishments / employees |
 | establishments_by_industry_and_mesh_1km | 1kmメッシュ別、産業大分類別の事業所数・従業者数（平成28年経済センサス・縦持ち） | mesh_code / mesh1_code / item_code / category / value |
 | retail_establishments_by_city | 全国・都道府県・市区町村別、小売業の産業中分類別の事業所数・従業者数・年間商品販売額・売場面積 | area_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
 | establishments_by_shopping_district | 商業集積地区（商店街）別、小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上（収入）金額・売場面積 | district_code / district_name / district_level / area_code / district_type_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
@@ -77,6 +78,36 @@ LIMIT 10;
 
 出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 事業所に関する集計
 産業横断的集計 売上（収入）金額等（第2-1表）。https://www.e-stat.go.jp/
+
+## 産業中分類別の表（establishments_by_industry_middle_and_city）
+
+事業所に関する集計 産業横断的集計「事業所数、従業者数」第6-1表の、民営事業所数と従業者数（男女計）を
+産業中分類まで持つ表です。宿泊業（75）・飲食店（76）・持ち帰り・配達飲食サービス業（77）のように、
+大分類より細かい区分で地域を比べられます。1地域につき産業130区分の130行で、地域の段（area_level）は
+establishments_by_industry_and_city と同じです。
+
+全国・全産業の事業所数は 5,156,063、従業者数は 57,949,915 です。establishments_by_industry_and_city（売上（収入）
+金額等の集計）とは母数が違うので、2つの表の事業所数は一致しません。
+
+産業の深さは industry_level に出ています。1 が全産業（AR）・農林漁業（AB）・非農林漁業（CR）、2 が大分類、
+3 が大分類の内訳（M1 宿泊業・M2 飲食店，持ち帰り・配達飲食サービス業 など）、4 が中分類です。
+AR = AB + CR、CR = 大分類の和、大分類 = 内訳の和は全行で成り立ちます。重複なく全産業を覆うのは
+AB と C〜R の17区分です。A（農業，林業）+ B（漁業）は AB より小さいことがあるので、industry_level = 2 を
+そのまま足しても AR に一致しません。中分類の和は親と一致せず、
+親より小さいことがあります（全国の全産業で 1,190 事業所少ない）。
+
+原典の「-」（該当数字なし）は 0 で入ります。この表には秘匿（X）がありません。
+
+```sql
+-- 都道府県別 宿泊業・飲食店・持ち帰り・配達飲食サービス業の事業所数
+SELECT area_code, area_name, industry_code, industry_name, establishments, employees
+FROM e_stat.economic_census.establishments_by_industry_middle_and_city
+WHERE area_level = 'prefecture' AND industry_code IN ('75', '76', '77')
+ORDER BY area_code, industry_code;
+```
+
+出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 事業所に関する集計
+産業横断的集計 事業所数、従業者数（第6-1表）。https://www.e-stat.go.jp/statistics/00200553
 
 ## 小売業の市区町村別の表（retail_establishments_by_city）
 

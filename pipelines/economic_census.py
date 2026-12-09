@@ -30,6 +30,17 @@
 金融保険業などは「･･･」(調査していないもの) で入る。内訳の一部が欠ける産業は
 その大分類の合計も欠けるため、全産業 (AR) と非農林漁業 (CR) の売上も無い。
 事業所数・従業者数は全産業で揃っている。
+
+■ 産業中分類別の事業所数・従業者数 (第6-1表)
+
+産業中分類まで市区町村別に載るのは「事業所数、従業者数」の第6-1表で、事業所に
+関する集計の民営事業所数 (全国・全産業 5,156,063) を母数にする。第2-1表とは母数が
+違うので、別のテーブルにする。
+
+表章項目は男女別・常用雇用者・出向・派遣・事業従事者を含む 22 項目で、
+22 × 産業 130 × 地域 1,966 = 約 560 万行ある。公開するのは事業所数と従業者数
+(男女計) だけなので、cdTab でこの 2 項目に絞って取る (約 51 万行)。ほかの項目を
+公開するときはこの絞り込みを外す。
 """
 
 import logging
@@ -49,13 +60,21 @@ ECONOMIC_CENSUS_STATS_CODE = "00200553"
 SURVEY_YEAR = 2021
 
 # 取り込む統計表。table_no は TITLE の @no、tabulation は STATISTICS_NAME に
-# 含まれる集計の名前。
+# 含まれる集計の名前。api_params は getStatsData に渡す追加の絞り込み。
 ECONOMIC_CENSUS_TABLES: List[Dict[str, Any]] = [
     {
         "name": "economic_census_industry",
         "tabulation": "産業横断的集計 売上（収入）金額等",
         "table_no": "2-1",
         "primary_key": ["tab", "cat01", "cat02", "area", "time"],
+    },
+    {
+        "name": "economic_census_industry_middle",
+        "tabulation": "事業所に関する集計 産業横断的集計 事業所数、従業者数",
+        "table_no": "6-1",
+        "primary_key": ["tab", "cat01", "area", "time"],
+        # 事業所数・従業者数 (男女計)
+        "api_params": {"cdTab": "102-2021,113-2021"},
     },
 ]
 
