@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 小地域別 住宅の所有関係別一般世帯数（令和2年国勢調査）
-description: |-
-  令和2年国勢調査の小地域（町丁・字等）別の住宅の所有の関係別一般世帯数を持つテーブルです。
+title:
+  ja: 小地域別 住宅の所有関係別一般世帯数（令和2年国勢調査）
+  en: General households by tenure of dwelling and small area (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の小地域（町丁・字等）別の住宅の所有の関係別一般世帯数を持つテーブルです。
 
-  - area_code は boundary.small_area_boundaries の key_code と同じ体系で、市区町村（5桁）と小地域（9桁・11桁）の行があります
-  - cat02 は秘匿・合算区分です。秘匿の地域の値は合算先の地域に含まれます
+    - area_code は boundary.small_area_boundaries の key_code と同じ体系で、市区町村（5桁）と小地域（9桁・11桁）の行があります
+    - cat02 は秘匿・合算区分です。秘匿の地域の値は合算先の地域に含まれます
+  en: |-
+    The number of general households by tenure of dwelling for each small area (town or similar) in the 2020 Population Census.
+
+    - area_code uses the same system as key_code in boundary.small_area_boundaries, and has rows for municipalities (5 digits) and small areas (9 and 11 digits).
+    - cat02 is the suppression and merge category. The values of suppressed areas are included in the area they are merged into.
 topics:
   - e-stat
   - 国勢調査
@@ -17,7 +25,7 @@ sources: [gis]
 columns:
   - name: area_code
     title: 地域コード（境界データ small_area の key_code と同一体系）
-    description: 地域コード。境界データ boundary.small_area_boundaries の key_code と同一体系で、key_code = area_code で結合できる（9桁/11桁のみ）。市区町村（5桁）・町丁・字等（9桁）・その内訳区画（11桁）の3階層が同じ列に混在し、5桁は9桁の合計、9桁は11桁の合計にあたる。桁数を揃えずに合計すると二重・三重の計上になる
+    description: 地域コード。境界データ boundary.small_area_boundaries の key_code と同一体系で、key_code = area_code で結合できる（9桁/11桁のみ）。市区町村（5桁）・町丁・字等（9桁）・その内訳区画（11桁）の3階層が同じ列に混在し、5桁は9桁の合計、9桁は11桁の合計にあたる。桁数を統一せずに合計すると二重・三重の計上になる
     entity: small_area
   - name: area_name
     title: 町丁・字等名称

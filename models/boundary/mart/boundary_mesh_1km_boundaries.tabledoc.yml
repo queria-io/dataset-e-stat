@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 1kmメッシュ境界
-description: |-
-  1kmメッシュ（3次メッシュ）の境界ポリゴンを持つテーブルです。統計値は持たず、mesh_code で各メッシュ統計と結合して地図にします。
+title:
+  ja: 1kmメッシュ境界
+  en: 1 km mesh boundaries
+description:
+  ja: |-
+    1kmメッシュ（3次メッシュ）の境界ポリゴンを持つテーブルです。統計値は持たず、mesh_code で各メッシュ統計と結合して地図にします。
+  en: |-
+    A table of the boundary polygons of 1 km meshes (3rd-order meshes). It has no statistical values. Join it with the mesh statistics on mesh_code to draw maps.
 topics:
   - e-stat
   - メッシュ

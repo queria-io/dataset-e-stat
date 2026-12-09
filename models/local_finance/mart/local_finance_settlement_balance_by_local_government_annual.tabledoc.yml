@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地方財政状況調査 決算収支の状況（都道府県・市区町村別・年度次）
-description: |-
-  地方財政状況調査の、都道府県・市区町村・一部事務組合ごとの歳入総額・歳出総額・実質収支など（千円）を1989年度から持つテーブルです。
+title:
+  ja: 地方財政状況調査 決算収支の状況（都道府県・市区町村別・年度次）
+  en: Settlement balance of local governments (Survey on Local Government Finance, prefectures and municipalities, fiscal year)
+description:
+  ja: |-
+    地方財政状況調査の、都道府県・市区町村・一部事務組合ごとの歳入総額・歳出総額・実質収支など（千円）を1989年度から持つテーブルです。
 
-  - 一部事務組合と全国合計の行が入るので、市区町村だけなら entity_kind = 'municipality' で絞ってください
+    - 一部事務組合と全国合計の行が入るので、市区町村だけなら entity_kind = 'municipality' で絞ってください
+  en: |-
+    The total revenue, total expenditure, and real balance (in thousands of yen) of prefectures, municipalities, and partial-affairs associations from the Survey on Local Government Finance, since fiscal year 1989.
+
+    - Rows for partial-affairs associations and the national total are included, so filter by entity_kind = 'municipality' to get municipalities only.
 topics:
   - e-stat
   - 地方財政状況調査
@@ -37,7 +44,7 @@ columns:
     entity: city
   - name: local_government_code
     title: 全国地方公共団体コード（6桁）
-    description: 全国地方公共団体コード（6桁・チェックデジット付き）。原典の団体コードを6桁に揃えたもの。合計(全国)の行では NULL
+    description: 全国地方公共団体コード（6桁・チェックデジット付き）。原典の団体コードを6桁に統一したもの。合計(全国)の行では NULL
     entity: city
   - name: prefecture
     title: 都道府県名

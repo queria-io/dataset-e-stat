@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 産業別の企業数・従業者数・財務
-description: |-
-  経済産業省企業活動基本調査の産業別の企業数・事業所数・従業者数・資産・負債及び純資産・売上高・利益・付加価値額・子会社数を、年度ごとに縦に持つテーブルです。2005〜2024年度を収録しています。
+title:
+  ja: 産業別の企業数・従業者数・財務
+  en: Number of enterprises, employees, and financials by industry
+description:
+  ja: |-
+    経済産業省企業活動基本調査の産業別の企業数・事業所数・従業者数・資産・負債及び純資産・売上高・利益・付加価値額・子会社数を、年度ごとに縦に持つテーブルです。2005〜2024年度を収録しています。
 
-  - 産業と測定項目に計と内訳が並ぶので、絞ってから合計してください
-  - 各年度の値は、その年度を載せている最も新しい調査の値です
+    - 産業と測定項目に計と内訳が並ぶので、絞ってから合計してください
+    - 各年度の値は、その年度を載せている最も新しい調査の値です
+  en: |-
+    The number of enterprises, establishments, employees, assets, liabilities and net assets, sales, profit, value added, and number of subsidiaries by industry, from the Basic Survey of Japanese Business Structure and Activities of the Ministry of Economy, Trade and Industry, in long format by fiscal year. It covers fiscal years 2005 to 2024.
+
+    - Industries and measures have totals and breakdowns together, so filter before you sum.
+    - The value of each fiscal year is from the latest survey that reports that fiscal year.
 topics:
   - e-stat
   - 企業活動基本調査
@@ -43,7 +51,7 @@ columns:
     description: 測定項目のコード（2025年調査の表頭のコード）。表の種類ごとに振られている。2019年以前の調査の行は、表頭の並び順でこのコードに当てている
   - name: measure
     title: 測定項目
-    description: 測定項目の名称。「資産_流動資産」のように上位の項目と「_」でつないである。計と内訳（資産_計 と 資産_流動資産 など）が同じ列に並ぶ
+    description: 測定項目の名称。「資産_流動資産」のように上位の項目と「_」で連結してある。計と内訳（資産_計 と 資産_流動資産 など）が同じ列に並ぶ
   - name: unit
     title: 単位
     description: 単位（社・事業所・人・百万円・％）

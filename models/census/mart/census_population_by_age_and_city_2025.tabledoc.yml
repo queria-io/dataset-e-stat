@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 男女・年齢（5歳階級）別人口（令和7年国勢調査）
-description: |-
-  令和7年国勢調査の、全国・都道府県・市区町村ごとの男女・年齢（5歳階級）別人口を持つテーブルです。
+title:
+  ja: 市区町村別 男女・年齢（5歳階級）別人口（令和7年国勢調査）
+  en: Population by sex and age (5-year groups) and municipality (2025 Population Census)
+description:
+  ja: |-
+    令和7年国勢調査の、全国・都道府県・市区町村ごとの男女・年齢（5歳階級）別人口を持つテーブルです。
 
-  - 1地域22行（21階級と年齢不詳）を足すと総人口になります。65歳以上は age_from >= 65 で足します
-  - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
-  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+    - 1地域22行（21階級と年齢不詳）を合計すると総人口になります。65歳以上は age_from >= 65 で合計します
+    - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
+    - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  en: |-
+    The population of the nation, prefectures, and municipalities in the 2025 Population Census, by sex and age (5-year groups).
+
+    - One area has 22 rows (21 age groups and unknown age), which sum to the total population. For people aged 65 and over, sum the rows with age_from >= 65.
+    - Rows for the nation, prefectures, municipalities, and others are in the same columns, so filter to one granularity with area_level before you sum.
+    - area_code is the standard area code (5 digits), a different system from the 6-digit national local government code.
 topics:
   - e-stat
   - 国勢調査

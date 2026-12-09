@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 傷病分類別・都道府県別の受療率（令和5年患者調査）
-description: |-
-  患者調査（令和5年）の受療率（人口10万対）を、傷病分類・都道府県・入院－外来と施設の種類別に持つテーブルです。全国と47都道府県が入ります。
+title:
+  ja: 傷病分類別・都道府県別の受療率（令和5年患者調査）
+  en: Patient rates by disease classification and prefecture (2023 Patient Survey)
+description:
+  ja: |-
+    患者調査（令和5年）の受療率（人口10万対）を、傷病分類・都道府県・入院－外来と施設の種類別に持つテーブルです。全国と47都道府県が入ります。
 
-  - 調査は標本調査で、都道府県別の推計値には標本誤差があります。県どうしの小さな差や、傷病分類を細かく絞った値の差は、誤差の範囲に入ることがあります
-  - 令和5年（2023年）の1回分だけです。3年ごとの調査の過去の年は、統計表の構成が違うので入っていません
-  - 傷病分類は総数・大分類・再掲が同じ列に並びます。足し上げるときは disease_kind で絞ってください
-  - 受療率は整数に丸められた値です。大分類の和は総数と、施設の種類の和は入院・外来の総数と、丸め誤差の分だけずれることがあります（実測の最大は大分類で5、施設の種類で1）
+    - 調査は標本調査で、都道府県別の推計値には標本誤差があります。県どうしの小さな差や、傷病分類を細かく絞った値の差は、誤差の範囲に入ることがあります
+    - 令和5年（2023年）の1回分だけです。3年ごとの調査の過去の年は、統計表の構成が違うので入っていません
+    - 傷病分類は総数・大分類・再掲が同じ列に並びます。合計するときは disease_kind で絞ってください
+    - 受療率は整数に丸められた値です。大分類の和は総数と、施設の種類の和は入院・外来の総数と、丸め誤差の分だけずれることがあります（実測の最大は大分類で5、施設の種類で1）
+  en: |-
+    The patient rates (per 100,000 population) of the 2023 Patient Survey, by disease classification, prefecture, and inpatient or outpatient and facility type. It has the nation and the 47 prefectures.
+
+    - The survey is a sample survey, so the estimates by prefecture have sampling errors. Small differences between prefectures, and differences in values for narrowly filtered disease classifications, can be within the margin of error.
+    - Only the 2023 survey is included. Past years of this survey, which is conducted every 3 years, are not included because the structure of the statistical tables differs.
+    - Totals, major groups, and reprinted items of the disease classification are in the same column. Filter by disease_kind when you sum.
+    - Patient rates are rounded to integers. The sum of the major groups can differ from the total, and the sum of the facility types from the inpatient and outpatient total, by rounding errors (the observed maximum is 5 for major groups and 1 for facility types).
 topics:
   - e-stat
   - 患者調査

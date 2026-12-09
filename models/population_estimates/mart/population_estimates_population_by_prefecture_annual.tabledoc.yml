@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別 男女別の総人口・日本人人口（人口推計、令和2年国勢調査基準）
-description: |-
-  人口推計の各年10月1日現在人口を、全国と都道府県別に、男女別・総人口と日本人人口で持つテーブルです。2005年・2010年・2015年・2020年（国勢調査の人口）と2021〜2024年（推計）の8時点を収録しています。
+title:
+  ja: 都道府県別 男女別の総人口・日本人人口（人口推計、令和2年国勢調査基準）
+  en: Total and Japanese population by sex and prefecture (Population Estimates, 2020 Census base)
+description:
+  ja: |-
+    人口推計の各年10月1日現在人口を、全国と都道府県別に、男女別・総人口と日本人人口で持つテーブルです。2005年・2010年・2015年・2020年（国勢調査の人口）と2021〜2024年（推計）の8時点を収録しています。
 
-  - 令和2年国勢調査を基準にした値です。令和7年国勢調査を基準にした値は含みません
-  - 男女と人口の種類は計と内訳が同じ列に並ぶので、絞ってから合計してください
+    - 令和2年国勢調査を基準にした値です。令和7年国勢調査を基準にした値は含みません
+    - 男女と人口の種類は計と内訳が同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The population as of October 1 of each year in the Population Estimates, for the nation and prefectures, by sex, and as total population and Japanese population. It has 8 points in time: 2005, 2010, 2015, and 2020 (Population Census figures) and 2021 to 2024 (estimates).
+
+    - The values are based on the 2020 Population Census. Values based on the 2025 Population Census are not included.
+    - Sex and population type have totals and breakdowns in the same column, so filter before you sum.
 topics:
   - e-stat
   - 人口推計

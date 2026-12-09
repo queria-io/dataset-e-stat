@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: C 経済基盤（都道府県）
-description: '社会・人口統計体系 C 経済基盤（都道府県）。
+title:
+  ja: C 経済基盤（都道府県）
+  en: C Economic base (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の C 経済基盤（都道府県）のテーブルです。県民所得、事業所数、農業・製造業・商業の生産額などの指標を収録しています。主な出典は県民経済計算、経済センサス、農林業センサスです。
 
-  県民所得、事業所数、農業・製造業・商業の生産額等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010103
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/C
+  en: |-
+    The "Economic base (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as prefectural income, number of establishments, and output of agriculture, manufacturing, and commerce. The main sources are the National Accounts of Prefectures, the Economic Census, and the Census of Agriculture and Forestry.
 
-  主な出典: 県民経済計算、経済センサス、農林業センサス。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010103
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/C'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010103
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/C
 topics:
   - e-stat
   - 社会・人口統計体系

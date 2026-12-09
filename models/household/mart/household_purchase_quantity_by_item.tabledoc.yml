@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 品目別購入数量（二人以上の世帯）
-description: |-
-  家計調査の二人以上の世帯の品目別の購入数量を、月次と年次で持つテーブルです。
+title:
+  ja: 品目別購入数量（二人以上の世帯）
+  en: Purchase quantity by item (two-or-more-person households)
+description:
+  ja: |-
+    家計調査の二人以上の世帯の品目別の購入数量を、月次と年次で持つテーブルです。
 
-  - 単位は品目ごとに違うので、品目をまたいで足せません
-  - 県庁所在市別は年次だけです
-  - 単価は expenditure と item_code で結合して求めます
+    - 単位は品目ごとに違うので、品目をまたいで合計できません
+    - 県庁所在市別は年次だけです
+    - 単価は expenditure と item_code で結合して求めます
+  en: |-
+    The purchase quantity by item of two-or-more-person households in the Family Income and Expenditure Survey, monthly and annually.
+
+    - Units differ by item, so you cannot sum across items.
+    - Values by prefectural capital city are available only annually.
+    - To get the unit price, join with expenditure on item_code.
 topics:
   - e-stat
   - 家計調査

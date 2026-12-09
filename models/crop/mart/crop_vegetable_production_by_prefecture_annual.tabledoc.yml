@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別の野菜の作付面積・収穫量・出荷量（野菜生産出荷統計）
-description: |-
-  作物統計調査の野菜の作付面積・収穫量・出荷量を、都道府県別・品目別・作型別に2003年産から持つテーブルです。
+title:
+  ja: 都道府県別の野菜の作付面積・収穫量・出荷量（野菜生産出荷統計）
+  en: Vegetable planted area, harvest, and shipment by prefecture (Vegetable Production and Shipment Statistics)
+description:
+  ja: |-
+    作物統計調査の野菜の作付面積・収穫量・出荷量を、都道府県別・品目別・作型別に2003年産から持つテーブルです。
 
-  - 年間の量は season = '計'、品目の量は subset IS NULL の行だけを見てください
-  - 主産県だけを調べる年産があり、調べていない県は NULL です。全国の値は全国の行で見てください
+    - 年間の量は season = '計'、品目の量は subset IS NULL の行だけを見てください
+    - 主産県だけを調べる年産があり、調べていない県は NULL です。全国の値は全国の行で見てください
+  en: |-
+    The planted area, harvest, and shipment of vegetables from the Crop Statistics Survey, by prefecture, item, and cropping season, since the 2003 crop year.
+
+    - For annual quantities, look only at rows with season = '計' (total), and for item quantities, only at rows with subset IS NULL.
+    - In some crop years, only major producing prefectures are surveyed, and prefectures that were not surveyed are NULL. Use the national rows for national values.
 topics:
   - e-stat
   - 作物統計調査

@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 業態別の鉄道旅客数量（月次）
-description: |-
-  鉄道輸送統計調査の業態別・月別の旅客数量（千人）を、定期・定期外に分けて2020年4月から持つテーブルです。全国の値です。
+title:
+  ja: 業態別の鉄道旅客数量（月次）
+  en: Railway passenger volume by operator type (monthly)
+description:
+  ja: |-
+    鉄道輸送統計調査の業態別・月別の旅客数量（千人）を、定期・定期外に分けて2020年4月から持つテーブルです。全国の値です。
 
-  - 業態と定期・定期外に計と内訳が並ぶので、絞ってから合計してください。新幹線は JR の内数です
+    - 業態と定期・定期外に計と内訳が並ぶので、絞ってから合計してください。新幹線は JR の内数です
+  en: |-
+    The railway passenger volume (in thousands) from the Railway Transport Statistics Survey, by operator type and month, split into commuter and non-commuter passes, from April 2020. Values are for the whole country.
+
+    - Operator types and commuter or non-commuter have totals and breakdowns together, so filter before you sum. The Shinkansen is included in JR.
 topics:
   - e-stat
   - 鉄道輸送統計調査

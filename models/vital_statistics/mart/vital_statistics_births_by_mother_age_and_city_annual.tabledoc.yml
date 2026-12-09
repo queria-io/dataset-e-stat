@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 母の年齢（5歳階級）別の出生数（人口動態統計）
-description: |-
-  人口動態統計の出生数を、都道府県・市区町村ごとに母の年齢別・子の性別で2015年から持つテーブルです。
+title:
+  ja: 市区町村別 母の年齢（5歳階級）別の出生数（人口動態統計）
+  en: Births by mother's age (5-year groups) and municipality (Vital Statistics)
+description:
+  ja: |-
+    人口動態統計の出生数を、都道府県・市区町村ごとに母の年齢別・子の性別で2015年から持つテーブルです。
 
-  - 全国の行は無いので、都道府県を足してください
-  - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
+    - 全国の行は無いので、都道府県を合計してください
+    - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
+  en: |-
+    The number of births in the Vital Statistics by prefecture and municipality, by mother's age and child's sex, since 2015.
+
+    - There is no national row, so sum the prefectures.
+    - Area granularities are in the same column, so filter by area_kind before you sum.
 topics:
   - e-stat
   - 人口動態調査

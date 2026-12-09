@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 品目別の生産・出荷・在庫（月次）
-description: |-
-  経済産業省生産動態統計の月報の統計表（確報）を、月・調査票・品目・アイテム（生産・出荷・在庫など）ごとに縦に持つテーブルです。2022年1月から最新の公表月まで、約110の調査票・2,200品目を収録しています。
+title:
+  ja: 品目別の生産・出荷・在庫（月次）
+  en: Production, shipments, and inventory by product (monthly)
+description:
+  ja: |-
+    経済産業省生産動態統計の月報の統計表（確報）を、月・調査票・品目・アイテム（生産・出荷・在庫など）ごとに縦に持つテーブルです。2022年1月から最新の公表月まで、約110の調査票・2,200品目を収録しています。
 
-  - 単位はアイテムごとに違います（t・台・千円 など）
-  - 合計・中間計の品目と内訳の品目が同じ列に並びます
-  - 秘匿の値（X）は NULL です
-  - 品目番号・品目名・単位は年の切れ目で変わることがあります。確定した年の値は年間補正の前の値です
+    - 単位はアイテムごとに違います（t・台・千円 など）
+    - 合計・中間計の品目と内訳の品目が同じ列に並びます
+    - 秘匿の値（X）は NULL です
+    - 品目番号・品目名・単位は年の切れ目で変わることがあります。確定した年の値は年間補正の前の値です
+  en: |-
+    The statistical tables of the monthly report (final figures) of the Current Survey of Production of the Ministry of Economy, Trade and Industry, in long format by month, survey form, product, and item (production, shipments, inventory, and others). It covers January 2022 through the latest published month, with about 110 survey forms and 2,200 products.
+
+    - Units differ by item (t, units, thousand yen, and others).
+    - Total and subtotal products are in the same column as their breakdown products.
+    - Suppressed values (X) are NULL.
+    - Product numbers, product names, and units can change at the turn of a year. The values of a finalized year are the values before the annual correction.
 topics:
   - e-stat
   - 生産動態統計

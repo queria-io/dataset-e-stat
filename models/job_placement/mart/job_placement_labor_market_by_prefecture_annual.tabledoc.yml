@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別の求人数・求職者数・求人倍率（年・年度）
-description: |-
-  厚生労働省 一般職業紹介状況（職業安定業務統計）の、ハローワークの求人数・求職者数・求人倍率の年平均と年度平均を、都道府県ごとに持つテーブルです。受理地別は1963年から、就業地別は2006年から収録しています。
+title:
+  ja: 都道府県別の求人数・求職者数・求人倍率（年・年度）
+  en: Job openings, job seekers, and job-openings-to-applicants ratio by prefecture (annual and fiscal year)
+description:
+  ja: |-
+    厚生労働省 一般職業紹介状況（職業安定業務統計）の、ハローワークの求人数・求職者数・求人倍率の年平均と年度平均を、都道府県ごとに持つテーブルです。受理地別は1963年から、就業地別は2006年から収録しています。
 
-  - 求人数・求職者数は月平均の値です。1年間の合計ではありません
-  - 新規学卒者を除き、パートタイムを含む一般の値です
-  - 年（1〜12月）と年度（4〜翌3月）、受理地別と就業地別が同じ列に並ぶので、period_type と basis で絞ってから使ってください
+    - 求人数・求職者数は月平均の値です。1年間の合計ではありません
+    - 新規学卒者を除き、パートタイムを含む一般の値です
+    - 年（1〜12月）と年度（4〜翌3月）、受理地別と就業地別が同じ列に並ぶので、period_type と basis で絞ってから使ってください
+  en: |-
+    The annual and fiscal-year averages of the number of job openings, the number of job seekers, and the job-openings-to-applicants ratio at Hello Work in the Report on Employment Service (Employment Security Statistics of the Ministry of Health, Labour and Welfare), by prefecture. Data by location of acceptance start in 1963, and data by location of work start in 2006.
+
+    - The numbers of job openings and job seekers are monthly averages, not totals for a year.
+    - The values are for general workers excluding new school graduates and including part-time workers.
+    - Calendar years (January to December) and fiscal years (April to March), and data by location of acceptance and by location of work, are in the same column, so filter by period_type and basis before you use it.
 topics:
   - e-stat
   - 一般職業紹介状況

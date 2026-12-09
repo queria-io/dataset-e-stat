@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 産業大分類別の事業所数・従業者数・売上金額（令和3年経済センサス）
-description: |-
-  令和3年経済センサス‐活動調査の、全国・都道府県・市区町村ごとの民営事業所数・従業者数・売上（収入）金額を、産業大分類別・経営組織別に持つテーブルです。
+title:
+  ja: 市区町村別 産業大分類別の事業所数・従業者数・売上金額（令和3年経済センサス）
+  en: Establishments, employees, and sales by industry (major group) and municipality (2021 Economic Census)
+description:
+  ja: |-
+    令和3年経済センサス‐活動調査の、全国・都道府県・市区町村ごとの民営事業所数・従業者数・売上（収入）金額を、産業大分類別・経営組織別に持つテーブルです。
 
-  - 事業所数は売上の集計の母数で、ほかの表の民営事業所数より約5.5%少なくなります
-  - 売上（収入）金額は一部の産業で調査しておらず NULL です
-  - 産業・経営組織・地域の総数と内訳が同じ列に並ぶので、絞ってから合計してください
+    - 事業所数は売上の集計の母数で、ほかのテーブルの民営事業所数より約5.5%少なくなります
+    - 売上（収入）金額は一部の産業で調査しておらず NULL です
+    - 産業・経営組織・地域の総数と内訳が同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The number of private establishments, employees, and sales (revenue) of the nation, prefectures, and municipalities in the 2021 Economic Census for Business Activity, by industry (major group) and form of management.
+
+    - The number of establishments is the base of the sales tabulation and is about 5.5% smaller than the number of private establishments in other tables.
+    - Sales (revenue) are not surveyed for some industries and are NULL.
+    - Totals and breakdowns of industry, form of management, and area are in the same column, so filter before you sum.
 topics:
   - e-stat
   - 経済センサス

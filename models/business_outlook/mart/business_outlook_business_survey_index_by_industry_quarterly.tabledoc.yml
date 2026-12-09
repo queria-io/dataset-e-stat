@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 景況判断・従業員数判断・設備判断 BSI
-description: |-
-  法人企業景気予測調査の BSI（景況判断・従業員数判断・設備判断）を、調査期・業種・規模・当期翌期ごとに持つテーブルです。2004年4〜6月期の調査から収録しています。
+title:
+  ja: 景況判断・従業員数判断・設備判断 BSI
+  en: Business conditions, employment, and capital equipment BSI
+description:
+  ja: |-
+    法人企業景気予測調査の BSI（景況判断・従業員数判断・設備判断）を、調査期・業種・規模・当期翌期ごとに持つテーブルです。2004年4〜6月期の調査から収録しています。
 
-  - 規模は大企業・中堅企業・中小企業の3つで、全規模の行はありません
-  - 業種は全産業・製造業・非製造業と内訳が同じ列に並びます
+    - 規模は大企業・中堅企業・中小企業の3つで、全規模の行はありません
+    - 業種は全産業・製造業・非製造業と内訳が同じ列に並びます
+  en: |-
+    A table of the BSI (Business Survey Index) of the Business Outlook Survey of Large Corporations, for business conditions, number of employees, and capital equipment, by survey quarter, industry, firm size, and current or next period. It starts from the survey of April-June 2004.
+
+    - The firm sizes are large, medium-sized, and small firms. There is no row for all sizes.
+    - Industries are in the same column as a hierarchy of all industries, manufacturing, and non-manufacturing, with their breakdowns.
 topics:
   - e-stat
   - 法人企業景気予測調査

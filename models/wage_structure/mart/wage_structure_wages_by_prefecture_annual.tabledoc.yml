@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別の賃金（一般労働者）
-description: |-
-  賃金構造基本統計調査の一般労働者の賃金・労働時間・労働者数を、都道府県別・男女別に2020年から持つテーブルです。
+title:
+  ja: 都道府県別の賃金（一般労働者）
+  en: Wages by prefecture (general workers)
+description:
+  ja: |-
+    賃金構造基本統計調査の一般労働者の賃金・労働時間・労働者数を、都道府県別・男女別に2020年から持つテーブルです。
 
-  - 金額は千円単位の平均値です
-  - 2020年調査で推計方法が変わっています
+    - 金額は千円単位の平均値です
+    - 2020年調査で推計方法が変わっています
+  en: |-
+    The wages, working hours, and number of general workers in the Basic Survey on Wage Structure, by prefecture and sex, since 2020.
+
+    - Amounts are averages in thousands of yen.
+    - The estimation method changed in the 2020 survey.
 topics:
   - e-stat
   - 賃金構造基本統計調査

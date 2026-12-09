@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: A 人口・世帯（都道府県）
-description: '社会・人口統計体系 A 人口・世帯（都道府県）。
+title:
+  ja: A 人口・世帯（都道府県）
+  en: A Population and households (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の A 人口・世帯（都道府県）のテーブルです。総人口、年齢別人口、世帯数、婚姻、出生・死亡、転入・転出などの指標を収録しています。主な出典は国勢調査、人口推計、人口動態統計、住民基本台帳です。
 
-  総人口、年齢別人口、世帯数、婚姻、出生・死亡、転入・転出等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010101
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/A
+  en: |-
+    The "Population and households (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as total population, population by age, number of households, marriages, births and deaths, and in-migration and out-migration. The main sources are the Population Census, the Population Estimates, the Vital Statistics, and the Basic Resident Register.
 
-  主な出典: 国勢調査、人口推計、人口動態統計、住民基本台帳。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010101
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/A'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010101
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/A
 topics:
   - e-stat
   - 社会・人口統計体系

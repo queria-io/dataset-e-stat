@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 労働力状態別人口（令和2年国勢調査）
-description: |-
-  令和2年国勢調査の、全国・都道府県・市区町村ごとの15歳以上人口を、男女別・労働力状態別に持つテーブルです。
+title:
+  ja: 市区町村別 労働力状態別人口（令和2年国勢調査）
+  en: Population by labor force status and municipality (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の、全国・都道府県・市区町村ごとの15歳以上人口を、男女別・労働力状態別に持つテーブルです。
 
-  - 合計に使えるのは labor_status_level = 1 かつ labor_status_code <> '0' の3行です
-  - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
-  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+    - 合計に使えるのは labor_status_level = 1 かつ labor_status_code <> '0' の3行です
+    - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
+    - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  en: |-
+    The population aged 15 and over in the nation, prefectures, and municipalities in the 2020 Population Census, by sex and labor force status.
+
+    - The 3 rows you can use for totals are those with labor_status_level = 1 and labor_status_code <> '0'.
+    - Rows for the nation, prefectures, municipalities, and others are in the same columns, so filter to one granularity with area_level before you sum.
+    - area_code is the standard area code (5 digits), a different system from the 6-digit national local government code.
 topics:
   - e-stat
   - 国勢調査

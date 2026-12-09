@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別・用途別の建築着工
-description: |-
-  建築着工統計調査の市区町村別・用途別の着工建築物の数・床面積・工事費予定額を、2011年から年次で持つテーブルです。
+title:
+  ja: 市区町村別・用途別の建築着工
+  en: Building starts by use and municipality
+description:
+  ja: |-
+    建築着工統計調査の市区町村別・用途別の着工建築物の数・床面積・工事費予定額を、2011年から年次で持つテーブルです。
 
-  - 市区町村と政令指定都市の区の行があるので、area_level で絞らずに合計すると二重に数えます
-  - 工事費予定額は2019年までで、秘匿の値は NULL です
-  - 地域コードは各年の時点のもので、合併で消えたコードは soumu.code.municipality にありません
+    - 市区町村と政令指定都市の区の行があるので、area_level で絞らずに合計すると二重に数えます
+    - 工事費予定額は2019年までで、秘匿の値は NULL です
+    - 地域コードは各年の時点のもので、合併で消えたコードは soumu.code.municipality にありません
+  en: |-
+    A table of the number, floor area, and planned construction cost of buildings started, from the Building Starts Survey, by municipality and use, every year since 2011.
+
+    - There are rows for municipalities and for wards of designated cities, so summing without filtering by area_level counts them twice.
+    - The planned construction cost is available through 2019, and suppressed values are NULL.
+    - Area codes are those at the time of each year. Codes that disappeared through mergers are not in soumu.code.municipality.
 topics:
   - e-stat
   - 建築着工統計調査

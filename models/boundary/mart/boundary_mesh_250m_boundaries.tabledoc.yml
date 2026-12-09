@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 250mメッシュ境界
-description: |-
-  250mメッシュ（4分の1地域メッシュ）の境界ポリゴンを持つテーブルです。統計値は持たず、mesh_code で census.population_by_mesh_250m などの250mメッシュ統計と結合して地図にします。
+title:
+  ja: 250mメッシュ境界
+  en: 250 m mesh boundaries
+description:
+  ja: |-
+    250mメッシュ（4分の1地域メッシュ）の境界ポリゴンを持つテーブルです。統計値は持たず、mesh_code で census.population_by_mesh_250m などの250mメッシュ統計と結合して地図にします。
 
-  - 1kmメッシュ境界（mesh_1km）にある区画をそれぞれ16に分けたもので、統計GIS が配る250mメッシュ境界と区画も座標も同じです
-  - 全国で約800万区画あります。mesh_80km_code か mesh_1km_code で範囲を絞ってから使ってください
+    - 1kmメッシュ境界（mesh_1km）にある区画をそれぞれ16に分けたもので、統計GIS が配る250mメッシュ境界と区画も座標も同じです
+    - 全国で約800万区画あります。mesh_80km_code か mesh_1km_code で範囲を絞ってから使ってください
+  en: |-
+    A table of the boundary polygons of 250 m meshes (quarter-size standard grid squares). It has no statistical values. Join it with 250 m mesh statistics such as census.population_by_mesh_250m on mesh_code to draw maps.
+
+    - Each cell of the 1 km mesh boundaries (mesh_1km) is divided into 16. The cells and coordinates are the same as the 250 m mesh boundaries that the Statistical GIS distributes.
+    - There are about 8 million cells nationwide. Filter by mesh_80km_code or mesh_1km_code to limit the range before you use it.
 topics:
   - e-stat
   - メッシュ

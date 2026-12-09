@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 疾病、傷害及び死因の統計分類（疾病分類）
-description: |-
-  患者調査などの集計に使う疾病分類表を、3つの版（2013年版・2003年版・1994年）ごとに持つテーブルです。疾病分類表には細かさの違う大分類表・中分類表・小分類表の3つがあり、table_kind で分けて収録しています。
+title:
+  ja: 疾病、傷害及び死因の統計分類（疾病分類）
+  en: Statistical Classification of Diseases, Injuries and Causes of Death (disease classification)
+description:
+  ja: |-
+    患者調査などの集計に使う疾病分類テーブルを、3つのバージョン（2013年版・2003年版・1994年）ごとに持つテーブルです。疾病分類テーブルには細かさの違う大分類・中分類・小分類のテーブルの3つがあり、table_kind で分けて収録しています。
 
-  - 3つの表は別々の分類です。集計に使った表に合わせて table_kind で1つに絞ってください
-  - 各項目がどの基本分類のコードを含むかは icd10_codes にあります
+    - 3つのテーブルは別々の分類です。集計に使ったテーブルに合わせて table_kind で1つに絞ってください
+    - 各項目がどの基本分類のコードを含むかは icd10_codes にあります
+  en: |-
+    The disease classification tables used to tabulate the Patient Survey and others, for each of 3 editions (2013, 2003, and 1994). The disease classification has 3 tables of different detail, the major, middle, and minor classification tables, and they are separated by table_kind.
+
+    - The 3 tables are separate classifications. Filter to one table_kind that matches the table used in the tabulation.
+    - Which basic classification codes each item contains is in icd10_codes.
 topics:
   - e-stat
   - ICD-10
@@ -18,8 +26,8 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/50
 columns:
   - name: revision
-    title: 版（2013 / 2003 / 1994）
-    description: 分類の版。ICD-10 の版に対応する。結合では必ずこの列を揃える
+    title: バージョン（2013 / 2003 / 1994）
+    description: 分類のバージョン。ICD-10 のバージョンに対応する。結合では必ずこの列を同じにする
   - name: table_kind
     title: 表（major / middle / minor）
     description: どの疾病分類表の項目か。major=大分類表（コードが a-）、middle=中分類表（b-）、minor=小分類表（c-）。表ごとに別の分類なので、混ぜて数えない

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 転入・転出・転入超過（住民基本台帳人口移動報告）
-description: |-
-  住民基本台帳人口移動報告の市区町村別の転入者数・転出者数・転入超過数を、2010年から年次で持つテーブルです。
+title:
+  ja: 市区町村別 転入・転出・転入超過（住民基本台帳人口移動報告）
+  en: In-migration, out-migration, and net migration by municipality (Report on Internal Migration in Japan)
+description:
+  ja: |-
+    住民基本台帳人口移動報告の市区町村別の転入者数・転出者数・転入超過数を、2010年から年次で持つテーブルです。
 
-  - 2017年以前まで遡るときは日本人移動者の系列を使ってください
-  - 集計行が同じ列に並ぶので、area_level で絞ってから合計してください
+    - 2017年以前まで遡るときは日本人移動者の系列を使ってください
+    - 集計行が同じ列に並ぶので、area_level で絞ってから合計してください
+  en: |-
+    The number of in-migrants, out-migrants, and net migration by municipality in the Report on Internal Migration in Japan Derived from the Basic Resident Registers, annually since 2010.
+
+    - To go back to 2017 and earlier, use the series of Japanese movers.
+    - Aggregate rows are in the same column, so filter by area_level before you sum.
 topics:
   - e-stat
   - 住民基本台帳
@@ -21,7 +29,7 @@ sources:
 columns:
   - name: area_code
     title: 標準地域コード（5桁）
-    description: 地域コード（5桁）。00000=全国、下3桁が000は都道府県、001／002は市部／郡部の集計。標準地域コード（6桁）とは桁が違うので、lg_code や address_br と結合するときは桁を揃える。soumu.code.municipality の area_code・census 系の area_code と同じ体系
+    description: 地域コード（5桁）。00000=全国、下3桁が000は都道府県、001／002は市部／郡部の集計。標準地域コード（6桁）とは桁が違うので、lg_code や address_br と結合するときは桁を統一する。soumu.code.municipality の area_code・census 系の area_code と同じ体系
     entity: city
   - name: area_name
     title: 地域名

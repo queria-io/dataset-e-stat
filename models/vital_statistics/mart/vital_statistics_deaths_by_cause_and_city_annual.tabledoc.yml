@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 死因（選択死因分類）別の死亡数（人口動態統計）
-description: |-
-  人口動態統計の死亡数を、全国・都道府県・市区町村ごとに選択死因分類別・男女別で2015年から持つテーブルです。
+title:
+  ja: 市区町村別 死因（選択死因分類）別の死亡数（人口動態統計）
+  en: Deaths by cause (selected cause classification) and municipality (Vital Statistics)
+description:
+  ja: |-
+    人口動態統計の死亡数を、全国・都道府県・市区町村ごとに選択死因分類別・男女別で2015年から持つテーブルです。
 
-  - 死因の総数・死因・内訳・再掲が同じ列に並びます。死因を足しても総数にはなりません
-  - 悪性新生物と高血圧性疾患は2017年から別のコードになります
-  - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
+    - 死因の総数・死因・内訳・再掲が同じ列に並びます。死因を合計しても総数にはなりません
+    - 悪性新生物と高血圧性疾患は2017年から別のコードになります
+    - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
+  en: |-
+    The number of deaths in the Vital Statistics for the nation, prefectures, and municipalities, by selected cause-of-death classification and sex, since 2015.
+
+    - The total, causes, breakdowns, and reprinted items of causes of death are in the same column. Summing the causes does not give the total.
+    - Malignant neoplasms and hypertensive diseases have different codes from 2017.
+    - Area granularities are in the same column, so filter by area_kind before you sum.
 topics:
   - e-stat
   - 人口動態調査

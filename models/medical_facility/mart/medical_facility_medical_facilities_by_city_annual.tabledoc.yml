@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 病院・診療所の数と病床数（市区町村・二次医療圏別）
-description: |-
-  医療施設調査の病院・一般診療所・歯科診療所の数と病床数を、都道府県・二次医療圏・市区町村ごとに年1行で持つテーブルです。2008年から（2013年を除く）です。
+title:
+  ja: 病院・診療所の数と病床数（市区町村・二次医療圏別）
+  en: Number of hospitals and clinics and number of beds (by municipality and secondary medical area)
+description:
+  ja: |-
+    医療施設調査の病院・一般診療所・歯科診療所の数と病床数を、都道府県・二次医療圏・市区町村ごとに年1行で持つテーブルです。2008年から（2013年を除く）です。
 
-  - 3つの粒度が同じ列に並ぶので、area_level で絞ってから合計してください
-  - 政令指定都市は区の行だけです
-  - 再掲の列はほかの列の内訳です
+    - 3つの粒度が同じ列に並ぶので、area_level で絞ってから合計してください
+    - 政令指定都市は区の行だけです
+    - 再掲の列はほかの列の内訳です
+  en: |-
+    The number of hospitals, general clinics, and dental clinics, and the number of beds, in the Survey of Medical Institutions, by prefecture, secondary medical area, and municipality, one row per year. It covers 2008 onward, except 2013.
+
+    - The 3 granularities are in the same column, so filter by area_level before you sum.
+    - Designated cities have only ward rows.
+    - The columns shown again are breakdowns of other columns.
 topics:
   - e-stat
   - 医療施設調査

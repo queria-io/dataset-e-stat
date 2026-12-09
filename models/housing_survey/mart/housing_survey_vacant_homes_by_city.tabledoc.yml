@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 空き家の種類・建て方・構造・腐朽破損の有無別空き家数（令和5年住宅・土地統計調査）
-description: |-
-  令和5年住宅・土地統計調査の空き家数を、全国・都道府県・市区町村別に、空き家の種類・住宅の建て方・建物の構造・腐朽・破損の有無で分けたテーブルです。
+title:
+  ja: 市区町村別 空き家の種類・建て方・構造・腐朽破損の有無別空き家数（令和5年住宅・土地統計調査）
+  en: Vacant dwellings by type of vacancy, type of building, structure and damage by municipality (2023 Housing and Land Survey)
+description:
+  ja: |-
+    令和5年住宅・土地統計調査の空き家数を、全国・都道府県・市区町村別に、空き家の種類・住宅の建て方・建物の構造・腐朽・破損の有無で分けたテーブルです。
 
-  - 標本調査の推定値です
-  - 市区町村の行は一部の町村を含まないので、足しても都道府県の値になりません
+    - 標本調査の推定値です
+    - 市区町村の行は一部の町村を含まないので、合計しても都道府県の値になりません
+  en: |-
+    The number of vacant dwellings in the 2023 Housing and Land Survey for the nation, prefectures, and municipalities, divided by type of vacancy, type of building, structure of the building, and whether the dwelling is decayed or damaged.
+
+    - Values are estimates from a sample survey
+    - Municipal rows do not cover some towns and villages, so their sum does not equal the prefectural value
 topics:
   - e-stat
   - 住宅・土地統計調査

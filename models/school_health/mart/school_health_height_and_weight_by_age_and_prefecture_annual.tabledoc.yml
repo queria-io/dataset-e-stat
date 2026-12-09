@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別の身長・体重の平均値（5〜17歳）
-description: |-
-  学校保健統計調査の5〜17歳の身長・体重・座高の平均値と標準偏差を、都道府県別・男女別に1996年度から持つテーブルです。
+title:
+  ja: 都道府県別の身長・体重の平均値（5〜17歳）
+  en: Average height and weight by prefecture (ages 5 to 17)
+description:
+  ja: |-
+    学校保健統計調査の5〜17歳の身長・体重・座高の平均値と標準偏差を、都道府県別・男女別に1996年度から持つテーブルです。
 
-  - 標本調査なので、都道府県どうしの小さな差を順位として読まないでください
-  - 2020〜2023年度は測定時期が違い、ほかの年度と単純に比較できません
+    - 標本調査なので、都道府県どうしの小さな差を順位として読まないでください
+    - 2020〜2023年度は測定時期が違い、ほかの年度と単純に比較できません
+  en: |-
+    The mean and standard deviation of height, weight, and sitting height for ages 5 to 17 from the School Health Statistics Survey, by prefecture and sex, since fiscal year 1996.
+
+    - This is a sample survey, so do not read small differences between prefectures as rankings.
+    - In fiscal years 2020 to 2023 the measurement period differed, so they cannot be compared simply with other fiscal years.
 topics:
   - e-stat
   - 学校保健統計調査

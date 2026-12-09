@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 就業状態・雇用形態別15歳以上人口
-description: |-
-  就業構造基本調査の15歳以上人口を、就業状態・雇用形態・地域・男女・年齢階級などで持つテーブルです。2017年と2022年の2回分です。
+title:
+  ja: 就業状態・雇用形態別15歳以上人口
+  en: Population aged 15 and over by employment status and type of employment
+description:
+  ja: |-
+    就業構造基本調査の15歳以上人口を、就業状態・雇用形態・地域・男女・年齢階級などで持つテーブルです。2017年と2022年の2回分です。
 
-  - 就業状態は「うち」の行が縦に積まれているので、足し上げないでください
-  - 地域は全国・都道府県と主な市だけです
-  - 標本調査の推定値で、百人単位に丸めてあります
+    - 就業状態は「うち」の行が縦に積まれているので、合計しないでください
+    - 地域は全国・都道府県と主な市だけです
+    - 標本調査の推定値で、百人単位に丸めてあります
+  en: |-
+    The population aged 15 and over from the Employment Status Survey, by employment status, type of employment, area, sex, and age group. It covers 2 surveys, 2017 and 2022.
+
+    - Rows for "of which" employment statuses are stacked, so do not add them up.
+    - Areas are only the nation, prefectures, and major cities.
+    - Values are estimates from a sample survey and are rounded to hundreds.
 topics:
   - e-stat
   - 就業構造基本調査

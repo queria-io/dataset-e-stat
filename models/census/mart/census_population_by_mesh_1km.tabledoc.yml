@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 1kmメッシュ別 人口・世帯（令和2年国勢調査）
-description: |-
-  令和2年国勢調査の1kmメッシュ別の人口と世帯を持つテーブルです。item_code の 0010 が人口総数です。
+title:
+  ja: 1kmメッシュ別 人口・世帯（令和2年国勢調査）
+  en: Population and households by 1 km mesh (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の1kmメッシュ別の人口と世帯を持つテーブルです。item_code の 0010 が人口総数です。
 
-  - 人口総数は秘匿のメッシュにも実値があり、cat02 を問わず合計すると全国の総人口になります
-  - mesh_code で boundary.mesh_1km_boundaries と結合します
+    - 人口総数は秘匿のメッシュにも実値があり、cat02 を問わず合計すると全国の総人口になります
+    - mesh_code で boundary.mesh_1km_boundaries と結合します
+  en: |-
+    The population and households of each 1 km mesh in the 2020 Population Census. item_code 0010 is the total population.
+
+    - The total population has actual values even for suppressed meshes. Summing it regardless of cat02 gives the total population of Japan.
+    - Join with boundary.mesh_1km_boundaries on mesh_code.
 topics:
   - e-stat
   - 国勢調査

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 250mメッシュ別 人口・世帯（令和2年国勢調査）
-description: |-
-  令和2年国勢調査の250mメッシュ別の人口と世帯を、年齢区分・世帯人員・家族類型など50区分で持つテーブルです。
+title:
+  ja: 250mメッシュ別 人口・世帯（令和2年国勢調査）
+  en: Population and households by 250 m mesh (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の250mメッシュ別の人口と世帯を、年齢区分・世帯人員・家族類型など50区分で持つテーブルです。
 
-  - 秘匿のメッシュは年齢などの内訳が0で、その人数は合算先のメッシュに含まれます。範囲で合計してから使ってください
-  - mesh_code で boundary.mesh_250m_boundaries と、mesh_1km_code で boundary.mesh_1km_boundaries と結合します
+    - 秘匿のメッシュは年齢などの内訳が0で、その人数は合算先のメッシュに含まれます。範囲で合計してから使ってください
+    - mesh_code で boundary.mesh_250m_boundaries と、mesh_1km_code で boundary.mesh_1km_boundaries と結合します
+  en: |-
+    The population and households of each 250 m mesh in the 2020 Population Census, in 50 categories such as age group, household size, and family type.
+
+    - For suppressed meshes the breakdowns such as age are 0, and those people are included in the mesh they are merged into. Sum over an area before you use the values.
+    - Join with boundary.mesh_250m_boundaries on mesh_code, and with boundary.mesh_1km_boundaries on mesh_1km_code.
 topics:
   - e-stat
   - 国勢調査

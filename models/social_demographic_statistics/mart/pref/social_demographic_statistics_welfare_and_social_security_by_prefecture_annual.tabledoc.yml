@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: J 福祉・社会保障（都道府県）
-description: '社会・人口統計体系 J 福祉・社会保障（都道府県）。
+title:
+  ja: J 福祉・社会保障（都道府県）
+  en: J Welfare and social security (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の J 福祉・社会保障（都道府県）のテーブルです。生活保護、保育所数・定員・待機児童数、国民医療費、精神障害者手帳交付数などの指標を収録しています。主な出典は被保護者調査、社会福祉施設等調査、国民医療費です。
 
-  生活保護、保育所数・定員・待機児童数、国民医療費、精神障害者手帳交付数等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010110
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/J
+  en: |-
+    The "Welfare and social security (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as public assistance, number of nursery schools, capacity, number of children on waiting lists, national medical expenditure, and number of mental disability health and welfare handbooks issued. The main sources are the Survey of Public Assistance Recipients, the Survey of Social Welfare Institutions, and the National Medical Care Expenditure.
 
-  主な出典: 被保護者調査、社会福祉施設等調査、国民医療費。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010110
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/J'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010110
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/J
 topics:
   - e-stat
   - 社会・人口統計体系

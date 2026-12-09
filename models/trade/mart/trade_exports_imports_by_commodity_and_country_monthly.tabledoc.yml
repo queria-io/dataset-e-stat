@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 品目別・国別の輸出入（月次）
-description: |-
-  財務省 普通貿易統計の品別国別表（全国分）を、輸出入・年・月・統計品目番号（9桁）・国ごとに縦に持つテーブルです。1988年からの数量と金額（千円）を収録しています。
+title:
+  ja: 品目別・国別の輸出入（月次）
+  en: Exports and imports by commodity and country (monthly)
+description:
+  ja: |-
+    財務省 普通貿易統計の品別国別表（全国分）を、輸出入・年・月・統計品目番号（9桁）・国ごとに縦に持つテーブルです。1988年からの数量と金額（千円）を収録しています。
 
-  - 数量も金額も0の月は行にしていません
-  - 数量の単位は品目ごとに違うので、品目をまたいで数量を足さないでください
-  - 新しい年の値は確報・速報で、毎日の更新で置き換わります
+    - 数量も金額も0の月は行にしていません
+    - 数量の単位は品目ごとに違うので、品目をまたいで数量を合計しないでください
+    - 新しい年の値は確報・速報で、毎日の更新で置き換わります
+  en: |-
+    The commodity-by-country tables (national total) of the Ministry of Finance's Trade Statistics, in long format by export or import, year, month, statistical item number (9 digits), and country. It has quantity and value (in thousands of yen) since 1988.
+
+    - Months where both quantity and value are 0 are not included as rows.
+    - The unit of quantity differs by item, so do not sum quantities across items.
+    - Values for recent years are final or preliminary figures and are replaced by the daily update.
 topics:
   - e-stat
   - 貿易統計

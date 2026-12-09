@@ -1,10 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 統計表カタログ
-description: '統計表カタログ。getStatsList の統計表メタデータと getMetaInfo の分類軸名を
+title:
+  ja: 統計表カタログ
+  en: Statistical table catalog
+description:
+  ja: |-
+    e-Stat API の getStatsList の統計表メタデータと getMetaInfo の分類軸名を、統計表ごとに結合したカタログです。政府統計名・統計分野・集計地域区分・分類軸名で横断して検索できます。
 
-  統計表単位で結合し、政府統計名・統計分野・集計地域区分・分類軸名で横断検索できる。
+    - 分類項目の詳細は e-Stat API の getMetaInfo を参照してください
+  en: |-
+    A catalog of statistical tables. It joins the statistical table metadata of getStatsList and the classification axis names of getMetaInfo for each statistical table, so you can search across government statistics names, statistical fields, area division types, and classification axis names.
 
-  分類項目の詳細は e-Stat API の getMetaInfo を参照。'
+    - For details of classification items, see getMetaInfo of the e-Stat API.
 topics:
   - e-stat
   - 統計表

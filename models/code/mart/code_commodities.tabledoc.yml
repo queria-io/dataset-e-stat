@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本標準商品分類
-description: |-
-  日本標準商品分類（平成2年6月改定）の分類項目を持つテーブルです。大分類（1桁）から10桁までの階層があります。
+title:
+  ja: 日本標準商品分類
+  en: Japan Standard Commodity Classification
+description:
+  ja: |-
+    日本標準商品分類（平成2年6月改定）の分類項目を持つテーブルです。大分類（1桁）から10桁までの階層があります。
 
-  - 中分類（2桁）の先頭の数字は大分類のコードと一致しません（大分類 1 の下に 01 が並びます）。大分類で集計するときは parent_code をたどってください
-  - 3桁以上の項目の親は、途中の桁の分類が無いときは2桁以上短いコードになります
-  - 原典で別の分類の下に重ねて載っている再掲の行は収録していません
+    - 中分類（2桁）の先頭の数字は大分類のコードと一致しません（大分類 1 の下に 01 が並びます）。大分類で集計するときは parent_code をたどってください
+    - 3桁以上の項目の親は、途中の桁の分類が無いときは2桁以上短いコードになります
+    - 原典で別の分類の下に重ねて載っている再掲の行は収録していません
+  en: |-
+    The classification items of the Japan Standard Commodity Classification (revised in June 1990). It has levels from the major division (1 digit) down to 10 digits.
+
+    - The leading digit of a middle division (2 digits) does not match the code of its major division (01 is under major division 1). To aggregate by major division, follow parent_code.
+    - The parent of an item of 3 or more digits is a code shorter by 2 or more digits when there is no classification at the digit in between.
+    - Reprinted rows that the source lists again under another classification are not included.
 topics:
   - e-stat
   - 日本標準商品分類

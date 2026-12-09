@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: A 人口・世帯（市区町村）
-description: '社会・人口統計体系 A 人口・世帯（市区町村）。
+title:
+  ja: A 人口・世帯（市区町村）
+  en: A Population and households (municipalities)
+description:
+  ja: |-
+    社会・人口統計体系の A 人口・世帯（市区町村）のテーブルです。総人口、年齢別人口、世帯数、出生・死亡、転入・転出などの指標を収録しています。廃置分合処理済のデータです。
 
-  総人口、年齢別人口、世帯数、出生・死亡、転入・転出等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020201
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/A
+  en: |-
+    The "Population and households (municipalities)" group of the System of Social and Demographic Statistics. It has indicators such as total population, population by age, number of households, births and deaths, and in-migration and out-migration. The data has been processed for abolitions and mergers of municipalities (廃置分合処理済).
 
-  廃置分合処理済データ。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020201
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/A'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020201
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/A
 topics:
   - e-stat
   - 社会・人口統計体系

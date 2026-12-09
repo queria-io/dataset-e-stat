@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 疾病、傷害及び死因の統計分類（基本分類）
-description: |-
-  ICD-10 に準拠した「疾病、傷害及び死因の統計分類」の基本分類を、3つの版（2013年版・2003年版・1994年）ごとに持つテーブルです。章・中間分類・3桁分類・4桁分類と、一部の5桁分類があります。
+title:
+  ja: 疾病、傷害及び死因の統計分類（基本分類）
+  en: Statistical Classification of Diseases, Injuries and Causes of Death (basic classification)
+description:
+  ja: |-
+    ICD-10 に準拠した「疾病、傷害及び死因の統計分類」の基本分類を、3つのバージョン（2013年版・2003年版・1994年）ごとに持つテーブルです。章・中間分類・3桁分類・4桁分類と、一部の5桁分類があります。
 
-  - 同じコードでも版によって中身が違うので、revision で版を揃えて結合してください
-  - コードには原典の剣印（†）・星印（*）と、日本独自の細分の英小文字（F15a など）が付いたままです。記号の無いコードと結合するときは記号を落としてください
-  - 中間分類は入れ子になることがあります（C00-C97 の下に C00-C14 など）
+    - 同じコードでもバージョンによって中身が違うので、revision を同じにして結合してください
+    - コードには原典の剣印（†）・星印（*）と、日本独自の細分の英小文字（F15a など）が付いたままです。記号の無いコードと結合するときは記号を落としてください
+    - 中間分類は入れ子になることがあります（C00-C97 の下に C00-C14 など）
+  en: |-
+    The basic classification of the Statistical Classification of Diseases, Injuries and Causes of Death, which follows ICD-10, for each of 3 editions (2013, 2003, and 1994). It has chapters, intermediate classifications, 3-character categories, and 4-character categories, and some 5-character categories.
+
+    - The same code can mean different things in different editions, so join with the same revision on both sides.
+    - Codes keep the dagger (†) and asterisk (*) of the source and the lowercase letters of Japan's own subdivisions (such as F15a). Remove the symbols when you join with codes that have none.
+    - Intermediate classifications can be nested (for example, C00-C14 under C00-C97).
 topics:
   - e-stat
   - ICD-10
@@ -20,8 +29,8 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/40
 columns:
   - name: revision
-    title: 版（2013 / 2003 / 1994）
-    description: 分類の版。2013=ICD-10（2013年版）準拠、2003=ICD-10（2003年版）準拠、1994=e-Stat で ICD-10(1994) と表示されている最初の版。結合では必ずこの列を揃える
+    title: バージョン（2013 / 2003 / 1994）
+    description: 分類のバージョン。2013=ICD-10（2013年版）準拠、2003=ICD-10（2003年版）準拠、1994=e-Stat で ICD-10(1994) と表示されている最初の版。結合では必ずこの列を同じにする
   - name: level
     title: 階層（chapter / block / category / subcategory / detail）
     description: 分類の階層。chapter=章（ローマ数字）、block=中間分類（A00-A09 のような範囲）、category=3桁分類、subcategory=4桁分類、detail=5桁分類。階層が同じ表に並ぶので、件数を数えるときはこの列で1つの階層に絞る

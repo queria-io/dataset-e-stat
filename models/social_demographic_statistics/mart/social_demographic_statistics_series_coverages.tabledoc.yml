@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 指標別の収録年
-description: |-
-  社会・人口統計体系（SSDS）の22テーブルの指標ごとに、値がある最も古い年・最も新しい年・年数を持つテーブルです。
+title:
+  ja: 指標別の収録年
+  en: Covered years by indicator
+description:
+  ja: |-
+    社会・人口統計体系（SSDS）の22テーブルの指標ごとに、値がある最も古い年・最も新しい年・年数を持つテーブルです。
 
-  - 収録年は地域をまたいだ値です。1つの地域で使うときは、その年の行があるかを確認してください
+    - 収録年は地域をまたいだ値です。1つの地域で使うときは、その年の行があるかを確認してください
+  en: |-
+    For each indicator of the 22 tables of the System of Social and Demographic Statistics (SSDS), the earliest year with a value, the latest year with a value, and the number of years.
+
+    - The covered years are values across areas. When you use one area, check whether it has a row for that year.
 topics:
   - e-stat
   - 社会・人口統計体系

@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 法人企業統計 四半期別の財務諸表
-description: |-
-  法人企業統計調査の四半期別調査の値を、調査項目・業種・資本金規模・四半期ごとに縦に持つテーブルです。金融業、保険業以外の業種を1954年4〜6月期から、金融業、保険業の各業種と全産業の範囲を2008年4〜6月期から、季節調整値を1985年4〜6月期から収録しています。
+title:
+  ja: 法人企業統計 四半期別の財務諸表
+  en: Financial statements of corporations by quarter (Financial Statements Statistics of Corporations)
+description:
+  ja: |-
+    法人企業統計調査の四半期別調査の値を、調査項目・業種・資本金規模・四半期ごとに縦に持つテーブルです。金融業、保険業以外の業種を1954年4〜6月期から、金融業、保険業の各業種と全産業の範囲を2008年4〜6月期から、季節調整値を1985年4〜6月期から収録しています。
 
-  - 調査項目のコードは scope ごとに違うので、scope で絞ってから item_code を使ってください
-  - 業種・資本金規模・調査項目は合計と内訳が同じ列に並ぶので、絞ってから集計してください
-  - 季節調整値と原数値は is_seasonally_adjusted で分けてください
+    - 調査項目のコードは scope ごとに違うので、scope で絞ってから item_code を使ってください
+    - 業種・資本金規模・調査項目は合計と内訳が同じ列に並ぶので、絞ってから集計してください
+    - 季節調整値と原数値は is_seasonally_adjusted で分けてください
+  en: |-
+    The values of the quarterly survey of the Financial Statements Statistics of Corporations, in long format by survey item, industry, capital size, and quarter. Industries other than finance and insurance start in April-June 1954, the industries of finance and insurance and the all-industry range start in April-June 2008, and seasonally adjusted values start in April-June 1985.
+
+    - Survey item codes differ by scope, so filter by scope before you use item_code.
+    - Industries, capital sizes, and survey items have totals and breakdowns in the same column, so filter before you aggregate.
+    - Separate seasonally adjusted values and original values with is_seasonally_adjusted.
 topics:
   - e-stat
   - 法人企業統計

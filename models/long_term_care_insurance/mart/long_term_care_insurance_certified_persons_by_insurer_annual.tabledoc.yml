@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 要介護（要支援）認定者数（保険者別）
-description: |-
-  介護保険事業状況報告の要介護（要支援）認定者数を、保険者別・被保険者の区分別・要介護度別に2001年度から持つテーブルです。
+title:
+  ja: 要介護（要支援）認定者数（保険者別）
+  en: Persons certified as requiring long-term care or support (by insurer)
+description:
+  ja: |-
+    介護保険事業状況報告の要介護（要支援）認定者数を、保険者別・被保険者の区分別・要介護度別に2001年度から持つテーブルです。
 
-  - 被保険者の区分・要介護度・全国と保険者の行に総数と内訳が並ぶので、絞ってから合計してください
-  - 要介護度の区分は制度改正で変わります
+    - 被保険者の区分・要介護度・全国と保険者の行に総数と内訳が並ぶので、絞ってから合計してください
+    - 要介護度の区分は制度改正で変わります
+  en: |-
+    The number of persons certified as requiring long-term care or support in the Report on the Status of Long-Term Care Insurance Services, by insurer, insured category, and care level, since fiscal year 2001.
+
+    - Insured categories, care levels, and the rows for the nation and insurers have totals and breakdowns together, so filter before you sum.
+    - The care level categories change with system reforms.
 topics:
   - e-stat
   - 介護保険事業状況報告

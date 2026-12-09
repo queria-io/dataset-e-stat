@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 従業上の地位別就業者数（令和2年国勢調査）
-description: |-
-  令和2年国勢調査の、全国・都道府県・市区町村ごとの15歳以上就業者を、男女別・従業上の地位別に持つテーブルです。
+title:
+  ja: 市区町村別 従業上の地位別就業者数（令和2年国勢調査）
+  en: Employed persons by employment status and municipality (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の、全国・都道府県・市区町村ごとの15歳以上就業者を、男女別・従業上の地位別に持つテーブルです。
 
-  - 合計に使えるのは employment_status_level = 1、employment_status_code <> '0'、is_reprint = false の7行です
-  - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
-  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+    - 合計に使えるのは employment_status_level = 1、employment_status_code <> '0'、is_reprint = false の7行です
+    - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
+    - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  en: |-
+    The employed persons aged 15 and over in the nation, prefectures, and municipalities in the 2020 Population Census, by sex and employment status.
+
+    - The 7 rows you can use for totals are those with employment_status_level = 1, employment_status_code <> '0', and is_reprint = false.
+    - Rows for the nation, prefectures, municipalities, and others are in the same columns, so filter to one granularity with area_level before you sum.
+    - area_code is the standard area code (5 digits), a different system from the 6-digit national local government code.
 topics:
   - e-stat
   - 国勢調査
@@ -48,7 +57,7 @@ columns:
     description: "従業上の地位の階層の深さ。1=総数と大区分、2=雇用者の内訳。level = 1 には再掲の「（再掲）雇用者（役員を含む）」も入るので、合計するときは is_reprint = false も併せて絞る"
   - name: is_reprint
     title: 再掲かどうか
-    description: 「（再掲）雇用者（役員を含む）」（employment_status_code = 'R1'）のとき true。雇用者と役員を足し直した再掲で、大区分と一緒に合計すると二重に数える
+    description: 「（再掲）雇用者（役員を含む）」（employment_status_code = 'R1'）のとき true。雇用者と役員を合計し直した再掲で、大区分と一緒に合計すると二重に数える
   - name: unit
     title: 単位
     description: 単位。この表では常に「人」

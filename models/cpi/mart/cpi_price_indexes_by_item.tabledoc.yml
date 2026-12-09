@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 品目別価格指数（2020年基準）
-description: |-
-  消費者物価指数（2020年基準）の品目別の指数を、全国・地域・都市階級別に月次・年次で持つテーブルです。
+title:
+  ja: 品目別価格指数（2020年基準）
+  en: Price indexes by item (2020 base)
+description:
+  ja: |-
+    消費者物価指数（2020年基準）の品目別の指数を、全国・地域・都市階級別に月次・年次で持つテーブルです。
 
-  - 指数は地域ごとに 2020年 = 100 にしているので、地域どうしで水準を比べられません
-  - 表章（tab）に指数と変化率が並んでいます
+    - 指数は地域ごとに 2020年 = 100 にしているので、地域どうしで水準を比べられません
+    - 表章（tab）に指数と変化率が並んでいます
+  en: |-
+    The indexes by item of the Consumer Price Index (2020 base) for the nation, regions, and city size classes, monthly and annually.
+
+    - The index is set to 2020 = 100 for each region, so you cannot compare levels between regions.
+    - The indexes and the rates of change are in the tab (table display) column.
 topics:
   - e-stat
   - 消費者物価指数
@@ -38,7 +46,7 @@ columns:
     description: area_code に対応する地域名。全国・都市階級・地方は名称のみ（全国、大都市、北海道地方）、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
   - name: time
     title: 時間軸コード
-    description: 時間軸コード。月次と年次・年度次が同じ列に混在するので、粒度を揃えるにはこのコードか time_name で絞る
+    description: 時間軸コード。月次と年次・年度次が同じ列に混在するので、粒度を統一するにはこのコードか time_name で絞る
   - name: time_name
     title: 時間軸名
     description: 時間軸の名称。「2020年」（年次）と「2020年6月」（月次）が混在する。収録は1970年〜2026年6月

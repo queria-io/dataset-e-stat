@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 居宅サービス・地域密着型サービスの事業所数（都道府県別）
-description: |-
-  介護サービス施設・事業所調査の、居宅サービスなどの事業所数を都道府県別・サービスの種類別に2013年から持つテーブルです。
+title:
+  ja: 居宅サービス・地域密着型サービスの事業所数（都道府県別）
+  en: Home-based and community-based service establishments (by prefecture)
+description:
+  ja: |-
+    介護サービス施設・事業所調査の、居宅サービスなどの事業所数を都道府県別・サービスの種類別に2013年から持つテーブルです。
 
-  - 全国になるのは area_kind が prefecture の行だけです
-  - 制度改正でサービスの種類が入れ替わります（2016年に小規模な通所介護が地域密着型へ移行）
+    - 全国になるのは area_kind が prefecture の行だけです
+    - 制度改正でサービスの種類が入れ替わります（2016年に小規模な通所介護が地域密着型へ移行）
+  en: |-
+    The number of establishments for home-based services and others from the Survey of Institutions and Establishments for Long-term Care, by prefecture and service type, since 2013.
+
+    - Only the rows whose area_kind is prefecture add up to the national total.
+    - The service types are replaced by system reforms (small-scale day care moved to community-based services in 2016).
 topics:
   - e-stat
   - 介護サービス施設・事業所調査

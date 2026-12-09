@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 常住地から従業地・通学地への通勤・通学流動（令和2年国勢調査）
-description: |-
-  令和2年国勢調査の、常住地（全国・都道府県・市区町村）から従業地・通学地の都道府県への通勤・通学者数を持つテーブルです。
+title:
+  ja: 常住地から従業地・通学地への通勤・通学流動（令和2年国勢調査）
+  en: Commuting and school flows from residence (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の、常住地（全国・都道府県・市区町村）から従業地・通学地の都道府県への通勤・通学者数を持つテーブルです。
 
-  - 自宅外で従業・通学する人だけを数えます。従業地・通学地は都道府県までです
-  - 総数（destination_area_level = 'total'）と内訳が同じ列に並ぶので、絞らずに合計すると2倍になります
-  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+    - 自宅外で従業・通学する人だけを数えます。従業地・通学地は都道府県までです
+    - 総数（destination_area_level = 'total'）と内訳が同じ列に並ぶので、絞らずに合計すると2倍になります
+    - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  en: |-
+    The number of commuters and students from the place of residence (nation, prefecture, or municipality) to the prefecture of the place of work or school, from the 2020 Population Census.
+
+    - Only people who work or attend school outside their homes are counted. The place of work or school is given only down to the prefecture.
+    - The total (destination_area_level = 'total') and its breakdown are in the same column, so summing without filtering doubles the count.
+    - area_code is the standard area code (5 digits), a different system from the 6-digit national local government code.
 topics:
   - e-stat
   - 国勢調査

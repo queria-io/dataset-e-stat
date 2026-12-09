@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別の建設工事出来高（月次）
-description: |-
-  建設総合統計の都道府県別・月別の建設工事出来高（億円）を持つテーブルです。工事費を工事の進み具合に合わせて月ごとに割り振った値です。
+title:
+  ja: 都道府県別の建設工事出来高（月次）
+  en: Value of completed construction work by prefecture (monthly)
+description:
+  ja: |-
+    建設総合統計の都道府県別・月別の建設工事出来高（億円）を持つテーブルです。工事費を工事の進み具合に合わせて月ごとに割り振った値です。
 
-  - 建築・土木、民間・公共を合わせた計で、内訳はありません
-  - 毎年6月に過去3年分が遡って改定されます
+    - 建築・土木、民間・公共を合わせた計で、内訳はありません
+    - 毎年6月に過去3年分が遡って改定されます
+  en: |-
+    The value of completed construction work (in hundred millions of yen) by prefecture and month, from the Construction Comprehensive Statistics. It is the construction cost allocated to each month according to the progress of the work.
+
+    - Values are totals of building and civil engineering, and of private and public, with no breakdown.
+    - Each June, the past 3 years are revised retroactively.
 topics:
   - e-stat
   - 建設総合統計

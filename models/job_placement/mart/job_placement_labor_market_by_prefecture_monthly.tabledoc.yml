@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別の求人数・求職者数・求人倍率（月次）
-description: |-
-  厚生労働省 一般職業紹介状況（職業安定業務統計）の、ハローワークの求人数・求職者数・求人倍率を、月ごと・都道府県ごとに持つテーブルです。受理地別は1963年1月から、就業地別は2005年2月から最新の公表月まで収録しています。
+title:
+  ja: 都道府県別の求人数・求職者数・求人倍率（月次）
+  en: Job openings, job seekers, and job-openings-to-applicants ratio by prefecture (monthly)
+description:
+  ja: |-
+    厚生労働省 一般職業紹介状況（職業安定業務統計）の、ハローワークの求人数・求職者数・求人倍率を、月ごと・都道府県ごとに持つテーブルです。受理地別は1963年1月から、就業地別は2005年2月から最新の公表月まで収録しています。
 
-  - 新規学卒者を除き、パートタイムを含む一般の値です
-  - 受理地別と就業地別、実数と季節調整値が同じ列に並ぶので、basis と is_seasonally_adjusted で絞ってから使ってください
-  - 季節調整値は毎年1月分の公表で過去の月も改定されます。毎日の更新で全期間を取り直しています
-  - 1972年までの全国の値は沖縄県を含みません
+    - 新規学卒者を除き、パートタイムを含む一般の値です
+    - 受理地別と就業地別、実数と季節調整値が同じ列に並ぶので、basis と is_seasonally_adjusted で絞ってから使ってください
+    - 季節調整値は毎年1月分の公表で過去の月も改定されます。毎日の更新で全期間を取り直しています
+    - 1972年までの全国の値は沖縄県を含みません
+  en: |-
+    The number of job openings, the number of job seekers, and the job-openings-to-applicants ratio at Hello Work in the Report on Employment Service (Employment Security Statistics of the Ministry of Health, Labour and Welfare), by month and prefecture. Data by location of acceptance run from January 1963, and data by location of work run from February 2005, through the latest published month.
+
+    - The values are for general workers excluding new school graduates and including part-time workers.
+    - Data by location of acceptance and by location of work, and actual and seasonally adjusted values, are in the same column, so filter by basis and is_seasonally_adjusted before you use it.
+    - Seasonally adjusted values are revised for past months with the January publication each year. The entire period is fetched again in the daily update.
+    - The national values through 1972 do not include Okinawa Prefecture.
 topics:
   - e-stat
   - 一般職業紹介状況

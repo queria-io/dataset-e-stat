@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 業種別の商業販売額（月次）
-description: |-
-  経済産業省 商業動態統計調査の業種別商業販売額と前年同月比を、月ごと・業種ごとに持つテーブルです。1980年1月から最新の公表月まで収録しています。
+title:
+  ja: 業種別の商業販売額（月次）
+  en: Commercial sales by industry (monthly)
+description:
+  ja: |-
+    経済産業省 商業動態統計調査の業種別商業販売額と前年同月比を、月ごと・業種ごとに持つテーブルです。1980年1月から最新の公表月まで収録しています。
 
-  - 商業計・卸売業計・小売業計と各業種が同じ列に並ぶので、business_level で絞ってから合計してください
-  - 原典の注のとおり、分類の改訂や水準の調整で時系列に断層がある月があります（2020年3月、2025年1月など）
+    - 商業計・卸売業計・小売業計と各業種が同じ列に並ぶので、business_level で絞ってから合計してください
+    - 原典の注のとおり、分類の改訂や水準の調整で時系列に断層がある月があります（2020年3月、2025年1月など）
+  en: |-
+    The commercial sales and year-on-year changes by industry from the Current Survey of Commerce of the Ministry of Economy, Trade and Industry, by month and industry. It covers January 1980 through the latest published month.
+
+    - Totals for commerce, wholesale, and retail are in the same column as the individual industries, so filter by business_level before you sum.
+    - As the source notes, the time series has breaks in some months because of classification revisions and level adjustments (March 2020 and January 2025, for example).
 topics:
   - e-stat
   - 商業動態統計

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 介護保険施設数・定員（市区町村別）
-description: |-
-  介護サービス施設・事業所調査の介護保険施設数・定員を、市区町村別・施設の種類別に2001年から持つテーブルです。
+title:
+  ja: 介護保険施設数・定員（市区町村別）
+  en: Long-term care insurance facilities and capacity (by municipality)
+description:
+  ja: |-
+    介護サービス施設・事業所調査の介護保険施設数・定員を、市区町村別・施設の種類別に2001年から持つテーブルです。
 
-  - 全国になるのは area_kind が municipality と designated_city の行です
-  - 2012〜2017年は基本票と詳細票の2本があるので、survey_form を揃えて系列を作ってください
+    - 全国になるのは area_kind が municipality と designated_city の行です
+    - 2012〜2017年は基本票と詳細票の2本があるので、survey_form を同じにして系列を作ってください
+  en: |-
+    The number and capacity of long-term care insurance facilities from the Survey of Institutions and Establishments for Long-term Care, by municipality and facility type, since 2001.
+
+    - The rows whose area_kind is municipality or designated_city add up to the national total.
+    - For 2012 to 2017 there are 2 forms, the basic form and the detailed form, so build a series with the same survey_form.
 topics:
   - e-stat
   - 介護サービス施設・事業所調査

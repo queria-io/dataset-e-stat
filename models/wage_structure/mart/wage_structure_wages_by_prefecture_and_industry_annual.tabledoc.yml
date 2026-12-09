@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県・産業別の賃金（一般労働者）
-description: |-
-  賃金構造基本統計調査の一般労働者の所定内給与額と年間賞与を、都道府県別・産業別・男女別に2020年から持つテーブルです。
+title:
+  ja: 都道府県・産業別の賃金（一般労働者）
+  en: Wages by prefecture and industry (general workers)
+description:
+  ja: |-
+    賃金構造基本統計調査の一般労働者の所定内給与額と年間賞与を、都道府県別・産業別・男女別に2020年から持つテーブルです。
 
-  - 産業計の行は無いので、wages_by_prefecture_annual と結合して比べてください
-  - 金額は千円単位の平均値です
+    - 産業計の行は無いので、wages_by_prefecture_annual と結合して比べてください
+    - 金額は千円単位の平均値です
+  en: |-
+    The scheduled cash earnings and annual special payments of general workers in the Basic Survey on Wage Structure, by prefecture, industry, and sex, since 2020.
+
+    - There are no all-industry rows, so join with wages_by_prefecture_annual to compare.
+    - Amounts are averages in thousands of yen.
 topics:
   - e-stat
   - 賃金構造基本統計調査
