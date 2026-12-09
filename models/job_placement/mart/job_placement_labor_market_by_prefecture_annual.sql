@@ -2,7 +2,7 @@ SELECT
     period_type,
     year,
     basis,
-    area,
+    area AS area_code,
     area_name,
     prefecture_code,
     new_job_openings,

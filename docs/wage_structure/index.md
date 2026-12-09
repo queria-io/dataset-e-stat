@@ -14,7 +14,7 @@
 ```sql
 SELECT area_name, scheduled_earnings, annual_special_earnings
 FROM e_stat.wage_structure.wages_by_prefecture_annual
-WHERE year = 2025 AND sex_code = '0' AND area <> '00000'
+WHERE year = 2025 AND sex_code = '0' AND area_code <> '00000'
 ORDER BY scheduled_earnings DESC
 ```
 
@@ -28,8 +28,8 @@ wages_by_prefecture_and_industry_annual に産業計の行は無いので、wage
 SELECT i.area_name, i.scheduled_earnings AS medical_welfare, p.scheduled_earnings AS all_industries,
     round(100.0 * i.scheduled_earnings / p.scheduled_earnings, 1) AS ratio_pct
 FROM e_stat.wage_structure.wages_by_prefecture_and_industry_annual i
-JOIN e_stat.wage_structure.wages_by_prefecture_annual p USING (year, area, sex_code)
-WHERE i.year = 2025 AND i.sex_code = '0' AND i.industry_code = 'P' AND i.area <> '00000'
+JOIN e_stat.wage_structure.wages_by_prefecture_annual p USING (year, area_code, sex_code)
+WHERE i.year = 2025 AND i.sex_code = '0' AND i.industry_code = 'P' AND i.area_code <> '00000'
 ORDER BY ratio_pct DESC
 ```
 

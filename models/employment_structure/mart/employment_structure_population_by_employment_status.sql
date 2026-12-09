@@ -1,6 +1,6 @@
 SELECT
     year,
-    area,
+    area AS area_code,
     area_name,
     area_kind,
     prefecture_code,

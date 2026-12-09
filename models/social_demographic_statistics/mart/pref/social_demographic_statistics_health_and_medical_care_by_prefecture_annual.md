@@ -9,7 +9,7 @@
 
 ## 代表的な指標
 
-| cat01 | 指標 |
+| item_code | 指標 |
 |-------|------|
 | I1101 / I1102 | 平均余命（0歳）（男）/（女） |
 | I1301 / I1302 | 平均余命（40歳）（男）/（女） |
@@ -19,9 +19,9 @@
 ```sql
 SELECT area_name, MAX(value) AS life_expectancy
 FROM e_stat.social_demographic_statistics.health_and_medical_care_by_prefecture_annual
-WHERE cat01 = 'I1102'
+WHERE item_code = 'I1102'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.health_and_medical_care_by_prefecture_annual WHERE cat01 = 'I1102')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.health_and_medical_care_by_prefecture_annual WHERE item_code = 'I1102')
 GROUP BY area_name
 ORDER BY life_expectancy DESC
 LIMIT 10
@@ -32,7 +32,7 @@ LIMIT 10
 ```sql
 SELECT year, MAX(value) AS life_expectancy
 FROM e_stat.social_demographic_statistics.health_and_medical_care_by_prefecture_annual
-WHERE cat01 = 'I1102' AND area_name = '全国'
+WHERE item_code = 'I1102' AND area_name = '全国'
 GROUP BY year
 ORDER BY year
 ```

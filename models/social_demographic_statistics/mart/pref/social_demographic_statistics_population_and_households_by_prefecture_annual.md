@@ -9,7 +9,7 @@
 
 ## 代表的な指標
 
-| cat01 | 指標 |
+| item_code | 指標 |
 |-------|------|
 | A1101 | 総人口 |
 | A110101 / A110102 | 総人口（男）/（女） |
@@ -22,7 +22,7 @@
 ```sql
 SELECT year, MAX(value) AS population
 FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
-WHERE cat01 = 'A1101' AND area_name = '全国'
+WHERE item_code = 'A1101' AND area_name = '全国'
 GROUP BY year
 ORDER BY year
 ```
@@ -32,9 +32,9 @@ ORDER BY year
 ```sql
 SELECT area_name, MAX(value) AS population
 FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
-WHERE cat01 = 'A1101'
+WHERE item_code = 'A1101'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual WHERE cat01 = 'A1101')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual WHERE item_code = 'A1101')
 GROUP BY area_name
 ORDER BY population DESC
 LIMIT 10
@@ -45,8 +45,8 @@ LIMIT 10
 ```sql
 SELECT area_name, MAX(value) AS population
 FROM e_stat.social_demographic_statistics.population_and_households_by_city_annual
-WHERE cat01 = 'A1101'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.population_and_households_by_city_annual WHERE cat01 = 'A1101')
+WHERE item_code = 'A1101'
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.population_and_households_by_city_annual WHERE item_code = 'A1101')
 GROUP BY area_name
 ORDER BY population DESC
 LIMIT 10

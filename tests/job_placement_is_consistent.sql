@@ -26,28 +26,28 @@ areas AS (
 
 totals AS (
     SELECT year, month,
-        sum(active_job_openings) FILTER (WHERE area <> '00000' AND (year >= 1973 OR area <> '47000')) AS openings_sum,
-        max(active_job_openings) FILTER (WHERE area = '00000') AS openings_total,
-        sum(new_applications) FILTER (WHERE area <> '00000' AND (year >= 1973 OR area <> '47000')) AS applications_sum,
-        max(new_applications) FILTER (WHERE area = '00000') AS applications_total
+        sum(active_job_openings) FILTER (WHERE area_code <> '00000' AND (year >= 1973 OR area_code <> '47000')) AS openings_sum,
+        max(active_job_openings) FILTER (WHERE area_code = '00000') AS openings_total,
+        sum(new_applications) FILTER (WHERE area_code <> '00000' AND (year >= 1973 OR area_code <> '47000')) AS applications_sum,
+        max(new_applications) FILTER (WHERE area_code = '00000') AS applications_total
     FROM m WHERE basis = '受理地' AND NOT is_seasonally_adjusted
     GROUP BY ALL
 ),
 
 ratios AS (
-    SELECT w.basis, w.year, w.month, w.area,
+    SELECT w.basis, w.year, w.month, w.area_code,
         w.active_openings_ratio AS ratio,
         w.active_job_openings / a.active_applicants AS computed
     FROM m w
     JOIN m a ON a.basis = '受理地' AND a.is_seasonally_adjusted = w.is_seasonally_adjusted
-        AND a.year = w.year AND a.month = w.month AND a.area = w.area
+        AND a.year = w.year AND a.month = w.month AND a.area_code = w.area_code
     WHERE NOT w.is_seasonally_adjusted
 ),
 
 annual AS (
-    SELECT y.year, y.area, y.active_job_openings AS annual, avg(m.active_job_openings) AS monthly_avg
+    SELECT y.year, y.area_code, y.active_job_openings AS annual, avg(m.active_job_openings) AS monthly_avg
     FROM {{ ref('job_placement_labor_market_by_prefecture_annual') }} y
-    JOIN m ON m.basis = y.basis AND NOT m.is_seasonally_adjusted AND m.year = y.year AND m.area = y.area
+    JOIN m ON m.basis = y.basis AND NOT m.is_seasonally_adjusted AND m.year = y.year AND m.area_code = y.area_code
     WHERE y.period_type = 'calendar_year' AND y.basis = '受理地'
     GROUP BY ALL
     HAVING count(*) = 12
@@ -72,9 +72,9 @@ SELECT 'applications total ' || year || '-' || month, applications_sum::VARCHAR,
 FROM totals WHERE applications_sum IS DISTINCT FROM applications_total
 
 UNION ALL
-SELECT 'ratio ' || basis || ' ' || year || '-' || month || ' ' || area, ratio::VARCHAR, round(computed, 2)::VARCHAR
+SELECT 'ratio ' || basis || ' ' || year || '-' || month || ' ' || area_code, ratio::VARCHAR, round(computed, 2)::VARCHAR
 FROM ratios WHERE NOT coalesce(abs(ratio - computed) <= 0.01, false)
 
 UNION ALL
-SELECT 'annual ' || year || ' ' || area, annual::VARCHAR, monthly_avg::VARCHAR
+SELECT 'annual ' || year || ' ' || area_code, annual::VARCHAR, monthly_avg::VARCHAR
 FROM annual WHERE abs(annual - monthly_avg) > 1

@@ -37,12 +37,12 @@ columns:
   - name: industry_name
     title: 産業名
     description: industry_code に対応する産業名
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 都道府県のコード（5桁）。00000=全国、01000〜47000=都道府県。企業を本社のある都道府県に数えた値で、都道府県の企業数の和が全国に一致する
   - name: prefecture
     title: 都道府県名
-    description: area に対応する名称
+    description: area_code に対応する名称
   - name: measure_code
     title: 測定項目コード
     description: 測定項目のコード（2025年調査の表頭のコード）。表の種類ごとに振られている。2019年以前の調査の行は、表頭の並び順でこのコードに当てている

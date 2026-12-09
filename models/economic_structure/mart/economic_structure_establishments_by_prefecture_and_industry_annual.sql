@@ -1,6 +1,6 @@
 SELECT
     year,
-    area,
+    area AS area_code,
     area_name,
     area_level,
     industry_code,

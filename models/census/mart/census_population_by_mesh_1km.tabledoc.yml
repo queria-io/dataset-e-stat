@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 1kmメッシュ別 人口・世帯（令和2年国勢調査）
 description: |-
-  令和2年国勢調査の1kmメッシュ別の人口と世帯を持つテーブルです。cat01 の 0010 が人口総数です。
+  令和2年国勢調査の1kmメッシュ別の人口と世帯を持つテーブルです。item_code の 0010 が人口総数です。
 
   - 人口総数は秘匿のメッシュにも実値があり、cat02 を問わず合計すると全国の総人口になります
   - mesh_code で boundary.mesh_1km_boundaries と結合します
@@ -23,13 +23,13 @@ columns:
   - name: mesh_80km_code
     title: 1次メッシュコード（4桁）
     description: mesh_code の上4桁。統計表の配布単位で、約80km四方
-  - name: cat01
+  - name: item_code
     title: 区分コード
-    description: 年齢別人口・世帯の種類別世帯数等の区分コード（4桁）。0010 が人口総数。総数と内訳が同じ列に並ぶので、cat01 を絞らずに value を合計すると重複する
+    description: 年齢別人口・世帯の種類別世帯数等の区分コード（4桁）。0010 が人口総数。総数と内訳が同じ列に並ぶので、item_code を絞らずに value を合計すると重複する
     dimension: categorical
   - name: category
     title: 区分名
-    description: cat01 に対応する区分名
+    description: item_code に対応する区分名
     dimension: categorical
   - name: cat02
     title: 秘匿・合算区分コード

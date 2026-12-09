@@ -28,7 +28,7 @@ columns:
   - name: school_type_name
     title: 学校種
     description: school_type に対応する名称（小学校・中学校）
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 地域コード（5桁）。XX000=都道府県の計。東京都外・大阪市外の行は NULL
     entity: city
@@ -44,7 +44,7 @@ columns:
     entity: prefecture
   - name: city_code
     title: 市区町村コード
-    description: 市区町村コード（5桁）。政令指定都市の区は市のコード、ほかの市区町村は area と同じ。都道府県の計と outside の行は NULL
+    description: 市区町村コード（5桁）。政令指定都市の区は市のコード、ほかの市区町村は area_code と同じ。都道府県の計と outside の行は NULL
     entity: city
   - name: grade
     title: 学年

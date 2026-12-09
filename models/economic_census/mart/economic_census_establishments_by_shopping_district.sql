@@ -11,7 +11,7 @@ WITH wide AS (
         district_code,
         ANY_VALUE(district_name) AS district_name,
         ANY_VALUE(district_level) AS district_level,
-        ANY_VALUE(area) AS area,
+        ANY_VALUE(area) AS area_code,
         ANY_VALUE(parent_district_code) AS parent_district_code,
         ANY_VALUE(district_type_code) AS district_type_code,
         industry_code,
@@ -30,7 +30,7 @@ SELECT
     district_code,
     district_name,
     district_level,
-    area,
+    area_code,
     parent_district_code,
     district_type_code,
     CASE district_type_code

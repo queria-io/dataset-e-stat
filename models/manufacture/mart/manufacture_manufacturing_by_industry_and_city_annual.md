@@ -4,7 +4,7 @@
 
 | テーブル | 内容 | 区分の列 | 主な値 |
 |---------|------|---------|-------|
-| manufacturing_by_industry_and_city_annual | 都道府県・市区町村・区別、産業中分類別の製造業統計 | survey_year / amount_reference_year / area / industry_code | establishments / employees / shipment_value_10k_yen |
+| manufacturing_by_industry_and_city_annual | 都道府県・市区町村・区別、産業中分類別の製造業統計 | survey_year / amount_reference_year / area_code / industry_code | establishments / employees / shipment_value_10k_yen |
 
 従業者4人以上の事業所が対象です。201,323行あり、1地域につき製造業計 + 該当のある産業中分類の縦持ちです。
 
@@ -43,7 +43,7 @@
 -- 豊田市のものづくりの中身（2020年調査。件数は2020年6月1日現在、金額は2019年実績）
 SELECT industry_name, establishments, employees, shipment_value_10k_yen
 FROM e_stat.manufacture.manufacturing_by_industry_and_city_annual
-WHERE area = '23211' AND survey_year = 2020 AND industry_level = 2
+WHERE area_code = '23211' AND survey_year = 2020 AND industry_level = 2
 ORDER BY establishments DESC
 LIMIT 10;
 ```
@@ -72,9 +72,9 @@ LIMIT 10;
 
 日本全域をちょうど1回覆うのは `prefecture` だけ、または `municipality` だけです。`ward` は `municipality` の内訳で、足すと二重に数えます。23区の合計にあたる東京特別区（13100）は `municipality` に置いています。
 
-地域の名称は年で書き方が変わります。2012年までは政令指定都市の区が市名を含まず（`中央区`）、2013年以降は含みます（`札幌市中央区`）。年をまたぐ集計は名称ではなく `area` で束ねます。
+地域の名称は年で書き方が変わります。2012年までは政令指定都市の区が市名を含まず（`中央区`）、2013年以降は含みます（`札幌市中央区`）。年をまたぐ集計は名称ではなく `area_code` で束ねます。
 
-`area` は[市区町村別 基本集計](../../census/mart/census_population_and_households_by_city_2020.md)や `soumu.code.municipality` と同じ標準地域コード（5桁）です。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` や `address_br` と結合するときは桁と体系を揃えます。
+`area_code` は[市区町村別 基本集計](../../census/mart/census_population_and_households_by_city_2020.md)や `soumu.code.municipality` と同じ標準地域コード（5桁）です。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` や `address_br` と結合するときは桁と体系を揃えます。
 
 ## 足せる項目と足せない項目
 
@@ -84,7 +84,7 @@ LIMIT 10;
 
 ```sql
 -- 製造品出荷額等が多い市区町村（2019年実績 = 2020年調査。製造業計を読む）
-SELECT area, area_name, establishments, shipment_value_10k_yen
+SELECT area_code, area_name, establishments, shipment_value_10k_yen
 FROM e_stat.manufacture.manufacturing_by_industry_and_city_annual
 WHERE amount_reference_year = 2019 AND industry_code = '00' AND area_level = 'municipality'
 ORDER BY shipment_value_10k_yen DESC NULLS LAST

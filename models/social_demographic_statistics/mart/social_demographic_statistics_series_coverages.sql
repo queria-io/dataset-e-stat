@@ -1,7 +1,7 @@
 {# 指標ごとの収録年。
 
    22表の year は指標によって終わる年が違う。population_and_households_by_prefecture_annual はテーブル全体では
-   2025年まで入っているが、2025年に届く cat01 は594指標中12指標だけで、307指標は
+   2025年まで入っているが、2025年に届く item_code は594指標中12指標だけで、307指標は
    国勢調査ベースなので2020年で止まる。テーブル単位の MAX(year) を「このデータは
    どこまで新しいか」として使うと、更新されていない指標まで更新済みとして扱われる。
 
@@ -13,12 +13,12 @@
    NULL の行がここに載り、収録年の整合性テストが dbt build ごと止める。収録年が読めない
    系列は行を持たない、が正しい答えで、それは e_stat_stg_transform の側で直す話になる。
 
-   min_year / max_year / year_count は area をまたいだ和である（GROUP BY は cat01 だけ）。
+   min_year / max_year / year_count は area_code をまたいだ和である（GROUP BY は item_code だけ）。
    ある指標の max_year は「どこかの地域で」その年まで入っていることを表す。地域を1つに
    絞って描くときは、その地域にその年の行があるかを別に確かめること。economic_base_by_city_annual
    では199系列中114系列で最新年が地域ごとに違う。
 
-   item_name の MIN は cat01 との対応が1対1なので、値を選んでいるのではなく1つしかない
+   item_name の MIN は item_code との対応が1対1なので、値を選んでいるのではなく1つしかない
    値を取り出している。ビルドのたびに同じ結果になるよう ANY_VALUE は使わない。
 
    view ではなく table にしているのは、22表 1,900万行の集計を参照のたびに走らせないため。
@@ -31,17 +31,17 @@ WITH coverage AS (
 {% for model, table, stg in marts %}
     SELECT
         '{{ table }}' AS table_name,
-        cat01,
+        item_code,
         MIN(item_name) AS item_name,
         MIN(year) AS min_year,
         MAX(year) AS max_year,
         COUNT(DISTINCT year) AS year_count
     FROM {{ ref(model) }}
     WHERE value IS NOT NULL AND year IS NOT NULL
-    GROUP BY cat01
+    GROUP BY item_code
     {% if not loop.last %}UNION ALL{% endif %}
 {% endfor %}
 )
 
 SELECT * FROM coverage
-ORDER BY table_name, cat01
+ORDER BY table_name, item_code

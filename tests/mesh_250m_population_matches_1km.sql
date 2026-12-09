@@ -9,13 +9,13 @@
 WITH m250 AS (
     SELECT mesh_80km_code, SUM(value) AS population
     FROM {{ ref('census_population_by_mesh_250m') }}
-    WHERE cat01 = '0010'
+    WHERE item_code = '0010'
     GROUP BY 1
 ),
 m1k AS (
     SELECT mesh_80km_code, SUM(value) AS population
     FROM {{ ref('census_population_by_mesh_1km') }}
-    WHERE cat01 = '0010'
+    WHERE item_code = '0010'
     GROUP BY 1
 )
 SELECT mesh_80km_code, m1k.population AS population_1km, m250.population AS population_250m

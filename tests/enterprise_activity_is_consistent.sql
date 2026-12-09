@@ -53,7 +53,7 @@ duplicates AS (
     HAVING count(*) > 0
     UNION ALL
     SELECT 'prefecture_finance duplicate', count(*)::VARCHAR, '0'
-    FROM (SELECT 1 FROM {{ ref('enterprise_activity_financials_by_prefecture_annual') }} GROUP BY fiscal_year, industry_code, area, measure_code HAVING count(*) > 1)
+    FROM (SELECT 1 FROM {{ ref('enterprise_activity_financials_by_prefecture_annual') }} GROUP BY fiscal_year, industry_code, area_code, measure_code HAVING count(*) > 1)
     HAVING count(*) > 0
     UNION ALL
     SELECT 'capital_size_finance duplicate', count(*)::VARCHAR, '0'
@@ -95,17 +95,17 @@ industry_sums AS (
 
 prefecture_sums AS (
     SELECT 'prefecture ' || fiscal_year || ' ' || measure AS check_name,
-        sum(value) FILTER (WHERE area <> '00000')::VARCHAR AS actual,
-        max(value) FILTER (WHERE area = '00000')::VARCHAR AS expected
+        sum(value) FILTER (WHERE area_code <> '00000')::VARCHAR AS actual,
+        max(value) FILTER (WHERE area_code = '00000')::VARCHAR AS expected
     FROM {{ ref('enterprise_activity_financials_by_prefecture_annual') }}
     WHERE industry_code = '総合計' AND measure IN ('企業数', '事業所数')
     GROUP BY fiscal_year, measure
-    HAVING count(*) FILTER (WHERE area <> '00000') <> 47
+    HAVING count(*) FILTER (WHERE area_code <> '00000') <> 47
         -- 2019年以前の調査（2018年度まで）は秘匿で空欄の県がある（2013年度の事業所数）ので、空欄のある
         -- 組だけ和が全国を超えないことを見る。2019年度以降は空欄が無いので、いつも一致を見る
-        OR ((fiscal_year >= 2019 OR count(value) FILTER (WHERE area <> '00000') = 47)
-            AND sum(value) FILTER (WHERE area <> '00000') IS DISTINCT FROM max(value) FILTER (WHERE area = '00000'))
-        OR sum(value) FILTER (WHERE area <> '00000') > max(value) FILTER (WHERE area = '00000')
+        OR ((fiscal_year >= 2019 OR count(value) FILTER (WHERE area_code <> '00000') = 47)
+            AND sum(value) FILTER (WHERE area_code <> '00000') IS DISTINCT FROM max(value) FILTER (WHERE area_code = '00000'))
+        OR sum(value) FILTER (WHERE area_code <> '00000') > max(value) FILTER (WHERE area_code = '00000')
 ),
 
 capital_sums AS (

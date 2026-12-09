@@ -19,7 +19,7 @@ columns:
   - name: year
     title: 調査年
     description: 調査年（西暦4桁）。2020〜2025
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 地域コード（5桁）。00000=全国、XX000=都道府県
     entity: prefecture

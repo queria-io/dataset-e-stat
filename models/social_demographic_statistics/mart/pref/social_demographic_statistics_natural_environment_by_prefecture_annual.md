@@ -9,7 +9,7 @@
 
 ## 代表的な指標
 
-| cat01 | 指標 |
+| item_code | 指標 |
 |-------|------|
 | B1101 | 総面積（北方地域及び竹島を除く） |
 | B1103 | 可住地面積 |
@@ -21,9 +21,9 @@
 ```sql
 SELECT area_name, MAX(value) AS habitable_area
 FROM e_stat.social_demographic_statistics.natural_environment_by_prefecture_annual
-WHERE cat01 = 'B1103'
+WHERE item_code = 'B1103'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.natural_environment_by_prefecture_annual WHERE cat01 = 'B1103')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.natural_environment_by_prefecture_annual WHERE item_code = 'B1103')
 GROUP BY area_name
 ORDER BY habitable_area DESC
 LIMIT 10
@@ -34,7 +34,7 @@ LIMIT 10
 ```sql
 SELECT year, MAX(value) AS total_area
 FROM e_stat.social_demographic_statistics.natural_environment_by_prefecture_annual
-WHERE cat01 = 'B1101' AND area_name = '全国'
+WHERE item_code = 'B1101' AND area_name = '全国'
 GROUP BY year
 ORDER BY year
 ```

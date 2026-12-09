@@ -6,7 +6,7 @@
    統計表の同じメタ情報から来るので1行に畳まれるが、上流でメタ情報がずれたときは
    行が2つに割れて migration_keys_are_unique が落ちる。ANY_VALUE で黙らせない。 #}
 SELECT
-    area,
+    area AS area_code,
     area_name,
     area_level,
     parent_area,

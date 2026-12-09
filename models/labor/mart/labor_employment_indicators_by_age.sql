@@ -8,7 +8,7 @@ SELECT
     age_class,
     age_class_level,
     age_class_parent,
-    area,
+    area AS area_code,
     area_name,
     time,
     time_name,

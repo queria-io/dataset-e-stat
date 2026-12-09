@@ -45,12 +45,12 @@ columns:
   - name: age_class_parent
     title: 上位年齢階級コード
     description: 1つ上の階層の age_class_code。上位が張られていない階級は NULL
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 地域コード（5桁）。00000=全国、00042〜00059 が地域ブロック。全国が地域ブロックと同じ列に入っている
   - name: area_name
     title: 地域名
-    description: area に対応する地域名（全国、北海道地方、南関東地方 など）
+    description: area_code に対応する地域名（全国、北海道地方、南関東地方 など）
   - name: time
     title: 時間軸コード
     description: 時間軸コード。月次は 2024000404（2024年4月）、四半期は 2024000406（2024年4〜6月期）

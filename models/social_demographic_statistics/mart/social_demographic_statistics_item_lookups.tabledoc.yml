@@ -6,7 +6,7 @@ primary_key: [item_code]
 columns:
   - name: item_code
     title: 指標コード
-    description: 分類項目のコード。items の item_code を一意化したもので、各 mart テーブルの cat01 と突き合わせる結合キー
+    description: 分類項目のコード。items の item_code を一意化したもので、各 mart テーブルの item_code と突き合わせる結合キー
   - name: item_name
     title: 指標名
     description: 分類項目名。同じ item_code で表記が食い違う場合（5,377 件中 8 件、全角/半角括弧などの揺れ）は stats_data_id の小さい統計表の表記を採る

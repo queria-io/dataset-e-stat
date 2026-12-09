@@ -33,7 +33,7 @@ columns:
   - name: subset
     title: うち内訳
     description: 「うち」の内訳（ミニトマト、加工用トマト、ししとう、サラダ菜、ながいも）。同じ品目・作型の subset IS NULL の行の内数。品目全体の行は NULL
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 標準地域コード（5桁）。00000=全国、XX000=都道府県
     entity: prefecture

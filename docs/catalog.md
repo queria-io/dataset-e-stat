@@ -3,8 +3,8 @@
 どんな統計表・指標が収録されているかを調べるためのメタデータです。
 
 - `e_stat.catalog.statistics_tables`: 統計表のカタログ（政府統計名・分野・集計地域区分などで横断検索）
-- `e_stat.social_demographic_statistics.items`: 社会・人口統計体系の指標定義（`item_code` が各カテゴリテーブルの `cat01`）
-- `e_stat.social_demographic_statistics.series_coverages`: 指標ごとの収録年（`cat01` 単位の `min_year` / `max_year`）
+- `e_stat.social_demographic_statistics.items`: 社会・人口統計体系の指標定義（`item_code` が各カテゴリテーブルの `item_code`）
+- `e_stat.social_demographic_statistics.series_coverages`: 指標ごとの収録年（`item_code` 単位の `min_year` / `max_year`）
 
 ## 統計表を探す: statistics_tables
 
@@ -19,7 +19,7 @@ LIMIT 20
 
 ## 指標コードを探す: items
 
-SSDS の各カテゴリテーブルで使う `cat01` は、ここで `item_name` を検索して特定します。`item_code` がそのまま `cat01` です。`#` で始まる item_code は算出指標の定義で、各カテゴリテーブルには収録されていないため除外します。
+SSDS の各カテゴリテーブルで使う `item_code` は、ここで `item_name` を検索して特定します。各カテゴリテーブルの `item_code` には、ここの `item_code` の値をそのまま使います。`#` で始まる item_code は算出指標の定義で、各カテゴリテーブルには収録されていないため除外します。
 
 ```sql
 SELECT DISTINCT table_title, item_code, item_name, unit
@@ -51,10 +51,10 @@ ORDER BY item_count DESC
 テーブルを走査せずに、指標を指定して収録年を引けます。
 
 ```sql
-SELECT table_name, cat01, item_name, min_year, max_year, year_count
+SELECT table_name, item_code, item_name, min_year, max_year, year_count
 FROM e_stat.social_demographic_statistics.series_coverages
 WHERE table_name = 'economic_base_by_city_annual'
-  AND cat01 IN ('C120110', 'C120120')
+  AND item_code IN ('C120110', 'C120120')
 ```
 
 `year_count` は値が入っている年の数です。`max_year - min_year + 1` に満たなければ、
@@ -62,11 +62,11 @@ WHERE table_name = 'economic_base_by_city_annual'
 
 ```sql
 -- 5年ごとにしか入っていない指標を探す
-SELECT table_name, cat01, item_name, min_year, max_year, year_count
+SELECT table_name, item_code, item_name, min_year, max_year, year_count
 FROM e_stat.social_demographic_statistics.series_coverages
 WHERE table_name = 'population_and_households_by_prefecture_annual'
   AND year_count * 4 < max_year - min_year
-ORDER BY cat01
+ORDER BY item_code
 ```
 
 `min_year` / `max_year` は値が入っている年で数えています。元データが「-」「X」で
@@ -81,5 +81,5 @@ ORDER BY cat01
 -- 指標と地域を決めてから、その地域の最新年を確かめる
 SELECT max(year) AS max_year
 FROM e_stat.social_demographic_statistics.economic_base_by_city_annual
-WHERE cat01 = 'C3107' AND area = '13101' AND value IS NOT NULL
+WHERE item_code = 'C3107' AND area_code = '13101' AND value IS NOT NULL
 ```

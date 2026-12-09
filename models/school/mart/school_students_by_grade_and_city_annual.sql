@@ -2,7 +2,7 @@ SELECT
     r.survey_year AS year,
     r.school_type,
     CASE r.school_type WHEN 'elementary' THEN '小学校' WHEN 'junior_high' THEN '中学校' END AS school_type_name,
-    a.area,
+    a.area AS area_code,
     a.area_name,
     a.area_level,
     a.prefecture_code,

@@ -7,27 +7,27 @@
    実データのずれは10世帯単位の地域で最大20、100世帯単位の地域で最大200。 #}
 WITH unit AS (
     SELECT
-        area,
+        area_code,
         CASE WHEN BOOL_AND(households % 100 = 0) THEN 100 ELSE 10 END AS rounding_unit
     FROM {{ ref('housing_survey_households_by_income_class_and_tenure_and_city') }}
     WHERE households IS NOT NULL
-    GROUP BY area
+    GROUP BY area_code
 ),
 
 t AS (
     SELECT
-        area,
+        area_code,
         income_class_code,
         COUNT(*) FILTER (WHERE tenure_code = '2') AS rented_rows,
         MAX(households) FILTER (WHERE tenure_code = '2') AS rented,
         SUM(COALESCE(households, 0)) FILTER (WHERE tenure_code IN ('21', '22', '23', '24')) AS parts
     FROM {{ ref('housing_survey_households_by_income_class_and_tenure_and_city') }}
-    GROUP BY area, income_class_code
+    GROUP BY area_code, income_class_code
 )
 
 SELECT t.*, COALESCE(u.rounding_unit, 10) AS rounding_unit
 FROM t
-LEFT JOIN unit AS u ON t.area = u.area
+LEFT JOIN unit AS u ON t.area_code = u.area_code
 -- 借家の行がちょうど1つでない、または内訳の行が1つも無い (parts が NULL) ときは
 -- 値によらず落とす。「-」(NULL) は 0 として比べる。
 WHERE t.rented_rows <> 1

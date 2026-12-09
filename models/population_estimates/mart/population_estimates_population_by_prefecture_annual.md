@@ -2,7 +2,7 @@
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| population_by_prefecture_annual | 全国と47都道府県の男女別の総人口・日本人人口（千人）。2005・2010・2015・2020・2021〜2024年の10月1日現在 | area / area_name / area_level / sex_code / sex / population_type_code / population_type / time / year / population |
+| population_by_prefecture_annual | 全国と47都道府県の男女別の総人口・日本人人口（千人）。2005・2010・2015・2020・2021〜2024年の10月1日現在 | area_code / area_name / area_level / sex_code / sex / population_type_code / population_type / time / year / population |
 
 総務省統計局の人口推計（各年10月1日現在人口、令和2年国勢調査基準）の統計表 0003448232 です。
 国勢調査のない年の人口を、都道府県別に年ごとに見られます。

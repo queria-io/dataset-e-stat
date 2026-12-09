@@ -76,9 +76,9 @@ unexpected_negative_items AS (
 ),
 
 unresolved_areas AS (
-    SELECT DISTINCT p.area
+    SELECT DISTINCT p.area_code
     FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }} p
-    LEFT JOIN {{ ref('current_area') }} m ON m.area_code = p.area
+    LEFT JOIN {{ ref('current_area') }} m ON m.area_code = p.area_code
     WHERE m.area_code IS NULL
 ),
 
@@ -87,7 +87,7 @@ known_historical_areas AS (
         {%- for code in known_historical_areas %}
         ('{{ code }}'){{ "," if not loop.last }}
         {%- endfor %}
-    ) AS t(area)
+    ) AS t(area_code)
 ),
 
 unexpected_unresolved_areas AS (
@@ -114,9 +114,9 @@ WHERE y.year IS NULL
 
 UNION ALL
 
-SELECT '品目×市×年が一意でない', cat02 || ' ' || area || ' ' || CAST(year AS VARCHAR)
+SELECT '品目×市×年が一意でない', cat02 || ' ' || area_code || ' ' || CAST(year AS VARCHAR)
 FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}
-GROUP BY cat02, area, year
+GROUP BY cat02, area_code, year
 HAVING COUNT(*) > 1
 
 UNION ALL
@@ -124,16 +124,16 @@ UNION ALL
 -- 県庁所在市はどの年もすべての都道府県にあるので、47そろわない年は市が丸ごと
 -- 落ちている。市の数そのものは調査市の入れ替えで年ごとに動くので見ない。
 SELECT '都道府県が47そろわない年がある',
-    CAST(year AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT LEFT(area, 2)) AS VARCHAR)
+    CAST(year AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT LEFT(area_code, 2)) AS VARCHAR)
 FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }}
 GROUP BY year
-HAVING COUNT(DISTINCT LEFT(area, 2)) <> 47
+HAVING COUNT(DISTINCT LEFT(area_code, 2)) <> 47
 
 UNION ALL
 
-SELECT '地域コードが5桁の標準地域コードの形をしていない', area
-FROM (SELECT DISTINCT area FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }})
-WHERE NOT regexp_matches(area, '^[0-4][0-9][0-9]{3}$')
+SELECT '地域コードが5桁の標準地域コードの形をしていない', area_code
+FROM (SELECT DISTINCT area_code FROM {{ ref('retail_price_average_prices_by_item_and_city_annual') }})
+WHERE NOT regexp_matches(area_code, '^[0-4][0-9][0-9]{3}$')
 
 UNION ALL
 
@@ -152,12 +152,12 @@ FROM unexpected_negative_items
 
 UNION ALL
 
-SELECT '標準地域コードに無い地域コードが既知の7つ以外にある', area
+SELECT '標準地域コードに無い地域コードが既知の7つ以外にある', area_code
 FROM unexpected_unresolved_areas
 
 UNION ALL
 
-SELECT '既知の旧コードが標準地域コードに現れている（名指しを外す）', area
+SELECT '既知の旧コードが標準地域コードに現れている（名指しを外す）', area_code
 FROM resolved_historical_areas
 
 UNION ALL

@@ -3,7 +3,7 @@
    残した 22 区分を足すと census_municipality_2025 の population に一致する。
    国籍は総数と「うち日本人」を列に分ける。 #}
 SELECT
-    area,
+    area AS area_code,
     ANY_VALUE(area_name) AS area_name,
     ANY_VALUE(area_level) AS area_level,
     ANY_VALUE(parent_area) AS parent_area,

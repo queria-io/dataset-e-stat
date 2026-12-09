@@ -13,7 +13,7 @@
 
 ## 粒度を混ぜると二重に数える
 
-`area` は [市区町村別 基本集計](census_population_and_households_by_city_2020.md) と同じ標準地域コード（5桁）で、そこから2000年（平成12年）市区町村の再掲を除いた1,965地域です。`commuting_flows_by_city` では `area` が常住地を指します。粒度は `area_level` で判別します。
+`area_code` は [市区町村別 基本集計](census_population_and_households_by_city_2020.md) と同じ標準地域コード（5桁）で、そこから2000年（平成12年）市区町村の再掲を除いた1,965地域です。`commuting_flows_by_city` では `area_code` が常住地を指します。粒度は `area_level` で判別します。
 
 | area_level | 内容 | 地域数 | 夜間人口の合計 |
 |-----------|------|-------:|--------------:|
@@ -63,7 +63,7 @@ LIMIT 10
 ```sql
 -- 昼夜間人口比率の高い市区町村
 SELECT
-    area,
+    area_code,
     area_name,
     MAX(value) FILTER (WHERE location_code = '0') AS nighttime_population,
     MAX(value) FILTER (WHERE location_code = '1') AS daytime_population,
@@ -73,7 +73,7 @@ SELECT
     ) AS daytime_ratio
 FROM e_stat.census.daytime_population_by_city
 WHERE sex_code = '0' AND area_level IN ('city', 'town_village')
-GROUP BY area, area_name
+GROUP BY area_code, area_name
 ORDER BY daytime_ratio DESC
 LIMIT 10
 ```
@@ -105,12 +105,12 @@ LIMIT 10
 
 ```sql
 -- 東京都へ通勤・通学する人が多い都外の市区町村
-SELECT area, area_name, value AS commuters_to_tokyo
+SELECT area_code, area_name, value AS commuters_to_tokyo
 FROM e_stat.census.commuting_flows_by_city
 WHERE destination_area = '13000'
   AND sex_code = '0'
   AND area_level IN ('city', 'town_village')
-  AND area NOT LIKE '13%'
+  AND area_code NOT LIKE '13%'
 ORDER BY value DESC NULLS LAST
 LIMIT 10
 ```
@@ -120,14 +120,14 @@ LIMIT 10
 ```sql
 -- 県外で従業・通学する人の割合（市区町村）
 SELECT
-    area,
+    area_code,
     area_name,
-    SUM(value) FILTER (WHERE destination_area <> LEFT(area, 2) || '000'
+    SUM(value) FILTER (WHERE destination_area <> LEFT(area_code, 2) || '000'
                          AND destination_area_level = 'prefecture')
         / MAX(value) FILTER (WHERE destination_area_level = 'total') AS outbound_share
 FROM e_stat.census.commuting_flows_by_city
 WHERE sex_code = '0' AND area_level IN ('city', 'town_village')
-GROUP BY area, area_name
+GROUP BY area_code, area_name
 ORDER BY outbound_share DESC
 LIMIT 10
 ```
@@ -150,7 +150,7 @@ flow の従業・通学市区町村「不詳・外国」（99998） = daytime �
 
 ## 他のテーブルとつなぐ
 
-`area` は標準地域コード（5桁）です。`population_and_households_by_city_2020` の `area`、`soumu.code.municipality` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
+`area_code` は標準地域コード（5桁）です。`population_and_households_by_city_2020` の `area_code`、`soumu.code.municipality` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
 
 ```sql
 -- 人口10万人以上の市区町村で、昼夜間人口比率の高い順
@@ -161,13 +161,13 @@ SELECT
 FROM e_stat.census.population_and_households_by_city_2020 m
 JOIN (
     SELECT
-        area,
+        area_code,
         MAX(value) FILTER (WHERE location_code = '1') * 100.0
             / MAX(value) FILTER (WHERE location_code = '0') AS daytime_ratio
     FROM e_stat.census.daytime_population_by_city
     WHERE sex_code = '0'
-    GROUP BY area
-) d USING (area)
+    GROUP BY area_code
+) d USING (area_code)
 WHERE m.area_level IN ('city', 'town_village') AND m.population >= 100000
 ORDER BY d.daytime_ratio DESC
 LIMIT 10
@@ -193,7 +193,7 @@ LIMIT 10
 
 令和2年国勢調査 従業地・通学地による人口・就業状態等集計から、常住地（全国・都道府県・市区町村）ごとに、従業地・通学地がどの都道府県かで分けた通勤者・通学者数を集計した表。
 destination_area_level = 'total'（総数）の値は、47都道府県と不詳2区分（従業・通学市区町村「不詳・外国」／従業地・通学地「不詳」）の和に等しい。
-area（常住地）は全国（00000）・都道府県・市・特別区部・政令指定都市の区・特別区・町村が同じ列に縦に並ぶ。
+area_code（常住地）は全国（00000）・都道府県・市・特別区部・政令指定都市の区・特別区・町村が同じ列に縦に並ぶ。
 日本全域をちょうど1回覆うのは area_level = 'prefecture' かarea_level IN ('city', 'town_village') のいずれかで、どちらも従業地・通学地ごとの合計が全国行と一致する（総数で 65,849,159）。
 
 ## 補足: census.daytime_population_by_city

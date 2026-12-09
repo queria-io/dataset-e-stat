@@ -5,7 +5,7 @@ description: |-
 
   - 1地域22行（21階級と年齢不詳）を足すと総人口になります。65歳以上は age_from >= 65 で足します
   - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
-  - area は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
 topics:
   - e-stat
   - 国勢調査
@@ -18,19 +18,19 @@ topics:
 temporal_coverage: {start: "2025", end: "2025"}
 sources: [statistics-00200521]
 columns:
-  - name: area
+  - name: area_code
     title: 標準地域コード（5桁）
-    description: 標準地域コード。population_and_households_by_city_2025 の area と同じ体系。全国地方公共団体コード（6桁）とは別体系
+    description: 標準地域コード。population_and_households_by_city_2025 の area_code と同じ体系。全国地方公共団体コード（6桁）とは別体系
     entity: city
   - name: area_name
     title: 地域名
     description: 地域の名称。2000年市区町村の行は「（旧：戸井町）」のように括弧付きで入る
   - name: area_level
     title: 地域の粒度
-    description: 'area の粒度。population_and_households_by_city_2025 と同じで、national・prefecture・city・ward・town_village・former_municipality。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけ。ward と former_municipality は足すと二重に数える'
+    description: 'area_code の粒度。population_and_households_by_city_2025 と同じで、national・prefecture・city・ward・town_village・former_municipality。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけ。ward と former_municipality は足すと二重に数える'
   - name: parent_area
     title: 上位地域の標準地域コード
-    description: 1つ上の階層の area。全国は NULL
+    description: 1つ上の階層の area_code。全国は NULL
   - name: age_code
     title: 年齢区分コード
     description: 原典の年齢区分のコード。01=0〜4歳 … 20=95〜99歳、21=100歳以上、22=年齢不詳

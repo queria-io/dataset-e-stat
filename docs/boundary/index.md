@@ -20,7 +20,7 @@
 
 2桁の 87 行は町丁・字等が割り当てられていないポリゴン（合計 27.4 km²）で、名称が空・人口0です。集計に混ぜたくないときは `LENGTH(key_code) > 2` で外します。
 
-この構造は `census` スキーマと違います。census の `area` は市区町村・町丁字・その内訳の3階層すべてを持つので、結合するときは census 側を粒度で絞らないでください。詳しくは[小地域集計](../census/index.md)を参照してください。
+この構造は `census` スキーマと違います。census の `area_code` は市区町村・町丁字・その内訳の3階層すべてを持つので、結合するときは census 側を粒度で絞らないでください。詳しくは[小地域集計](../census/index.md)を参照してください。
 
 ## 市区町村別の人口集計
 
@@ -87,7 +87,7 @@ mesh_1km の各区画を16に分けて作っています。統計GIS が配る25
 SELECT b.mesh_code, p.value AS population, ST_AsText(b.geometry) AS wkt
 FROM e_stat.boundary.mesh_250m_boundaries AS b
 JOIN e_stat.census.population_by_mesh_250m AS p
-  ON p.mesh_code = b.mesh_code AND p.cat01 = '0010'
+  ON p.mesh_code = b.mesh_code AND p.item_code = '0010'
 WHERE b.mesh_80km_code = '5339'
 LIMIT 5
 ```

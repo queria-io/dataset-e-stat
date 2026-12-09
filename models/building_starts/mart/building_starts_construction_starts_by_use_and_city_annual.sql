@@ -1,5 +1,5 @@
 SELECT
-    area,
+    area AS area_code,
     area_name,
     area_level,
     parent_area,

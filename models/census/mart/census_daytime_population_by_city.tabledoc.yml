@@ -5,7 +5,7 @@ description: |-
 
   - 区分の階層が同じ列に並ぶので、population_base・location_level・is_reprint で絞ってから合計してください
   - 流出人口・流入人口が指す範囲は area_level によって違います
-  - area は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
 topics:
   - e-stat
   - 国勢調査
@@ -21,19 +21,19 @@ topics:
 temporal_coverage: {start: "2020", end: "2020"}
 sources: [statistics-00200521]
 columns:
-  - name: area
+  - name: area_code
     title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area と同じ体系で、そちらの部分集合（2000年市区町村の再掲を除いた1,965地域）
+    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code と同じ体系で、そちらの部分集合（2000年市区町村の再掲を除いた1,965地域）
     entity: city
   - name: area_name
     title: 地域名
     description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
   - name: area_level
     title: 地域の粒度
-    description: 'area の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも夜間人口の合計が全国の 126,146,099 に一致する。ward は city の内訳（例: 千代田区は特別区部の内訳）で、足すと二重に数える'
+    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも夜間人口の合計が全国の 126,146,099 に一致する。ward は city の内訳（例: 千代田区は特別区部の内訳）で、足すと二重に数える'
   - name: parent_area
     title: 上位地域の標準地域コード
-    description: 1つ上の階層の area。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+    description: 1つ上の階層の area_code。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL
   - name: sex_code
     title: 男女コード
     description: 男女のコード。0=総数、1=男、2=女。同じ地域・同じ従業地通学地区分で 男 + 女 = 総数 が全行で成り立つため、絞らずに合計すると2倍になる

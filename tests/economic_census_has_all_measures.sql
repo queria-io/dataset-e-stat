@@ -14,12 +14,12 @@
 
 SELECT '全6項目が揃う代表行（全国・卸売業，小売業・総数）が1件でない' AS violation
 FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
-WHERE area = '00000' AND industry_code = 'I' AND organization_code = '0'
+WHERE area_code = '00000' AND industry_code = 'I' AND organization_code = '0'
 HAVING COUNT(*) <> 1
 UNION ALL
 SELECT '代表行に欠けている測定項目がある'
 FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
-WHERE area = '00000' AND industry_code = 'I' AND organization_code = '0'
+WHERE area_code = '00000' AND industry_code = 'I' AND organization_code = '0'
   AND (
     establishments IS NULL
     OR employees IS NULL
@@ -31,10 +31,10 @@ WHERE area = '00000' AND industry_code = 'I' AND organization_code = '0'
 UNION ALL
 SELECT '全国の全産業の行が1件でない'
 FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
-WHERE area = '00000' AND industry_code = 'AR' AND organization_code = '0'
+WHERE area_code = '00000' AND industry_code = 'AR' AND organization_code = '0'
 HAVING COUNT(*) <> 1
 UNION ALL
 SELECT '全国の全産業で事業所数か従業者数が欠けている'
 FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
-WHERE area = '00000' AND industry_code = 'AR' AND organization_code = '0'
+WHERE area_code = '00000' AND industry_code = 'AR' AND organization_code = '0'
   AND (establishments IS NULL OR employees IS NULL)

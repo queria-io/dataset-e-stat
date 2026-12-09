@@ -38,14 +38,14 @@ WITH by_year AS (
 by_industry AS (
     SELECT
         survey_year,
-        area,
+        area_code,
         COUNT(*) FILTER (WHERE industry_level = 2) AS breakdown_rows,
         MAX(establishments) FILTER (WHERE industry_code = '00') AS total,
         SUM(establishments) FILTER (WHERE industry_level = 2) AS breakdown_sum,
         MAX(employees) FILTER (WHERE industry_code = '00') AS employee_total,
         SUM(employees) FILTER (WHERE industry_level = 2) AS employee_breakdown_sum
     FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
-    GROUP BY survey_year, area
+    GROUP BY survey_year, area_code
 ),
 
 -- 都道府県側から外側結合する。内部結合にすると、ある都道府県の市区町村行が丸ごと
@@ -53,7 +53,7 @@ by_industry AS (
 by_prefecture AS (
     SELECT
         p.survey_year,
-        p.area,
+        p.area_code,
         p.establishments AS total,
         SUM(m.establishments) AS breakdown_sum,
         p.employees AS employee_total,
@@ -61,18 +61,18 @@ by_prefecture AS (
     FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} p
     LEFT JOIN {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} m
         ON m.survey_year = p.survey_year
-        AND m.parent_area = p.area
+        AND m.parent_area = p.area_code
         AND m.area_level = 'municipality'
         AND m.industry_code = '00'
     WHERE p.area_level = 'prefecture' AND p.industry_code = '00'
-        AND NOT (p.survey_year = 2020 AND p.area = '20000')
-    GROUP BY p.survey_year, p.area, p.establishments, p.employees
+        AND NOT (p.survey_year = 2020 AND p.area_code = '20000')
+    GROUP BY p.survey_year, p.area_code, p.establishments, p.employees
 ),
 
 by_city AS (
     SELECT
         c.survey_year,
-        c.area,
+        c.area_code,
         c.establishments AS total,
         SUM(w.establishments) AS breakdown_sum,
         c.employees AS employee_total,
@@ -80,11 +80,11 @@ by_city AS (
     FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} c
     JOIN {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} w
         ON w.survey_year = c.survey_year
-        AND w.parent_area = c.area
+        AND w.parent_area = c.area_code
         AND w.area_level = 'ward'
         AND w.industry_code = '00'
     WHERE c.area_level = 'municipality' AND c.industry_code = '00'
-    GROUP BY c.survey_year, c.area, c.establishments, c.employees
+    GROUP BY c.survey_year, c.area_code, c.establishments, c.employees
 )
 
 SELECT '産業の区分が原典と違う' AS violation,
@@ -93,12 +93,12 @@ FROM by_year
 WHERE category_codes <> LIST_SORT({{ industry_codes }}::VARCHAR[])
 UNION ALL
 SELECT '製造業計(00)の industry_level が1でない',
-    CAST(survey_year AS VARCHAR) || ' ' || area
+    CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
 WHERE industry_code = '00' AND industry_level IS DISTINCT FROM 1
 UNION ALL
 SELECT '中分類の industry_level が2でない',
-    CAST(survey_year AS VARCHAR) || ' ' || area || ' ' || industry_code
+    CAST(survey_year AS VARCHAR) || ' ' || area_code || ' ' || industry_code
 FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
 WHERE industry_code <> '00' AND industry_level IS DISTINCT FROM 2
 UNION ALL
@@ -112,23 +112,23 @@ FROM (
 )
 WHERE breakdown_rows <> level2_rows
 UNION ALL
-SELECT '製造業計 <> 中分類24区分の和（事業所数）', CAST(survey_year AS VARCHAR) || ' ' || area
+SELECT '製造業計 <> 中分類24区分の和（事業所数）', CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM by_industry WHERE breakdown_rows > 0 AND total <> breakdown_sum
 UNION ALL
-SELECT '製造業計 <> 中分類24区分の和（従業者数）', CAST(survey_year AS VARCHAR) || ' ' || area
+SELECT '製造業計 <> 中分類24区分の和（従業者数）', CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM by_industry WHERE breakdown_rows > 0 AND employee_total <> employee_breakdown_sum
 UNION ALL
-SELECT '都道府県に対応する市区町村の行が無い', CAST(survey_year AS VARCHAR) || ' ' || area
+SELECT '都道府県に対応する市区町村の行が無い', CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM by_prefecture WHERE breakdown_sum IS NULL
 UNION ALL
-SELECT '都道府県 <> 市区町村の和（事業所数）', CAST(survey_year AS VARCHAR) || ' ' || area
+SELECT '都道府県 <> 市区町村の和（事業所数）', CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM by_prefecture WHERE total <> breakdown_sum
 UNION ALL
-SELECT '都道府県 <> 市区町村の和（従業者数）', CAST(survey_year AS VARCHAR) || ' ' || area
+SELECT '都道府県 <> 市区町村の和（従業者数）', CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM by_prefecture WHERE employee_total <> employee_breakdown_sum
 UNION ALL
-SELECT '政令指定都市 <> 区の和（事業所数）', CAST(survey_year AS VARCHAR) || ' ' || area
+SELECT '政令指定都市 <> 区の和（事業所数）', CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM by_city WHERE total <> breakdown_sum
 UNION ALL
-SELECT '政令指定都市 <> 区の和（従業者数）', CAST(survey_year AS VARCHAR) || ' ' || area
+SELECT '政令指定都市 <> 区の和（従業者数）', CAST(survey_year AS VARCHAR) || ' ' || area_code
 FROM by_city WHERE employee_total <> employee_breakdown_sum

@@ -13,30 +13,30 @@
 -- 月次が12か月そろっている世帯区分・地域に年次の行が1つも無い場合も落とす。
 
 WITH monthly AS (
-    SELECT cat01, cat02, area, year, COUNT(value) AS month_count, SUM(value) AS monthly_total
+    SELECT item_code, cat02, area_code, year, COUNT(value) AS month_count, SUM(value) AS monthly_total
     FROM {{ ref('household_expenditure_by_item') }}
     WHERE frequency = '月次' AND unit = '円'
-    GROUP BY cat01, cat02, area, year
+    GROUP BY item_code, cat02, area_code, year
 ),
 complete_monthly AS (
     SELECT * FROM monthly WHERE month_count = 12
 ),
 annual AS (
-    SELECT cat01, cat02, area, year, value AS annual_value
+    SELECT item_code, cat02, area_code, year, value AS annual_value
     FROM {{ ref('household_expenditure_by_item') }}
     WHERE frequency = '年次' AND unit = '円' AND value IS NOT NULL
 )
-SELECT 'value_mismatch' AS check_name, a.cat02, a.area, CAST(a.year AS VARCHAR) AS year, a.cat01
+SELECT 'value_mismatch' AS check_name, a.cat02, a.area_code, CAST(a.year AS VARCHAR) AS year, a.item_code
 FROM annual a
 JOIN complete_monthly m
-  ON a.cat01 = m.cat01 AND a.cat02 = m.cat02 AND a.area = m.area AND a.year = m.year
+  ON a.item_code = m.item_code AND a.cat02 = m.cat02 AND a.area_code = m.area_code AND a.year = m.year
 WHERE ABS(a.annual_value - m.monthly_total) > 10
 
 UNION ALL
 
-SELECT 'annual_missing' AS check_name, m.cat02, m.area, NULL AS year, NULL AS cat01
+SELECT 'annual_missing' AS check_name, m.cat02, m.area_code, NULL AS year, NULL AS item_code
 FROM complete_monthly m
 WHERE NOT EXISTS (
-    SELECT 1 FROM annual a WHERE a.cat02 = m.cat02 AND a.area = m.area
+    SELECT 1 FROM annual a WHERE a.cat02 = m.cat02 AND a.area_code = m.area_code
 )
-GROUP BY m.cat02, m.area
+GROUP BY m.cat02, m.area_code

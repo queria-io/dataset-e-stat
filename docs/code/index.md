@@ -56,7 +56,7 @@ JOIN e_stat.code.industries j
 
 ```sql
 -- 工業統計の産業中分類コードに名称と大分類を付ける（工業統計は平成19年改定以降のコード）
-SELECT f.survey_year, f.area, f.industry_code, m.name AS industry_name, j.name AS major_name, f.establishments
+SELECT f.survey_year, f.area_code, f.industry_code, m.name AS industry_name, j.name AS major_name, f.establishments
 FROM e_stat.manufacture.manufacturing_by_industry_and_city_annual f
 JOIN e_stat.code.industries m
     ON m.revision = 2013 AND m.level = 'middle' AND m.code = f.industry_code

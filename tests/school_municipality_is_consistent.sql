@@ -17,15 +17,15 @@ st AS (SELECT * FROM {{ ref('school_students_by_grade_and_city_annual') }}),
 t AS (SELECT * FROM {{ ref('school_teachers_by_position_and_city_annual') }}),
 
 cells AS (
-    SELECT 'schools' AS tbl, year, school_type, area_level, prefecture_code, city_code, area,
+    SELECT 'schools' AS tbl, year, school_type, area_level, prefecture_code, city_code, area_code,
         founder || '/' || founder_detail || '/' || campus AS item, schools AS value
     FROM s
     UNION ALL
-    SELECT 'students', year, school_type, area_level, prefecture_code, city_code, area,
+    SELECT 'students', year, school_type, area_level, prefecture_code, city_code, area_code,
         grade::VARCHAR || '/' || sex, students
     FROM st
     UNION ALL
-    SELECT 'teachers', year, school_type, area_level, prefecture_code, city_code, area,
+    SELECT 'teachers', year, school_type, area_level, prefecture_code, city_code, area_code,
         position || '/' || sex, teachers
     FROM t
 ),
@@ -39,7 +39,7 @@ prefecture_totals AS (
 ),
 
 school_parts AS (
-    SELECT year, school_type, prefecture_code, area, area_name,
+    SELECT year, school_type, prefecture_code, area_code, area_name,
         max(schools) FILTER (WHERE founder = '国立')
             + max(schools) FILTER (WHERE founder = '公立' AND founder_detail = '計' AND campus = '計')
             + max(schools) FILTER (WHERE founder = '私立') AS founders,
@@ -53,7 +53,7 @@ school_parts AS (
 ),
 
 student_parts AS (
-    SELECT year, school_type, prefecture_code, area, area_name,
+    SELECT year, school_type, prefecture_code, area_code, area_name,
         sum(students) FILTER (WHERE grade > 0 AND sex = '計') AS grades,
         max(students) FILTER (WHERE grade = 0 AND sex = '計') AS total,
         sum(students) FILTER (WHERE grade = 0 AND sex <> '計') AS sexes
@@ -62,7 +62,7 @@ student_parts AS (
 ),
 
 teacher_parts AS (
-    SELECT year, school_type, prefecture_code, area, area_name, position,
+    SELECT year, school_type, prefecture_code, area_code, area_name, position,
         sum(teachers) FILTER (WHERE sex <> '計') AS sexes,
         max(teachers) FILTER (WHERE sex = '計') AS total
     FROM t
@@ -70,7 +70,7 @@ teacher_parts AS (
 ),
 
 position_parts AS (
-    SELECT year, school_type, prefecture_code, area, area_name, sex,
+    SELECT year, school_type, prefecture_code, area_code, area_name, sex,
         sum(teachers) FILTER (WHERE position NOT IN ('計', '市町村費負担の者(再掲)')) AS positions,
         max(teachers) FILTER (WHERE position = '計') AS total
     FROM t

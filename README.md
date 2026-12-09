@@ -67,7 +67,7 @@
 ```sql
 SELECT area_name, year, value AS population
 FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
-WHERE cat01 = 'A1101' AND area <> '00000'
+WHERE item_code = 'A1101' AND area_code <> '00000'
 QUALIFY year = max(year) OVER ()
 ORDER BY value DESC;
 ```
@@ -76,4 +76,4 @@ ORDER BY value DESC;
 
 - 多くのテーブルは全国・都道府県・市区町村・政令指定都市の区などの行を同じ列に持ちます。絞らずに合計すると何重にも数えるので、地域の階層で絞ってから集計してください。
 - `soumu.code.municipality` などの 5 桁の地域コードは、全国地方公共団体コード（6 桁、チェックディジット付き）とは別の体系です。`lg_code` や `address_br` と結合するときは桁と体系を統一してください。
-- 国勢調査の小地域の `area` は `boundary.small_area_boundaries` の `key_code` と同じ体系です。小地域の統計を地図に載せるときはこの列で結合します。
+- 国勢調査の小地域の `area_code` は `boundary.small_area_boundaries` の `key_code` と同じ体系です。小地域の統計を地図に載せるときはこの列で結合します。

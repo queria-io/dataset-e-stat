@@ -22,7 +22,7 @@ columns:
   - name: fiscal_year
     title: 年度
     description: "年度（西暦4桁）。2009〜2024"
-  - name: area
+  - name: area_code
     title: 地域コード
     description: "地域コード（5桁）。00000=全国、XX000=都道府県"
     entity: prefecture

@@ -9,7 +9,7 @@
 
 ## 代表的な指標
 
-| cat01 | 指標 |
+| item_code | 指標 |
 |-------|------|
 | D1201 | 一般行政部門職員数（都道府県） |
 | D1203 | 消防部門職員数 |
@@ -21,9 +21,9 @@
 ```sql
 SELECT area_name, MAX(value) AS staff
 FROM e_stat.social_demographic_statistics.administrative_base_by_prefecture_annual
-WHERE cat01 = 'D1201'
+WHERE item_code = 'D1201'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.administrative_base_by_prefecture_annual WHERE cat01 = 'D1201')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.administrative_base_by_prefecture_annual WHERE item_code = 'D1201')
 GROUP BY area_name
 ORDER BY staff DESC
 LIMIT 10
@@ -34,7 +34,7 @@ LIMIT 10
 ```sql
 SELECT year, MAX(value) AS staff
 FROM e_stat.social_demographic_statistics.administrative_base_by_prefecture_annual
-WHERE cat01 = 'D1201' AND area_name = '全国'
+WHERE item_code = 'D1201' AND area_name = '全国'
 GROUP BY year
 ORDER BY year
 ```

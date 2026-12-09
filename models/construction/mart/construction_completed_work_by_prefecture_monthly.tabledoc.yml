@@ -21,12 +21,12 @@ columns:
     title: 都道府県コード
     description: "都道府県コード（2桁）。01=北海道〜47=沖縄県"
     entity: prefecture
-  - name: area
+  - name: area_code
     title: 地域コード
     description: "都道府県の地域コード（5桁、下3桁が000）。統計に用いる標準地域コードと同じ体系"
   - name: area_name
     title: 都道府県名
-    description: "area に対応する都道府県名"
+    description: "area_code に対応する都道府県名"
   - name: region_code
     title: 地方コード
     description: "この統計の地方区分のコード。00042=北海道、00043=東北、00044=関東、00049=北陸、51000=中部、00051=近畿、00053=中国、00054=四国、00056=九州（沖縄県を含む）"

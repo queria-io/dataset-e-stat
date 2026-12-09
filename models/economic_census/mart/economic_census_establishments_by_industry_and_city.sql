@@ -6,7 +6,7 @@
    数え直した行で、総数 = 個人 + 会社 + 会社以外の法人 には入らない。
    is_reprint で落とせるようにしておく。 #}
 SELECT
-    area,
+    area AS area_code,
     ANY_VALUE(area_name) AS area_name,
     ANY_VALUE(area_level) AS area_level,
     ANY_VALUE(parent_area) AS parent_area,

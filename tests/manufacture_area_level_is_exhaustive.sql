@@ -17,22 +17,22 @@ WHERE area_level IS NULL OR area_level NOT IN ('prefecture', 'municipality', 'wa
 UNION ALL
 -- 2013年以降の都道府県は2桁で入るので stg で5桁にそろえている。正規化が抜けると
 -- 都道府県だけコードの形が変わり、標準地域コードとして結合できなくなる。
-SELECT '標準地域コードの形になっていない地域がある', area
+SELECT '標準地域コードの形になっていない地域がある', area_code
 FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
-WHERE area NOT SIMILAR TO '[0-9]{5}'
+WHERE area_code NOT SIMILAR TO '[0-9]{5}'
 UNION ALL
-SELECT '市区町村の親が都道府県として存在しない', m.area
+SELECT '市区町村の親が都道府県として存在しない', m.area_code
 FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} m
 LEFT JOIN {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} p
     ON p.survey_year = m.survey_year
-    AND p.area = m.parent_area
+    AND p.area_code = m.parent_area
     AND p.area_level = 'prefecture'
     AND p.industry_code = '00'
-WHERE m.area_level = 'municipality' AND m.industry_code = '00' AND p.area IS NULL
+WHERE m.area_level = 'municipality' AND m.industry_code = '00' AND p.area_code IS NULL
 UNION ALL
 SELECT '都道府県が47件でない年がある', CAST(survey_year AS VARCHAR)
 FROM (
-    SELECT survey_year, COUNT(DISTINCT area) AS n
+    SELECT survey_year, COUNT(DISTINCT area_code) AS n
     FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
     WHERE area_level = 'prefecture'
     GROUP BY survey_year
@@ -44,7 +44,7 @@ UNION ALL
 SELECT '東京特別区(13100)が市区町村の粒度に無い年がある', CAST(survey_year AS VARCHAR)
 FROM (
     SELECT survey_year,
-        COUNT(*) FILTER (WHERE area = '13100' AND area_level = 'municipality') AS n
+        COUNT(*) FILTER (WHERE area_code = '13100' AND area_level = 'municipality') AS n
     FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
     WHERE industry_code = '00'
     GROUP BY survey_year
@@ -55,11 +55,11 @@ UNION ALL
 -- 相模原市・浜松市・堺市・福岡市の区が別の市にぶら下がるが、親そのものは実在するので
 -- ここでは落ちない）。付け替わりは manufacture_totals_are_consistent.sql の
 -- 「政令指定都市 <> 区の和」が拾う。
-SELECT '区の親が市区町村の粒度に無い', w.area
+SELECT '区の親が市区町村の粒度に無い', w.area_code
 FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} w
 LEFT JOIN {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} p
     ON p.survey_year = w.survey_year
-    AND p.area = w.parent_area
+    AND p.area_code = w.parent_area
     AND p.area_level = 'municipality'
     AND p.industry_code = '00'
-WHERE w.area_level = 'ward' AND w.industry_code = '00' AND p.area IS NULL
+WHERE w.area_level = 'ward' AND w.industry_code = '00' AND p.area_code IS NULL

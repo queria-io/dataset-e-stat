@@ -30,7 +30,7 @@ SELECT area_name,
     round(100 * sum(energy_tj) FILTER (WHERE industry_code = 'F~S')
         / sum(energy_tj) FILTER (WHERE industry_code = 'A~S'), 1) AS commercial_pct
 FROM e_stat.energy_consumption.consumption_by_prefecture_and_industry_annual
-WHERE fiscal_year = 2024 AND area <> '00000'
+WHERE fiscal_year = 2024 AND area_code <> '00000'
 GROUP BY area_name
 ORDER BY commercial_pct DESC
 ```
@@ -41,10 +41,10 @@ ORDER BY commercial_pct DESC
 
 ```sql
 SELECT area_name, energy_type,
-    round(100 * energy_tj / sum(energy_tj) OVER (PARTITION BY area), 1) AS share_pct
+    round(100 * energy_tj / sum(energy_tj) OVER (PARTITION BY area_code), 1) AS share_pct
 FROM e_stat.energy_consumption.consumption_by_prefecture_and_energy_type_annual
 WHERE fiscal_year = 2024 AND parent_energy_type = '合計'
-ORDER BY area, energy_type
+ORDER BY area_code, energy_type
 ```
 
 2024年度の全国は電力57.2%・燃料35.1%・熱7.7%で、東京都は電力が63.1%、北海道は燃料が40.3%です。

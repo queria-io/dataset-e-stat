@@ -1,6 +1,6 @@
 SELECT
     r.fiscal_year,
-    a.area,
+    a.area AS area_code,
     a.area_name,
     a.prefecture_code,
     r.energy_type,

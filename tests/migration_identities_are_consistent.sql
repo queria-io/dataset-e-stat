@@ -27,31 +27,31 @@
 ] %}
 
 WITH by_sex AS (
-    SELECT area, year, nationality_code,
+    SELECT area_code, year, nationality_code,
         COUNT(*) FILTER (WHERE sex_code IN ('1', '2')) AS parts,
         MAX(inflow) FILTER (WHERE sex_code = '0') AS in_total,
         SUM(inflow) FILTER (WHERE sex_code IN ('1', '2')) AS in_parts,
         MAX(outflow) FILTER (WHERE sex_code = '0') AS out_total,
         SUM(outflow) FILTER (WHERE sex_code IN ('1', '2')) AS out_parts
     FROM {{ ref('migration_movers_by_city_annual') }}
-    GROUP BY area, year, nationality_code
+    GROUP BY area_code, year, nationality_code
 ),
 
 by_nationality AS (
-    SELECT area, year, sex_code,
+    SELECT area_code, year, sex_code,
         COUNT(*) FILTER (WHERE nationality_code IN ('61000', '62000')) AS parts,
         MAX(inflow) FILTER (WHERE nationality_code = '60000') AS in_total,
         SUM(inflow) FILTER (WHERE nationality_code IN ('61000', '62000')) AS in_parts,
         MAX(outflow) FILTER (WHERE nationality_code = '60000') AS out_total,
         SUM(outflow) FILTER (WHERE nationality_code IN ('61000', '62000')) AS out_parts
     FROM {{ ref('migration_movers_by_city_annual') }}
-    GROUP BY area, year, sex_code
+    GROUP BY area_code, year, sex_code
 ),
 
 -- 町村の親は郡・振興局・支庁で都道府県ではないので、市区町村の和は親コードではなく
 -- コードの上2桁でまとめる。
 municipality_sum AS (
-    SELECT SUBSTR(area, 1, 2) || '000' AS pref, year, sex_code, nationality_code,
+    SELECT SUBSTR(area_code, 1, 2) || '000' AS pref, year, sex_code, nationality_code,
         SUM(inflow) AS in_sum, SUM(outflow) AS out_sum
     FROM {{ ref('migration_movers_by_city_annual') }}
     WHERE area_level = 'municipality'
@@ -61,12 +61,12 @@ municipality_sum AS (
 -- 都道府県側から外側結合する。内部結合にすると、ある都道府県の市区町村行が丸ごと
 -- 消えたときにグループそのものが生まれず、0行 = 合格を返して素通りする。
 by_prefecture AS (
-    SELECT p.area, p.year, p.sex_code, p.nationality_code,
+    SELECT p.area_code, p.year, p.sex_code, p.nationality_code,
         p.inflow AS in_total, p.outflow AS out_total,
         m.in_sum, m.out_sum
     FROM {{ ref('migration_movers_by_city_annual') }} p
     LEFT JOIN municipality_sum m
-        ON m.pref = p.area AND m.year = p.year
+        ON m.pref = p.area_code AND m.year = p.year
         AND m.sex_code = p.sex_code AND m.nationality_code = p.nationality_code
     WHERE p.area_level = 'prefecture'
 ),
@@ -80,7 +80,7 @@ prefecture_sum AS (
 ),
 
 by_national AS (
-    SELECT n.area, n.year, n.sex_code, n.nationality_code,
+    SELECT n.area_code, n.year, n.sex_code, n.nationality_code,
         n.inflow AS in_total, n.outflow AS out_total,
         p.in_sum, p.out_sum
     FROM {{ ref('migration_movers_by_city_annual') }} n
@@ -99,31 +99,31 @@ child_sum AS (
 ),
 
 by_designated_city AS (
-    SELECT c.area, c.area_name, c.year, c.sex_code, c.nationality_code,
+    SELECT c.area_code, c.area_name, c.year, c.sex_code, c.nationality_code,
         c.inflow AS in_total, c.outflow AS out_total,
         w.in_sum, w.out_sum
     FROM {{ ref('migration_movers_by_city_annual') }} c
     JOIN child_sum w
-        ON w.parent_area = c.area AND w.area_level = 'ward' AND w.year = c.year
+        ON w.parent_area = c.area_code AND w.area_level = 'ward' AND w.year = c.year
         AND w.sex_code = c.sex_code AND w.nationality_code = c.nationality_code
     WHERE c.area_level = 'municipality'
-        AND NOT (c.area = '14150' AND c.year = 2010)
-        AND NOT (c.area = '43100' AND c.year = 2012)
+        AND NOT (c.area_code = '14150' AND c.year = 2010)
+        AND NOT (c.area_code = '43100' AND c.year = 2012)
 ),
 
 by_county AS (
-    SELECT c.area, c.area_name, c.year, c.sex_code, c.nationality_code,
+    SELECT c.area_code, c.area_name, c.year, c.sex_code, c.nationality_code,
         c.inflow AS in_total, c.outflow AS out_total,
         t.in_sum, t.out_sum
     FROM {{ ref('migration_movers_by_city_annual') }} c
     JOIN child_sum t
-        ON t.parent_area = c.area AND t.area_level = 'municipality' AND t.year = c.year
+        ON t.parent_area = c.area_code AND t.area_level = 'municipality' AND t.year = c.year
         AND t.sex_code = c.sex_code AND t.nationality_code = c.nationality_code
     WHERE c.area_level = 'county'
 ),
 
 part_sum AS (
-    SELECT SUBSTR(area, 1, 2) || '000' AS pref, year, sex_code, nationality_code,
+    SELECT SUBSTR(area_code, 1, 2) || '000' AS pref, year, sex_code, nationality_code,
         SUM(inflow) AS in_sum, SUM(outflow) AS out_sum, COUNT(*) AS n
     FROM {{ ref('migration_movers_by_city_annual') }}
     WHERE area_level = 'urban_rural_part'
@@ -158,32 +158,32 @@ nationality_by_year AS (
 -- 両辺が 0 になって通る。全期間そろう系列で NOT NULL を見る。
 national_series AS (
     SELECT e.year,
-        COUNT(m.area) AS rows,
+        COUNT(m.area_code) AS rows,
         COUNT(*) FILTER (
             WHERE m.inflow IS NULL OR m.outflow IS NULL OR m.net_inflow IS NULL
         ) AS incomplete_rows
     FROM expected_years e
     LEFT JOIN {{ ref('migration_movers_by_city_annual') }} m
-        ON m.year = e.year AND m.area = '00000'
+        ON m.year = e.year AND m.area_code = '00000'
         AND m.sex_code = '0' AND m.nationality_code = '61000'
     GROUP BY e.year
 ),
 
 area_counts AS (
     SELECT year,
-        COUNT(DISTINCT area) FILTER (WHERE area_level = 'national') AS national_areas,
-        COUNT(DISTINCT area) FILTER (WHERE area_level = 'prefecture') AS prefecture_areas
+        COUNT(DISTINCT area_code) FILTER (WHERE area_level = 'national') AS national_areas,
+        COUNT(DISTINCT area_code) FILTER (WHERE area_level = 'prefecture') AS prefecture_areas
     FROM {{ ref('migration_movers_by_city_annual') }}
     GROUP BY year
 ),
 
 by_part AS (
-    SELECT p.area, p.year, p.sex_code, p.nationality_code,
+    SELECT p.area_code, p.year, p.sex_code, p.nationality_code,
         p.inflow AS in_total, p.outflow AS out_total,
         t.in_sum, t.out_sum, t.n
     FROM {{ ref('migration_movers_by_city_annual') }} p
     JOIN part_sum t
-        ON t.pref = p.area AND t.year = p.year
+        ON t.pref = p.area_code AND t.year = p.year
         AND t.sex_code = p.sex_code AND t.nationality_code = p.nationality_code
     WHERE p.area_level IN ('national', 'prefecture')
 )
@@ -239,7 +239,7 @@ WHERE national_areas <> 1 OR prefecture_areas <> 47
 
 UNION ALL
 
-SELECT 'area_level が付いていない', area || ' ' || CAST(year AS VARCHAR)
+SELECT 'area_level が付いていない', area_code || ' ' || CAST(year AS VARCHAR)
 FROM {{ ref('migration_movers_by_city_annual') }}
 WHERE area_level IS NULL
 
@@ -255,15 +255,15 @@ WHERE levels <> LIST_SORT({{ area_levels }}::VARCHAR[])
 UNION ALL
 
 SELECT '地域×年×性別×国籍が一意でない',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM {{ ref('migration_movers_by_city_annual') }}
-GROUP BY area, year, sex_code, nationality_code
+GROUP BY area_code, year, sex_code, nationality_code
 HAVING COUNT(*) > 1
 
 UNION ALL
 
 SELECT '転入超過数 <> 転入者数 - 転出者数',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM {{ ref('migration_movers_by_city_annual') }}
 WHERE inflow IS NOT NULL AND outflow IS NOT NULL AND net_inflow IS NOT NULL
     AND net_inflow <> inflow - outflow
@@ -271,41 +271,41 @@ WHERE inflow IS NOT NULL AND outflow IS NOT NULL AND net_inflow IS NOT NULL
 UNION ALL
 
 SELECT '性別の総数 <> 男 + 女（転入者数）',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || nationality_code
 FROM by_sex
 WHERE parts = 2 AND COALESCE(in_total, 0) <> COALESCE(in_parts, 0)
 
 UNION ALL
 
 SELECT '性別の総数 <> 男 + 女（転出者数）',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || nationality_code
 FROM by_sex
 WHERE parts = 2 AND COALESCE(out_total, 0) <> COALESCE(out_parts, 0)
 
 UNION ALL
 
 SELECT '移動者 <> 日本人移動者 + 外国人移動者（転入者数）',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
 FROM by_nationality
 WHERE parts = 2 AND COALESCE(in_total, 0) <> COALESCE(in_parts, 0)
 
 UNION ALL
 
 SELECT '移動者 <> 日本人移動者 + 外国人移動者（転出者数）',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
 FROM by_nationality
 WHERE parts = 2 AND COALESCE(out_total, 0) <> COALESCE(out_parts, 0)
 
 UNION ALL
 
 SELECT '都道府県に対応する市区町村の行が無い',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM by_prefecture WHERE in_sum IS NULL
 
 UNION ALL
 
 SELECT '都道府県 <> 市区町村の和',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM by_prefecture
 WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
     OR COALESCE(out_total, 0) <> COALESCE(out_sum, 0)
@@ -313,7 +313,7 @@ WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
 UNION ALL
 
 SELECT '全国 <> 都道府県の和',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM by_national
 WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
     OR COALESCE(out_total, 0) <> COALESCE(out_sum, 0)
@@ -321,7 +321,7 @@ WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
 UNION ALL
 
 SELECT '政令指定都市 <> 区の和',
-    area || ' ' || area_name || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
+    area_code || ' ' || area_name || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
 FROM by_designated_city
 WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
     OR COALESCE(out_total, 0) <> COALESCE(out_sum, 0)
@@ -329,7 +329,7 @@ WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
 UNION ALL
 
 SELECT '郡・振興局・支庁 <> 町村の和',
-    area || ' ' || area_name || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
+    area_code || ' ' || area_name || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code
 FROM by_county
 WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
     OR COALESCE(out_total, 0) <> COALESCE(out_sum, 0)
@@ -337,7 +337,7 @@ WHERE COALESCE(in_total, 0) <> COALESCE(in_sum, 0)
 UNION ALL
 
 SELECT '都道府県 <> 市部 + 郡部',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
 FROM by_part
 WHERE n <> 2
     OR COALESCE(in_total, 0) <> COALESCE(in_sum, 0)

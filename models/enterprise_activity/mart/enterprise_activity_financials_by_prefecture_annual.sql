@@ -3,7 +3,7 @@ SELECT
     survey_year,
     industry_code,
     industry_name,
-    CASE WHEN breakdown_code = '00' THEN '00000' ELSE breakdown_code || '000' END AS area,
+    CASE WHEN breakdown_code = '00' THEN '00000' ELSE breakdown_code || '000' END AS area_code,
     CASE WHEN breakdown_code = '00' THEN '全国' ELSE breakdown_name END AS prefecture,
     measure_code,
     measure,

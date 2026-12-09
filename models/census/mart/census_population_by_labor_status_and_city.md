@@ -13,7 +13,7 @@
 
 ## 粒度を混ぜると二重に数える
 
-`area` は [市区町村別 基本集計](census_population_and_households_by_city_2020.md) と同じ標準地域コード（5桁）で、そこから2000年（平成12年）市区町村の再掲を除いた1,965地域です。粒度は `area_level` で判別します。
+`area_code` は [市区町村別 基本集計](census_population_and_households_by_city_2020.md) と同じ標準地域コード（5桁）で、そこから2000年（平成12年）市区町村の再掲を除いた1,965地域です。粒度は `area_level` で判別します。
 
 | area_level | 内容 | 地域数 | 15歳以上人口の合計 |
 |-----------|------|-------:|------------------:|
@@ -50,7 +50,7 @@ SELECT
         / MAX(value) FILTER (WHERE labor_status_code = '0') AS labor_force_rate
 FROM e_stat.census.population_by_labor_status_and_city
 WHERE sex_code = '0' AND area_level IN ('city', 'town_village')
-GROUP BY area, area_name
+GROUP BY area_code, area_name
 ORDER BY labor_force_rate DESC
 LIMIT 10
 ```
@@ -64,18 +64,18 @@ LIMIT 10
 ```sql
 -- 市区町村別の非正規雇用の割合（派遣社員 + パート・アルバイト ÷ 雇用者）
 SELECT
-    area,
+    area_code,
     area_name,
     SUM(value) FILTER (WHERE employment_status_code IN ('12', '13'))
         / SUM(value) FILTER (WHERE employment_status_code = '1') AS nonregular_share
 FROM e_stat.census.employed_persons_by_employment_status_and_city
 WHERE sex_code = '0' AND area_level IN ('city', 'town_village')
-GROUP BY area, area_name
+GROUP BY area_code, area_name
 ORDER BY nonregular_share DESC
 LIMIT 10
 ```
 
-同じ地域名の市町村が複数の県にあります（川上村は長野県と奈良県、東村は沖縄県）。並べるときは `area` も一緒に出してください。
+同じ地域名の市町村が複数の県にあります（川上村は長野県と奈良県、東村は沖縄県）。並べるときは `area_code` も一緒に出してください。
 
 ## 2つのテーブルをつなぐ
 
@@ -104,7 +104,7 @@ ORDER BY e.area_name, e.sex
 
 ## 他のテーブルとつなぐ
 
-`area` は標準地域コード（5桁）です。`population_and_households_by_city_2020` の `area`、`soumu.code.municipality` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
+`area_code` は標準地域コード（5桁）です。`population_and_households_by_city_2020` の `area_code`、`soumu.code.municipality` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
 
 ```sql
 -- 人口10万人以上の市区町村で、完全失業率の高い順
@@ -115,13 +115,13 @@ SELECT
 FROM e_stat.census.population_and_households_by_city_2020 m
 JOIN (
     SELECT
-        area,
+        area_code,
         MAX(value) FILTER (WHERE labor_status_code = '12')
             / MAX(value) FILTER (WHERE labor_status_code = '1') AS unemployment_rate
     FROM e_stat.census.population_by_labor_status_and_city
     WHERE sex_code = '0'
-    GROUP BY area
-) l USING (area)
+    GROUP BY area_code
+) l USING (area_code)
 WHERE m.area_level IN ('city', 'town_village') AND m.population >= 100000
 ORDER BY l.unemployment_rate DESC
 LIMIT 10

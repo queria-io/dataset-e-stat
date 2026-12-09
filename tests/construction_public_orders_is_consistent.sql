@@ -37,12 +37,12 @@ prefecture_sums AS (
         SUM(national_government) AS national_government,
         SUM(municipal_government) AS municipal_government
     FROM mart
-    WHERE area <> '00000'
+    WHERE area_code <> '00000'
     GROUP BY year, month
 ),
 
 nationwide AS (
-    SELECT * FROM mart WHERE area = '00000'
+    SELECT * FROM mart WHERE area_code = '00000'
 )
 
 SELECT '行が無い、または収録が2021年4月から始まっていない' AS violation,
@@ -60,19 +60,19 @@ WHERE m.ym IS NULL
 UNION ALL
 
 SELECT '月に全国計と47都道府県がそろわない',
-    CAST(year * 100 + month AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT area) AS VARCHAR)
+    CAST(year * 100 + month AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT area_code) AS VARCHAR)
 FROM mart
 GROUP BY year, month
-HAVING COUNT(DISTINCT area) <> 48 OR COUNT(*) <> 48
-    OR COUNT(*) FILTER (WHERE area = '00000') <> 1
+HAVING COUNT(DISTINCT area_code) <> 48 OR COUNT(*) <> 48
+    OR COUNT(*) FILTER (WHERE area_code = '00000') <> 1
 
 UNION ALL
 
-SELECT '都道府県コードが地域コードと合わない', area
-FROM (SELECT DISTINCT area, prefecture_code FROM mart)
+SELECT '都道府県コードが地域コードと合わない', area_code
+FROM (SELECT DISTINCT area_code, prefecture_code FROM mart)
 WHERE NOT (
-    (area = '00000' AND prefecture_code IS NULL)
-    OR (regexp_matches(area, '^(0[1-9]|[1-3][0-9]|4[0-7])000$') AND prefecture_code = LEFT(area, 2))
+    (area_code = '00000' AND prefecture_code IS NULL)
+    OR (regexp_matches(area_code, '^(0[1-9]|[1-3][0-9]|4[0-7])000$') AND prefecture_code = LEFT(area_code, 2))
 )
 
 UNION ALL
@@ -83,13 +83,13 @@ WHERE fiscal_year <> CASE WHEN month >= 4 THEN year ELSE year - 1 END
 
 UNION ALL
 
-SELECT '合計か小計が NULL か 0 以下', area || ' ' || CAST(year * 100 + month AS VARCHAR)
+SELECT '合計か小計が NULL か 0 以下', area_code || ' ' || CAST(year * 100 + month AS VARCHAR)
 FROM mart
 WHERE total IS NULL OR total <= 0 OR national_total IS NULL OR local_total IS NULL
 
 UNION ALL
 
-SELECT '発注機関の和が小計・合計と合わない', area || ' ' || CAST(year * 100 + month AS VARCHAR)
+SELECT '発注機関の和が小計・合計と合わない', area_code || ' ' || CAST(year * 100 + month AS VARCHAR)
 FROM mart
 WHERE ABS(total - national_total - local_total) > 0.01
     OR ABS(national_total - national_government - independent_agency - government_affiliated) > 0.01

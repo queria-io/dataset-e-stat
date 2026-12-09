@@ -23,19 +23,19 @@ columns:
   - name: year
     title: 調査年
     description: 調査年（西暦4桁）。2017 と 2022。調査は10月1日現在で5年ごと
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 地域コード（5桁）。00000=全国、XX000=都道府県、XX001=都道府県市部（2017年のみ。00001 は全国市部）、それ以外は市。市のコードは統計に用いる標準地域コードで、東京は 13100 特別区部の1行
     entity: city
   - name: area_name
     title: 地域名
-    description: area に対応する地域名（全国、北海道、北海道市部、札幌市 など）
+    description: area_code に対応する地域名（全国、北海道、北海道市部、札幌市 など）
   - name: area_kind
     title: 地域の段
     description: 地域の段。national / prefecture / urban_part（都道府県市部・全国市部。2017年のみ）/ city（市）。都道府県の行は市部と市を含むので、段をまたいで足すと二重に数える。市が載る範囲は年で違い、2017年は政令指定都市と東京特別区部の21市、2022年は県庁所在都市と人口30万以上の市を加えた86市
   - name: prefecture_code
     title: 都道府県コード
-    description: area の先頭2桁。全国と全国市部は NULL
+    description: area_code の先頭2桁。全国と全国市部は NULL
     entity: prefecture
   - name: sex_code
     title: 男女コード

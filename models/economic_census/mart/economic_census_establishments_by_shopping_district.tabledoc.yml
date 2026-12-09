@@ -3,7 +3,7 @@ title: 商業集積地区（商店街）別 小売業・飲食サービス業・
 description: |-
   令和3年経済センサス‐活動調査の、商業集積地区（商店街）ごとの小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上（収入）金額を持つテーブルです。
 
-  - 地区の位置は原典に無く、名前と市区町村（area）でだけ特定できます
+  - 地区の位置は原典に無く、名前と市区町村（area_code）でだけ特定できます
   - 地区と市区町村などの計の行が同じ列に並ぶので、district_level で絞ってから合計してください
   - 秘匿の売上と売場面積は NULL です
 topics:
@@ -22,16 +22,16 @@ sources: [statistics-00200553]
 columns:
   - name: district_code
     title: 商業集積地区コード（8桁）
-    description: 上5桁が area（標準地域コード）、下3桁が市区町村の中の地区の番号。計の行は下3桁が 000（全国 00000000、東京都 13000000、特別区部 13100000、千代田区 13101000 など）
+    description: 上5桁が area_code（標準地域コード）、下3桁が市区町村の中の地区の番号。計の行は下3桁が 000（全国 00000000、東京都 13000000、特別区部 13100000、千代田区 13101000 など）
   - name: district_name
     title: 商業集積地区名
     description: 地区の名称（銀座地域／新宿駅西口／本町商店街 など）。計の行は「東京都計」「千代田区計」のような名称。原典の名前の末尾にある立地環境特性の番号（【11】など）は district_type_code に移してある
   - name: district_level
     title: 行の粒度
     description: 'national=全国の計（1）、prefecture=都道府県の計（47）、municipality=市・町村・特別区部の計（1,334）、ward=政令指定都市の区・特別区の計（197）、district=商業集積地区（12,535）。district だけ、または municipality だけを足すと全国の計に一致する'
-  - name: area
+  - name: area_code
     title: 標準地域コード（5桁）
-    description: 地区を含む市区町村（政令指定都市と特別区部では区）の標準地域コード。計の行はその地域自身のコード（全国 00000、都道府県 13000 など）。retail_establishments_by_city・establishments_by_industry_and_city の area・soumu.code.municipality の area_code と同じ体系
+    description: 地区を含む市区町村（政令指定都市と特別区部では区）の標準地域コード。計の行はその地域自身のコード（全国 00000、都道府県 13000 など）。retail_establishments_by_city・establishments_by_industry_and_city の area_code・soumu.code.municipality の area_code と同じ体系
     entity: city
   - name: parent_district_code
     title: 上位の district_code

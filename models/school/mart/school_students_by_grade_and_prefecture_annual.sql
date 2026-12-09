@@ -11,7 +11,7 @@ SELECT
     s.school_type_name,
     s.founder_code,
     s.founder,
-    s.area,
+    s.area AS area_code,
     COALESCE(p.prefecture, s.area_label) AS area_name,
     s.prefecture_code,
     s.grade,

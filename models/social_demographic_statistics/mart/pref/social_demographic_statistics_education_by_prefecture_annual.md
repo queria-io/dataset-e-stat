@@ -9,7 +9,7 @@
 
 ## 代表的な指標
 
-| cat01 | 指標 |
+| item_code | 指標 |
 |-------|------|
 | E1101 | 幼稚園数 |
 | E1301 | 幼稚園教員数 |
@@ -22,9 +22,9 @@
 ```sql
 SELECT area_name, MAX(value) AS kindergartens
 FROM e_stat.social_demographic_statistics.education_by_prefecture_annual
-WHERE cat01 = 'E1101'
+WHERE item_code = 'E1101'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.education_by_prefecture_annual WHERE cat01 = 'E1101')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.education_by_prefecture_annual WHERE item_code = 'E1101')
 GROUP BY area_name
 ORDER BY kindergartens DESC
 LIMIT 10
@@ -35,7 +35,7 @@ LIMIT 10
 ```sql
 SELECT year, MAX(value) AS kindergartens
 FROM e_stat.social_demographic_statistics.education_by_prefecture_annual
-WHERE cat01 = 'E1101' AND area_name = '全国'
+WHERE item_code = 'E1101' AND area_name = '全国'
 GROUP BY year
 ORDER BY year
 ```

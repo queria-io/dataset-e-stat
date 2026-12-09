@@ -16,7 +16,7 @@ topics:
 temporal_coverage: {start: "2023", end: "2023"}
 sources: [e-stat]
 columns:
-  - name: area
+  - name: area_code
     title: 地域コード（5桁）
     description: 標準地域コード。全国は 00000、都道府県は 13000 のように末尾 000
     entity: city

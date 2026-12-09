@@ -2,22 +2,22 @@
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| households_by_income_class_and_tenure_and_city | 主世帯数を年収階級（10区分）と住宅の所有の関係で分けた表。全国・都道府県・市区町村。2023年 | area / area_name / area_level / parent_area / tenure_code / tenure / income_class_code / income_class / income_lower / income_upper / households |
+| households_by_income_class_and_tenure_and_city | 主世帯数を年収階級（10区分）と住宅の所有の関係で分けた表。全国・都道府県・市区町村。2023年 | area_code / area_name / area_level / parent_area / tenure_code / tenure / income_class_code / income_class / income_lower / income_upper / households |
 
 令和5年住宅・土地統計調査の統計表 0004021668 です。市区町村の行は全市・特別区・政令指定都市の区と、
 人口1万5千人以上の町村などだけで、全町村は載りません。標本調査の推定値で、10世帯単位に丸めてあります。
 
 ```sql
 -- 年収1000万円以上の主世帯の割合が高い市区町村
-SELECT area, area_name,
+SELECT area_code, area_name,
     round(100.0 * sum(households) FILTER (WHERE income_lower >= 1000)
         / max(households) FILTER (WHERE income_class_code = '00'), 1) AS over_10m_pct
 FROM e_stat.housing_survey.households_by_income_class_and_tenure_and_city
 -- 東京の23区は ward なので、特別区部 (13100) の代わりに23区を並べる
 WHERE tenure_code = '0'
-    AND ((area_level = 'municipality' AND area <> '13100')
-        OR (area_level = 'ward' AND area LIKE '131%'))
-GROUP BY area, area_name
+    AND ((area_level = 'municipality' AND area_code <> '13100')
+        OR (area_level = 'ward' AND area_code LIKE '131%'))
+GROUP BY area_code, area_name
 ORDER BY over_10m_pct DESC
 LIMIT 10;
 ```

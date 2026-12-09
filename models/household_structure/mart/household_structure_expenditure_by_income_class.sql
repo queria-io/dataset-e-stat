@@ -1,5 +1,5 @@
 SELECT
-    area,
+    area AS area_code,
     area_name,
     year,
     income_class_code,

@@ -28,7 +28,7 @@ columns:
   - name: basis
     title: 集計地
     description: 受理地 または 就業地。受理地は求人・求職を受け付けたハローワークの所在地、就業地は求人の働く場所。就業地別に全国の行は無く、求職者の数（new_applications・active_applicants）は NULL
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 地域コード（5桁）。00000=全国、XX000=都道府県。1972年までの全国は沖縄県を含まない
   - name: area_name

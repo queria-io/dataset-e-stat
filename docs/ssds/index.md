@@ -6,23 +6,23 @@
 
 ## SSDS 共通のカラム構成
 
-social_demographic_statistics スキーマの22テーブルはすべて同じ9カラムです。指標を `cat01`（分類事項コード）で絞り込み、`area_name`（地域）と `year`（年）で必要な行を取り出すのが基本です。
+social_demographic_statistics スキーマの22テーブルはすべて同じ9カラムです。指標を `item_code`（分類事項コード）で絞り込み、`area_name`（地域）と `year`（年）で必要な行を取り出すのが基本です。
 
-- cat01: 分類事項の項目符号（例: `A1101` = 総人口）
+- item_code: 分類事項の項目符号（例: `A1101` = 総人口）
 - item_name: 分類事項名（例: `A1101_総人口`）
-- cat01_parent: 上位項目の符号（5桁の項目は NULL）
-- area: 地域コード（全国は `00000`、都道府県は `13000` のような5桁）
+- item_parent_code: 上位項目の符号（5桁の項目は NULL）
+- area_code: 地域コード（全国は `00000`、都道府県は `13000` のような5桁）
 - area_name: 地域名（`全国` / `東京都` など）
 - time_name: 時間軸名（例: `2020年度`）
 - year: 年
 - unit: 単位（例: `人`）
 - value: 統計値
 
-`unit` は指標ごとに違います（`人` / `世帯` / `千円` / `％` など）。`cat01` を絞らずに `value` を合計しても意味を持ちません。
+`unit` は指標ごとに違います（`人` / `世帯` / `千円` / `％` など）。`item_code` を絞らずに `value` を合計しても意味を持ちません。
 
 ## 行の粒度
 
-social_demographic_statistics の22テーブルは `cat01` × `area` × `time_name` で一意です。同じ指標・同じ地域・同じ時点の行は1行しかないので、`SUM` や `JOIN` の前に重複を取り除く必要はありません。
+social_demographic_statistics の22テーブルは `item_code` × `area_code` × `time_name` で一意です。同じ指標・同じ地域・同じ時点の行は1行しかないので、`SUM` や `JOIN` の前に重複を取り除く必要はありません。
 
 2026年7月まで、同一条件で値の等しい行が最大3行返ることがありました。現在は解消しています。`MAX(value)` や `DISTINCT` で重複を除いている既存のクエリは、1行に対する演算になるだけなのでそのままでも正しく動きます。
 
@@ -32,7 +32,7 @@ social_demographic_statistics の22テーブルは `cat01` × `area` × `time_na
 -- 全国の集計行を除いて都道府県だけを合計する
 SELECT year, SUM(value) AS population
 FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
-WHERE cat01 = 'A1101' AND area_name <> '全国'
+WHERE item_code = 'A1101' AND area_name <> '全国'
 GROUP BY year
 ORDER BY year
 ```
@@ -43,8 +43,8 @@ ORDER BY year
 -- 政令市を1団体として数え、行政区は数えない
 SELECT m.pref_name, COUNT(*) AS municipalities
 FROM e_stat.social_demographic_statistics.population_and_households_by_city_annual p
-JOIN soumu.code.municipality m ON p.area = m.area_code
-WHERE p.cat01 = 'A1101' AND p.year = 2020 AND m.is_municipality
+JOIN soumu.code.municipality m ON p.area_code = m.area_code
+WHERE p.item_code = 'A1101' AND p.year = 2020 AND m.is_municipality
 GROUP BY m.pref_name
 ORDER BY municipalities DESC
 LIMIT 5
@@ -59,20 +59,20 @@ A1101      総人口          （項目 = 5桁）
 A110101    総人口（男）    （副区分。親は A1101）
 ```
 
-項目と副区分は同じ列に並ぶので、`LIKE 'J1104%'` で絞ると両方返ってきます。`cat01_parent` で切り分けます。
+項目と副区分は同じ列に並ぶので、`LIKE 'J1104%'` で絞ると両方返ってきます。`item_parent_code` で切り分けます。
 
 ```sql
 -- 項目だけ
-SELECT DISTINCT cat01, item_name
+SELECT DISTINCT item_code, item_name
 FROM e_stat.social_demographic_statistics.welfare_and_social_security_by_prefecture_annual
-WHERE cat01_parent IS NULL
+WHERE item_parent_code IS NULL
 ```
 
 ```sql
 -- 生活保護扶助世帯数（J1104）の副区分だけ
-SELECT DISTINCT cat01, item_name
+SELECT DISTINCT item_code, item_name
 FROM e_stat.social_demographic_statistics.welfare_and_social_security_by_prefecture_annual
-WHERE cat01_parent = 'J1104'
+WHERE item_parent_code = 'J1104'
 ```
 
 ただし副区分が親を分割しているとは限りません。系統によって性質が違います。
@@ -90,7 +90,7 @@ WHERE cat01_parent = 'J1104'
 
 ## 指標を探す: items
 
-どの `cat01` を使えばよいかは `items` を `item_name` で検索して調べます。`item_code` がそのまま各カテゴリテーブルの `cat01` になります。`#` で始まる item_code は算出指標の定義で、各カテゴリテーブルには収録されていないため除外します。
+どの `item_code` を使えばよいかは `items` を `item_name` で検索して調べます。`item_code` はそのまま各カテゴリテーブルの `item_code` の値です。`#` で始まる item_code は算出指標の定義で、各カテゴリテーブルには収録されていないため除外します。
 
 ```sql
 SELECT DISTINCT table_title, item_code, item_name, unit
@@ -103,12 +103,12 @@ LIMIT 20
 
 ## 基本パターン1: 全国の時系列
 
-`area_name = '全国'` で絞るだけです。`cat01` × `area` × `year` で1行なので、集約は要りません。
+`area_name = '全国'` で絞るだけです。`item_code` × `area_code` × `year` で1行なので、集約は要りません。
 
 ```sql
 SELECT year, value AS population
 FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
-WHERE cat01 = 'A1101' AND area_name = '全国'
+WHERE item_code = 'A1101' AND area_name = '全国'
 ORDER BY year
 ```
 
@@ -119,14 +119,14 @@ ORDER BY year
 ```sql
 SELECT area_name, value AS population
 FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
-WHERE cat01 = 'A1101'
+WHERE item_code = 'A1101'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual WHERE cat01 = 'A1101')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual WHERE item_code = 'A1101')
 ORDER BY population DESC
 LIMIT 10
 ```
 
-指標によって収録の終わる年が違うため、最新年は `cat01` ごとに求めます。テーブル全体の `MAX(year)` を使うと、その年に値のない指標が空になります。
+指標によって収録の終わる年が違うため、最新年は `item_code` ごとに求めます。テーブル全体の `MAX(year)` を使うと、その年に値のない指標が空になります。
 
 市区町村単位で見たい場合は `population_and_households_by_city_annual` 以下の `*_municipal_*` テーブルを使います。`area_name` は `茨城県 つくば市` のように県名と市区町村名が入ります。
 
@@ -155,23 +155,23 @@ LIMIT 10
 
 全テーブル共通のカラム構成です。
 
-- cat01: 分類事項の項目符号（例: 「J1102」）
+- item_code: 分類事項の項目符号（例: 「J1102」）
 - item_name: 分類事項名（例: 「J1102_現に保護を受けた生活保護被保護実世帯数」）
-- cat01_parent: 上位項目の符号（5桁の項目は NULL）
-- area / area_name: 地域コード / 地域名
+- item_parent_code: 上位項目の符号（5桁の項目は NULL）
+- area_code / area_name: 地域コード / 地域名
 - time_name: 時間軸名（例: 「2020年度」）
 - year: time_name から抽出した西暦4桁
 - unit: 単位（例: 「人」「km2」）
 - value: 統計値
 
-項目と副区分が同じ列に混在するので、`cat01_parent` で切り分けます。
+項目と副区分が同じ列に混在するので、`item_parent_code` で切り分けます。
 
 副区分が親を分割しているとは限りません。A1101 のように男女で分割される系統もあれば、
 J1102 のように「うち」項目だけが並んでいて親に届かない系統もあります。
 親自身がデータを持たないこともあります（分類項目名だけが定義され、副区分のみ
 公開されている系統が 621 件）。
 
-地域も同様に、都道府県版は全国計（area = 00000）を、市区町村版は政令指定都市の
+地域も同様に、都道府県版は全国計（area_code = 00000）を、市区町村版は政令指定都市の
 合計行と行政区をどちらも含みます。市区町村単位で数えるときは
 `soumu.code.municipality` の `is_municipality` で絞ります。
 
@@ -186,10 +186,10 @@ J1102 のように「うち」項目だけが並んでいて親に届かない�
 約 5,000 行の表で、22テーブルを走査せずに引けます。
 
 ```sql
-SELECT table_name, cat01, item_name, min_year, max_year, year_count
+SELECT table_name, item_code, item_name, min_year, max_year, year_count
 FROM e_stat.social_demographic_statistics.series_coverages
 WHERE table_name = 'economic_base_by_city_annual'
-  AND cat01 IN ('C120110', 'C120120')
+  AND item_code IN ('C120110', 'C120120')
 ```
 
 `year_count` が `max_year - min_year + 1` に満たなければ、その系列は年が飛んでいます。
@@ -205,5 +205,5 @@ WHERE table_name = 'economic_base_by_city_annual'
 
 ## 補足: social_demographic_statistics.series_coverages
 
-社会・人口統計体系（SSDS）22表の指標（cat01）ごとに、値が入っている最も古い年と最も新しい年、 および年数を収録する。
+社会・人口統計体系（SSDS）22表の指標（item_code）ごとに、値が入っている最も古い年と最も新しい年、 および年数を収録する。
 指標を指定してこの表を引くと、実データを走査せずに収録年が分かる。

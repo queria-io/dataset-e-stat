@@ -9,7 +9,7 @@
 
 ## 代表的な指標
 
-| cat01 | 指標 |
+| item_code | 指標 |
 |-------|------|
 | F1101 | 労働力人口 |
 | F1102 | 就業者数 |
@@ -20,9 +20,9 @@
 ```sql
 SELECT area_name, MAX(value) AS workers
 FROM e_stat.social_demographic_statistics.labor_by_prefecture_annual
-WHERE cat01 = 'F1102'
+WHERE item_code = 'F1102'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.labor_by_prefecture_annual WHERE cat01 = 'F1102')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.labor_by_prefecture_annual WHERE item_code = 'F1102')
 GROUP BY area_name
 ORDER BY workers DESC
 LIMIT 10
@@ -33,7 +33,7 @@ LIMIT 10
 ```sql
 SELECT year, MAX(value) AS labor_force
 FROM e_stat.social_demographic_statistics.labor_by_prefecture_annual
-WHERE cat01 = 'F1101' AND area_name = '全国'
+WHERE item_code = 'F1101' AND area_name = '全国'
 GROUP BY year
 ORDER BY year
 ```

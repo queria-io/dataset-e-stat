@@ -1,8 +1,8 @@
 SELECT
-    area,
+    area AS area_code,
     area_name,
     {{ e_stat_area_level('area') }} AS area_level,
-    cat01,
+    cat01 AS item_code,
     economic_type,
     cat02,
     secrecy,

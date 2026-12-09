@@ -20,7 +20,7 @@ SELECT area_name,
     sum(students) FILTER (WHERE year = 2025) AS y2025,
     round(100.0 * sum(students) FILTER (WHERE year = 2025) / sum(students) FILTER (WHERE year = 2000) - 100, 1) AS change_pct
 FROM e_stat.school.students_by_grade_and_prefecture_annual
-WHERE school_type = 'elementary' AND founder_code = '0' AND grade = 1 AND area <> '00000'
+WHERE school_type = 'elementary' AND founder_code = '0' AND grade = 1 AND area_code <> '00000'
 GROUP BY area_name
 ORDER BY change_pct
 ```
@@ -34,7 +34,7 @@ SELECT area_name,
     round(100.0 * sum(students) FILTER (WHERE founder_code = '3')
         / sum(students) FILTER (WHERE founder_code = '0'), 1) AS private_pct
 FROM e_stat.school.students_by_grade_and_prefecture_annual
-WHERE school_type = 'junior_high' AND year = 2025 AND grade = 0 AND sex_code = '0' AND area <> '00000'
+WHERE school_type = 'junior_high' AND year = 2025 AND grade = 0 AND sex_code = '0' AND area_code <> '00000'
 GROUP BY area_name
 ORDER BY private_pct DESC
 ```
@@ -66,9 +66,9 @@ ORDER BY private_pct DESC
 
 ### 地域の列
 
-- area: 地域コード（5桁）。都道府県の計は `XX000`
+- area_code: 地域コード（5桁）。都道府県の計は `XX000`
 - area_level: `prefecture`（都道府県の計）・`municipality`（市区町村）・`ward`（政令指定都市の区）・`outside`（原典の「東京都外」「大阪市外」の行）
-- city_code: 市区町村コード。政令指定都市の区は市のコード（札幌市中央区なら `01100`）、ほかの市区町村は area と同じ
+- city_code: 市区町村コード。政令指定都市の区は市のコード（札幌市中央区なら `01100`）、ほかの市区町村は area_code と同じ
 
 政令指定都市は区の行だけで、市の行はありません。市の値は city_code で区を足して出します。都道府県の計は、市区町村・区・outside の行を足した値に一致します。全国の行は無いので、都道府県の計を足して出します。
 
@@ -104,7 +104,7 @@ ORDER BY change_pct DESC
 
 #### 計と内訳が同じ列に並ぶ
 
-設置者（founder_code）の計、全国（area = '00000'）、学年の計（grade = 0）、男女計（sex_code = '0'）が
+設置者（founder_code）の計、全国（area_code = '00000'）、学年の計（grade = 0）、男女計（sex_code = '0'）が
 内訳と同じ列にあります。絞らずに足すと二重に数えます。男女計の行は学年の計にだけあり、
 学年別の行は男と女だけです。
 

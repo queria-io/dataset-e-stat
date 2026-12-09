@@ -18,20 +18,20 @@ sources:
   - id: dbview-0004023609
     url: https://www.e-stat.go.jp/dbview?sid=0004023609
 columns:
-  - name: cat01
+  - name: item_code
     title: 品目コード
-    description: 品目コード（9桁）。001100000=消費支出、010000000〜100000000 が10大費目、以下が費目・品目。総額・費目・品目が同じ列に混在するので、item_level か cat01 を絞らずに集計すると重複する
+    description: 品目コード（9桁）。001100000=消費支出、010000000〜100000000 が10大費目、以下が費目・品目。総額・費目・品目が同じ列に混在するので、item_level か item_code を絞らずに集計すると重複する
     dimension: categorical
   - name: item_name
     title: 品目名
-    description: cat01 に対応する品目名。「1.1.1 米」のように分類番号が前置される
+    description: item_code に対応する品目名。「1.1.1 米」のように分類番号が前置される
     dimension: categorical
   - name: item_level
     title: 品目階層
     description: 品目階層の深さ（1〜5）。level=1 は22項目あり、消費支出・10大費目・財・サービス支出計・世帯人員などが同居しているので、level=1 を足し上げても消費支出にはならない
   - name: item_parent
     title: 上位品目コード
-    description: 1つ上の階層の cat01。level=1 の22項目は NULL。階層は消費支出を根とする1本の木ではなく、財・サービス支出計や教養娯楽関係費のような別集計も根を持たない
+    description: 1つ上の階層の item_code。level=1 の22項目は NULL。階層は消費支出を根とする1本の木ではなく、財・サービス支出計や教養娯楽関係費のような別集計も根を持たない
   - name: cat02
     title: 世帯区分コード
     description: 世帯区分コード。03=二人以上の世帯、04=そのうち勤労者世帯。どちらも2000年からで、絞らずに集計すると勤労者世帯を二重に数える
@@ -54,12 +54,12 @@ columns:
   - name: age_upper
     title: 年齢の上限
     description: 年齢階級の上限の年齢（含む）。70歳以上・65歳以上と平均は NULL
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 地域コード。全国（00000）だけ
   - name: area_name
     title: 地域名
-    description: area に対応する地域名。全国は名称のみ、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
+    description: area_code に対応する地域名。全国は名称のみ、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
   - name: time
     title: 時間軸コード
     description: 時間軸コード。2024000000 の形の年次だけ

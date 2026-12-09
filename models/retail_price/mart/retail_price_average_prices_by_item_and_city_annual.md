@@ -33,18 +33,18 @@ ORDER BY value DESC
 ```sql
 SELECT year, value
 FROM e_stat.retail_price.average_prices_by_item_and_city_annual
-WHERE cat02 = '01021' AND area = '13100'
+WHERE cat02 = '01021' AND area_code = '13100'
 ORDER BY year
 ```
 
 ## 都道府県を付けて見る
 
-`area` は5桁の標準地域コードそのものなので、`soumu.code.municipality` と直接つなげます。
+`area_code` は5桁の標準地域コードそのものなので、`soumu.code.municipality` と直接つなげます。
 
 ```sql
 SELECT m.pref_name, p.area_name, p.value
 FROM e_stat.retail_price.average_prices_by_item_and_city_annual p
-JOIN soumu.code.municipality m ON m.area_code = p.area
+JOIN soumu.code.municipality m ON m.area_code = p.area_code
 WHERE p.cat02 = '01021' AND p.year = 2024 AND p.value IS NOT NULL
 ORDER BY p.value DESC
 ```
@@ -74,7 +74,7 @@ ORDER BY p.value DESC
 
 ## cpi.price_indexes_by_item との違い
 
-`cpi.price_indexes_by_item` は地域ごとに2020年 = 100 に揃えた指数なので、市どうしの水準は比べられません。比べられるのは同じ地域の時間変化です。円の水準で市を並べられるのはこの表です。地域コードの体系も違い、`cpi.price_indexes_by_item` は `01A01` 形式、`household.expenditure_by_item` は `01003` 形式で、どちらも `area_name` の先頭5桁がこの表の `area` にあたります。
+`cpi.price_indexes_by_item` は地域ごとに2020年 = 100 に揃えた指数なので、市どうしの水準は比べられません。比べられるのは同じ地域の時間変化です。円の水準で市を並べられるのはこの表です。地域コードの体系も違い、`cpi.price_indexes_by_item` は `01A01` 形式、`household.expenditure_by_item` は `01003` 形式で、どちらも `area_name` の先頭5桁がこの表の `area_code` にあたります。
 
 全国統一価格品目（たばこ・郵便料金など）は市別に調査しないのでこの表にはありません。
 
@@ -82,7 +82,7 @@ ORDER BY p.value DESC
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| average_prices_by_item_and_city_annual | 都道府県庁所在市及び人口15万以上の市の品目別年平均価格 | cat02 / item_name / item_note / area / area_name / year / unit / value |
+| average_prices_by_item_and_city_annual | 都道府県庁所在市及び人口15万以上の市の品目別年平均価格 | cat02 / item_name / item_note / area_code / area_name / year / unit / value |
 
 地域は延べ95コードで、1年に載るのは71〜81市です。47都道府県すべてに1市以上ありますが、
 全国計の行はありません。品目は延べ872銘柄で、1年に載るのは534〜693です。市と品目の

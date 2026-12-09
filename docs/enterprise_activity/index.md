@@ -3,7 +3,7 @@
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
 | financials_by_industry_annual | 産業別の企業数・事業所数・従業者数・資産・負債及び純資産・売上高・利益・付加価値額・子会社数（2005〜2024年度） | fiscal_year / industry_code / measure / unit / value |
-| financials_by_prefecture_annual | 都道府県別・産業別の同じ項目（2009〜2024年度） | fiscal_year / industry_code / area / measure / unit / value |
+| financials_by_prefecture_annual | 都道府県別・産業別の同じ項目（2009〜2024年度） | fiscal_year / industry_code / area_code / measure / unit / value |
 | financials_by_capital_size_annual | 資本金規模別・産業別の資産・負債及び純資産・損益・費用の内訳（2009〜2024年度） | fiscal_year / industry_code / capital_size_code / measure / unit / value |
 | research_and_development_by_industry_annual | 産業別の研究開発費・受託研究費・研究開発投資・能力開発費（2009〜2024年度） | fiscal_year / industry_code / measure / unit / value |
 | foreign_affiliate_financials_by_industry_annual | 外資系企業の産業別の企業数・財務（2014〜2024年度） | fiscal_year / industry_code / measure / unit / value |

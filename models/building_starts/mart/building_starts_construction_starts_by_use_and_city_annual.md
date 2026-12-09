@@ -11,7 +11,7 @@
 ## 製造業用の建築物の着工床面積が大きい市区町村
 
 ```sql
-SELECT area, area_name, floor_area, buildings
+SELECT area_code, area_name, floor_area, buildings
 FROM e_stat.building_starts.construction_starts_by_use_and_city_annual
 WHERE year = 2024 AND use_code = '34' AND area_level = 'municipality'
 ORDER BY floor_area DESC

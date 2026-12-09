@@ -1,6 +1,6 @@
 SELECT
     prefecture_code,
-    area,
+    area AS area_code,
     area_name,
     region_code,
     region_name,

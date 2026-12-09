@@ -12,20 +12,20 @@
 
 SELECT
     'labor_force' AS model_name,
-    frequency, industry_code, sex_code, labor_status_code, age_class_code, area, time,
+    frequency, industry_code, sex_code, labor_status_code, age_class_code, area_code, time,
     COUNT(*) AS n
 FROM {{ ref('labor_population_by_labor_status') }}
-GROUP BY frequency, industry_code, sex_code, labor_status_code, age_class_code, area, time
+GROUP BY frequency, industry_code, sex_code, labor_status_code, age_class_code, area_code, time
 HAVING COUNT(*) > 1
 
 UNION ALL
 
 SELECT
     'labor_force_rate' AS model_name,
-    frequency, NULL AS industry_code, sex_code, indicator_code, age_class_code, area, time,
+    frequency, NULL AS industry_code, sex_code, indicator_code, age_class_code, area_code, time,
     COUNT(*) AS n
 FROM {{ ref('labor_employment_indicators_by_age') }}
-GROUP BY frequency, sex_code, indicator_code, age_class_code, area, time
+GROUP BY frequency, sex_code, indicator_code, age_class_code, area_code, time
 HAVING COUNT(*) > 1
 
 UNION ALL
@@ -33,7 +33,7 @@ UNION ALL
 SELECT
     'time_code_collision' AS model_name,
     NULL AS frequency, NULL AS industry_code, NULL AS sex_code,
-    NULL AS labor_status_code, NULL AS age_class_code, NULL AS area, time,
+    NULL AS labor_status_code, NULL AS age_class_code, NULL AS area_code, time,
     COUNT(DISTINCT frequency) AS n
 FROM {{ ref('labor_population_by_labor_status') }}
 GROUP BY time

@@ -32,7 +32,7 @@ columns:
   - name: sex
     title: 男女
     description: sex_code に対応する名称
-  - name: area
+  - name: area_code
     title: 地域コード
     description: 地域コード（5桁）。00000=全国、XX000=都道府県
     entity: prefecture

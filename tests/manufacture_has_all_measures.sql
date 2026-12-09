@@ -35,7 +35,7 @@ WITH expected_years AS (
 representative AS (
     SELECT *
     FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
-    WHERE area = '23000' AND industry_code = '00'
+    WHERE area_code = '23000' AND industry_code = '00'
 ),
 
 items_by_year AS (
@@ -53,7 +53,7 @@ SELECT '代表行（愛知県・製造業計）が年に1件でない', CAST(e.s
 FROM expected_years e
 LEFT JOIN representative r ON r.survey_year = e.survey_year
 GROUP BY e.survey_year
-HAVING COUNT(r.area) <> 1
+HAVING COUNT(r.area_code) <> 1
 UNION ALL
 SELECT '代表行に欠けている測定項目がある', CAST(survey_year AS VARCHAR)
 FROM representative

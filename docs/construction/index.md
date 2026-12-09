@@ -4,7 +4,7 @@
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| completed_work_by_prefecture_monthly | その月に施工された建設工事の金額（出来高、億円）。都道府県別・月次。2011年4月〜 | prefecture_code / area / area_name / region_code / region_name / time / time_name / year / month / output |
+| completed_work_by_prefecture_monthly | その月に施工された建設工事の金額（出来高、億円）。都道府県別・月次。2011年4月〜 | prefecture_code / area_code / area_name / region_code / region_name / time / time_name / year / month / output |
 
 国土交通省の建設総合統計のうち、月別《地域別》出来高の表です。建築着工統計と建設工事受注動態統計の
 工事費を工事の進み具合に合わせて月ごとに割り振った加工統計で、着工した月に全額が載る建築着工統計と
@@ -61,10 +61,10 @@ https://www.e-stat.go.jp/statistics/00600260
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| public_works_contracts_by_prefecture_monthly | 公共機関から受注した工事（1件500万円以上）の請負契約額（百万円）。施工都道府県別・発注機関別・月次。2021年4月〜 | prefecture_code / area / area_name / year / month / fiscal_year / total / national_total / national_government / independent_agency / government_affiliated / local_total / prefectural_government / municipal_government / local_public_enterprise / other |
+| public_works_contracts_by_prefecture_monthly | 公共機関から受注した工事（1件500万円以上）の請負契約額（百万円）。施工都道府県別・発注機関別・月次。2021年4月〜 | prefecture_code / area_code / area_name / year / month / fiscal_year / total / national_total / national_government / independent_agency / government_affiliated / local_total / prefectural_government / municipal_government / local_public_enterprise / other |
 
 国土交通省の建設工事受注動態統計調査のうち、公共機関からの受注工事を施工した都道府県と発注機関で分けた表です。
-全国計（area = '00000'、prefecture_code は NULL）と47都道府県の行が月ごとにあり、65か月 × 48行の3,120行です。
+全国計（area_code = '00000'、prefecture_code は NULL）と47都道府県の行が月ごとにあり、65か月 × 48行の3,120行です。
 受注した月に契約額の全額が載るので、工事の進み具合に合わせて均した金額は completed_work_by_prefecture_monthly（建設総合統計）を使います。
 
 ```sql
@@ -85,7 +85,7 @@ LIMIT 3;
 -- 全国の年度別の請負契約額（兆円）
 SELECT fiscal_year, round(sum(total) / 1e6, 2) AS total_cho_yen
 FROM e_stat.construction.public_works_contracts_by_prefecture_monthly
-WHERE area = '00000' AND fiscal_year BETWEEN 2021 AND 2025
+WHERE area_code = '00000' AND fiscal_year BETWEEN 2021 AND 2025
 GROUP BY fiscal_year
 ORDER BY fiscal_year;
 ```

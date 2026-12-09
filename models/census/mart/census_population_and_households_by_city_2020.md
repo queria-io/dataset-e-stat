@@ -8,7 +8,7 @@
 
 | 列のグループ | 列 |
 |-------------|-----|
-| 地域 | area / area_name / area_level / parent_area |
+| 地域 | area_code / area_name / area_level / parent_area |
 | 人口 | population / population_male / population_female |
 | 世帯 | households / households_general / households_institutional |
 | 世帯人員 | household_members / household_members_general / household_members_institutional |
@@ -19,7 +19,7 @@
 
 ## 粒度を混ぜると二重に数える
 
-`area` には全国・都道府県・市区町村・区・2000年（平成12年）の市区町村が縦に並んでいます。粒度は `area_level` で判別します。
+`area_code` には全国・都道府県・市区町村・区・2000年（平成12年）の市区町村が縦に並んでいます。粒度は `area_level` で判別します。
 
 | area_level | 内容 | 地域数 | 人口の合計 |
 |-----------|------|-------:|----------:|
@@ -103,7 +103,7 @@ LIMIT 5
 
 ## 他のテーブルとつなぐ
 
-`area` は標準地域コード（5桁）です。`soumu.code.municipality` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
+`area_code` は標準地域コード（5桁）です。`soumu.code.municipality` の `area_code`、`census_small_area_*` の市区町村行、`boundary.small_area_boundaries` の `key_code` の上位5桁と同じ体系です。
 
 小地域集計と突き合わせるときは、`census_small_area_*` の9桁コードの上位5桁で結合します。
 
@@ -112,8 +112,8 @@ LIMIT 5
 SELECT m.area_name, m.population AS published, SUM(s.value) AS from_small_area
 FROM e_stat.census.population_and_households_by_city_2020 m
 JOIN e_stat.census.population_by_age_and_small_area s
-  ON SUBSTR(s.area, 1, 5) = m.area AND s.cat01 = '0010' AND s.area_level = 'small_area'
-WHERE m.area_level IN ('city', 'town_village', 'ward') AND m.area LIKE '08%'
+  ON SUBSTR(s.area_code, 1, 5) = m.area_code AND s.item_code = '0010' AND s.area_level = 'small_area'
+WHERE m.area_level IN ('city', 'town_village', 'ward') AND m.area_code LIKE '08%'
 GROUP BY m.area_name, m.population
 ORDER BY published DESC
 ```
@@ -145,7 +145,7 @@ ORDER BY published DESC
 SELECT n.area_name, o.population AS population_2020, n.population AS population_2025,
        n.population - o.population AS change
 FROM e_stat.census.population_and_households_by_city_2025 n
-JOIN e_stat.census.population_and_households_by_city_2020 o USING (area)
+JOIN e_stat.census.population_and_households_by_city_2020 o USING (area_code)
 WHERE n.area_level IN ('city', 'town_village')
 ORDER BY change
 LIMIT 10
@@ -171,7 +171,7 @@ LIMIT 5
 横持ちにまとめた population_and_households_by_city_2020 です。人口・男女別人口・世帯数・世帯人員・
 5年前との人口／世帯の増減・人口性比・面積・人口密度を持ちます。
 
-area は全国・都道府県・市区町村・政令指定都市の区・2000年（平成12年）市区町村が
+area_code は全国・都道府県・市区町村・政令指定都市の区・2000年（平成12年）市区町村が
 同じ列に縦に並びます。粒度は area_level で判別します。
 
 面積（area_km2）は北方領土と竹島を含みますが、人口密度（population_density）の
@@ -188,8 +188,8 @@ area は全国・都道府県・市区町村・政令指定都市の区・2000�
 | population_by_age_and_city_2025 | 男女・年齢（5歳階級）別人口。うち日本人の列も持つ（地域 × 年齢22区分） |
 
 population_and_households_by_city_2025 は令和2年の population_and_households_by_city_2020 と列が同じで、5年前の列だけが
-population_2020・households_2020 になります。area も同じ標準地域コード（5桁）で、
-area_level の切り分けも同じです（2025年は ward が 194）。2つの表は area で結合して
+population_2020・households_2020 になります。area_code も同じ標準地域コード（5桁）で、
+area_level の切り分けも同じです（2025年は ward が 194）。2つの表は area_code で結合して
 比べられます。2020年から変わった地域コードは浜松市の区だけです（2024年の区の再編で
 7区から中央区・浜名区・天竜区の3区になった）。
 

@@ -8,7 +8,7 @@
    無店舗小売業 (61) は売場を持たないので、売場面積は常に NULL。 #}
 WITH wide AS (
     SELECT
-        area,
+        area AS area_code,
         ANY_VALUE(area_name) AS area_name,
         ANY_VALUE(area_level) AS area_level,
         ANY_VALUE(parent_area) AS parent_area,

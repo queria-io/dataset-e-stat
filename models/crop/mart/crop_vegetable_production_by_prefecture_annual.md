@@ -14,8 +14,8 @@
 SELECT year, area_name, harvest_t
 FROM e_stat.crop.vegetable_production_by_prefecture_annual
 WHERE crop = 'キャベツ' AND season = '計' AND subset IS NULL
-  AND area IN ('10000', '08000')
-ORDER BY year, area
+  AND area_code IN ('10000', '08000')
+ORDER BY year, area_code
 ```
 
 群馬県は2003年産の200,000tから2024年産の271,700tへ、茨城県は87,000tから98,000tへ増えています。群馬県はほとんどが夏秋キャベツ（2024年産は253,700t）で、茨城県は春と冬が中心です。作型ごとに見るときは `season = '計'` を外して `season` で並べます。
@@ -26,7 +26,7 @@ ORDER BY year, area
 
 ## 主産県だけを調べる年がある
 
-全都道府県を調べるのは2003・2004・2007・2010・2013・2016・2022年産だけで、それ以外の年産は品目ごとの主産県だけを調べます。調べていない県の値は NULL です（0 ではありません）。そうした年産は都道府県の値を足しても全国になりません。全国の値は全国の行（`area = '00000'`）を使ってください。
+全都道府県を調べるのは2003・2004・2007・2010・2013・2016・2022年産だけで、それ以外の年産は品目ごとの主産県だけを調べます。調べていない県の値は NULL です（0 ではありません）。そうした年産は都道府県の値を足しても全国になりません。全国の値は全国の行（`area_code = '00000'`）を使ってください。
 
 ## 収録範囲の例外
 
@@ -40,7 +40,7 @@ ORDER BY year, area
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| vegetable_production_by_prefecture_annual | 野菜41品目の作付面積・10a当たり収量・収穫量・出荷量。都道府県別・作型別。2003〜2024年産 | year / crop / season / subset / area / area_name / prefecture_code / planted_area_ha / yield_kg_per_10a / harvest_t / shipment_t |
+| vegetable_production_by_prefecture_annual | 野菜41品目の作付面積・10a当たり収量・収穫量・出荷量。都道府県別・作型別。2003〜2024年産 | year / crop / season / subset / area_code / area_name / prefecture_code / planted_area_ha / yield_kg_per_10a / harvest_t / shipment_t |
 
 農林水産省の作物統計調査 作況調査（野菜）の確報「野菜生産出荷統計」のうち、都道府県別の
 作付面積・10a当たり収量・収穫量・出荷量の表です。年産・品目・作型・地域（全国と47都道府県）ごとに1行で、87,492行です。
@@ -64,9 +64,9 @@ e-Stat の表は年代で3通りに分かれます。平成16年産と令和元�
 subset が入る行は「うち」の内訳（トマトのうちミニトマト、レタスのうちサラダ菜 など）で、同じ品目・作型の subset IS NULL の行の内数。
 キャベツで値のある都道府県は全国調査の年が47、2024年産が36。
 調べていない県が混ざる年産は、都道府県の値を足しても全国にならない。
-主産県だけの年産の全国の値は、調べた県の結果から全国分を推計したものなので、全国の値は全国の行（area = '00000'）で見る。
+主産県だけの年産の全国の値は、調べた県の結果から全国分を推計したものなので、全国の値は全国の行（area_code = '00000'）で見る。
 原典の「…」（事実不詳・調査を欠く）・「－」（事実のないもの）・「X」（秘匿）・「nc」（計算不能）はどれも NULL になり、区別できない。
 2003年産は、2004年産の表に前年産として載る値（2003年産の都道府県別の表は上位5位しか無い）。
 やまのいもは2024年産の表が無く2023年産まで、加工用トマトも2023年産まで。
-area は標準地域コード（5桁、都道府県は XX000）で、population_and_households_by_city_2020・school_health などと同じ体系。
+area_code は標準地域コード（5桁、都道府県は XX000）で、population_and_households_by_city_2020・school_health などと同じ体系。
 全国農業地域・農政局の行は収録しない。

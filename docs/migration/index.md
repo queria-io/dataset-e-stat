@@ -4,7 +4,7 @@
 
 | テーブル | 内容 | 区分の列 | 主な値 |
 |---------|------|---------|-------|
-| movers_by_city_annual | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数 | area / year / sex_code / nationality_code | inflow / outflow / net_inflow |
+| movers_by_city_annual | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数 | area_code / year / sex_code / nationality_code | inflow / outflow / net_inflow |
 | movers_by_destination_city_annual | 前住地ごとの転出先別の転出者数（年齢10歳階級・男女別、2012年から） | origin_code / destination_code / year / sex_code / age_code | movers |
 | movers_by_origin_city_annual | 現住地ごとの転入元別の転入者数（年齢10歳階級・男女別、2012年から） | destination_code / origin_code / year / sex_code / age_code | movers |
 
@@ -18,7 +18,7 @@
 
 ## 地域の粒度を必ず絞る
 
-area には市区町村のほかに集計行が縦に並びます。`area_level` を絞らずに合計すると何重にも数えます。
+area_code には市区町村のほかに集計行が縦に並びます。`area_level` を絞らずに合計すると何重にも数えます。
 
 | area_level | 内容 | 地域数 |
 |---|---|---|
@@ -63,7 +63,7 @@ LIMIT 10
 ```sql
 SELECT year, inflow, outflow, net_inflow
 FROM e_stat.migration.movers_by_city_annual
-WHERE area = '13104' AND sex_code = '0' AND nationality_code = '61000'
+WHERE area_code = '13104' AND sex_code = '0' AND nationality_code = '61000'
 ORDER BY year
 ```
 
@@ -76,7 +76,7 @@ SELECT area_name, SUM(net_inflow) AS total
 FROM e_stat.migration.movers_by_city_annual
 WHERE year >= 2020 AND area_level = 'municipality'
   AND sex_code = '0' AND nationality_code = '60000'
-GROUP BY area, area_name
+GROUP BY area_code, area_name
 HAVING MIN(net_inflow) > 0
 ORDER BY total DESC
 LIMIT 10
@@ -99,13 +99,13 @@ LIMIT 10
 
 ## 人口と並べる
 
-area は `soumu.code.municipality` の `area_code` や census 系の `area` と同じ標準地域コード（5桁）です。`census.population_and_households_by_city_2020` と結合すると人口あたりの転入超過を出せます。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` と結合するときは桁を揃えます。
+area_code は `soumu.code.municipality` の `area_code` や census 系の `area_code` と同じ標準地域コード（5桁）です。`census.population_and_households_by_city_2020` と結合すると人口あたりの転入超過を出せます。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` と結合するときは桁を揃えます。
 
 ```sql
 SELECT m.area_name, c.population, m.net_inflow,
     ROUND(m.net_inflow * 1000.0 / c.population, 2) AS net_per_1k
 FROM e_stat.migration.movers_by_city_annual m
-JOIN e_stat.census.population_and_households_by_city_2020 c ON c.area = m.area
+JOIN e_stat.census.population_and_households_by_city_2020 c ON c.area_code = m.area_code
 WHERE m.year = 2025 AND m.area_level = 'municipality'
   AND m.sex_code = '0' AND m.nationality_code = '60000'
   AND c.population > 50000
@@ -167,7 +167,7 @@ LIMIT 10
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| movers_by_city_annual | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数（年次） | area / area_level / year / sex_code / nationality_code / inflow / outflow / net_inflow |
+| movers_by_city_annual | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数（年次） | area_code / area_level / year / sex_code / nationality_code / inflow / outflow / net_inflow |
 | movers_by_age_and_city_annual | 上の表を年齢5歳階級（0～4歳 … 85～89歳、90歳以上）に分けたもの（2014年から） | 上の列 + age_code / age |
 | movers_by_destination_city_annual | 前住地ごとの転出先別の転出者数（年齢10歳階級・男女別、2012年から） | origin_code / destination_code / destination_level / year / sex_code / age_code / movers |
 | movers_by_origin_city_annual | 現住地ごとの転入元別の転入者数（年齢10歳階級・男女別、2012年から） | destination_code / origin_code / origin_level / year / sex_code / age_code / movers |

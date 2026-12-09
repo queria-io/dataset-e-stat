@@ -12,9 +12,9 @@ WITH m AS (
 ),
 
 age AS (
-    SELECT area, SUM(population) AS population, COUNT(*) AS classes
+    SELECT area_code, SUM(population) AS population, COUNT(*) AS classes
     FROM {{ ref('census_population_by_age_and_city_2025') }}
-    GROUP BY area
+    GROUP BY area_code
 ),
 
 totals AS (
@@ -25,12 +25,12 @@ totals AS (
     FROM m
 )
 
-SELECT 'area_level is null' AS failure, area FROM m WHERE area_level IS NULL
+SELECT 'area_level is null' AS failure, area_code FROM m WHERE area_level IS NULL
 UNION ALL
-SELECT 'age area_level is null', area
+SELECT 'age area_level is null', area_code
 FROM {{ ref('census_population_by_age_and_city_2025') }} WHERE area_level IS NULL
 UNION ALL
-SELECT 'national measure is null', area
+SELECT 'national measure is null', area_code
 FROM m
 WHERE area_level = 'national'
   AND (
@@ -48,14 +48,14 @@ SELECT 'levels do not add up to national', NULL
 FROM totals
 WHERE prefecture <> national OR municipality <> national
 UNION ALL
-SELECT 'age classes do not add up to population', m.area
+SELECT 'age classes do not add up to population', m.area_code
 FROM m
-LEFT JOIN age ON m.area = age.area
+LEFT JOIN age ON m.area_code = age.area_code
 WHERE age.classes IS DISTINCT FROM 22
    OR age.population IS DISTINCT FROM m.population
 UNION ALL
-SELECT 'population_2020 differs from census_municipality', m.area
+SELECT 'population_2020 differs from census_municipality', m.area_code
 FROM m
 JOIN {{ ref('census_population_and_households_by_city_2020') }} c2020
-    ON m.area = c2020.area AND c2020.area_level = 'national'
+    ON m.area_code = c2020.area_code AND c2020.area_level = 'national'
 WHERE m.population_2020 <> c2020.population

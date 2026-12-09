@@ -71,17 +71,17 @@ HAVING COUNT(*) > 1
 
 UNION ALL
 
-SELECT '月に47都道府県がそろわない', time || ' ' || CAST(COUNT(DISTINCT area) AS VARCHAR)
+SELECT '月に47都道府県がそろわない', time || ' ' || CAST(COUNT(DISTINCT area_code) AS VARCHAR)
 FROM mart
 GROUP BY time
-HAVING COUNT(DISTINCT area) <> 47 OR COUNT(*) <> 47
+HAVING COUNT(DISTINCT area_code) <> 47 OR COUNT(*) <> 47
 
 UNION ALL
 
-SELECT '都道府県コードが地域コードと合わない', area
-FROM (SELECT DISTINCT area, prefecture_code FROM mart)
-WHERE NOT regexp_matches(area, '^(0[1-9]|[1-3][0-9]|4[0-7])000$')
-    OR prefecture_code <> LEFT(area, 2)
+SELECT '都道府県コードが地域コードと合わない', area_code
+FROM (SELECT DISTINCT area_code, prefecture_code FROM mart)
+WHERE NOT regexp_matches(area_code, '^(0[1-9]|[1-3][0-9]|4[0-7])000$')
+    OR prefecture_code <> LEFT(area_code, 2)
 
 UNION ALL
 
@@ -93,7 +93,7 @@ GROUP BY region_code
 
 UNION ALL
 
-SELECT '出来高が 0 以下か NULL', area || ' ' || time
+SELECT '出来高が 0 以下か NULL', area_code || ' ' || time
 FROM mart
 WHERE output IS NULL OR output <= 0
 

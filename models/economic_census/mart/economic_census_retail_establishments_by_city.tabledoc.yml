@@ -19,19 +19,19 @@ topics:
 temporal_coverage: {start: "2020", end: "2021"}
 sources: [statistics-00200553]
 columns:
-  - name: area
+  - name: area_code
     title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。establishments_by_industry_and_city・population_and_households_by_city_2020 の area・soumu.code.municipality の area_code と同じ体系
+    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。establishments_by_industry_and_city・population_and_households_by_city_2020 の area_code・soumu.code.municipality の area_code と同じ体系
     entity: city
   - name: area_name
     title: 地域名
     description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
   - name: area_level
     title: 地域の粒度
-    description: 'area の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区・境界未定地域（199）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも小売業計の事業所数が全国の 755,015 に一致する。ward は municipality の内訳で、足すと二重に数える'
+    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区・境界未定地域（199）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも小売業計の事業所数が全国の 755,015 に一致する。ward は municipality の内訳で、足すと二重に数える'
   - name: parent_area
     title: 上位地域の標準地域コード
-    description: 1つ上の階層の area。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+    description: 1つ上の階層の area_code。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
   - name: industry_code
     title: 産業分類コード
     description: I2=小売業計、56=各種商品小売業、57=織物・衣服・身の回り品小売業、58=飲食料品小売業、59=機械器具小売業、60=その他の小売業、61=無店舗小売業。総数と中分類が同じ列に混在する

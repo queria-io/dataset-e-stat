@@ -12,14 +12,14 @@
 -- 差が出て、切り替えの検知と区別が付かない。
 
 WITH quarterly AS (
-    SELECT sex_code, age_class_code, labor_status_code, area, time, value
+    SELECT sex_code, age_class_code, labor_status_code, area_code, time, value
     FROM {{ ref('labor_population_by_labor_status') }}
     WHERE frequency = '四半期' AND industry_code = '000'
 ),
 area_counts AS (
-    SELECT time, COUNT(DISTINCT area) AS n_areas
+    SELECT time, COUNT(DISTINCT area_code) AS n_areas
     FROM quarterly
-    WHERE area <> '00000'
+    WHERE area_code <> '00000'
     GROUP BY time
 ),
 blocks AS (
@@ -28,13 +28,13 @@ blocks AS (
         SUM(value) AS block_total,
         COUNT(value) AS n_values
     FROM quarterly
-    WHERE area <> '00000'
+    WHERE area_code <> '00000'
     GROUP BY sex_code, age_class_code, labor_status_code, time
 ),
 national AS (
     SELECT sex_code, age_class_code, labor_status_code, time, value AS national_total
     FROM quarterly
-    WHERE area = '00000' AND value IS NOT NULL
+    WHERE area_code = '00000' AND value IS NOT NULL
 ),
 compared AS (
     SELECT

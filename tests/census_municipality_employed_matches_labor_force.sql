@@ -11,13 +11,13 @@
 
 WITH joined AS (
     SELECT
-        e.area,
+        e.area_code,
         e.sex_code,
         e.value AS employed_by_status,
         l.value AS employed_by_labor_force
     FROM {{ ref('census_employed_persons_by_employment_status_and_city') }} e
     JOIN {{ ref('census_population_by_labor_status_and_city') }} l
-        ON e.area = l.area AND e.sex_code = l.sex_code
+        ON e.area_code = l.area_code AND e.sex_code = l.sex_code
     WHERE e.employment_status_code = '0' AND l.labor_status_code = '11'
 ),
 
@@ -34,7 +34,7 @@ row_counts AS (
         ) AS labor_force_rows
 )
 
-SELECT '就業者数が一致しない' AS violation, area, sex_code, employed_by_status, employed_by_labor_force
+SELECT '就業者数が一致しない' AS violation, area_code, sex_code, employed_by_status, employed_by_labor_force
 FROM joined
 WHERE employed_by_status IS DISTINCT FROM employed_by_labor_force
 UNION ALL

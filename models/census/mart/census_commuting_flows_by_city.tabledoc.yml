@@ -5,7 +5,7 @@ description: |-
 
   - 自宅外で従業・通学する人だけを数えます。従業地・通学地は都道府県までです
   - 総数（destination_area_level = 'total'）と内訳が同じ列に並ぶので、絞らずに合計すると2倍になります
-  - area は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
 topics:
   - e-stat
   - 国勢調査
@@ -21,19 +21,19 @@ sources:
   - id: statistics-00200521
     url: https://www.e-stat.go.jp/statistics/00200521
 columns:
-  - name: area
+  - name: area_code
     title: 常住地の標準地域コード（5桁）
-    description: 常住地（住んでいる場所）の標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area と同じ体系で、そちらの部分集合（2000年市区町村の再掲を除いた1,965地域）
+    description: 常住地（住んでいる場所）の標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code と同じ体系で、そちらの部分集合（2000年市区町村の再掲を除いた1,965地域）
     entity: city
   - name: area_name
     title: 常住地名
     description: 常住地の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
   - name: area_level
     title: 常住地の粒度
-    description: 'area の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも従業地・通学地ごとの合計が全国行に一致する。ward は city の内訳で、足すと二重に数える'
+    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも従業地・通学地ごとの合計が全国行に一致する。ward は city の内訳で、足すと二重に数える'
   - name: parent_area
     title: 上位地域の標準地域コード
-    description: 常住地の1つ上の階層の area。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+    description: 常住地の1つ上の階層の area_code。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL
   - name: destination_area
     title: 従業地・通学地のコード（5桁）
     description: "従業地・通学地のコード。00000=総数、47都道府県は 13000 のように市区町村部が 000、99998=従業・通学市区町村「不詳・外国」、99999=従業地・通学地「不詳」。原典は市区町村まで持つが、この表は都道府県までに絞っている"

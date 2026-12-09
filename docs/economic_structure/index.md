@@ -4,7 +4,7 @@
 |---------|------|-----------|
 | enterprise_statistics_by_industry_annual | 全国の企業産業（小分類まで）別・経営組織別の企業等数・売上（収入）金額・費用・付加価値額 | year / industry_code / industry_level / organization_code / measure_code / unit / value |
 | cost_composition_by_business_annual | 全国の事業区分（中分類、一部は小分類）別の費用内訳割合（％） | year / business_code / cost_item_code / cost_scope / cost_item / share_percent |
-| establishments_by_prefecture_and_industry_annual | 全国・都道府県別、産業大分類別の事業所数と売上（収入）金額 | year / area / area_level / industry_code / industry_level / establishments / sales_million_yen |
+| establishments_by_prefecture_and_industry_annual | 全国・都道府県別、産業大分類別の事業所数と売上（収入）金額 | year / area_code / area_level / industry_code / industry_level / establishments / sales_million_yen |
 
 総務省・経済産業省の経済構造実態調査です。毎年6月1日現在の企業等・事業所について、前年1年間の
 売上と費用を調べます。2019・2020・2022〜2025年を収録しています。2021年は経済センサス‐活動調査の

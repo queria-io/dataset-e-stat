@@ -1,5 +1,5 @@
 SELECT
-    cat01,
+    cat01 AS item_code,
     item_name,
     item_level,
     item_parent,
@@ -9,7 +9,7 @@ SELECT
     age_class,
     age_lower,
     age_upper,
-    area,
+    area AS area_code,
     area_name,
     time,
     time_name,

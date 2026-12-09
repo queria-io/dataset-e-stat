@@ -13,7 +13,7 @@
 ```sql
 SELECT year, sex, height_mean
 FROM e_stat.school_health.height_and_weight_by_age_and_prefecture_annual
-WHERE area = '00000' AND age = 17
+WHERE area_code = '00000' AND age = 17
 ORDER BY sex_code, year
 ```
 
@@ -39,7 +39,7 @@ ORDER BY sex_code, year
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| height_and_weight_by_age_and_prefecture_annual | 身長・体重・座高の平均値と標準偏差。都道府県別・年齢（5〜17歳）別・男女別。1996〜2025年度 | year / age / sex_code / area / area_name / prefecture_code / height_mean / height_standard_deviation / weight_mean / weight_standard_deviation / sitting_height_mean / sitting_height_standard_deviation |
+| height_and_weight_by_age_and_prefecture_annual | 身長・体重・座高の平均値と標準偏差。都道府県別・年齢（5〜17歳）別・男女別。1996〜2025年度 | year / age / sex_code / area_code / area_name / prefecture_code / height_mean / height_standard_deviation / weight_mean / weight_standard_deviation / sitting_height_mean / sitting_height_standard_deviation |
 
 文部科学省の学校保健統計調査のうち、都道府県表の「都道府県別 身長・体重の平均値及び標準偏差」です。
 年度・年齢・男女・地域（全国と47都道府県）ごとに1行で、37,440行です。年齢は各年度4月1日現在の満年齢です。

@@ -35,7 +35,7 @@ LIMIT 10;
 
 ## 他のテーブルと結合する
 
-`city_code`（settlement_balance_by_local_government_annual では `area_code`）は5桁の標準地域コードで、`soumu.code.municipality` や census 系の `area` と同じ体系です。6桁の全国地方公共団体コードは `local_government_code` に別に入っています。一部事務組合は市区町村ではないので、`area_code` で `soumu.code.municipality` を引いても当たりません。
+`city_code`（settlement_balance_by_local_government_annual では `area_code`）は5桁の標準地域コードで、`soumu.code.municipality` や census 系の `area_code` と同じ体系です。6桁の全国地方公共団体コードは `local_government_code` に別に入っています。一部事務組合は市区町村ではないので、`area_code` で `soumu.code.municipality` を引いても当たりません。
 
 ```sql
 -- 財政力の弱い市区町村の決算規模（2024年度）。2つの表は fiscal_year と標準地域コードで結合する

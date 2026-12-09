@@ -14,7 +14,7 @@ SELECT
     -- 2017年調査以降の金額は前年の実績。件数は survey_year 時点。
     CASE WHEN survey_year <= 2014 THEN survey_year ELSE survey_year - 1 END
         AS amount_reference_year,
-    area,
+    area AS area_code,
     ANY_VALUE(area_name) AS area_name,
     ANY_VALUE(area_level) AS area_level,
     ANY_VALUE(parent_area) AS parent_area,

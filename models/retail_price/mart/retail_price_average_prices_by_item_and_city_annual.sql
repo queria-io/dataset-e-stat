@@ -2,7 +2,7 @@ SELECT
     cat02,
     item_name,
     item_note,
-    area,
+    area AS area_code,
     area_name,
     area_note,
     time,

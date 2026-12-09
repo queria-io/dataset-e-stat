@@ -4,7 +4,7 @@ description: |-
   令和7年国勢調査の、全国・都道府県・市区町村ごとの人口・世帯数・5年前（2020年）との増減・面積・人口密度を1行に持つテーブルです。列は population_and_households_by_city_2020 と同じです。
 
   - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
-  - area は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
   - 2020年から変わった地域コードは浜松市の区だけです
 topics:
   - e-stat
@@ -19,7 +19,7 @@ topics:
 temporal_coverage: {start: "2025", end: "2025"}
 sources: [statistics-00200521]
 columns:
-  - name: area
+  - name: area_code
     title: 標準地域コード（5桁）
     description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020（令和2年）・soumu.code.municipality の area_code と同じ体系。全国地方公共団体コード（6桁）とは別体系
     entity: city
@@ -28,10 +28,10 @@ columns:
     description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）。2000年市区町村の行は「（旧：戸井町）」のように括弧付きで入る
   - name: area_level
     title: 地域の粒度
-    description: 'area の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（194）、town_village=町村（926）、former_municipality=2000年（平成12年）の市区町村（2,121）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけ。ward は city の内訳、former_municipality は現行市区町村を2000年の区域で組み替えた再掲で、いずれも足すと二重に数える'
+    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（194）、town_village=町村（926）、former_municipality=2000年（平成12年）の市区町村（2,121）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけ。ward は city の内訳、former_municipality は現行市区町村を2000年の区域で組み替えた再掲で、いずれも足すと二重に数える'
   - name: parent_area
     title: 上位地域の標準地域コード
-    description: 1つ上の階層の area。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL。2000年市区町村の親は都道府県で、現行の市区町村ではない
+    description: 1つ上の階層の area_code。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL。2000年市区町村の親は都道府県で、現行の市区町村ではない
   - name: population
     title: 人口
     description: 人口（人）。2025年10月1日現在

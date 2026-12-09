@@ -45,7 +45,7 @@ change AS (
 )
 
 SELECT
-    p.area,
+    p.area AS area_code,
     p.area_name,
     p.area_level,
     p.parent_area,

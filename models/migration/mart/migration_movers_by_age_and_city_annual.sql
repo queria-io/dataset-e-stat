@@ -1,7 +1,7 @@
 {# municipality_migration と同じく、表章項目（転入・転出・転入超過）を横持ちに開く。
    キーに年齢5歳階級が加わる。 #}
 SELECT
-    area,
+    area AS area_code,
     area_name,
     area_level,
     parent_area,

@@ -3,7 +3,7 @@ SELECT
     crop,
     season,
     subset,
-    area,
+    area AS area_code,
     area_name,
     prefecture_code,
     planted_area_ha,
