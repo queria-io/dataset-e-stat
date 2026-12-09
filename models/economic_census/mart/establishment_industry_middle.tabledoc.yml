@@ -39,7 +39,7 @@ columns:
     description: industry_code に対応する産業の名称
   - name: industry_level
     title: 産業分類の階層
-    description: 産業分類の階層の深さ。1=全産業（AR）・農林漁業（AB）・非農林漁業（CR）、2=大分類18区分（A・B と C〜R）、3=大分類の内訳14区分、4=中分類95区分。AR = AB + CR、CR = その下の大分類の和、大分類 = 内訳の和が全行で成り立つ。中分類の和は親と一致せず、親より小さいことがある（全国の全産業で 1,190 事業所少ない）
+    description: 産業分類の階層の深さ。1=全産業（AR）・農林漁業（AB）・非農林漁業（CR）、2=大分類18区分（A・B と C〜R）、3=大分類の内訳14区分、4=中分類95区分。AR = AB + CR、CR = その下の大分類の和、大分類 = 内訳の和が全行で成り立つ。重複なく全産業を覆うのは AB と C〜R の17区分で、A + B は AB より小さいことがあるので industry_level = 2 の和は AR に一致しない。中分類の和は親と一致せず、親より小さいことがある（全国の全産業で 1,190 事業所少ない）
   - name: parent_industry
     title: 上位産業のコード
     description: 1つ上の階層の industry_code。中分類の親は大分類か大分類の内訳（76 飲食店の親は M2）。AR・AB・CR は NULL
