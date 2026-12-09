@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 経済センサス産業分類
-description: |-
-  経済センサス‐基礎調査で使った産業分類を、2回の調査（平成26年・平成21年）ごとに持つテーブルです。日本標準産業分類を基に、調査の集計に合わせて一部の小分類を分けたり合わせたりしたものです。
+title:
+  ja: 経済センサス産業分類
+  en: Economic Census industry classification
+description:
+  ja: |-
+    経済センサス‐基礎調査で使った産業分類を、2回の調査（平成26年・平成21年）ごとに持つテーブルです。日本標準産業分類を基に、調査の集計に合わせて一部の小分類を分けたり合わせたりしたものです。
 
-  - 日本標準産業分類（code.industries）にない小分類のコード（32A など）があります
-  - 同じコードでも調査によって中身が違うので、revision で調査を揃えて結合してください
+    - 日本標準産業分類（code.industries）にない小分類のコード（32A など）があります
+    - 同じコードでも調査によって中身が違うので、revision を同じにして結合してください
+  en: |-
+    The industry classifications used in the Economic Census for Business Frame, for each of 2 surveys (2014 and 2009). They are based on the Japan Standard Industrial Classification, with some minor groups split or merged to match the survey tabulation.
+
+    - Some minor group codes (such as 32A) are not in the Japan Standard Industrial Classification (code.industries).
+    - The same code can mean different things in different surveys, so join with the same revision on both sides.
 topics:
   - e-stat
   - 経済センサス

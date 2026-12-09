@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 住民基本台帳 人口・世帯数・人口動態（市区町村別・年次）
-description: |-
-  住民基本台帳に基づく人口・世帯数と1年間の出生・死亡・転入・転出を、全国・都道府県・市区町村ごとに1968年から年次で持つテーブルです。
+title:
+  ja: 住民基本台帳 人口・世帯数・人口動態（市区町村別・年次）
+  en: Basic Resident Register population, households, and vital events (by municipality, annual)
+description:
+  ja: |-
+    住民基本台帳に基づく人口・世帯数と1年間の出生・死亡・転入・転出を、全国・都道府県・市区町村ごとに1968年から年次で持つテーブルです。
 
-  - 調査期日は2014年以降が1月1日、2013年以前が3月31日です
-  - 住民区分（総計・日本人・外国人）と地域の粒度が同じ列に並ぶので、絞ってから合計してください
+    - 調査期日は2014年以降が1月1日、2013年以前が3月31日です
+    - 住民区分（総計・日本人・外国人）と地域の粒度が同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The population and number of households based on the Basic Resident Register, and the births, deaths, in-migration, and out-migration of a year, for the nation, prefectures, and municipalities, annually since 1968.
+
+    - The survey date is January 1 from 2014 and March 31 through 2013.
+    - Resident categories (total, Japanese, and foreign) and area granularities are in the same column, so filter before you sum.
 topics:
   - e-stat
   - 住民基本台帳

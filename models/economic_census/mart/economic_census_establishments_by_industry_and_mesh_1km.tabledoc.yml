@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 1kmメッシュ別 産業大分類別の事業所数・従業者数（平成28年経済センサス）
-description: |-
-  平成28年経済センサス‐活動調査の1kmメッシュ別の産業大分類別の事業所数と従業者数を持つテーブルです。
+title:
+  ja: 1kmメッシュ別 産業大分類別の事業所数・従業者数（平成28年経済センサス）
+  en: Establishments and employees by industry (major group) and 1 km mesh (2016 Economic Census)
+description:
+  ja: |-
+    平成28年経済センサス‐活動調査の1kmメッシュ別の産業大分類別の事業所数と従業者数を持つテーブルです。
 
-  - 公務（S）は含みません
-  - mesh_code で boundary.mesh_1km_boundaries と結合します
+    - 公務（S）は含みません
+    - mesh_code で boundary.mesh_1km_boundaries と結合します
+  en: |-
+    The number of establishments and employees by industry (major group) for each 1 km mesh in the 2016 Economic Census for Business Activity.
+
+    - Public services (S) are not included.
+    - Join with boundary.mesh_1km_boundaries on mesh_code.
 topics:
   - e-stat
   - 経済センサス

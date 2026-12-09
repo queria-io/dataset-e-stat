@@ -1,12 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: G 文化・スポーツ（市区町村）
-description: '社会・人口統計体系 G 文化・スポーツ（市区町村）。
+title:
+  ja: G 文化・スポーツ（市区町村）
+  en: G Culture and sports (municipalities)
+description:
+  ja: |-
+    社会・人口統計体系の G 文化・スポーツ（市区町村）のテーブルです。公民館数、図書館数などの指標を収録しています。廃置分合処理済のデータです。
 
-  公民館数、図書館数等の指標を収録。廃置分合処理済データ。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020207
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/G
+  en: |-
+    The "Culture and sports (municipalities)" group of the System of Social and Demographic Statistics. It has indicators such as number of community centers and libraries. The data has been processed for abolitions and mergers of municipalities (廃置分合処理済).
 
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020207
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/G'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020207
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/G
 topics:
   - e-stat
   - 社会・人口統計体系

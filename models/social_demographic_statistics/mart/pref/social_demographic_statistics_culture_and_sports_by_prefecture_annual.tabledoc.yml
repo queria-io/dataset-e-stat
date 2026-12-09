@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: G 文化・スポーツ（都道府県）
-description: '社会・人口統計体系 G 文化・スポーツ（都道府県）。
+title:
+  ja: G 文化・スポーツ（都道府県）
+  en: G Culture and sports (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の G 文化・スポーツ（都道府県）のテーブルです。投票率、宿泊者数（国内・外国人）、客室稼働率などの指標を収録しています。主な出典は衆議院議員選挙、宿泊旅行統計調査です。
 
-  投票率、宿泊者数（国内・外国人）、客室稼働率等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010107
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/G
+  en: |-
+    The "Culture and sports (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as voter turnout, number of guests (domestic and foreign), and room occupancy rate. The main sources are the general elections of the House of Representatives and the Overnight Travel Statistics Survey.
 
-  主な出典: 衆議院議員選挙、宿泊旅行統計調査。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010107
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/G'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010107
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/G
 topics:
   - e-stat
   - 社会・人口統計体系

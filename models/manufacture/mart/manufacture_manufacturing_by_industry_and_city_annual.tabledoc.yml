@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 産業中分類別の事業所数・従業者数・製造品出荷額等（工業統計調査）
-description: |-
-  工業統計調査の、都道府県・市区町村ごとの製造業の事業所数・従業者数・製造品出荷額等を、産業中分類別に2008年から2020年まで持つテーブルです。従業者4人以上の事業所が対象です。
+title:
+  ja: 市区町村別 産業中分類別の事業所数・従業者数・製造品出荷額等（工業統計調査）
+  en: Establishments, employees, and shipments by industry (middle group) and municipality (Census of Manufacture)
+description:
+  ja: |-
+    工業統計調査の、都道府県・市区町村ごとの製造業の事業所数・従業者数・製造品出荷額等を、産業中分類別に2008年から2020年まで持つテーブルです。従業者4人以上の事業所が対象です。
 
-  - 金額は前年の実績のことがあるので、年で並べるときは amount_reference_year を使ってください
-  - 秘匿で金額の内訳が欠けるので、総数は製造業計の行を読んでください
-  - 都道府県と市区町村の行が同じ列に並ぶので、area_level で絞ってから合計してください
+    - 金額は前年の実績のことがあるので、年で並べるときは amount_reference_year を使ってください
+    - 秘匿で金額の内訳が欠けるので、総数は製造業計の行を読んでください
+    - 都道府県と市区町村の行が同じ列に並ぶので、area_level で絞ってから合計してください
+  en: |-
+    The number of manufacturing establishments, employees, and value of manufactured goods shipments of prefectures and municipalities in the Census of Manufacture, by industry (middle group), from 2008 to 2020. It covers establishments with 4 or more employees.
+
+    - Amounts can be those of the previous year, so use amount_reference_year when you order by year.
+    - Suppression leaves gaps in the breakdown of amounts, so read the total from the row for all manufacturing.
+    - Prefecture rows and municipality rows are in the same column, so filter by area_level before you sum.
 topics:
   - e-stat
   - 工業統計調査

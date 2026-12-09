@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: I 健康・医療（都道府県）
-description: '社会・人口統計体系 I 健康・医療（都道府県）。
+title:
+  ja: I 健康・医療（都道府県）
+  en: I Health and medical care (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の I 健康・医療（都道府県）のテーブルです。平均寿命、健康寿命、医師数、病院数、死因別死亡者数などの指標を収録しています。主な出典は生命表、医師・歯科医師・薬剤師統計、人口動態統計です。
 
-  平均寿命、健康寿命、医師数、病院数、死因別死亡者数等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010109
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/I
+  en: |-
+    The "Health and medical care (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as life expectancy, healthy life expectancy, number of doctors, number of hospitals, and deaths by cause. The main sources are the Life Tables, the Statistics of Physicians, Dentists and Pharmacists, and the Vital Statistics.
 
-  主な出典: 生命表、医師・歯科医師・薬剤師統計、人口動態統計。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010109
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/I'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010109
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/I
 topics:
   - e-stat
   - 社会・人口統計体系

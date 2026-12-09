@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 人口・世帯・人口増減（令和7年国勢調査）
-description: |-
-  令和7年国勢調査の、全国・都道府県・市区町村ごとの人口・世帯数・5年前（2020年）との増減・面積・人口密度を1行に持つテーブルです。列は population_and_households_by_city_2020 と同じです。
+title:
+  ja: 市区町村別 人口・世帯・人口増減（令和7年国勢調査）
+  en: Population, households, and population change by municipality (2025 Population Census)
+description:
+  ja: |-
+    令和7年国勢調査の、全国・都道府県・市区町村ごとの人口・世帯数・5年前（2020年）との増減・面積・人口密度を1行に持つテーブルです。列は population_and_households_by_city_2020 と同じです。
 
-  - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
-  - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
-  - 2020年から変わった地域コードは浜松市の区だけです
+    - 全国・都道府県・市区町村などの行が同じ列に並ぶので、area_level で1つの粒度に絞ってから合計してください
+    - area_code は標準地域コード（5桁）で、6桁の全国地方公共団体コードとは別体系です
+    - 2020年から変わった地域コードは浜松市の区だけです
+  en: |-
+    The population, number of households, change from 5 years earlier (2020), area, and population density of the nation, prefectures, and municipalities in the 2025 Population Census, in one row. The columns are the same as in population_and_households_by_city_2020.
+
+    - Rows for the nation, prefectures, municipalities, and others are in the same columns, so filter to one granularity with area_level before you sum.
+    - area_code is the standard area code (5 digits), a different system from the 6-digit national local government code.
+    - The only area codes that changed from 2020 are the wards of Hamamatsu City.
 topics:
   - e-stat
   - 国勢調査

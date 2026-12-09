@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 商業集積地区（商店街）別 小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上金額（令和3年経済センサス）
-description: |-
-  令和3年経済センサス‐活動調査の、商業集積地区（商店街）ごとの小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上（収入）金額を持つテーブルです。
+title:
+  ja: 商業集積地区（商店街）別 小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上金額（令和3年経済センサス）
+  en: Establishments, employees, and sales by shopping district (2021 Economic Census)
+description:
+  ja: |-
+    令和3年経済センサス‐活動調査の、商業集積地区（商店街）ごとの小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上（収入）金額を持つテーブルです。
 
-  - 地区の位置は原典に無く、名前と市区町村（area_code）でだけ特定できます
-  - 地区と市区町村などの計の行が同じ列に並ぶので、district_level で絞ってから合計してください
-  - 秘匿の売上と売場面積は NULL です
+    - 地区の位置は原典に無く、名前と市区町村（area_code）でだけ特定できます
+    - 地区と市区町村などの計の行が同じ列に並ぶので、district_level で絞ってから合計してください
+    - 秘匿の売上と売場面積は NULL です
+  en: |-
+    The number of establishments, employees, and sales (revenue) of retail trade, food and beverage services, and living-related services for each commercial agglomeration district (shopping district) in the 2021 Economic Census for Business Activity.
+
+    - The source has no location for a district. You can identify a district only by its name and municipality (area_code).
+    - Rows for districts and rows for totals such as municipalities are in the same column, so filter by district_level before you sum.
+    - Suppressed sales and floor space are NULL.
 topics:
   - e-stat
   - 経済センサス

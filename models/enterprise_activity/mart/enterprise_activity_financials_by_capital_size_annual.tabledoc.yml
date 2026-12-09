@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 資本金規模別・産業別の財務
-description: |-
-  経済産業省企業活動基本調査の資本金規模別・産業別の資産・負債及び純資産・損益・費用の内訳を、年度ごとに縦に持つテーブルです。第3-1表と第4表を1つに積んでいます。2009〜2024年度を収録しています。
+title:
+  ja: 資本金規模別・産業別の財務
+  en: Financials by capital size and industry
+description:
+  ja: |-
+    経済産業省企業活動基本調査の資本金規模別・産業別の資産・負債及び純資産・損益・費用の内訳を、年度ごとに縦に持つテーブルです。第3-1表と第4表を1つのテーブルに積んでいます。2009〜2024年度を収録しています。
 
-  - 資本金規模と産業に計と内訳が並ぶので、絞ってから合計してください
-  - 企業数・売上高・経常利益は第3-1表の値で、第3-1表が空欄のセルは第4表の値で埋めています
+    - 資本金規模と産業に計と内訳が並ぶので、絞ってから合計してください
+    - 企業数・売上高・経常利益は第3-1表の値で、第3-1表が空欄のセルは第4表の値で埋めています
+  en: |-
+    The breakdown of assets, liabilities and net assets, profit and loss, and costs by capital size and industry, from the Basic Survey of Japanese Business Structure and Activities of the Ministry of Economy, Trade and Industry, in long format by fiscal year. Table 3-1 and Table 4 are stacked into one. It covers fiscal years 2009 to 2024.
+
+    - Capital sizes and industries have totals and breakdowns together, so filter before you sum.
+    - The number of enterprises, sales, and current profit are the values of Table 3-1, and cells that are blank in Table 3-1 are filled with the values of Table 4.
 topics:
   - e-stat
   - 企業活動基本調査
@@ -62,7 +70,7 @@ columns:
     description: 測定項目のコード（2025年調査の表頭のコード）。表の種類ごとに振られている。2019年以前の調査の行は、表頭の並び順でこのコードに当てている
   - name: measure
     title: 測定項目
-    description: 測定項目の名称。「資産_流動資産」のように上位の項目と「_」でつないである。計と内訳（資産_計 と 資産_流動資産 など）が同じ列に並ぶ
+    description: 測定項目の名称。「資産_流動資産」のように上位の項目と「_」で連結してある。計と内訳（資産_計 と 資産_流動資産 など）が同じ列に並ぶ
   - name: unit
     title: 単位
     description: 単位（社・事業所・人・百万円・％）

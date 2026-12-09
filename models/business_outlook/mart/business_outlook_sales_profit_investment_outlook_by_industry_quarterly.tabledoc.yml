@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 売上高・経常利益・設備投資の見通し
-description: |-
-  法人企業景気予測調査の売上高・経常利益・設備投資の見通し（金額と前年同期比）を、調査期・年度・業種ごとに持つテーブルです。2004年4〜6月期の調査から収録しています。
+title:
+  ja: 売上高・経常利益・設備投資の見通し
+  en: Outlook for sales, current profit, and capital investment
+description:
+  ja: |-
+    法人企業景気予測調査の売上高・経常利益・設備投資の見通し（金額と前年同期比）を、調査期・年度・業種ごとに持つテーブルです。2004年4〜6月期の調査から収録しています。
 
-  - 原典の前年度・当年度・翌年度を、実際の年度（fiscal_year）に読み替えています
-  - 同じ年度の値は調査期ごとに変わります。最新の見通しは最新の調査期の行です
+    - 原典の前年度・当年度・翌年度を、実際の年度（fiscal_year）に読み替えています
+    - 同じ年度の値は調査期ごとに変わります。最新の見通しは最新の調査期の行です
+  en: |-
+    A table of the outlook for sales, current profit, and capital investment (amounts and year-on-year changes) in the Business Outlook Survey of Large Corporations, by survey quarter, fiscal year, and industry. It starts from the survey of April-June 2004.
+
+    - The previous, current, and next fiscal years of the source are converted to actual fiscal years (fiscal_year).
+    - The values for the same fiscal year change with each survey quarter. The latest outlook is in the rows of the latest survey quarter.
 topics:
   - e-stat
   - 法人企業景気予測調査

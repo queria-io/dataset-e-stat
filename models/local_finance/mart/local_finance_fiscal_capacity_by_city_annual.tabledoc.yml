@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地方財政状況調査 市区町村の財政力指数・標準財政規模（年度次）
-description: |-
-  地方財政状況調査の、市区町村の財政力指数・基準財政収入額・基準財政需要額・標準財政規模（千円）を2014年度から持つテーブルです。
+title:
+  ja: 地方財政状況調査 市区町村の財政力指数・標準財政規模（年度次）
+  en: Fiscal strength index and standard financial scale of municipalities (Survey on Local Government Finance, fiscal year)
+description:
+  ja: |-
+    地方財政状況調査の、市区町村の財政力指数・基準財政収入額・基準財政需要額・標準財政規模（千円）を2014年度から持つテーブルです。
 
-  - 都道府県と一部事務組合は含みません
+    - 都道府県と一部事務組合は含みません
+  en: |-
+    The fiscal strength index, standard fiscal revenue, standard fiscal demand, and standard financial scale (in thousands of yen) of municipalities from the Survey on Local Government Finance, since fiscal year 2014.
+
+    - Prefectures and partial-affairs associations are not included.
 topics:
   - e-stat
   - 地方財政状況調査

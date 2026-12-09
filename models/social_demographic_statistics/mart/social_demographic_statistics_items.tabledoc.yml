@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 分類項目定義
-description: |-
-  社会・人口統計体系（SSDS）の22テーブルで使う統計指標と分類体系の一覧です。
+title:
+  ja: 分類項目定義
+  en: Classification item definitions
+description:
+  ja: |-
+    社会・人口統計体系（SSDS）の22テーブルで使う統計指標と分類体系の一覧です。
+  en: |-
+    A list of the statistical indicators and classification systems used by the 22 tables of the System of Social and Demographic Statistics (SSDS).
 topics:
   - e-stat
   - 社会・人口統計体系

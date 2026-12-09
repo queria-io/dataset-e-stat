@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 業種別・給与階級別の給与所得者数と給与
-description: |-
-  民間給与実態統計調査の、1年を通じて勤務した給与所得者の人数と給与を、業種別・給与階級別・男女別に2014年分から持つテーブルです。全国の値です。
+title:
+  ja: 業種別・給与階級別の給与所得者数と給与
+  en: Salary earners and salaries by industry and salary class
+description:
+  ja: |-
+    民間給与実態統計調査の、1年を通じて勤務した給与所得者の人数と給与を、業種別・給与階級別・男女別に2014年分から持つテーブルです。全国の値です。
 
-  - 合計の行が内訳と同じ列に並ぶので、絞ってから合計してください
-  - 業種は国税庁の区分で、日本標準産業分類とは違います
+    - 合計の行が内訳と同じ列に並ぶので、絞ってから合計してください
+    - 業種は国税庁の区分で、日本標準産業分類とは違います
+  en: |-
+    The number of salary earners who worked the full year and their salaries, from the Statistical Survey of Actual Status for Salary in the Private Sector, by industry, salary class, and sex, from 2014. Values are for the whole country.
+
+    - Total rows are in the same column as the breakdowns, so filter before you sum.
+    - Industries follow the classification of the National Tax Agency, which differs from the Japan Standard Industrial Classification.
 topics:
   - e-stat
   - 民間給与実態統計調査

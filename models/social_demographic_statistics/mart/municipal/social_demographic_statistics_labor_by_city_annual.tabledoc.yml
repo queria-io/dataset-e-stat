@@ -1,12 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: F 労働（市区町村）
-description: '社会・人口統計体系 F 労働（市区町村）。
+title:
+  ja: F 労働（市区町村）
+  en: F Labor (municipalities)
+description:
+  ja: |-
+    社会・人口統計体系の F 労働（市区町村）のテーブルです。就業者数、他県就業者数などの指標を収録しています。廃置分合処理済のデータです。
 
-  就業者数、他県就業者数等の指標を収録。廃置分合処理済データ。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020206
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/F
+  en: |-
+    The "Labor (municipalities)" group of the System of Social and Demographic Statistics. It has indicators such as number of employed persons and number of employed persons working in other prefectures. The data has been processed for abolitions and mergers of municipalities (廃置分合処理済).
 
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020206
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/F'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020206
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/F
 topics:
   - e-stat
   - 社会・人口統計体系

@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 港別の海上出入貨物トン数（年次）
-description: |-
-  港湾調査の甲種港湾の港別・年別の海上出入貨物トン数を持つテーブルです。2010〜2023年（2018年を除く）です。
+title:
+  ja: 港別の海上出入貨物トン数（年次）
+  en: Maritime cargo tonnage by port (annual)
+description:
+  ja: |-
+    港湾調査の甲種港湾の港別・年別の海上出入貨物トン数を持つテーブルです。2010〜2023年（2018年を除く）です。
 
-  - 都道府県と港の行が同じ列に並ぶので、area_level で絞ってから合計してください
+    - 都道府県と港の行が同じ列に並ぶので、area_level で絞ってから合計してください
+  en: |-
+    The tonnage of maritime cargo loaded and unloaded at each Class A port in the Port Survey, by port and year. It covers 2010 to 2023, except 2018.
+
+    - Prefecture rows and port rows are in the same column, so filter by area_level before you sum.
 topics:
   - e-stat
   - 港湾調査

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 年間収入階級別 1世帯当たり1か月間の消費支出（2019年全国家計構造調査）
-description: |-
-  2019年全国家計構造調査の、総世帯の1か月の消費支出と10大費目を、年間収入階級別に持つテーブルです。全国の値です。
+title:
+  ja: 年間収入階級別 1世帯当たり1か月間の消費支出（2019年全国家計構造調査）
+  en: Monthly consumption expenditure per household by annual income class (2019 National Survey of Family Income, Consumption and Wealth)
+description:
+  ja: |-
+    2019年全国家計構造調査の、総世帯の1か月の消費支出と10大費目を、年間収入階級別に持つテーブルです。全国の値です。
 
-  - 再掲の収入階級（is_reclassified）を除いてから足してください
-  - 消費支出と10大費目が同じ列に並びます
+    - 再掲の収入階級（is_reclassified）を除いてから合計してください
+    - 消費支出と10大費目が同じ列に並びます
+  en: |-
+    The monthly consumption expenditure of all households and its 10 major categories in the 2019 National Survey of Family Income, Consumption and Wealth, by annual income class. Values are for the whole country.
+
+    - Remove the reclassified income classes (is_reclassified) before you sum.
+    - Consumption expenditure and the 10 major categories are in the same column.
 topics:
   - e-stat
   - 全国家計構造調査

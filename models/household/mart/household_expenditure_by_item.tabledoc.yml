@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 品目別支出金額（二人以上の世帯）
-description: |-
-  家計調査の二人以上の世帯の品目別の支出金額を、月次と年次で持つテーブルです。
+title:
+  ja: 品目別支出金額（二人以上の世帯）
+  en: Household expenditure by item (two-or-more-person households)
+description:
+  ja: |-
+    家計調査の二人以上の世帯の品目別の支出金額を、月次と年次で持つテーブルです。
 
-  - 年次は12か月の合計で、年平均ではありません。frequency で月次と年次を分けてください
-  - 地域は全国と県庁所在市などの53区分で、都道府県別ではありません
+    - 年次は12か月の合計で、年平均ではありません。frequency で月次と年次を分けてください
+    - 地域は全国と県庁所在市などの53区分で、都道府県別ではありません
+  en: |-
+    The expenditure by item of two-or-more-person households in the Family Income and Expenditure Survey, monthly and annually.
+
+    - The annual value is the total of 12 months, not the annual average. Separate monthly and annual values with frequency.
+    - Areas are 53 divisions, the nation and prefectural capital cities and others. They are not by prefecture.
 topics:
   - e-stat
   - 家計調査

@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: B 自然環境（都道府県）
-description: '社会・人口統計体系 B 自然環境（都道府県）。
+title:
+  ja: B 自然環境（都道府県）
+  en: B Natural environment (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の B 自然環境（都道府県）のテーブルです。気象（気温、降水量、日照時間等）、土地面積、自然災害などの指標を収録しています。主な出典は気象庁、国土地理院です。
 
-  気象（気温、降水量、日照時間等）、土地面積、自然災害等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010102
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/B
+  en: |-
+    The "Natural environment (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as weather (temperature, precipitation, and sunshine hours), land area, and natural disasters. The main sources are the Japan Meteorological Agency and the Geospatial Information Authority of Japan.
 
-  主な出典: 気象庁、国土地理院。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010102
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/B'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010102
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/B
 topics:
   - e-stat
   - 社会・人口統計体系

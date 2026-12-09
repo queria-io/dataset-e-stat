@@ -1,12 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: K 安全（市区町村）
-description: '社会・人口統計体系 K 安全（市区町村）。
+title:
+  ja: K 安全（市区町村）
+  en: K Safety (municipalities)
+description:
+  ja: |-
+    社会・人口統計体系の K 安全（市区町村）のテーブルです。交通事故、刑法犯認知件数などの指標を収録しています。廃置分合処理済のデータです。
 
-  交通事故、刑法犯認知件数等の指標を収録。廃置分合処理済データ。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020211
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/K
+  en: |-
+    The "Safety (municipalities)" group of the System of Social and Demographic Statistics. It has indicators such as traffic accidents and number of Penal Code offenses recognized. The data has been processed for abolitions and mergers of municipalities (廃置分合処理済).
 
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020211
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/K'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020211
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/K
 topics:
   - e-stat
   - 社会・人口統計体系

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別・業種別エネルギー消費量
-description: |-
-  エネルギー消費統計調査の都道府県別・業種別のエネルギー消費量（熱量、TJ）を2009年度から持つテーブルです。
+title:
+  ja: 都道府県別・業種別エネルギー消費量
+  en: Energy consumption by prefecture and industry
+description:
+  ja: |-
+    エネルギー消費統計調査の都道府県別・業種別のエネルギー消費量（熱量、TJ）を2009年度から持つテーブルです。
 
-  - 製造業は石油等消費動態統計調査の対象の事業所の分を含みません。家庭の消費も含みません
-  - 業種計・部門計・全国の行が内訳と同じ列に並ぶので、絞ってから合計してください
+    - 製造業は石油等消費動態統計調査の対象の事業所の分を含みません。家庭の消費も含みません
+    - 業種計・部門計・全国の行が内訳と同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The energy consumption (calories, TJ) from the Energy Consumption Statistics Survey, by prefecture and industry, since fiscal year 2009.
+
+    - Manufacturing does not include the establishments covered by the Current Survey of Production of Petroleum and others. Household consumption is not included.
+    - Industry totals, sector totals, and the national rows are in the same column as their breakdowns, so filter before you sum.
 topics:
   - e-stat
   - エネルギー消費統計調査

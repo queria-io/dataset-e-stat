@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 転入元別の転入者数（住民基本台帳人口移動報告）
-description: |-
-  現住地（転入先）ごとに、転入元の都道府県・市区町村・区別の転入者数を、年齢10歳階級・男女別に2012年から年次で持つテーブルです。
+title:
+  ja: 市区町村別 転入元別の転入者数（住民基本台帳人口移動報告）
+  en: In-migrants by origin by municipality (Report on Internal Migration in Japan)
+description:
+  ja: |-
+    現住地（転入先）ごとに、転入元の都道府県・市区町村・区別の転入者数を、年齢10歳階級・男女別に2012年から年次で持つテーブルです。
 
-  - 前住地は、その年の移動者の総数が10人以上の地域だけが個別の行になり、残りは「その他の県」「その他の市町村」「その他の区」にまとまります
-  - 総数・都道府県・市区町村・区が同じ列に並ぶので、origin_level で絞ってから合計してください
-  - 2017年以前は日本人移動者、2018年以降は外国人を含む移動者です
+    - 前住地は、その年の移動者の総数が10人以上の地域だけが個別の行になり、残りは「その他の県」「その他の市町村」「その他の区」にまとまります
+    - 総数・都道府県・市区町村・区が同じ列に並ぶので、origin_level で絞ってから合計してください
+    - 2017年以前は日本人移動者、2018年以降は外国人を含む移動者です
+  en: |-
+    The number of in-migrants by origin prefecture, municipality, and ward, for each current residence (destination), by age (10-year groups) and sex, annually since 2012.
+
+    - For the previous residence, only areas with 10 or more movers in total that year have individual rows. The rest are grouped into "other prefectures", "other municipalities", and "other wards".
+    - The total, prefectures, municipalities, and wards are in the same column, so filter by origin_level before you sum.
+    - Through 2017 the data covers Japanese movers, and from 2018 it covers movers including foreign nationals.
 topics:
   - e-stat
   - 住民基本台帳

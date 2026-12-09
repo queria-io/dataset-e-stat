@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 介護保険の広域連合・一部事務組合の構成市町村
-description: |-
-  介護保険の保険者のうち、広域連合・一部事務組合（39団体）と構成市町村（207）の対応を持つテーブルです。2024年度末の時点です。
+title:
+  ja: 介護保険の広域連合・一部事務組合の構成市町村
+  en: Member municipalities of wide-area unions and partial-affairs associations in long-term care insurance
+description:
+  ja: |-
+    介護保険の保険者のうち、広域連合・一部事務組合（39団体）と構成市町村（207）の対応を持つテーブルです。2024年度末の時点です。
 
-  - 2023年度以前は団体の顔ぶれが違うので、過去の年度には当てないでください
+    - 2023年度以前は団体の顔ぶれが違うので、過去の年度には当てないでください
+  en: |-
+    The correspondence between the wide-area unions and partial-affairs associations (39 bodies) among the long-term care insurers and their member municipalities (207), as of the end of fiscal year 2024.
+
+    - The membership of the bodies was different through fiscal year 2023, so do not apply this table to earlier fiscal years.
 topics:
   - 介護保険
   - 広域連合

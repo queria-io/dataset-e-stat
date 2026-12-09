@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 第1号被保険者数（保険者別）
-description: |-
-  介護保険事業状況報告の第1号被保険者数を、保険者別・年齢の区分別に2001年度から持つテーブルです。
+title:
+  ja: 第1号被保険者数（保険者別）
+  en: Category 1 insured persons (by insurer)
+description:
+  ja: |-
+    介護保険事業状況報告の第1号被保険者数を、保険者別・年齢の区分別に2001年度から持つテーブルです。
 
-  - 保険者には広域連合・一部事務組合が混ざります。構成市町村は union_municipalities にあります
-  - 都道府県の行は無いので、保険者を足して出してください
-  - 外国人被保険者と住所地特例被保険者は計の内数（再掲）なので、内訳と一緒に足さないでください
+    - 保険者には広域連合・一部事務組合が混ざります。構成市町村は union_municipalities にあります
+    - 都道府県の行は無いので、保険者を合計して求めてください
+    - 外国人被保険者と住所地特例被保険者は計の内数（再掲）なので、内訳と一緒に合計しないでください
+  en: |-
+    The number of Category 1 insured persons in the Report on the Status of Long-Term Care Insurance Services, by insurer and age category, since fiscal year 2001.
+
+    - Insurers include wide-area unions and partial-affairs associations. Their member municipalities are in union_municipalities.
+    - There are no prefecture rows, so sum the insurers to get them.
+    - Foreign insured persons and insured persons under the address-of-record exception are included in the total (shown again), so do not add them with the breakdown.
 topics:
   - e-stat
   - 介護保険事業状況報告

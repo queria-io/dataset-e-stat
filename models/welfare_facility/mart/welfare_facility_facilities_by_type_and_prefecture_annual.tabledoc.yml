@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 社会福祉施設等の施設数・定員・在所者数・従事者数（都道府県別）
-description: |-
-  社会福祉施設等調査の施設数・定員・在所者数・従事者数を、都道府県別・施設の種類別・経営主体別に2011年から持つテーブルです。
+title:
+  ja: 社会福祉施設等の施設数・定員・在所者数・従事者数（都道府県別）
+  en: Social welfare facilities - number, capacity, residents, and staff (by prefecture)
+description:
+  ja: |-
+    社会福祉施設等調査の施設数・定員・在所者数・従事者数を、都道府県別・施設の種類別・経営主体別に2011年から持つテーブルです。
 
-  - 介護保険の施設は含みません（long_term_care_services にあります）
-  - facility_level = 'type' の段だけが足し合わせて全体になります
-  - 2023年から幼保連携型認定こども園が対象外になり、保育所等の定員が下がります
+    - 介護保険の施設は含みません（long_term_care_services にあります）
+    - facility_level = 'type' の段だけを合計すると全体になります
+    - 2023年から幼保連携型認定こども園が対象外になり、保育所等の定員が下がります
+  en: |-
+    The number of facilities, capacity, number of residents, and number of staff in the Survey of Social Welfare Institutions, by prefecture, facility type, and form of management, since 2011.
+
+    - Long-term care insurance facilities are not included (they are in long_term_care_services).
+    - Only the rows at the facility_level = 'type' level add up to the total.
+    - From 2023, integrated kindergarten-nursery certified child centers are excluded, and the capacity of nursery schools and similar facilities falls.
 topics:
   - e-stat
   - 社会福祉施設等調査

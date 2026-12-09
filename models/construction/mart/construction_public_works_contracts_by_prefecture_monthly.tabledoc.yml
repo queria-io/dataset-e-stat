@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別・発注機関別の公共工事の請負契約額（月次）
-description: |-
-  建設工事受注動態統計調査の、公共工事の請負契約額（百万円）を都道府県別・発注機関別・月別に持つテーブルです。2021年4月からです。
+title:
+  ja: 都道府県別・発注機関別の公共工事の請負契約額（月次）
+  en: Public works contract amounts by prefecture and ordering agency (monthly)
+description:
+  ja: |-
+    建設工事受注動態統計調査の、公共工事の請負契約額（百万円）を都道府県別・発注機関別・月別に持つテーブルです。2021年4月からです。
 
-  - 全国計（area_code = '00000'）と都道府県の行があります
-  - 減額の変更契約が多い月は負の値になります
+    - 全国計（area_code = '00000'）と都道府県の行があります
+    - 減額の変更契約が多い月は負の値になります
+  en: |-
+    The contract amounts of public works (in millions of yen) from the Survey of Orders Received for Construction, by prefecture, ordering agency, and month. It starts in April 2021.
+
+    - There are rows for the nation (area_code = '00000') and for prefectures.
+    - In months with many contract changes that reduce the amount, the value is negative.
 topics:
   - e-stat
   - 建設工事受注動態統計調査

@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 法人企業統計 年度別の財務諸表
-description: |-
-  法人企業統計調査の年次別調査の値を、調査項目・業種・資本金規模・年度ごとに縦に持つテーブルです。金融業、保険業以外の業種を1960年度から、金融業、保険業の各業種と全産業の範囲を2008年度から収録しています。
+title:
+  ja: 法人企業統計 年度別の財務諸表
+  en: Financial statements of corporations by fiscal year (Financial Statements Statistics of Corporations)
+description:
+  ja: |-
+    法人企業統計調査の年次別調査の値を、調査項目・業種・資本金規模・年度ごとに縦に持つテーブルです。金融業、保険業以外の業種を1960年度から、金融業、保険業の各業種と全産業の範囲を2008年度から収録しています。
 
-  - 調査項目のコードは scope ごとに違うので、scope で絞ってから item_code を使ってください
-  - 業種・資本金規模・調査項目は合計と内訳が同じ列に並ぶので、絞ってから集計してください
-  - 資本金1千万円未満の法人も含み、四半期別調査とは対象が違います
+    - 調査項目のコードは scope ごとに違うので、scope で絞ってから item_code を使ってください
+    - 業種・資本金規模・調査項目は合計と内訳が同じ列に並ぶので、絞ってから集計してください
+    - 資本金1千万円未満の法人も含み、四半期別調査とは対象が違います
+  en: |-
+    The values of the annual survey of the Financial Statements Statistics of Corporations, in long format by survey item, industry, capital size, and fiscal year. Industries other than finance and insurance start in fiscal year 1960, and the industries of finance and insurance and the all-industry range start in fiscal year 2008.
+
+    - Survey item codes differ by scope, so filter by scope before you use item_code.
+    - Industries, capital sizes, and survey items have totals and breakdowns in the same column, so filter before you aggregate.
+    - It includes corporations with capital of less than 10 million yen, so its coverage differs from the quarterly survey.
 topics:
   - e-stat
   - 法人企業統計

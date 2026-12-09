@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 企業産業別の企業等数・売上・費用・付加価値
-description: |-
-  経済構造実態調査の企業等に関する集計1を、調査年・企業産業（小分類まで）・経営組織・表章項目ごとに縦に持つテーブルです。全国の値で、2019・2020・2022〜2025年を収録しています。
+title:
+  ja: 企業産業別の企業等数・売上・費用・付加価値
+  en: Enterprises, sales, costs, and value added by enterprise industry
+description:
+  ja: |-
+    経済構造実態調査の企業等に関する集計1を、調査年・企業産業（小分類まで）・経営組織・表章項目ごとに縦に持つテーブルです。全国の値で、2019・2020・2022〜2025年を収録しています。
 
-  - 産業・経営組織に総数と内訳が並ぶので、段で絞ってから合計してください
-  - 2019・2020年は農林漁業・鉱業・建設業を含みません
-  - 表章項目は measure_code で絞ってください
+    - 産業・経営組織に総数と内訳が並ぶので、段で絞ってから合計してください
+    - 2019・2020年は農林漁業・鉱業・建設業を含みません
+    - 表章項目は measure_code で絞ってください
+  en: |-
+    Aggregation 1 on enterprises of the Economic Structure Survey, in long format by survey year, enterprise industry (down to minor groups), form of management, and tabulated item. Values are for the whole country and cover 2019, 2020, and 2022 to 2025.
+
+    - Industries and forms of management have totals and breakdowns together, so filter by level before you sum.
+    - The 2019 and 2020 data do not include agriculture, forestry and fishery, mining, and construction.
+    - Filter the tabulated item by measure_code.
 topics:
   - e-stat
   - 経済構造実態調査

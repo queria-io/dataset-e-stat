@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 世帯の年間収入階級・住宅の所有の関係別主世帯数（令和5年住宅・土地統計調査）
-description: |-
-  令和5年住宅・土地統計調査の主世帯数を、全国・都道府県・市区町村別に、年間収入階級と住宅の所有の関係で分けたテーブルです。
+title:
+  ja: 市区町村別 世帯の年間収入階級・住宅の所有の関係別主世帯数（令和5年住宅・土地統計調査）
+  en: Primary households by annual income class and tenure by municipality (2023 Housing and Land Survey)
+description:
+  ja: |-
+    令和5年住宅・土地統計調査の主世帯数を、全国・都道府県・市区町村別に、年間収入階級と住宅の所有の関係で分けたテーブルです。
 
-  - 標本調査の推定値です
-  - 市区町村の行は一部の町村を含まないので、足しても都道府県の値になりません
+    - 標本調査の推定値です
+    - 市区町村の行は一部の町村を含まないので、足しても都道府県の値になりません
+  en: |-
+    The number of primary households in the 2023 Housing and Land Survey for the nation, prefectures, and municipalities, divided by annual household income class and tenure of dwelling.
+
+    - Values are estimates from a sample survey.
+    - The municipality rows do not include some towns and villages, so they do not add up to the prefecture value.
 topics:
   - e-stat
   - 住宅・土地統計調査

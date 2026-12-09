@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 労働力人口比率・就業率・完全失業率
-description: |-
-  労働力調査の労働力人口比率・就業率・完全失業率（%）を、全国の月次と地域ブロック別の四半期で持つテーブルです。
+title:
+  ja: 労働力人口比率・就業率・完全失業率
+  en: Labor force participation rate, employment rate, and unemployment rate
+description:
+  ja: |-
+    労働力調査の労働力人口比率・就業率・完全失業率（%）を、全国の月次と地域ブロック別の四半期で持つテーブルです。
 
-  - 完全失業率だけは分母が労働力人口です
-  - frequency で月次と四半期を分けてください
+    - 完全失業率だけは分母が労働力人口です
+    - frequency で月次と四半期を分けてください
+  en: |-
+    The labor force participation rate, employment rate, and unemployment rate (%) from the Labour Force Survey, monthly for the whole country and quarterly by regional block.
+
+    - Only the unemployment rate has the labor force as its denominator.
+    - Separate monthly and quarterly values with frequency.
 topics:
   - e-stat
   - 労働力調査

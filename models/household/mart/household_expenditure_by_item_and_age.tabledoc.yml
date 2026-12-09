@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 世帯主の年齢階級別 品目別支出金額（二人以上の世帯）
-description: |-
-  家計調査の二人以上の世帯の品目別の支出金額を、世帯主の年齢階級別に持つテーブルです。
+title:
+  ja: 世帯主の年齢階級別 品目別支出金額（二人以上の世帯）
+  en: Household expenditure by item and age group of household head (two-or-more-person households)
+description:
+  ja: |-
+    家計調査の二人以上の世帯の品目別の支出金額を、世帯主の年齢階級別に持つテーブルです。
 
-  - 全国の年次だけです。年次は12か月の合計で、年平均ではありません
-  - 品目コードは household.expenditure_by_item と同じ体系です
-  - 年齢階級は10歳刻みと5歳ずらした10歳刻み、65歳以上が重なって並びます。age_class_code か age_lower・age_upper で1つの刻みに絞ってください
+    - 全国の年次だけです。年次は12か月の合計で、年平均ではありません
+    - 品目コードは household.expenditure_by_item と同じ体系です
+    - 年齢階級は10歳刻みと5歳ずらした10歳刻み、65歳以上が重なって並びます。age_class_code か age_lower・age_upper で1つの刻みに絞ってください
+  en: |-
+    The expenditure by item of two-or-more-person households in the Family Income and Expenditure Survey, by age group of the household head.
+
+    - It has only annual values for the whole country. The annual value is the total of 12 months, not the annual average.
+    - Item codes use the same system as household.expenditure_by_item.
+    - Age groups in 10-year steps, 10-year steps shifted by 5 years, and 65 and over overlap in the rows. Filter to one step with age_class_code or age_lower and age_upper.
 topics:
   - e-stat
   - 家計調査

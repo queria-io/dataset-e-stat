@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 疾病、傷害及び死因の統計分類（死因分類）
-description: |-
-  人口動態統計などの集計に使う死因分類表を、3つの版（2013年版・2003年版・1994年）ごとに持つテーブルです。
+title:
+  ja: 疾病、傷害及び死因の統計分類（死因分類）
+  en: Statistical Classification of Diseases, Injuries and Causes of Death (cause-of-death classification)
+description:
+  ja: |-
+    人口動態統計などの集計に使う死因分類テーブルを、3つのバージョン（2013年版・2003年版・1994年）ごとに持つテーブルです。
 
-  - 各項目がどの基本分類のコードを含むかは icd10_codes にあります
-  - 項目には中間の項目とその内訳が並ぶので、合計するときは parent_code で1つの階層に絞ってください
+    - 各項目がどの基本分類のコードを含むかは icd10_codes にあります
+    - 項目には中間の項目とその内訳が並ぶので、合計するときは parent_code で1つの階層に絞ってください
+  en: |-
+    The cause-of-death classification tables used to tabulate Vital Statistics and others, for each of 3 editions (2013, 2003, and 1994).
+
+    - Which basic classification codes each item contains is in icd10_codes.
+    - Intermediate items and their breakdowns are listed together, so filter to one level by parent_code before you sum.
 topics:
   - e-stat
   - ICD-10
@@ -17,8 +25,8 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/60
 columns:
   - name: revision
-    title: 版（2013 / 2003 / 1994）
-    description: 分類の版。ICD-10 の版に対応する。結合では必ずこの列を揃える
+    title: バージョン（2013 / 2003 / 1994）
+    description: 分類のバージョン。ICD-10 のバージョンに対応する。結合では必ずこの列を同じにする
   - name: code
     title: 分類コード
     description: 5桁の分類コード。下3桁が 000 の行が章、下2桁が 00 の行が中間の項目

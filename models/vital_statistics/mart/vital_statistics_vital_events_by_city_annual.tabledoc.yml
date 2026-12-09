@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 出生・死亡・死産・婚姻・離婚の数（人口動態統計）
-description: |-
-  人口動態統計の出生・死亡・乳児死亡・死産・婚姻・離婚の件数を、都道府県・市区町村ごとに2015年から年1行で持つテーブルです。
+title:
+  ja: 市区町村別 出生・死亡・死産・婚姻・離婚の数（人口動態統計）
+  en: Births, deaths, stillbirths, marriages, and divorces by municipality (Vital Statistics)
+description:
+  ja: |-
+    人口動態統計の出生・死亡・乳児死亡・死産・婚姻・離婚の件数を、都道府県・市区町村ごとに2015年から年1行で持つテーブルです。
 
-  - 日本における日本人の事象を住所地で数えます
-  - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
+    - 日本における日本人の事象を住所地で数えます
+    - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
+  en: |-
+    The number of births, deaths, infant deaths, stillbirths, marriages, and divorces in the Vital Statistics by prefecture and municipality, one row per year, since 2015.
+
+    - Events of Japanese people in Japan are counted by place of residence.
+    - Area granularities are in the same column, so filter by area_kind before you sum.
 topics:
   - e-stat
   - 人口動態調査

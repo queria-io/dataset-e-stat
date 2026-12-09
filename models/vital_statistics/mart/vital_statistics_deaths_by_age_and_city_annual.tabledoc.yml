@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 年齢（5歳階級）別の死亡数（人口動態統計）
-description: |-
-  人口動態統計の死亡数を、全国・都道府県・市区町村ごとに年齢別・男女別で2015年から持つテーブルです。
+title:
+  ja: 市区町村別 年齢（5歳階級）別の死亡数（人口動態統計）
+  en: Deaths by age (5-year groups) and municipality (Vital Statistics)
+description:
+  ja: |-
+    人口動態統計の死亡数を、全国・都道府県・市区町村ごとに年齢別・男女別で2015年から持つテーブルです。
 
-  - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
-  - 政令指定都市の値は vital_events_by_city_annual の designated_city の行を使ってください
+    - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
+    - 政令指定都市の値は vital_events_by_city_annual の designated_city の行を使ってください
+  en: |-
+    The number of deaths in the Vital Statistics for the nation, prefectures, and municipalities, by age and sex, since 2015.
+
+    - Area granularities are in the same column, so filter by area_kind before you sum.
+    - For designated cities, use the designated_city rows of vital_events_by_city_annual.
 topics:
   - e-stat
   - 人口動態調査

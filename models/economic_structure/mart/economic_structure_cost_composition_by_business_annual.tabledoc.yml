@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 事業区分別の費用内訳割合
-description: |-
-  経済構造実態調査の企業等に関する集計2を、調査年・事業区分（中分類、一部は小分類）・費用項目ごとに持つテーブルです。費用総額に占める各費用項目の割合（％）で、全国の値です。2019・2020・2022〜2025年を収録しています。
+title:
+  ja: 事業区分別の費用内訳割合
+  en: Cost composition by type of business
+description:
+  ja: |-
+    経済構造実態調査の企業等に関する集計2を、調査年・事業区分（中分類、一部は小分類）・費用項目ごとに持つテーブルです。費用総額に占める各費用項目の割合（％）で、全国の値です。2019・2020・2022〜2025年を収録しています。
 
-  - 事業区分ごとに割合を足すと100になります
-  - 産業共通の項目と、特定の事業区分だけの項目が cost_scope で分かれます
+    - 事業区分ごとに割合を足すと100になります
+    - 産業共通の項目と、特定の事業区分だけの項目が cost_scope で分かれます
+  en: |-
+    Aggregation 2 on enterprises of the Economic Structure Survey, by survey year, type of business (middle group, and minor group for some), and cost item. Values are the share (%) of each cost item in total costs, for the whole country. It covers 2019, 2020, and 2022 to 2025.
+
+    - The shares sum to 100 for each type of business.
+    - Items common to all industries and items for specific types of business are separated by cost_scope.
 topics:
   - e-stat
   - 経済構造実態調査

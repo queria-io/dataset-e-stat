@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: E 教育（都道府県）
-description: '社会・人口統計体系 E 教育（都道府県）。
+title:
+  ja: E 教育（都道府県）
+  en: E Education (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の E 教育（都道府県）のテーブルです。学校数、児童生徒数、不登校、いじめ認知件数、学歴別人口などの指標を収録しています。主な出典は学校基本調査、児童生徒の問題行動等調査、国勢調査です。
 
-  学校数、児童生徒数、不登校、いじめ認知件数、学歴別人口等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010105
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/E
+  en: |-
+    The "Education (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as number of schools, number of students, school non-attendance, number of recognized bullying cases, and population by educational attainment. The main sources are the School Basic Survey, the Survey on Problem Behavior of Students, and the Population Census.
 
-  主な出典: 学校基本調査、児童生徒の問題行動等調査、国勢調査。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010105
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/E'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010105
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/E
 topics:
   - e-stat
   - 社会・人口統計体系

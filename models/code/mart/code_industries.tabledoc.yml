@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本標準産業分類
-description: |-
-  日本標準産業分類の分類項目を、4つの改定（令和5年・平成25年・平成19年・平成14年）ごとに持つテーブルです。
+title:
+  ja: 日本標準産業分類
+  en: Japan Standard Industrial Classification
+description:
+  ja: |-
+    日本標準産業分類の分類項目を、4つの改定（令和5年・平成25年・平成19年・平成14年）ごとに持つテーブルです。
 
-  - 同じコードでも改定によって中身が違うので、revision で改定を揃えて結合してください
-  - 名称の区切りは改定によって「，」と「、」が違います
+    - 同じコードでも改定によって中身が違うので、revision を同じにして結合してください
+    - 名称の区切りは改定によって「，」と「、」が違います
+  en: |-
+    The classification items of the Japan Standard Industrial Classification, for each of 4 revisions (2023, 2013, 2007, and 2002).
+
+    - The same code can mean different things in different revisions, so join with the same revision on both sides.
+    - The separator in names differs by revision between "，" and "、".
 topics:
   - e-stat
   - 日本標準産業分類
@@ -19,7 +27,7 @@ sources: [terms-10]
 columns:
   - name: revision
     title: 改定年（2023 / 2013 / 2007 / 2002）
-    description: 日本標準産業分類の改定年。2023=令和5年7月改定、2013=平成25年10月改定、2007=平成19年11月改定、2002=平成14年3月改定。コードの意味は改定ごとに違うので、結合では必ずこの列を揃える
+    description: 日本標準産業分類の改定年。2023=令和5年7月改定、2013=平成25年10月改定、2007=平成19年11月改定、2002=平成14年3月改定。コードの意味は改定ごとに違うので、結合では必ずこの列を同じにする
   - name: level
     title: 階層（major / middle / minor / detail）
     description: 分類の階層。major=大分類、middle=中分類、minor=小分類、detail=細分類。4つの階層が同じ表に並ぶので、件数を数えるときはこの列で1つの階層に絞る

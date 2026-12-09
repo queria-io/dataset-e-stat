@@ -1,23 +1,44 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村名と標準地域コードの対応（1970年4月以降の履歴）
-description: |-
-  市区町村の名前から、その名前が使われていた期間の標準地域コードと全国地方公共団体コードを引くテーブルです。1 行が 1 つのコードの 1 つの名前の有効期間です。e-Stat の「市区町村を探す」の一覧を、1970年4月1日と廃置分合等の施行日ごとに取得し、Queria が名前の有効期間にまとめました。
+title:
+  ja: 市区町村名と標準地域コードの対応（1970年4月以降の履歴）
+  en: Municipality names and standard area codes (history since April 1970)
+description:
+  ja: |-
+    市区町村の名前から、その名前が使われていた期間の標準地域コードと全国地方公共団体コードを引くテーブルです。1 行が 1 つのコードの 1 つの名前の有効期間です。e-Stat の「市区町村を探す」の一覧を、1970年4月1日と廃置分合等の施行日ごとに取得し、Queria が名前の有効期間にまとめました。
 
-  使い方: 年度や日付と市区町村名を持つ表は、都道府県名・名前と、その日付が valid_from 以上 valid_to 未満の行で結合します。合併前の名前でも、その時点のコードと、合併後の今のコード（current_area_code）が引けます。
+    使い方: 年度や日付と市区町村名を持つテーブルは、都道府県名・名前と、その日付が valid_from 以上 valid_to 未満の行で結合します。合併前の名前でも、その時点のコードと、合併後の今のコード（current_area_code）が引けます。
 
-  ```sql
-  SELECT t.*, m.local_government_code, m.current_area_code
-  FROM my_table t
-  JOIN e_stat.code.municipality_names m
-    ON m.prefecture = t.pref_name AND m.name = t.city_name
-   AND t.as_of >= m.valid_from AND (m.valid_to IS NULL OR t.as_of < m.valid_to)
-  ```
+    ```sql
+    SELECT t.*, m.local_government_code, m.current_area_code
+    FROM my_table t
+    JOIN e_stat.code.municipality_names m
+      ON m.prefecture = t.pref_name AND m.name = t.city_name
+     AND t.as_of >= m.valid_from AND (m.valid_to IS NULL OR t.as_of < m.valid_to)
+    ```
 
-  - 有効期間の境目は廃置分合等の施行日です。valid_from が 1970-04-01 の行は、それより前から使われていた名前を含みます
-  - 同じ都道府県に同じ名前の町村（郡が違う）や区（政令指定都市が違う。大阪府の大阪市北区と堺市北区など）が 2 つある期間があります。そのときは qualified_name（郡名・政令指定都市名を付けた名前）で結合します
-  - 北海道の町村は振興局・支庁で括られ、郡名を持たないので、qualified_name は名前だけです
-  - 「ヶ」と「ケ」、旧字体などの書き分けは原典のままで、正規化していません
-  - 政令指定都市は市の行（area_kind = designated_city）と区の行（ward）の両方があります
+    - 有効期間の境目は廃置分合等の施行日です。valid_from が 1970-04-01 の行は、それより前から使われていた名前を含みます
+    - 同じ都道府県に同じ名前の町村（郡が違う）や区（政令指定都市が違う。大阪府の大阪市北区と堺市北区など）が 2 つある期間があります。そのときは qualified_name（郡名・政令指定都市名を付けた名前）で結合します
+    - 北海道の町村は振興局・支庁で括られ、郡名を持たないので、qualified_name は名前だけです
+    - 「ヶ」と「ケ」、旧字体などの書き分けは原典のままで、正規化していません
+    - 政令指定都市は市の行（area_kind = designated_city）と区の行（ward）の両方があります
+  en: |-
+    A table for looking up the standard area code and national local government code that a municipality name had in the period when the name was used. One row is the validity period of one name of one code. The lists of the e-Stat "Find municipalities" page were fetched for April 1, 1970 and for each effective date of abolition, establishment, division, or merger, and Queria combined them into the validity periods of names.
+
+    How to use: for a table that has a date or fiscal year and a municipality name, join on the prefecture name and the name, and on the rows where the date is on or after valid_from and before valid_to. Even for a name from before a merger, you get the code at that time and the current code after the merger (current_area_code).
+
+    ```sql
+    SELECT t.*, m.local_government_code, m.current_area_code
+    FROM my_table t
+    JOIN e_stat.code.municipality_names m
+      ON m.prefecture = t.pref_name AND m.name = t.city_name
+     AND t.as_of >= m.valid_from AND (m.valid_to IS NULL OR t.as_of < m.valid_to)
+    ```
+
+    - The boundaries of validity periods are the effective dates of abolition, establishment, division, or merger. A row whose valid_from is 1970-04-01 includes names that were in use before that date.
+    - In some periods, the same prefecture has 2 towns or villages (in different counties) or wards (in different designated cities, such as Kita Ward of Osaka City and Kita Ward of Sakai City in Osaka Prefecture) with the same name. In that case, join on qualified_name (the name with the county name or designated city name added).
+    - Towns and villages in Hokkaido are grouped under subprefectures and have no county names, so qualified_name is only the name.
+    - Variants such as "ヶ" and "ケ" and old character forms are kept as in the source and are not normalized.
+    - Designated cities have both a city row (area_kind = designated_city) and ward rows (ward).
 topics:
   - e-stat
   - 標準地域コード
@@ -44,7 +65,7 @@ columns:
     description: parent_name のよみがな。ひらがな
   - name: qualified_name
     title: 郡名・政令指定都市名を付けた市区町村名
-    description: parent_name と name をつないだ名前（「那珂郡大宮町」「札幌市中央区」）。parent_name が無い行は name と同じ。同じ都道府県に同じ名前の町村や区があるときの結合に使う
+    description: parent_name と name を連結した名前（「那珂郡大宮町」「札幌市中央区」）。parent_name が無い行は name と同じ。同じ都道府県に同じ名前の町村や区があるときの結合に使う
   - name: prefecture
     title: 都道府県名
     description: 都道府県名

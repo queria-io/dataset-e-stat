@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 調査品目の年平均価格（市別）
-description: |-
-  小売物価統計調査の調査品目の年平均価格（円）を、都道府県庁所在市と人口15万以上の市ごとに2000年から持つテーブルです。
+title:
+  ja: 調査品目の年平均価格（市別）
+  en: Annual average prices of surveyed items (by city)
+description:
+  ja: |-
+    小売物価統計調査の調査品目の年平均価格（円）を、都道府県庁所在市と人口15万以上の市ごとに2000年から持つテーブルです。
 
-  - 数量規格が品目ごとに違うので、品目をまたいで価格を比べられません
-  - その年その市で調査していない組合せは NULL です
+    - 数量規格が品目ごとに違うので、品目をまたいで価格を比べられません
+    - その年その市で調査していない組合せは NULL です
+  en: |-
+    The annual average prices (in yen) of the items surveyed in the Retail Price Survey, for prefectural capital cities and cities with a population of 150,000 or more, since 2000.
+
+    - Quantity specifications differ by item, so you cannot compare prices across items.
+    - Combinations that were not surveyed in that city in that year are NULL.
 topics:
   - e-stat
   - 小売物価統計調査

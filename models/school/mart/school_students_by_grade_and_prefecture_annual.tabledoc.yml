@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別の学年別児童生徒数（小学校・中学校）
-description: |-
-  学校基本調査の小学校・中学校の学年別の児童生徒数を、都道府県別・設置者別・男女別に2000年から持つテーブルです。
+title:
+  ja: 都道府県別の学年別児童生徒数（小学校・中学校）
+  en: Number of students by grade and prefecture (elementary and junior high schools)
+description:
+  ja: |-
+    学校基本調査の小学校・中学校の学年別の児童生徒数を、都道府県別・設置者別・男女別に2000年から持つテーブルです。
 
-  - 計・全国・学年の計・男女計が内訳と同じ列に並ぶので、絞ってから合計してください
+    - 計・全国・学年の計・男女計が内訳と同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The number of students by grade in elementary and junior high schools in the School Basic Survey, by prefecture, founder, and sex, since 2000.
+
+    - Totals, the national rows, grade totals, and totals for both sexes are in the same column as the breakdowns, so filter before you sum.
 topics:
   - e-stat
   - 学校基本調査

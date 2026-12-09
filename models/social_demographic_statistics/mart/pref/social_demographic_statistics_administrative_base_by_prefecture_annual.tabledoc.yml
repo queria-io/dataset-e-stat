@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: D 行政基盤（都道府県）
-description: '社会・人口統計体系 D 行政基盤（都道府県）。
+title:
+  ja: D 行政基盤（都道府県）
+  en: D Administrative base (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の D 行政基盤（都道府県）のテーブルです。地方税収、地方交付税、歳出（目的別・性質別）などの指標を収録しています。主な出典は地方財政状況調査です。
 
-  地方税収、地方交付税、歳出（目的別・性質別）等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010104
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/D
+  en: |-
+    The "Administrative base (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as local tax revenue, local allocation tax, and expenditure (by purpose and by nature). The main sources are Survey on Local Government Finance.
 
-  主な出典: 地方財政状況調査。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010104
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/D'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010104
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/D
 topics:
   - e-stat
   - 社会・人口統計体系

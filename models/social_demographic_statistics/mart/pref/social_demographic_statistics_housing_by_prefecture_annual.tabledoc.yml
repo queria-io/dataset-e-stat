@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: H 居住（都道府県）
-description: '社会・人口統計体系 H 居住（都道府県）。
+title:
+  ja: H 居住（都道府県）
+  en: H Housing (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の H 居住（都道府県）のテーブルです。住宅数、空き家数、着工新設住宅、通勤先別就業者数などの指標を収録しています。主な出典は住宅・土地統計調査、建築着工統計、国勢調査です。
 
-  住宅数、空き家数、着工新設住宅、通勤先別就業者数等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010108
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/H
+  en: |-
+    The "Housing (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as number of dwellings, number of vacant houses, new housing starts, and employed persons by place of work. The main sources are the Housing and Land Survey, the Building Starts Statistics, and the Population Census.
 
-  主な出典: 住宅・土地統計調査、建築着工統計、国勢調査。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010108
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/H'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010108
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/H
 topics:
   - e-stat
   - 社会・人口統計体系

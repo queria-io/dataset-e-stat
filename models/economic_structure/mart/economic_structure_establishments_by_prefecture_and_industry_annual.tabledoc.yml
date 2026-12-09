@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県別・産業大分類別の事業所数と売上
-description: |-
-  経済構造実態調査の事業所に関する集計1を、調査年・都道府県・産業大分類ごとに持つテーブルです。2022〜2025年を収録しています。
+title:
+  ja: 都道府県別・産業大分類別の事業所数と売上
+  en: Establishments and sales by prefecture and industry (major group)
+description:
+  ja: |-
+    経済構造実態調査の事業所に関する集計1を、調査年・都道府県・産業大分類ごとに持つテーブルです。2022〜2025年を収録しています。
 
-  - 全国と都道府県、全産業と大分類が同じ列に並ぶので、絞ってから合計してください
-  - 個人経営の事業所を含みません
+    - 全国と都道府県、全産業と大分類が同じ列に並ぶので、絞ってから合計してください
+    - 個人経営の事業所を含みません
+  en: |-
+    Aggregation 1 on establishments of the Economic Structure Survey, by survey year, prefecture, and industry (major group). It covers 2022 to 2025.
+
+    - The nation and prefectures, and all industries and major groups, are in the same column, so filter before you sum.
+    - Establishments run by individuals are not included.
 topics:
   - e-stat
   - 経済構造実態調査

@@ -1,14 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: K 安全（都道府県）
-description: '社会・人口統計体系 K 安全（都道府県）。
+title:
+  ja: K 安全（都道府県）
+  en: K Safety (prefectures)
+description:
+  ja: |-
+    社会・人口統計体系の K 安全（都道府県）のテーブルです。交通事故（発生件数・死者数）、刑法犯認知件数、救急出動件数などの指標を収録しています。主な出典は交通統計、犯罪統計、救急救助の現況です。
 
-  交通事故（発生件数・死者数）、刑法犯認知件数、救急出動件数等の指標を収録。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010111
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/K
+  en: |-
+    The "Safety (prefectures)" group of the System of Social and Demographic Statistics. It has indicators such as traffic accidents (number of occurrences and deaths), number of Penal Code offenses recognized, and number of ambulance dispatches. The main sources are traffic statistics, crime statistics, and the Current State of Emergency and Rescue.
 
-  主な出典: 交通統計、犯罪統計、救急救助の現況。
-
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010111
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/K'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000010111
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/K
 topics:
   - e-stat
   - 社会・人口統計体系

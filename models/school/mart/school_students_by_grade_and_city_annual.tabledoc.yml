@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別の学年別児童生徒数（小学校・中学校）
-description: |-
-  学校基本調査の小学校の児童数と中学校の生徒数を、市区町村別・学年別・男女別に2021年から持つテーブルです（国立・公立・私立の計）。
+title:
+  ja: 市区町村別の学年別児童生徒数（小学校・中学校）
+  en: Number of students by grade and municipality (elementary and junior high schools)
+description:
+  ja: |-
+    学校基本調査の小学校の児童数と中学校の生徒数を、市区町村別・学年別・男女別に2021年から持つテーブルです（国立・公立・私立の計）。
 
-  - 政令指定都市は区の行だけです。市の値は city_code で区を足して出してください
-  - 都道府県の計の行が市区町村と同じ列に並ぶので、area_level で絞ってから合計してください
-  - 学年の計（grade = 0）と男女の計が内訳と同じ列に並びます
+    - 政令指定都市は区の行だけです。市の値は city_code で区を合計して求めてください
+    - 都道府県の計の行が市区町村と同じ列に並ぶので、area_level で絞ってから合計してください
+    - 学年の計（grade = 0）と男女の計が内訳と同じ列に並びます
+  en: |-
+    The number of elementary school pupils and junior high school students in the School Basic Survey, by municipality, grade, and sex, since 2021 (total of national, public, and private schools).
+
+    - Designated cities have only ward rows. To get a city value, sum the wards by city_code.
+    - Prefecture total rows are in the same column as municipalities, so filter by area_level before you sum.
+    - The grade total (grade = 0) and the total for both sexes are in the same column as the breakdowns.
 topics:
   - e-stat
   - 学校基本調査

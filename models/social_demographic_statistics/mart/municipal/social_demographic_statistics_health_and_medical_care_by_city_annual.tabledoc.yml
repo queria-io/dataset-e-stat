@@ -1,12 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: I 健康・医療（市区町村）
-description: '社会・人口統計体系 I 健康・医療（市区町村）。
+title:
+  ja: I 健康・医療（市区町村）
+  en: I Health and medical care (municipalities)
+description:
+  ja: |-
+    社会・人口統計体系の I 健康・医療（市区町村）のテーブルです。医師数、病院数などの指標を収録しています。廃置分合処理済のデータです。
 
-  医師数、病院数等の指標を収録。廃置分合処理済データ。
+    - 統計表: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020209
+    - 項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/I
+  en: |-
+    The "Health and medical care (municipalities)" group of the System of Social and Demographic Statistics. It has indicators such as number of doctors and number of hospitals. The data has been processed for abolitions and mergers of municipalities (廃置分合処理済).
 
-  https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020209
-
-  項目定義: https://www.e-stat.go.jp/koumoku/koumoku_teigi/I'
+    - Statistical table: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020209
+    - Item definitions: https://www.e-stat.go.jp/koumoku/koumoku_teigi/I
 topics:
   - e-stat
   - 社会・人口統計体系
