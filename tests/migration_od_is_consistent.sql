@@ -1,5 +1,5 @@
--- 参考表の転出先別 (municipality_migration_destination) と転入元別
--- (municipality_migration_origin) が、原典の集計構造どおりに読めていることを検証する。
+-- 参考表の転出先別 (migration_movers_by_destination_city_annual) と転入元別
+-- (migration_movers_by_origin_city_annual) が、原典の集計構造どおりに読めていることを検証する。
 -- 結果が0行ならテスト成功。
 --
 -- 前住地と現住地のどちらが cat01 に入るかは表ごとに書いている (migration_od_sources)。
@@ -12,7 +12,7 @@
 --    少なくなる。2012年の熊本市 (4月に区を設置。1〜3月の移動は区に入らない) と、
 --    2014年の栃木市 (4月に岩舟町を編入。編入前の岩舟町への移動は、自市への行が無いので
 --    県の内訳に入らない) がこれに当たる。そのため内訳の和が上位を超えるときだけ落とす。
--- 2) 相手の地域の総数が municipality_migration の転出者数 (転出先別) または転入者数
+-- 2) 相手の地域の総数が migration_movers_by_city_annual の転出者数 (転出先別) または転入者数
 --    (転入元別) と一致する (2017・2018・2024年の5地域で実測)。向きを取り違えると、
 --    転出者数と転入者数が入れ替わってここで落ちる。
 -- 3) 表の主の地域が毎年そろう。都道府県47と、区のある政令指定都市・東京都特別区部の
@@ -23,12 +23,12 @@
 -- 他のテーブルの更新まで止まるため。
 -- depends_on: {{ ref('migration_movers_by_city_annual') }}
 {% if migration_od_sources_loaded() %}
-{#- 手元の load は対象のモデルだけをビルドするので、municipality_migration がカタログに無い。
+{#- 手元の load は対象のモデルだけをビルドするので、migration_movers_by_city_annual がカタログに無い。
     そのときは 2) を飛ばし、毎日の Sync (全体のビルド) で検査する -#}
 {% set migration = load_relation(ref('migration_movers_by_city_annual')) if execute else none %}
 {% set tables = [
-    ('municipality_migration_destination', 'origin', 'destination', 'outflow'),
-    ('municipality_migration_origin', 'destination', 'origin', 'inflow'),
+    ('migration_movers_by_destination_city_annual', 'origin', 'destination', 'outflow'),
+    ('migration_movers_by_origin_city_annual', 'destination', 'origin', 'inflow'),
 ] %}
 {% for model, subj, other, measure in tables %}
 {% if not loop.first %}UNION ALL{% endif %}
@@ -61,9 +61,9 @@ hierarchy AS (
     WHERE COALESCE(p.movers, -1) < c.s
 ),
 
--- 2) 総数が municipality_migration と一致する
+-- 2) 総数が migration_movers_by_city_annual と一致する
 totals AS (
-    SELECT '{{ model }}: 総数が municipality_migration の {{ measure }} と違う' AS failure,
+    SELECT '{{ model }}: 総数が migration_movers_by_city_annual の {{ measure }} と違う' AS failure,
         t.year, t.subj AS area_code, t.sex_code AS detail, t.movers AS got, m.{{ measure }} AS expected
     FROM t
 {% if migration is not none %}

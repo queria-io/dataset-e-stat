@@ -2,12 +2,12 @@
 -- 結果が0行ならテスト成功。
 
 {% set tables = [
-    'occupation',
-    'commodity',
-    'icd10',
-    'icd10_disease',
-    'icd10_cause_of_death',
-    'industry_economic_census',
+    'code_occupations',
+    'code_commodities',
+    'code_icd10_categories',
+    'code_icd10_disease_categories',
+    'code_icd10_cause_of_death_categories',
+    'code_economic_census_industries',
 ] %}
 
 {% for t in tables %}
