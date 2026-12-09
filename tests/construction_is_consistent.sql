@@ -13,7 +13,7 @@
 -- 2011年4月から最新月までの月がすべてあることを見る。
 
 WITH mart AS (
-    SELECT * FROM {{ ref('prefecture_monthly') }}
+    SELECT * FROM {{ ref('construction_completed_work_by_prefecture_monthly') }}
 ),
 
 raw AS (

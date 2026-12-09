@@ -33,7 +33,7 @@ WITH by_sex AS (
         SUM(inflow) FILTER (WHERE sex_code IN ('1', '2')) AS in_parts,
         MAX(outflow) FILTER (WHERE sex_code = '0') AS out_total,
         SUM(outflow) FILTER (WHERE sex_code IN ('1', '2')) AS out_parts
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     GROUP BY area, year, nationality_code
 ),
 
@@ -44,7 +44,7 @@ by_nationality AS (
         SUM(inflow) FILTER (WHERE nationality_code IN ('61000', '62000')) AS in_parts,
         MAX(outflow) FILTER (WHERE nationality_code = '60000') AS out_total,
         SUM(outflow) FILTER (WHERE nationality_code IN ('61000', '62000')) AS out_parts
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     GROUP BY area, year, sex_code
 ),
 
@@ -53,7 +53,7 @@ by_nationality AS (
 municipality_sum AS (
     SELECT SUBSTR(area, 1, 2) || '000' AS pref, year, sex_code, nationality_code,
         SUM(inflow) AS in_sum, SUM(outflow) AS out_sum
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     WHERE area_level = 'municipality'
     GROUP BY 1, year, sex_code, nationality_code
 ),
@@ -64,7 +64,7 @@ by_prefecture AS (
     SELECT p.area, p.year, p.sex_code, p.nationality_code,
         p.inflow AS in_total, p.outflow AS out_total,
         m.in_sum, m.out_sum
-    FROM {{ ref('municipality_migration') }} p
+    FROM {{ ref('migration_movers_by_city_annual') }} p
     LEFT JOIN municipality_sum m
         ON m.pref = p.area AND m.year = p.year
         AND m.sex_code = p.sex_code AND m.nationality_code = p.nationality_code
@@ -74,7 +74,7 @@ by_prefecture AS (
 prefecture_sum AS (
     SELECT year, sex_code, nationality_code,
         SUM(inflow) AS in_sum, SUM(outflow) AS out_sum
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     WHERE area_level = 'prefecture'
     GROUP BY year, sex_code, nationality_code
 ),
@@ -83,7 +83,7 @@ by_national AS (
     SELECT n.area, n.year, n.sex_code, n.nationality_code,
         n.inflow AS in_total, n.outflow AS out_total,
         p.in_sum, p.out_sum
-    FROM {{ ref('municipality_migration') }} n
+    FROM {{ ref('migration_movers_by_city_annual') }} n
     LEFT JOIN prefecture_sum p
         ON p.year = n.year AND p.sex_code = n.sex_code
         AND p.nationality_code = n.nationality_code
@@ -93,7 +93,7 @@ by_national AS (
 child_sum AS (
     SELECT parent_area, area_level, year, sex_code, nationality_code,
         SUM(inflow) AS in_sum, SUM(outflow) AS out_sum
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     WHERE area_level IN ('ward', 'municipality')
     GROUP BY parent_area, area_level, year, sex_code, nationality_code
 ),
@@ -102,7 +102,7 @@ by_designated_city AS (
     SELECT c.area, c.area_name, c.year, c.sex_code, c.nationality_code,
         c.inflow AS in_total, c.outflow AS out_total,
         w.in_sum, w.out_sum
-    FROM {{ ref('municipality_migration') }} c
+    FROM {{ ref('migration_movers_by_city_annual') }} c
     JOIN child_sum w
         ON w.parent_area = c.area AND w.area_level = 'ward' AND w.year = c.year
         AND w.sex_code = c.sex_code AND w.nationality_code = c.nationality_code
@@ -115,7 +115,7 @@ by_county AS (
     SELECT c.area, c.area_name, c.year, c.sex_code, c.nationality_code,
         c.inflow AS in_total, c.outflow AS out_total,
         t.in_sum, t.out_sum
-    FROM {{ ref('municipality_migration') }} c
+    FROM {{ ref('migration_movers_by_city_annual') }} c
     JOIN child_sum t
         ON t.parent_area = c.area AND t.area_level = 'municipality' AND t.year = c.year
         AND t.sex_code = c.sex_code AND t.nationality_code = c.nationality_code
@@ -125,7 +125,7 @@ by_county AS (
 part_sum AS (
     SELECT SUBSTR(area, 1, 2) || '000' AS pref, year, sex_code, nationality_code,
         SUM(inflow) AS in_sum, SUM(outflow) AS out_sum, COUNT(*) AS n
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     WHERE area_level = 'urban_rural_part'
     GROUP BY 1, year, sex_code, nationality_code
 ),
@@ -133,7 +133,7 @@ part_sum AS (
 -- 恒等式はどれも「対象0行 = 合格」を返せる。取得の条件や表章コードが変わって表が空に
 -- なる壊れ方は、収録年と地域数の側で見る。
 expected_years AS (
-    SELECT UNNEST(RANGE(2010, (SELECT MAX(year) FROM {{ ref('municipality_migration') }}) + 1))
+    SELECT UNNEST(RANGE(2010, (SELECT MAX(year) FROM {{ ref('migration_movers_by_city_annual') }}) + 1))
         AS year
 ),
 
@@ -143,13 +143,13 @@ expected_years AS (
 -- 「対象0行 = 合格」を返す。
 sex_by_year AS (
     SELECT year, LIST_SORT(ARRAY_AGG(DISTINCT sex_code)) AS codes
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     GROUP BY year
 ),
 
 nationality_by_year AS (
     SELECT year, LIST_SORT(ARRAY_AGG(DISTINCT nationality_code)) AS codes
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     GROUP BY year
 ),
 
@@ -163,7 +163,7 @@ national_series AS (
             WHERE m.inflow IS NULL OR m.outflow IS NULL OR m.net_inflow IS NULL
         ) AS incomplete_rows
     FROM expected_years e
-    LEFT JOIN {{ ref('municipality_migration') }} m
+    LEFT JOIN {{ ref('migration_movers_by_city_annual') }} m
         ON m.year = e.year AND m.area = '00000'
         AND m.sex_code = '0' AND m.nationality_code = '61000'
     GROUP BY e.year
@@ -173,7 +173,7 @@ area_counts AS (
     SELECT year,
         COUNT(DISTINCT area) FILTER (WHERE area_level = 'national') AS national_areas,
         COUNT(DISTINCT area) FILTER (WHERE area_level = 'prefecture') AS prefecture_areas
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
     GROUP BY year
 ),
 
@@ -181,7 +181,7 @@ by_part AS (
     SELECT p.area, p.year, p.sex_code, p.nationality_code,
         p.inflow AS in_total, p.outflow AS out_total,
         t.in_sum, t.out_sum, t.n
-    FROM {{ ref('municipality_migration') }} p
+    FROM {{ ref('migration_movers_by_city_annual') }} p
     JOIN part_sum t
         ON t.pref = p.area AND t.year = p.year
         AND t.sex_code = p.sex_code AND t.nationality_code = p.nationality_code
@@ -192,7 +192,7 @@ SELECT '行が無い、または収録が2010年から始まっていない' AS 
     COALESCE(CAST(min_year AS VARCHAR), 'empty') AS detail
 FROM (
     SELECT COUNT(*) AS rows, MIN(year) AS min_year
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
 )
 WHERE rows = 0 OR min_year <> 2010
 
@@ -200,7 +200,7 @@ UNION ALL
 
 SELECT '収録されていない年がある', CAST(e.year AS VARCHAR)
 FROM expected_years e
-LEFT JOIN (SELECT DISTINCT year FROM {{ ref('municipality_migration') }}) y USING (year)
+LEFT JOIN (SELECT DISTINCT year FROM {{ ref('migration_movers_by_city_annual') }}) y USING (year)
 WHERE y.year IS NULL
 
 UNION ALL
@@ -240,7 +240,7 @@ WHERE national_areas <> 1 OR prefecture_areas <> 47
 UNION ALL
 
 SELECT 'area_level が付いていない', area || ' ' || CAST(year AS VARCHAR)
-FROM {{ ref('municipality_migration') }}
+FROM {{ ref('migration_movers_by_city_annual') }}
 WHERE area_level IS NULL
 
 UNION ALL
@@ -248,7 +248,7 @@ UNION ALL
 SELECT 'area_level の顔ぶれが違う', ARRAY_TO_STRING(levels, ',')
 FROM (
     SELECT LIST_SORT(ARRAY_AGG(DISTINCT area_level)) AS levels
-    FROM {{ ref('municipality_migration') }}
+    FROM {{ ref('migration_movers_by_city_annual') }}
 )
 WHERE levels <> LIST_SORT({{ area_levels }}::VARCHAR[])
 
@@ -256,7 +256,7 @@ UNION ALL
 
 SELECT '地域×年×性別×国籍が一意でない',
     area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
-FROM {{ ref('municipality_migration') }}
+FROM {{ ref('migration_movers_by_city_annual') }}
 GROUP BY area, year, sex_code, nationality_code
 HAVING COUNT(*) > 1
 
@@ -264,7 +264,7 @@ UNION ALL
 
 SELECT '転入超過数 <> 転入者数 - 転出者数',
     area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' ' || nationality_code
-FROM {{ ref('municipality_migration') }}
+FROM {{ ref('migration_movers_by_city_annual') }}
 WHERE inflow IS NOT NULL AND outflow IS NOT NULL AND net_inflow IS NOT NULL
     AND net_inflow <> inflow - outflow
 

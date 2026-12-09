@@ -288,9 +288,9 @@ temporal_coverage: {start: "1970", end: null}
 spatial_coverage: [JP]
 update_frequency: daily
 schemas:
-  - name: main
-    title: e-Stat 統計データ
-  - name: ssds
+  - name: catalog
+    title: 統計表カタログ
+  - name: social_demographic_statistics
     title: 社会・人口統計体系
     documents:
       - docs/ssds/index.md
@@ -352,13 +352,13 @@ schemas:
     title: 小売物価統計調査
   - name: welfare_facility
     title: 社会福祉施設等調査
-  - name: kaigo_service
+  - name: long_term_care_services
     title: 介護サービス施設・事業所調査
     documents:
       - docs/kaigo_service/index.md
   - name: medical_facility
     title: 医療施設調査
-  - name: kaigo_insurance
+  - name: long_term_care_insurance
     title: 介護保険事業状況報告
     documents:
       - docs/kaigo_insurance/index.md

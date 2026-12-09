@@ -1,4 +1,4 @@
--- school.enrollment_by_grade の整合を検証する。結果が0行ならテスト成功。
+-- school.students_by_grade_and_prefecture_annual の整合を検証する。結果が0行ならテスト成功。
 --
 -- 行見出しは「青森」「青森県」のような略称で、コードはパイプラインが名前から振っている。
 -- 当て違いがあると別の県の値が入ったまま通るので、略称が正式名の先頭と一致することを見る。
@@ -16,13 +16,13 @@
 -- 組がそろうことも見る。
 
 WITH e AS (
-    SELECT * FROM {{ ref('enrollment_by_grade') }}
+    SELECT * FROM {{ ref('school_students_by_grade_and_prefecture_annual') }}
 ),
 
 labels AS (
     SELECT DISTINCT s.area, m.area_name, s.area_label
     FROM {{ ref('stg_school_enrollment_by_grade') }} s
-    JOIN (SELECT DISTINCT area, area_name FROM {{ ref('enrollment_by_grade') }}) m USING (area)
+    JOIN (SELECT DISTINCT area, area_name FROM {{ ref('school_students_by_grade_and_prefecture_annual') }}) m USING (area)
 ),
 
 by_area AS (

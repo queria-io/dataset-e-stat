@@ -1,12 +1,12 @@
 # 学校基本調査（school）
 
-小学校・中学校の児童生徒数・学校数・教員数を収録します。都道府県別の学年別児童生徒数（enrollment_by_grade）と、市区町村別の3表（municipality_*）があります。
+小学校・中学校の児童生徒数・学校数・教員数を収録します。都道府県別の学年別児童生徒数（students_by_grade_and_prefecture_annual）と、市区町村別の3表（municipality_*）があります。
 
-## 都道府県別の学年別児童生徒数（enrollment_by_grade）
+## 都道府県別の学年別児童生徒数（students_by_grade_and_prefecture_annual）
 
 小学校の学年別児童数と中学校の学年別生徒数を、都道府県別・設置者別・男女別に収録します。
 
-- `e_stat.school.enrollment_by_grade`: 119,808行（小学校 74,880行、中学校 44,928行）
+- `e_stat.school.students_by_grade_and_prefecture_annual`: 119,808行（小学校 74,880行、中学校 44,928行）
 
 収録は2000〜2025年で、毎年5月1日現在の在学者数です。
 
@@ -19,7 +19,7 @@ SELECT area_name,
     sum(students) FILTER (WHERE year = 2000) AS y2000,
     sum(students) FILTER (WHERE year = 2025) AS y2025,
     round(100.0 * sum(students) FILTER (WHERE year = 2025) / sum(students) FILTER (WHERE year = 2000) - 100, 1) AS change_pct
-FROM e_stat.school.enrollment_by_grade
+FROM e_stat.school.students_by_grade_and_prefecture_annual
 WHERE school_type = 'elementary' AND founder_code = '0' AND grade = 1 AND area <> '00000'
 GROUP BY area_name
 ORDER BY change_pct
@@ -33,7 +33,7 @@ ORDER BY change_pct
 SELECT area_name,
     round(100.0 * sum(students) FILTER (WHERE founder_code = '3')
         / sum(students) FILTER (WHERE founder_code = '0'), 1) AS private_pct
-FROM e_stat.school.enrollment_by_grade
+FROM e_stat.school.students_by_grade_and_prefecture_annual
 WHERE school_type = 'junior_high' AND year = 2025 AND grade = 0 AND sex_code = '0' AND area <> '00000'
 GROUP BY area_name
 ORDER BY private_pct DESC
@@ -56,9 +56,9 @@ ORDER BY private_pct DESC
 
 ## 市区町村別の学校数・児童生徒数・教員数（municipality_*）
 
-- `e_stat.school.municipality_schools`: 学校数。設置者（計・国立・公立・私立）× 公立の内訳（市(区)立・町立など）× 本校・分校。417,831行
-- `e_stat.school.municipality_students`: 児童生徒数。学年 × 男女（国立・公立・私立の計）。320,661行
-- `e_stat.school.municipality_teachers`: 本務教員数。職名 × 男女（国立・公立・私立の計）。757,926行
+- `e_stat.school.schools_by_city_annual`: 学校数。設置者（計・国立・公立・私立）× 公立の内訳（市(区)立・町立など）× 本校・分校。417,831行
+- `e_stat.school.students_by_grade_and_city_annual`: 児童生徒数。学年 × 男女（国立・公立・私立の計）。320,661行
+- `e_stat.school.teachers_by_position_and_city_annual`: 本務教員数。職名 × 男女（国立・公立・私立の計）。757,926行
 
 収録は2021〜2025年で、毎年5月1日現在です。
 
@@ -81,7 +81,7 @@ SELECT city_code,
     sum(students) FILTER (WHERE year = 2021) AS y2021,
     sum(students) FILTER (WHERE year = 2025) AS y2025,
     round(100.0 * sum(students) FILTER (WHERE year = 2025) / sum(students) FILTER (WHERE year = 2021) - 100, 1) AS change_pct
-FROM e_stat.school.municipality_students
+FROM e_stat.school.students_by_grade_and_city_annual
 WHERE school_type = 'elementary' AND grade = 0 AND sex = '計' AND city_code IS NOT NULL
 GROUP BY city_code
 HAVING sum(students) FILTER (WHERE year = 2021) >= 10000
@@ -96,7 +96,7 @@ ORDER BY change_pct DESC
 
 学校数は設置者・公立の内訳・本校分校の計が、児童生徒数は学年の計（grade = 0）と男女の計（sex = '計'）が、教員数は職名の計と男女の計が、内訳と同じ列に並びます。教員数の「市町村費負担の者(再掲)」は計の内数です。小学校の学校数の表には都道府県立の列が無く、都立の小学校（立川市の1校）は公立の計にだけ入ります。
 
-都道府県の計の児童生徒数は enrollment_by_grade の計と一致します。2025年の全国は、学校数が小学校18,607校・中学校9,827校、本務教員数が小学校424,894人・中学校247,305人です。義務教育学校・中等教育学校・特別支援学校は入りません。
+都道府県の計の児童生徒数は students_by_grade_and_prefecture_annual の計と一致します。2025年の全国は、学校数が小学校18,607校・中学校9,827校、本務教員数が小学校424,894人・中学校247,305人です。義務教育学校・中等教育学校・特別支援学校は入りません。
 
 この3表は毎日の更新（CI）では取らず、手元で1回だけ取り込んでいます（`local_tables.yml` の `school_municipality`）。
 
@@ -108,7 +108,7 @@ ORDER BY change_pct DESC
 内訳と同じ列にあります。絞らずに足すと二重に数えます。男女計の行は学年の計にだけあり、
 学年別の行は男と女だけです。
 
-## 補足: school.enrollment_by_grade
+## 補足: school.students_by_grade_and_prefecture_annual
 
 調査日は毎年5月1日。
 学年 grade は小学校 1〜6、中学校 1〜3 で、0 が学年の計。

@@ -1,9 +1,9 @@
-# 賃金構造基本統計調査（prefecture_wage / prefecture_industry_wage）
+# 賃金構造基本統計調査（wages_by_prefecture_annual / wages_by_prefecture_and_industry_annual）
 
 一般労働者（短時間労働者以外の常用労働者）の賃金を都道府県別に収録します。テーブルは2つです。
 
-- `e_stat.wage_structure.prefecture_wage`: 都道府県別・男女別の所定内給与額・きまって支給する現金給与額・年間賞与その他特別給与額・平均年齢・勤続年数・労働時間・労働者数。864行
-- `e_stat.wage_structure.prefecture_industry_wage`: 都道府県別・産業（大分類16区分）別・男女別の所定内給与額と年間賞与その他特別給与額。13,824行
+- `e_stat.wage_structure.wages_by_prefecture_annual`: 都道府県別・男女別の所定内給与額・きまって支給する現金給与額・年間賞与その他特別給与額・平均年齢・勤続年数・労働時間・労働者数。864行
+- `e_stat.wage_structure.wages_by_prefecture_and_industry_annual`: 都道府県別・産業（大分類16区分）別・男女別の所定内給与額と年間賞与その他特別給与額。13,824行
 
 収録は2020〜2025年調査です。企業規模計（10人以上）の値で、金額は千円単位の平均値です。
 
@@ -13,7 +13,7 @@
 
 ```sql
 SELECT area_name, scheduled_earnings, annual_special_earnings
-FROM e_stat.wage_structure.prefecture_wage
+FROM e_stat.wage_structure.wages_by_prefecture_annual
 WHERE year = 2025 AND sex_code = '0' AND area <> '00000'
 ORDER BY scheduled_earnings DESC
 ```
@@ -22,13 +22,13 @@ ORDER BY scheduled_earnings DESC
 
 ## 産業を産業計と比べる
 
-prefecture_industry_wage に産業計の行は無いので、prefecture_wage と結合します。
+wages_by_prefecture_and_industry_annual に産業計の行は無いので、wages_by_prefecture_annual と結合します。
 
 ```sql
 SELECT i.area_name, i.scheduled_earnings AS medical_welfare, p.scheduled_earnings AS all_industries,
     round(100.0 * i.scheduled_earnings / p.scheduled_earnings, 1) AS ratio_pct
-FROM e_stat.wage_structure.prefecture_industry_wage i
-JOIN e_stat.wage_structure.prefecture_wage p USING (year, area, sex_code)
+FROM e_stat.wage_structure.wages_by_prefecture_and_industry_annual i
+JOIN e_stat.wage_structure.wages_by_prefecture_annual p USING (year, area, sex_code)
 WHERE i.year = 2025 AND i.sex_code = '0' AND i.industry_code = 'P' AND i.area <> '00000'
 ORDER BY ratio_pct DESC
 ```
@@ -45,30 +45,30 @@ ORDER BY ratio_pct DESC
 
 ## 労働者数と欠けているセル
 
-workers は原典の十人単位を10倍した推計値で、男と女の合計は男女計と最大10人、47都道府県の合計は全国と最大50人ずれます。prefecture_industry_wage で原典が「-」のセルは NULL で、鉱業，採石業，砂利採取業（C）の41行だけです。
+workers は原典の十人単位を10倍した推計値で、男と女の合計は男女計と最大10人、47都道府県の合計は全国と最大50人ずれます。wages_by_prefecture_and_industry_annual で原典が「-」のセルは NULL で、鉱業，採石業，砂利採取業（C）の41行だけです。
 
 ## 補足: 賃金構造基本統計調査 都道府県別・産業別の賃金（wage_structure スキーマ）
 
 厚生労働省の賃金構造基本統計調査のうち、一般労働者（短時間労働者以外の常用労働者）の
 都道府県別の参考表2つです。企業規模計（10人以上）の値で、金額は千円単位の平均値です。
-prefecture_wage は864行（全国+47都道府県 × 男女計・男・女 × 6年）、
-prefecture_industry_wage は13,824行（さらに × 16産業）です。
+wages_by_prefecture_annual は864行（全国+47都道府県 × 男女計・男・女 × 6年）、
+wages_by_prefecture_and_industry_annual は13,824行（さらに × 16産業）です。
 
 #### 産業別の表に産業計は無い
 
-prefecture_industry_wage の産業は日本標準産業分類の大分類 C〜R の16区分で、産業計の行は
-ありません。産業計と比べるときは prefecture_wage の同じ年・地域・性の行と結合します。
+wages_by_prefecture_and_industry_annual の産業は日本標準産業分類の大分類 C〜R の16区分で、産業計の行は
+ありません。産業計と比べるときは wages_by_prefecture_annual の同じ年・地域・性の行と結合します。
 
 秋田県は109.7%で産業計を上回り、東京都は88.4%で最も低くなります。
 
-## 補足: wage_structure.prefecture_industry_wage
+## 補足: wage_structure.wages_by_prefecture_and_industry_annual
 
 賃金構造基本統計調査の一般労働者の所定内給与額と年間賞与その他特別給与額を、都道府県別・産業（大分類）別・男女別に収録する（都道府県別 参考表2）。
 収録は2020年〜2025年調査の6年、13,824行（全国+47都道府県 × 16産業 × 男女計・男・女 × 6年）。
 2025年の全国の所定内給与額は、電気・ガス・熱供給・水道業 444.0千円が最も高く、宿泊業，飲食サービス業 277.2千円が最も低い。
 鉱業，採石業，砂利採取業（C）の41行だけで、所定内給与額と年間賞与は常に同じ行で欠ける。
 
-## 補足: wage_structure.prefecture_wage
+## 補足: wage_structure.wages_by_prefecture_annual
 
 賃金構造基本統計調査の一般労働者の賃金を、都道府県別・男女別に収録する（都道府県別 参考表1）。
 所定内給与額・きまって支給する現金給与額・年間賞与その他特別給与額のほか、平均年齢・勤続年数・実労働時間数・労働者数が1行に並ぶ。

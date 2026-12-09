@@ -34,7 +34,7 @@ WITH expected_years AS (
 -- 愛知県の製造業計。製造品出荷額等が全国で最も大きい県で、どの年も秘匿されない。
 representative AS (
     SELECT *
-    FROM {{ ref('municipality_industry') }}
+    FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
     WHERE area = '23000' AND industry_code = '00'
 ),
 
@@ -46,7 +46,7 @@ items_by_year AS (
 
 SELECT '収録年が原典と違う' AS violation,
     ARRAY_TO_STRING(LIST_SORT(ARRAY_AGG(DISTINCT CAST(survey_year AS VARCHAR))), ',') AS detail
-FROM {{ ref('municipality_industry') }}
+FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
 HAVING LIST_SORT(ARRAY_AGG(DISTINCT survey_year)) <> LIST_SORT({{ survey_years }}::INTEGER[])
 UNION ALL
 SELECT '代表行（愛知県・製造業計）が年に1件でない', CAST(e.survey_year AS VARCHAR)
@@ -72,7 +72,7 @@ WHERE survey_year <= 2014
     AND (other_income_10k_yen IS NULL OR tangible_fixed_assets_10k_yen IS NULL)
 UNION ALL
 SELECT '2017年以降に無いはずの項目が入っている', CAST(survey_year AS VARCHAR)
-FROM {{ ref('municipality_industry') }}
+FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
 WHERE survey_year >= 2017
     AND (other_income_10k_yen IS NOT NULL OR tangible_fixed_assets_10k_yen IS NOT NULL)
 UNION ALL
@@ -87,7 +87,7 @@ UNION ALL
 -- 2017年調査から調査期日が翌年6月1日に変わり、金額は前年1〜12月の実績になった。
 -- この対応が崩れると、金額の時系列が1年ずれたまま黙って通る。
 SELECT '金額の実績年が調査年と対応していない', CAST(survey_year AS VARCHAR)
-FROM {{ ref('municipality_industry') }}
+FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
 WHERE amount_reference_year <> CASE
     WHEN survey_year <= 2014 THEN survey_year
     ELSE survey_year - 1

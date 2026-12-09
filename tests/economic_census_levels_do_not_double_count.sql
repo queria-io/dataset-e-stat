@@ -16,7 +16,7 @@ WITH totals AS (
         SUM(employees) FILTER (WHERE area_level = 'national') AS national_employees,
         SUM(employees) FILTER (WHERE area_level = 'prefecture') AS prefecture_employees,
         SUM(employees) FILTER (WHERE area_level = 'municipality') AS municipality_employees
-    FROM {{ ref('establishment_industry') }}
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
     WHERE industry_code = 'AR' AND organization_code = '0'
 )
 SELECT * FROM totals

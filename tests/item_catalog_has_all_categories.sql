@@ -16,7 +16,7 @@ WITH expected AS (
 ),
 actual AS (
     SELECT DISTINCT stats_data_id
-    FROM {{ ref('item_catalog') }}
+    FROM {{ ref('social_demographic_statistics_items') }}
 )
 SELECT e.id
 FROM expected e

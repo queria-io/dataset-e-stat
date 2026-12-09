@@ -14,7 +14,7 @@
 
 WITH monthly AS (
     SELECT cat01, cat02, area, year, COUNT(value) AS month_count, SUM(value) AS monthly_total
-    FROM {{ ref('expenditure') }}
+    FROM {{ ref('household_expenditure_by_item') }}
     WHERE frequency = '月次' AND unit = '円'
     GROUP BY cat01, cat02, area, year
 ),
@@ -23,7 +23,7 @@ complete_monthly AS (
 ),
 annual AS (
     SELECT cat01, cat02, area, year, value AS annual_value
-    FROM {{ ref('expenditure') }}
+    FROM {{ ref('household_expenditure_by_item') }}
     WHERE frequency = '年次' AND unit = '円' AND value IS NOT NULL
 )
 SELECT 'value_mismatch' AS check_name, a.cat02, a.area, CAST(a.year AS VARCHAR) AS year, a.cat01

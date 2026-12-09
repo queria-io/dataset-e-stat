@@ -31,7 +31,7 @@ WITH by_year AS (
     SELECT
         survey_year,
         LIST_SORT(ARRAY_AGG(DISTINCT industry_code)) AS category_codes
-    FROM {{ ref('municipality_industry') }}
+    FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
     GROUP BY survey_year
 ),
 
@@ -44,7 +44,7 @@ by_industry AS (
         SUM(establishments) FILTER (WHERE industry_level = 2) AS breakdown_sum,
         MAX(employees) FILTER (WHERE industry_code = '00') AS employee_total,
         SUM(employees) FILTER (WHERE industry_level = 2) AS employee_breakdown_sum
-    FROM {{ ref('municipality_industry') }}
+    FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
     GROUP BY survey_year, area
 ),
 
@@ -58,8 +58,8 @@ by_prefecture AS (
         SUM(m.establishments) AS breakdown_sum,
         p.employees AS employee_total,
         SUM(m.employees) AS employee_breakdown_sum
-    FROM {{ ref('municipality_industry') }} p
-    LEFT JOIN {{ ref('municipality_industry') }} m
+    FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} p
+    LEFT JOIN {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} m
         ON m.survey_year = p.survey_year
         AND m.parent_area = p.area
         AND m.area_level = 'municipality'
@@ -77,8 +77,8 @@ by_city AS (
         SUM(w.establishments) AS breakdown_sum,
         c.employees AS employee_total,
         SUM(w.employees) AS employee_breakdown_sum
-    FROM {{ ref('municipality_industry') }} c
-    JOIN {{ ref('municipality_industry') }} w
+    FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} c
+    JOIN {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }} w
         ON w.survey_year = c.survey_year
         AND w.parent_area = c.area
         AND w.area_level = 'ward'
@@ -94,12 +94,12 @@ WHERE category_codes <> LIST_SORT({{ industry_codes }}::VARCHAR[])
 UNION ALL
 SELECT '製造業計(00)の industry_level が1でない',
     CAST(survey_year AS VARCHAR) || ' ' || area
-FROM {{ ref('municipality_industry') }}
+FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
 WHERE industry_code = '00' AND industry_level IS DISTINCT FROM 1
 UNION ALL
 SELECT '中分類の industry_level が2でない',
     CAST(survey_year AS VARCHAR) || ' ' || area || ' ' || industry_code
-FROM {{ ref('municipality_industry') }}
+FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
 WHERE industry_code <> '00' AND industry_level IS DISTINCT FROM 2
 UNION ALL
 SELECT '中分類の行がある年に industry_level = 2 が無い', CAST(survey_year AS VARCHAR)
@@ -107,7 +107,7 @@ FROM (
     SELECT survey_year,
         COUNT(*) FILTER (WHERE industry_code <> '00') AS breakdown_rows,
         COUNT(*) FILTER (WHERE industry_level = 2) AS level2_rows
-    FROM {{ ref('municipality_industry') }}
+    FROM {{ ref('manufacture_manufacturing_by_industry_and_city_annual') }}
     GROUP BY survey_year
 )
 WHERE breakdown_rows <> level2_rows

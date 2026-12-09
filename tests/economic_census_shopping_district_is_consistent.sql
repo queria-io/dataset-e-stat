@@ -18,7 +18,7 @@
 
 {% if local_source_loaded('economic_census_shopping_district') %}
 WITH r AS (
-    SELECT * FROM {{ ref('shopping_district') }}
+    SELECT * FROM {{ ref('economic_census_establishments_by_shopping_district') }}
 ),
 
 level_counts AS (

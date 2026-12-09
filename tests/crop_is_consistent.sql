@@ -1,4 +1,4 @@
--- crop.vegetable_production の整合を検証する。結果が0行ならテスト成功。
+-- crop.vegetable_production_by_prefecture_annual の整合を検証する。結果が0行ならテスト成功。
 --
 -- 地域はパイプラインが名前から当てている。年代で地域コードが 08000 → 1020 と変わり、
 -- N0001 が平成16年産では関東農政局、平成26年産では全国を指すので、コードでつなぐと
@@ -20,7 +20,7 @@
 -- stg は BIGINT に丸めるので、原典が整数で公表される前提を raw で確かめる。
 
 WITH v AS (
-    SELECT * FROM {{ ref('vegetable_production') }}
+    SELECT * FROM {{ ref('crop_vegetable_production_by_prefecture_annual') }}
 ),
 
 prefecture_max AS (

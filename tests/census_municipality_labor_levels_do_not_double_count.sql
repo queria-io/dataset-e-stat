@@ -15,7 +15,7 @@ WITH labor_force AS (
         SUM(value) FILTER (WHERE area_level = 'national') AS national,
         SUM(value) FILTER (WHERE area_level = 'prefecture') AS prefecture,
         SUM(value) FILTER (WHERE area_level IN ('city', 'town_village')) AS municipality
-    FROM {{ ref('census_municipality_labor_force') }}
+    FROM {{ ref('census_population_by_labor_status_and_city') }}
     GROUP BY sex_code, labor_status_code
 ),
 
@@ -27,7 +27,7 @@ employment_status AS (
         SUM(value) FILTER (WHERE area_level = 'national') AS national,
         SUM(value) FILTER (WHERE area_level = 'prefecture') AS prefecture,
         SUM(value) FILTER (WHERE area_level IN ('city', 'town_village')) AS municipality
-    FROM {{ ref('census_municipality_employment_status') }}
+    FROM {{ ref('census_employed_persons_by_employment_status_and_city') }}
     GROUP BY sex_code, employment_status_code
 )
 

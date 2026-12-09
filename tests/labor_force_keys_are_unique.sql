@@ -14,7 +14,7 @@ SELECT
     'labor_force' AS model_name,
     frequency, industry_code, sex_code, labor_status_code, age_class_code, area, time,
     COUNT(*) AS n
-FROM {{ ref('labor_force') }}
+FROM {{ ref('labor_population_by_labor_status') }}
 GROUP BY frequency, industry_code, sex_code, labor_status_code, age_class_code, area, time
 HAVING COUNT(*) > 1
 
@@ -24,7 +24,7 @@ SELECT
     'labor_force_rate' AS model_name,
     frequency, NULL AS industry_code, sex_code, indicator_code, age_class_code, area, time,
     COUNT(*) AS n
-FROM {{ ref('labor_force_rate') }}
+FROM {{ ref('labor_employment_indicators_by_age') }}
 GROUP BY frequency, sex_code, indicator_code, age_class_code, area, time
 HAVING COUNT(*) > 1
 
@@ -35,6 +35,6 @@ SELECT
     NULL AS frequency, NULL AS industry_code, NULL AS sex_code,
     NULL AS labor_status_code, NULL AS age_class_code, NULL AS area, time,
     COUNT(DISTINCT frequency) AS n
-FROM {{ ref('labor_force') }}
+FROM {{ ref('labor_population_by_labor_status') }}
 GROUP BY time
 HAVING COUNT(DISTINCT frequency) > 1

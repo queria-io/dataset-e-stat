@@ -7,7 +7,7 @@
 -- 毎回全量を取り直して置き換える (replace) ので、原典から年や地域が抜けると mart からも抜ける。
 
 WITH mart AS (
-    SELECT * FROM {{ ref('prefecture_population') }}
+    SELECT * FROM {{ ref('population_estimates_population_by_prefecture_annual') }}
 ),
 
 shape AS (

@@ -10,10 +10,10 @@ SELECT
     y AS year,
     NULL AS detail
 FROM range(
-    (SELECT MIN(year) FROM {{ ref('population') }}),
-    (SELECT MAX(year) + 1 FROM {{ ref('population') }})
+    (SELECT MIN(year) FROM {{ ref('resident_registry_population_by_city_annual') }}),
+    (SELECT MAX(year) + 1 FROM {{ ref('resident_registry_population_by_city_annual') }})
 ) t(y)
-WHERE y NOT IN (SELECT year FROM {{ ref('population') }})
+WHERE y NOT IN (SELECT year FROM {{ ref('resident_registry_population_by_city_annual') }})
 
 UNION ALL
 
@@ -22,7 +22,7 @@ SELECT
     'incomplete_resident_kind',
     year,
     CAST(COUNT(DISTINCT resident_kind) AS VARCHAR)
-FROM {{ ref('population') }}
+FROM {{ ref('resident_registry_population_by_city_annual') }}
 WHERE year >= 2013
 GROUP BY year
 HAVING COUNT(DISTINCT resident_kind) <> 3
@@ -34,7 +34,7 @@ SELECT
     'unexpected_resident_kind',
     year,
     resident_kind
-FROM {{ ref('population') }}
+FROM {{ ref('resident_registry_population_by_city_annual') }}
 WHERE year <= 2012 AND resident_kind <> 'japanese'
 GROUP BY year, resident_kind
 
@@ -45,7 +45,7 @@ SELECT
     'unexpected_reference_date',
     year,
     CAST(reference_date AS VARCHAR)
-FROM {{ ref('population') }}
+FROM {{ ref('resident_registry_population_by_city_annual') }}
 WHERE (year >= 2014 AND (MONTH(reference_date), DAY(reference_date)) <> (1, 1))
     OR (year <= 2013 AND (MONTH(reference_date), DAY(reference_date)) <> (3, 31))
 GROUP BY year, reference_date

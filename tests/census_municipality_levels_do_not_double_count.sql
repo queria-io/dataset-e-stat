@@ -13,7 +13,7 @@ WITH totals AS (
         SUM(population) FILTER (WHERE area_level = 'national') AS national,
         SUM(population) FILTER (WHERE area_level = 'prefecture') AS prefecture,
         SUM(population) FILTER (WHERE area_level IN ('city', 'town_village')) AS municipality
-    FROM {{ ref('census_municipality') }}
+    FROM {{ ref('census_population_and_households_by_city_2020') }}
 )
 SELECT * FROM totals
 WHERE prefecture <> national OR municipality <> national

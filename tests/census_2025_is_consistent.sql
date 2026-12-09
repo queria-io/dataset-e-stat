@@ -8,12 +8,12 @@
 -- 5. 比べる相手の 2020年の人口が、全国で令和2年の census_municipality と一致する
 
 WITH m AS (
-    SELECT * FROM {{ ref('census_municipality_2025') }}
+    SELECT * FROM {{ ref('census_population_and_households_by_city_2025') }}
 ),
 
 age AS (
     SELECT area, SUM(population) AS population, COUNT(*) AS classes
-    FROM {{ ref('census_municipality_age_2025') }}
+    FROM {{ ref('census_population_by_age_and_city_2025') }}
     GROUP BY area
 ),
 
@@ -28,7 +28,7 @@ totals AS (
 SELECT 'area_level is null' AS failure, area FROM m WHERE area_level IS NULL
 UNION ALL
 SELECT 'age area_level is null', area
-FROM {{ ref('census_municipality_age_2025') }} WHERE area_level IS NULL
+FROM {{ ref('census_population_by_age_and_city_2025') }} WHERE area_level IS NULL
 UNION ALL
 SELECT 'national measure is null', area
 FROM m
@@ -56,6 +56,6 @@ WHERE age.classes IS DISTINCT FROM 22
 UNION ALL
 SELECT 'population_2020 differs from census_municipality', m.area
 FROM m
-JOIN {{ ref('census_municipality') }} c2020
+JOIN {{ ref('census_population_and_households_by_city_2020') }} c2020
     ON m.area = c2020.area AND c2020.area_level = 'national'
 WHERE m.population_2020 <> c2020.population

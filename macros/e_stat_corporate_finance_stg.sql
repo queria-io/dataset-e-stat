@@ -15,7 +15,7 @@
 SELECT
     '{{ scope }}' AS scope,
     '{{ scope_name }}' AS scope_name,
-    {% if quarterly %}{{ seasonally_adjusted }} AS seasonally_adjusted,
+    {% if quarterly %}{{ seasonally_adjusted }} AS is_seasonally_adjusted,
     {% endif %}cat01 AS item_code,
     cat01_metadata->>'$.name' AS item,
     COALESCE(NULLIF(unit, ''), NULLIF(cat01_metadata->>'$.unit', ''), '百万円') AS unit,

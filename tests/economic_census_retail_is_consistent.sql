@@ -21,7 +21,7 @@
 
 {% if local_source_loaded('economic_census_retail_city') and local_source_loaded('economic_census_retail_town') %}
 WITH r AS (
-    SELECT * FROM {{ ref('retail_municipality') }}
+    SELECT * FROM {{ ref('economic_census_retail_establishments_by_city') }}
 ),
 
 level_counts AS (

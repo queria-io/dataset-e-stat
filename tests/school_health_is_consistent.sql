@@ -1,4 +1,4 @@
--- school_health.growth_by_prefecture の整合を検証する。結果が0行ならテスト成功。
+-- school_health.height_and_weight_by_age_and_prefecture_annual の整合を検証する。結果が0行ならテスト成功。
 --
 -- 行見出しは「青森」「青森県」のような略称で、コードはパイプラインが名前から振っている。
 -- 当て違いがあると別の県の値が入ったまま通るので、略称が正式名の先頭と一致することを見る。
@@ -13,13 +13,13 @@
 -- そろうことも見る。
 
 WITH g AS (
-    SELECT * FROM {{ ref('growth_by_prefecture') }}
+    SELECT * FROM {{ ref('school_health_height_and_weight_by_age_and_prefecture_annual') }}
 ),
 
 labels AS (
     SELECT DISTINCT s.area, m.area_name, s.area_label
     FROM {{ ref('stg_school_health_growth_by_prefecture') }} s
-    JOIN (SELECT DISTINCT area, area_name FROM {{ ref('growth_by_prefecture') }}) m USING (area)
+    JOIN (SELECT DISTINCT area, area_name FROM {{ ref('school_health_height_and_weight_by_age_and_prefecture_annual') }}) m USING (area)
 ),
 
 prefecture_range AS (
@@ -72,24 +72,24 @@ FROM g
 WHERE height_mean NOT BETWEEN 95 AND 185
     OR weight_mean NOT BETWEEN 14 AND 80
     OR sitting_height_mean NOT BETWEEN 55 AND 100
-    OR height_sd NOT BETWEEN 2 AND 12
-    OR weight_sd NOT BETWEEN 1 AND 20
-    OR sitting_height_sd NOT BETWEEN 1 AND 8
+    OR height_standard_deviation NOT BETWEEN 2 AND 12
+    OR weight_standard_deviation NOT BETWEEN 1 AND 20
+    OR sitting_height_standard_deviation NOT BETWEEN 1 AND 8
 
 UNION ALL
 SELECT 'unexpected_null', year, area, NULL
 FROM unsurveyed
 WHERE NOT is_unsurveyed
-    AND (height_mean IS NULL OR height_sd IS NULL
-        OR weight_mean IS NULL OR weight_sd IS NULL
-        OR (year <= 2015 AND (sitting_height_mean IS NULL OR sitting_height_sd IS NULL)))
+    AND (height_mean IS NULL OR height_standard_deviation IS NULL
+        OR weight_mean IS NULL OR weight_standard_deviation IS NULL
+        OR (year <= 2015 AND (sitting_height_mean IS NULL OR sitting_height_standard_deviation IS NULL)))
 
 UNION ALL
 SELECT 'unexpected_value', year, area, NULL
 FROM unsurveyed
-WHERE (is_unsurveyed AND COALESCE(height_mean, height_sd, weight_mean, weight_sd,
-        sitting_height_mean, sitting_height_sd) IS NOT NULL)
-    OR (year > 2015 AND COALESCE(sitting_height_mean, sitting_height_sd) IS NOT NULL)
+WHERE (is_unsurveyed AND COALESCE(height_mean, height_standard_deviation, weight_mean, weight_standard_deviation,
+        sitting_height_mean, sitting_height_standard_deviation) IS NOT NULL)
+    OR (year > 2015 AND COALESCE(sitting_height_mean, sitting_height_standard_deviation) IS NOT NULL)
 
 UNION ALL
 SELECT 'row_count', year, NULL, n - 13 * 2 * 48

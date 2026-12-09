@@ -9,7 +9,7 @@ WITH unit AS (
     SELECT
         area,
         CASE WHEN BOOL_AND(households % 100 = 0) THEN 100 ELSE 10 END AS rounding_unit
-    FROM {{ ref('municipality_income_tenure') }}
+    FROM {{ ref('housing_survey_households_by_income_class_and_tenure_and_city') }}
     WHERE households IS NOT NULL
     GROUP BY area
 ),
@@ -21,7 +21,7 @@ t AS (
         COUNT(*) FILTER (WHERE tenure_code = '2') AS rented_rows,
         MAX(households) FILTER (WHERE tenure_code = '2') AS rented,
         SUM(COALESCE(households, 0)) FILTER (WHERE tenure_code IN ('21', '22', '23', '24')) AS parts
-    FROM {{ ref('municipality_income_tenure') }}
+    FROM {{ ref('housing_survey_households_by_income_class_and_tenure_and_city') }}
     GROUP BY area, income_class_code
 )
 

@@ -1,4 +1,4 @@
-{# 全国家計構造調査 年間収入階級別の消費支出 (household_structure.income_class_expenditure) の検査。
+{# 全国家計構造調査 年間収入階級別の消費支出 (household_structure.expenditure_by_income_class) の検査。
    結果が0行ならテスト成功。
 
    - 行が1つも無い (取得の絞りのコードが変わって何も取れなかった)
@@ -19,7 +19,7 @@
     '210106', '210107', '210108', '210109', '210110'
 ] %}
 WITH t AS (
-    SELECT * FROM {{ ref('income_class_expenditure') }}
+    SELECT * FROM {{ ref('household_structure_expenditure_by_income_class') }}
 ),
 
 empty AS (

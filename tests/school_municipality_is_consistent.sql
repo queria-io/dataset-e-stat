@@ -1,4 +1,4 @@
--- 学校基本調査の市町村別の表 (school.municipality_schools・municipality_students・
+-- 学校基本調査の市町村別の表 (school.schools_by_city_annual・municipality_students・
 -- municipality_teachers) の整合を検証する。結果が0行ならテスト成功。
 --
 -- 1. 市区町村の行の合計 = 都道府県の計 (列ごと)。行や列の取り違えで合わなくなる
@@ -8,13 +8,13 @@
 --      入るので、小学校は内訳の合計 <= 公立の計で見る
 --    - 児童生徒数: 学年の合計 = 学年の計、男 + 女 = 計
 --    - 本務教員数: 男 + 女 = 計、職名の内訳 (市町村費負担の者(再掲) を除く) の合計 = 計
--- 3. 都道府県の計の児童生徒数が school.enrollment_by_grade (都道府県別、CI で取る別の表) と一致する
+-- 3. 都道府県の計の児童生徒数が school.students_by_grade_and_prefecture_annual (都道府県別、CI で取る別の表) と一致する
 -- 4. 都道府県外の行と浜松市の旧区を除き、市区町村の行がすべて今の市区町村の一覧 (current_area) に当たる
 -- 5. 2021年から最新年まで年が連続し、各年に2つの学校種と47都道府県がそろう
 
-WITH s AS (SELECT * FROM {{ ref('municipality_schools') }}),
-st AS (SELECT * FROM {{ ref('municipality_students') }}),
-t AS (SELECT * FROM {{ ref('municipality_teachers') }}),
+WITH s AS (SELECT * FROM {{ ref('school_schools_by_city_annual') }}),
+st AS (SELECT * FROM {{ ref('school_students_by_grade_and_city_annual') }}),
+t AS (SELECT * FROM {{ ref('school_teachers_by_position_and_city_annual') }}),
 
 cells AS (
     SELECT 'schools' AS tbl, year, school_type, area_level, prefecture_code, city_code, area,
@@ -79,7 +79,7 @@ position_parts AS (
 
 prefecture_enrollment AS (
     SELECT year, school_type, prefecture_code, students
-    FROM {{ ref('enrollment_by_grade') }}
+    FROM {{ ref('school_students_by_grade_and_prefecture_annual') }}
     WHERE founder_code = '0' AND grade = 0 AND sex_code = '0' AND prefecture_code IS NOT NULL
 ),
 

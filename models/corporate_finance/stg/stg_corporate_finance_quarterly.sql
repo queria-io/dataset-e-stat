@@ -17,4 +17,4 @@ SELECT *
 FROM (
     {{ e_stat_corporate_finance_stg(tables, quarterly=true) }}
 )
-ORDER BY scope, seasonally_adjusted, item_code, industry_code, size_code, time
+ORDER BY scope, is_seasonally_adjusted, item_code, industry_code, size_code, time

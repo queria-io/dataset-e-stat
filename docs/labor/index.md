@@ -2,15 +2,15 @@
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| labor_force | 就業状態別15歳以上人口（万人）。全国の月次と地域ブロック別の四半期 | frequency / industry_code / sex_code / labor_status_code / labor_status / labor_status_level / age_class_code / area / year / month / quarter / unit / value |
-| labor_force_rate | 労働力人口比率・就業率・完全失業率（％）。粒度は labor_force と同じ | frequency / sex_code / indicator_code / indicator / age_class_code / area / year / month / quarter / unit / value |
+| population_by_labor_status | 就業状態別15歳以上人口（万人）。全国の月次と地域ブロック別の四半期 | frequency / industry_code / sex_code / labor_status_code / labor_status / labor_status_level / age_class_code / area / year / month / quarter / unit / value |
+| employment_indicators_by_age | 労働力人口比率・就業率・完全失業率（％）。粒度は population_by_labor_status と同じ | frequency / sex_code / indicator_code / indicator / age_class_code / area / year / month / quarter / unit / value |
 
 労働力調査 基本集計です。全国は月次で1968年1月から、地域ブロック別は四半期で
 2000年1〜3月期から収録しています。都道府県別はありません。標本設計が地域ブロックまでなので、
 都道府県別の有業者数や非正規の割合は `employment_structure` スキーマ（就業構造基本調査）にあります。
 都道府県別の完全失業率は県別の推計を使います。
 
-社会・人口統計体系の `ssds.pref_labor` / `ssds.municipal_labor`（F 労働）とは別物です。
+社会・人口統計体系の `social_demographic_statistics.labor_by_prefecture_annual` / `social_demographic_statistics.labor_by_city_annual`（F 労働）とは別物です。
 あちらは各種統計から集めた労働分野の指標で、労働力調査の原表ではありません。
 
 ## 単位は万人
@@ -33,7 +33,7 @@
 ```sql
 -- 地域ブロック別の完全失業率（2026年4〜6月期）
 SELECT area_name, value
-FROM e_stat.labor.labor_force_rate
+FROM e_stat.labor.employment_indicators_by_age
 WHERE indicator = '完全失業率' AND frequency = '四半期'
   AND area <> '00000' AND sex_code = '0' AND age_class_code = '00'
   AND time = '2026000406'
@@ -65,7 +65,7 @@ level で絞っただけでは区分になりません。全国の月次は30区
 ```sql
 -- 男女別の就業率（2024年・全国・月次の平均）
 SELECT sex, round(avg(value), 1) AS employment_rate
-FROM e_stat.labor.labor_force_rate
+FROM e_stat.labor.employment_indicators_by_age
 WHERE indicator = '就業率' AND frequency = '月次'
   AND area = '00000' AND age_class_code = '00' AND year = 2024
 GROUP BY sex, sex_code
@@ -84,19 +84,19 @@ ORDER BY sex_code;
 
 ## 完全失業率の分母
 
-`labor_force_rate` の3指標は分母が違います。労働力人口比率と就業率は15歳以上人口が分母、
+`employment_indicators_by_age` の3指標は分母が違います。労働力人口比率と就業率は15歳以上人口が分母、
 完全失業率だけは労働力人口が分母です。3指標を足しても意味を持ちません。
 
 e-Stat のメタ情報は3指標の名称を「労働力人口」「就業」「完全失業者」としていて人数の表と
 同じ名前になるため、`indicator` では指標名に置き換えています。元のコードは
 `indicator_code`（`01` / `13` / `08`）に残しています。
 
-値は小数第1位で丸められています。`labor_force` の実数から計算し直すと0.1ポイント程度ずれます。
+値は小数第1位で丸められています。`population_by_labor_status` の実数から計算し直すと0.1ポイント程度ずれます。
 
 ```sql
 -- 完全失業率の推移（2024年・全国・月次）
 SELECT time_name, value AS unemployment_rate
-FROM e_stat.labor.labor_force_rate
+FROM e_stat.labor.employment_indicators_by_age
 WHERE indicator = '完全失業率' AND frequency = '月次'
   AND area = '00000' AND sex_code = '0' AND age_class_code = '00' AND year = 2024
 ORDER BY month;
@@ -105,14 +105,14 @@ ORDER BY month;
 出典: 総務省統計局 労働力調査 基本集計。
 https://www.stat.go.jp/data/roudou/
 
-## 補足: labor.labor_force
+## 補足: labor.population_by_labor_status
 
 全国の月次（1968年1月〜）と地域ブロック別の四半期（2000年1〜3月期〜）を1つの表に積んである。
 月次には全国しか無く、地域ブロックがあるのは四半期だけなので、frequency で絞らないと粒度が混ざる。
 都道府県別はこの調査には無い（標本設計が地域ブロックまで）。
 全国・月次 https://www.e-stat.go.jp/dbview?sid=0002060002地域別・四半期 https://www.e-stat.go.jp/dbview?sid=0003009572統計局ポータル: https://www.stat.go.jp/data/roudou/
 
-## 補足: labor.labor_force_rate
+## 補足: labor.employment_indicators_by_age
 
 全国の月次（1968年1月〜）と地域ブロック別の四半期（2000年1〜3月期〜）を1つの表に積んである。
 分母は指標ごとに違う。

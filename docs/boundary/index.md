@@ -1,12 +1,12 @@
-# 町丁・字等別境界データ（small_area）
+# 町丁・字等別境界データ（small_area_boundaries）
 
-令和2年国勢調査の町丁・字等別の境界ポリゴンと、人口・世帯数を収録します。テーブルは `e_stat.boundary.small_area`。境界と集計データは `key_code` で結合できる形になっています。
+令和2年国勢調査の町丁・字等別の境界ポリゴンと、人口・世帯数を収録します。テーブルは `e_stat.boundary.small_area_boundaries`。境界と集計データは `key_code` で結合できる形になっています。
 
 水面調査区は除外、同一 `key_code` に複数境界がある場合は代表（飛び地等を除外）のみを残しています。
 
 ## 列の使い方
 
-`geometry` は空間型のため、テキストで確認したいときは `ST_AsText(geometry)` を使います。緯度経度だけなら `x_code` / `y_code` が手軽です。
+`geometry` は空間型のため、テキストで確認したいときは `ST_AsText(geometry)` を使います。緯度経度だけなら `centroid_longitude` / `centroid_latitude` が手軽です。
 
 ## 1地域につき1行（末端の区画だけ）
 
@@ -25,10 +25,10 @@
 ## 市区町村別の人口集計
 
 ```sql
-SELECT city_name, SUM(jinko) AS population, COUNT(*) AS areas
-FROM e_stat.boundary.small_area
-WHERE prefecture_name = '東京都'
-GROUP BY city_name
+SELECT city_and_county, SUM(population) AS population, COUNT(*) AS areas
+FROM e_stat.boundary.small_area_boundaries
+WHERE prefecture = '東京都'
+GROUP BY city_and_county
 ORDER BY population DESC
 LIMIT 10
 ```
@@ -36,29 +36,29 @@ LIMIT 10
 ## 特定の市区町村の町丁別人口
 
 ```sql
-SELECT area_name, jinko, setai, x_code, y_code
-FROM e_stat.boundary.small_area
-WHERE city_name = 'つくば市'
-ORDER BY jinko DESC
+SELECT area_name, population, households, centroid_longitude, centroid_latitude
+FROM e_stat.boundary.small_area_boundaries
+WHERE city_and_county = 'つくば市'
+ORDER BY population DESC
 LIMIT 20
 ```
 
 ## 境界ポリゴンを取得（GIS 用途）
 
 ```sql
-SELECT area_name, jinko, ST_AsText(geometry) AS wkt
-FROM e_stat.boundary.small_area
-WHERE city_name = 'つくば市'
-ORDER BY jinko DESC
+SELECT area_name, population, ST_AsText(geometry) AS wkt
+FROM e_stat.boundary.small_area_boundaries
+WHERE city_and_county = 'つくば市'
+ORDER BY population DESC
 LIMIT 5
 ```
 
-# 1kmメッシュ境界（mesh_1km）
+# 1kmメッシュ境界（mesh_1km_boundaries）
 
-標準地域メッシュ（JIS X 0410）の3次メッシュ（1kmメッシュ）の区画です。テーブルは `e_stat.boundary.mesh_1km`。統計値は持たず、メッシュ単位の統計を地図化するときの器として使います。
+標準地域メッシュ（JIS X 0410）の3次メッシュ（1kmメッシュ）の区画です。テーブルは `e_stat.boundary.mesh_1km_boundaries`。統計値は持たず、メッシュ単位の統計を地図化するときの器として使います。
 
 - mesh_code: 3次メッシュコード（8桁）。メッシュ統計との結合キー
-- mesh1_code / mesh2_code / mesh3_code: 1次（4桁）/ 2次（2桁）/ 3次（2桁）に分解したもの
+- mesh_80km_code / mesh_10km_code: 1次メッシュ（4桁）/ 2次メッシュ（6桁）のコード
 - geometry: 区画のポリゴン（CRS: EPSG:4612）
 
 1区画は緯度方向30秒・経度方向45秒。陸域を含む1次メッシュ 176 区画分を収録しています。
@@ -66,29 +66,29 @@ LIMIT 5
 ```sql
 -- 1次メッシュ 5339（東京付近）の区画を取り出す
 SELECT mesh_code, ST_AsText(geometry) AS wkt
-FROM e_stat.boundary.mesh_1km
-WHERE mesh1_code = '5339'
+FROM e_stat.boundary.mesh_1km_boundaries
+WHERE mesh_80km_code = '5339'
 LIMIT 5
 ```
 
-# 250mメッシュ境界（mesh_250m）
+# 250mメッシュ境界（mesh_250m_boundaries）
 
-標準地域メッシュの4分の1地域メッシュ（250mメッシュ）の区画です。テーブルは `e_stat.boundary.mesh_250m`。250mメッシュ統計（`census.population_mesh_250m`）を地図に載せるときに `mesh_code` で結合します。
+標準地域メッシュの4分の1地域メッシュ（250mメッシュ）の区画です。テーブルは `e_stat.boundary.mesh_250m_boundaries`。250mメッシュ統計（`census.population_by_mesh_250m`）を地図に載せるときに `mesh_code` で結合します。
 
 - mesh_code: 250mメッシュコード（10桁）。上8桁が3次メッシュ、9桁目が500mメッシュ、10桁目が250mメッシュの位置（どちらも 1=南西、2=南東、3=北西、4=北東）
-- mesh_1km_code / mesh1_code: 上位の3次メッシュ（8桁）と1次メッシュ（4桁）
-- mesh4_code / mesh5_code: 9桁目と10桁目
+- mesh_1km_code / mesh_80km_code: 上位の3次メッシュ（8桁）と1次メッシュ（4桁）
+- mesh_500m_code: 上9桁（500mメッシュ）
 - geometry: 区画のポリゴン（CRS: EPSG:4612）。1区画は緯度方向7.5秒・経度方向11.25秒
 
-mesh_1km の各区画を16に分けて作っています。統計GIS が配る250mメッシュ境界は、176 区画すべての1次メッシュで、mesh_1km の各区画を16に分けたものと区画の集合も座標も一致します。全国で 8,025,600 区画あるので、`mesh1_code` か `mesh_1km_code` で範囲を絞ってから使ってください。
+mesh_1km の各区画を16に分けて作っています。統計GIS が配る250mメッシュ境界は、176 区画すべての1次メッシュで、mesh_1km の各区画を16に分けたものと区画の集合も座標も一致します。全国で 8,025,600 区画あるので、`mesh_80km_code` か `mesh_1km_code` で範囲を絞ってから使ってください。
 
 ```sql
 -- 1次メッシュ 5339（東京付近）の250mメッシュ人口を区画のポリゴンと並べる
 SELECT b.mesh_code, p.value AS population, ST_AsText(b.geometry) AS wkt
-FROM e_stat.boundary.mesh_250m AS b
-JOIN e_stat.census.population_mesh_250m AS p
+FROM e_stat.boundary.mesh_250m_boundaries AS b
+JOIN e_stat.census.population_by_mesh_250m AS p
   ON p.mesh_code = b.mesh_code AND p.cat01 = '0010'
-WHERE b.mesh1_code = '5339'
+WHERE b.mesh_80km_code = '5339'
 LIMIT 5
 ```
 
@@ -98,8 +98,8 @@ LIMIT 5
 
 mesh_1km は標準地域メッシュ（JIS X 0410）の区画そのものです。mesh_code は 8 桁の
 3次メッシュコードで、上位から 1次メッシュ（約80km四方・4桁）、2次メッシュ
-（約10km四方・2桁）、3次メッシュ（約1km四方・2桁）に分解できます。各桁は
-mesh1_code / mesh2_code / mesh3_code にも分けて持たせています。同じコード体系を使う
+（約10km四方・2桁）、3次メッシュ（約1km四方・2桁）に分解できます。1次と2次は
+mesh_80km_code（4桁）・mesh_10km_code（6桁）として持たせています。同じコード体系を使う
 メッシュ統計と `mesh_code` で結合して地図に載せられます。1 区画の大きさは緯度方向
 30 秒・経度方向 45 秒で、南鳥島・沖ノ鳥島を含む陸域の 1次メッシュ 176 区画分
 （501,600 メッシュ）を収録しています。座標系は EPSG:4612 です。
@@ -109,12 +109,12 @@ mesh_code は 10 桁で、上 8 桁が 3次メッシュコードです。
 
 出典: 総務省統計局 統計GIS 境界データ。https://www.e-stat.go.jp/gis
 
-## 補足: boundary.mesh_1km
+## 補足: boundary.mesh_1km_boundaries
 
 地域メッシュ統計の集計単位そのもので、統計値は持たない。
 メッシュコードで各種メッシュ統計と結合して地図化・空間集計に使う。
 
-## 補足: boundary.small_area
+## 補足: boundary.small_area_boundaries
 
 境界ポリゴン・人口・世帯数を key_code で結合可能な形で提供。
 水面調査区(HCODE=8154)を除外。

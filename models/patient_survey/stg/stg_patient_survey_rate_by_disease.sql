@@ -11,7 +11,7 @@ WITH base AS (
         cat01_metadata->>'$.name' AS disease_label,
         CASE WHEN cat02 = '1' THEN '00' ELSE lpad(CAST(CAST(cat02 AS INTEGER) - 1 AS VARCHAR), 2, '0') END
             AS prefecture_code,
-        cat02_metadata->>'$.name' AS prefecture_name,
+        cat02_metadata->>'$.name' AS prefecture,
         cat03 AS care_code,
         cat03_metadata->>'$.name' AS care_label,
         value AS rate_per_100k
@@ -40,7 +40,7 @@ SELECT
     CASE disease_kind WHEN 'total' THEN '総数' ELSE chapter_name END AS chapter_name,
     CASE disease_kind WHEN 'total' THEN '総数' WHEN 'chapter' THEN chapter_name ELSE reentry_name END AS disease_name,
     prefecture_code,
-    prefecture_name,
+    prefecture,
     care_code,
     regexp_extract(care_label, '^(入院|外来)', 1) AS care_type,
     regexp_extract(care_label, '（(.+)）', 1) AS facility_type,

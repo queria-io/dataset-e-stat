@@ -2,8 +2,8 @@
 
 資源エネルギー庁のエネルギー消費統計調査から、都道府県別のエネルギー消費量を業種別とエネルギー種別の2通りに収録します。値は熱量（TJ、テラジュール）です。
 
-- `e_stat.energy_consumption.prefecture_industry`: 都道府県 × 業種（46）。35,328行
-- `e_stat.energy_consumption.prefecture_energy_type`: 都道府県 × エネルギー種別（37）。28,416行
+- `e_stat.energy_consumption.consumption_by_prefecture_and_industry_annual`: 都道府県 × 業種（46）。35,328行
+- `e_stat.energy_consumption.consumption_by_prefecture_and_energy_type_annual`: 都道府県 × エネルギー種別（37）。28,416行
 
 収録は2009〜2024年度です。
 
@@ -29,7 +29,7 @@ SELECT area_name,
     round(sum(energy_tj) FILTER (WHERE industry_code = 'F~S')) AS commercial_tj,
     round(100 * sum(energy_tj) FILTER (WHERE industry_code = 'F~S')
         / sum(energy_tj) FILTER (WHERE industry_code = 'A~S'), 1) AS commercial_pct
-FROM e_stat.energy_consumption.prefecture_industry
+FROM e_stat.energy_consumption.consumption_by_prefecture_and_industry_annual
 WHERE fiscal_year = 2024 AND area <> '00000'
 GROUP BY area_name
 ORDER BY commercial_pct DESC
@@ -42,7 +42,7 @@ ORDER BY commercial_pct DESC
 ```sql
 SELECT area_name, energy_type,
     round(100 * energy_tj / sum(energy_tj) OVER (PARTITION BY area), 1) AS share_pct
-FROM e_stat.energy_consumption.prefecture_energy_type
+FROM e_stat.energy_consumption.consumption_by_prefecture_and_energy_type_annual
 WHERE fiscal_year = 2024 AND parent_energy_type = '合計'
 ORDER BY area, energy_type
 ```

@@ -8,7 +8,7 @@ WITH unit AS (
     SELECT
         area,
         CASE WHEN BOOL_AND(vacant_homes % 100 = 0) THEN 100 ELSE 10 END AS rounding_unit
-    FROM {{ ref('municipality_vacant_homes') }}
+    FROM {{ ref('housing_survey_vacant_homes_by_city') }}
     WHERE vacant_homes IS NOT NULL
     GROUP BY area
 ),
@@ -19,7 +19,7 @@ t AS (
         COUNT(*) FILTER (WHERE vacancy_type_code = '0') AS total_rows,
         MAX(vacant_homes) FILTER (WHERE vacancy_type_code = '0') AS total,
         SUM(COALESCE(vacant_homes, 0)) FILTER (WHERE vacancy_type_code IN ('1', '2', '3', '4')) AS parts
-    FROM {{ ref('municipality_vacant_homes') }}
+    FROM {{ ref('housing_survey_vacant_homes_by_city') }}
     WHERE decay_code = '0' AND building_type_code = '0' AND structure_code = '0'
     GROUP BY area
 )

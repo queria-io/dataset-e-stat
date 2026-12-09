@@ -1,0 +1,20 @@
+SELECT
+    year,
+    industry_code,
+    industry,
+    salary_class_code,
+    salary_class,
+    salary_class_lower,
+    salary_class_upper,
+    sex_code,
+    sex,
+    earners,
+    average_age,
+    average_tenure_years,
+    wages_total,
+    wages_average,
+    bonus_total,
+    bonus_average,
+    pay_total,
+    pay_average
+FROM {{ ref('stg_private_salary_industry') }}

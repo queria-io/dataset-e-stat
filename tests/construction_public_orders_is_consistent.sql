@@ -1,4 +1,4 @@
--- construction.public_orders_prefecture_monthly が、原典の表の構造どおりに読めていることを検証する。
+-- construction.public_works_contracts_by_prefecture_monthly が、原典の表の構造どおりに読めていることを検証する。
 -- 結果が0行ならテスト成功。
 --
 -- 原典は月ごとに1ファイルで、全国計と47都道府県の行に、発注機関の7区分と
@@ -10,7 +10,7 @@
 -- 最新月までの月がすべてあることを見る。
 
 WITH mart AS (
-    SELECT * FROM {{ ref('public_orders_prefecture_monthly') }}
+    SELECT * FROM {{ ref('construction_public_works_contracts_by_prefecture_monthly') }}
 ),
 
 months AS (

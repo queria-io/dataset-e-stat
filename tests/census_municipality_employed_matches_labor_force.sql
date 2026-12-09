@@ -15,8 +15,8 @@ WITH joined AS (
         e.sex_code,
         e.value AS employed_by_status,
         l.value AS employed_by_labor_force
-    FROM {{ ref('census_municipality_employment_status') }} e
-    JOIN {{ ref('census_municipality_labor_force') }} l
+    FROM {{ ref('census_employed_persons_by_employment_status_and_city') }} e
+    JOIN {{ ref('census_population_by_labor_status_and_city') }} l
         ON e.area = l.area AND e.sex_code = l.sex_code
     WHERE e.employment_status_code = '0' AND l.labor_status_code = '11'
 ),
@@ -25,11 +25,11 @@ row_counts AS (
     SELECT
         (SELECT COUNT(*) FROM joined) AS joined_rows,
         (
-            SELECT COUNT(*) FROM {{ ref('census_municipality_employment_status') }}
+            SELECT COUNT(*) FROM {{ ref('census_employed_persons_by_employment_status_and_city') }}
             WHERE employment_status_code = '0'
         ) AS employment_status_rows,
         (
-            SELECT COUNT(*) FROM {{ ref('census_municipality_labor_force') }}
+            SELECT COUNT(*) FROM {{ ref('census_population_by_labor_status_and_city') }}
             WHERE labor_status_code = '11'
         ) AS labor_force_rows
 )

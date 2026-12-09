@@ -15,9 +15,9 @@ SELECT
     s.area_label,
     s.prefecture_code,
     s.height_mean,
-    s.height_sd,
+    s.height_sd AS height_standard_deviation,
     s.weight_mean,
-    s.weight_sd,
+    s.weight_sd AS weight_standard_deviation,
     s.sitting_height_mean,
-    s.sitting_height_sd
+    s.sitting_height_sd AS sitting_height_standard_deviation
 FROM {{ ref('raw_school_health_growth_by_prefecture') }} s

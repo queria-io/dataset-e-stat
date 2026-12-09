@@ -7,5 +7,5 @@
 -- どれにも当たらず NULL が混ざるが、行数も値も変わらないので黙って通ってしまう。
 
 SELECT area, area_name, area_level
-FROM {{ ref('establishment_industry') }}
+FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
 WHERE area_level IS NULL

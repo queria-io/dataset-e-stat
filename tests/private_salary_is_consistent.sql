@@ -1,4 +1,4 @@
--- private_salary.industry_salary_class の整合を検証する。結果が0行ならテスト成功。
+-- private_salary.salary_earners_by_industry_and_salary_class_annual の整合を検証する。結果が0行ならテスト成功。
 --
 -- 給与所得者数は標本からの推計値なので、内訳の足し算は丸めの幅を許す。実測の最大ずれは
 -- 給与階級の合計と計・業種の合計と合計で4人、男女の合計と計で1人。
@@ -20,7 +20,7 @@
 -- 2014年から年が欠けずに並ぶこと、比較できた組が1つも無い場合も落とす。
 
 WITH s AS (
-    SELECT * FROM {{ ref('industry_salary_class') }}
+    SELECT * FROM {{ ref('private_salary_salary_earners_by_industry_and_salary_class_annual') }}
 ),
 
 keys AS (
@@ -85,24 +85,24 @@ WHERE ABS(pay_total - (wages_total + bonus_total)) > 1
 
 UNION ALL
 
-SELECT 'avg_sum_mismatch', year, industry_code, pay_avg - (wages_avg + COALESCE(bonus_avg, 0))
+SELECT 'avg_sum_mismatch', year, industry_code, pay_average - (wages_average + COALESCE(bonus_average, 0))
 FROM s
-WHERE ABS(pay_avg - (wages_avg + COALESCE(bonus_avg, 0))) > 1
+WHERE ABS(pay_average - (wages_average + COALESCE(bonus_average, 0))) > 1
 
 UNION ALL
 
 SELECT 'total_avg_mismatch', year, industry_code, NULL
 FROM s
 WHERE earners >= 10000
-  AND (ABS(wages_total * 1000.0 / earners - wages_avg) > wages_avg * 0.01
-    OR ABS(pay_total * 1000.0 / earners - pay_avg) > pay_avg * 0.01)
+  AND (ABS(wages_total * 1000.0 / earners - wages_average) > wages_average * 0.01
+    OR ABS(pay_total * 1000.0 / earners - pay_average) > pay_average * 0.01)
 
 UNION ALL
 
-SELECT 'pay_avg_out_of_class', year, industry_code, pay_avg
+SELECT 'pay_avg_out_of_class', year, industry_code, pay_average
 FROM s
 WHERE salary_class_code <> '15'
-  AND (pay_avg <= salary_class_lower * 10 OR pay_avg > salary_class_upper * 10)
+  AND (pay_average <= salary_class_lower * 10 OR pay_average > salary_class_upper * 10)
 
 UNION ALL
 
@@ -122,15 +122,15 @@ WHERE c.salary_class_lower IS DISTINCT FROM COALESCE(p.salary_class_upper, 0)
 
 UNION ALL
 
-SELECT 'age_below_tenure', year, industry_code, avg_age - avg_tenure_years
+SELECT 'age_below_tenure', year, industry_code, average_age - average_tenure_years
 FROM s
-WHERE avg_age < avg_tenure_years + 15
+WHERE average_age < average_tenure_years + 15
 
 UNION ALL
 
 SELECT 'bonus_null_mismatch', year, industry_code, NULL
 FROM s
-WHERE (bonus_total IS NULL) <> (bonus_avg IS NULL)
+WHERE (bonus_total IS NULL) <> (bonus_average IS NULL)
 
 UNION ALL
 

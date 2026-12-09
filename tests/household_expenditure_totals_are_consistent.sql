@@ -15,7 +15,7 @@
 
 WITH scoped AS (
     SELECT cat02, area, time, cat01, value
-    FROM {{ ref('expenditure') }}
+    FROM {{ ref('household_expenditure_by_item') }}
     WHERE cat01 IN ('001100000'{% for g in major_groups %}, '{{ g }}'{% endfor %})
 ),
 pivoted AS (

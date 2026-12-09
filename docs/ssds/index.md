@@ -1,12 +1,12 @@
 # 社会・人口統計体系（SSDS）
 
-社会・人口統計体系（SSDS）の指標を、11分野（A〜K）× 都道府県・市区町村の22テーブルに収録しています。都道府県のテーブルは `e_stat.ssds.<分野>_pref_<名前>`、市区町村のテーブルは `e_stat.ssds.<分野>_municipal_<名前>` です。分野ごとの代表的な指標と SQL の例は、各分野の都道府県のテーブル（例: [A 人口・世帯](../../models/ssds/mart/pref/a_pref_population.md)）の使い方ガイドにあります。
+社会・人口統計体系（SSDS）の指標を、11分野（A〜K）× 都道府県・市区町村の22テーブルに収録しています。都道府県のテーブルは `e_stat.social_demographic_statistics.<分野>_by_prefecture_annual`、市区町村のテーブルは `e_stat.social_demographic_statistics.<分野>_by_city_annual` です。分野ごとの代表的な指標と SQL の例は、各分野の都道府県のテーブル（例: [A 人口・世帯](../../models/social_demographic_statistics/mart/pref/social_demographic_statistics_population_and_households_by_prefecture_annual.md)）の使い方ガイドにあります。
 
 出典: [社会・人口統計体系（SSDS）](https://www.e-stat.go.jp/statistics/00200502)
 
 ## SSDS 共通のカラム構成
 
-ssds スキーマの22テーブルはすべて同じ9カラムです。指標を `cat01`（分類事項コード）で絞り込み、`area_name`（地域）と `year`（年）で必要な行を取り出すのが基本です。
+social_demographic_statistics スキーマの22テーブルはすべて同じ9カラムです。指標を `cat01`（分類事項コード）で絞り込み、`area_name`（地域）と `year`（年）で必要な行を取り出すのが基本です。
 
 - cat01: 分類事項の項目符号（例: `A1101` = 総人口）
 - item_name: 分類事項名（例: `A1101_総人口`）
@@ -22,7 +22,7 @@ ssds スキーマの22テーブルはすべて同じ9カラムです。指標を
 
 ## 行の粒度
 
-ssds の22テーブルは `cat01` × `area` × `time_name` で一意です。同じ指標・同じ地域・同じ時点の行は1行しかないので、`SUM` や `JOIN` の前に重複を取り除く必要はありません。
+social_demographic_statistics の22テーブルは `cat01` × `area` × `time_name` で一意です。同じ指標・同じ地域・同じ時点の行は1行しかないので、`SUM` や `JOIN` の前に重複を取り除く必要はありません。
 
 2026年7月まで、同一条件で値の等しい行が最大3行返ることがありました。現在は解消しています。`MAX(value)` や `DISTINCT` で重複を除いている既存のクエリは、1行に対する演算になるだけなのでそのままでも正しく動きます。
 
@@ -31,7 +31,7 @@ ssds の22テーブルは `cat01` × `area` × `time_name` で一意です。同
 ```sql
 -- 全国の集計行を除いて都道府県だけを合計する
 SELECT year, SUM(value) AS population
-FROM e_stat.ssds.a_pref_population
+FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
 WHERE cat01 = 'A1101' AND area_name <> '全国'
 GROUP BY year
 ORDER BY year
@@ -42,7 +42,7 @@ ORDER BY year
 ```sql
 -- 政令市を1団体として数え、行政区は数えない
 SELECT m.pref_name, COUNT(*) AS municipalities
-FROM e_stat.ssds.a_municipal_population p
+FROM e_stat.social_demographic_statistics.population_and_households_by_city_annual p
 JOIN soumu.code.municipality m ON p.area = m.area_code
 WHERE p.cat01 = 'A1101' AND p.year = 2020 AND m.is_municipality
 GROUP BY m.pref_name
@@ -64,14 +64,14 @@ A110101    総人口（男）    （副区分。親は A1101）
 ```sql
 -- 項目だけ
 SELECT DISTINCT cat01, item_name
-FROM e_stat.ssds.j_pref_welfare
+FROM e_stat.social_demographic_statistics.welfare_and_social_security_by_prefecture_annual
 WHERE cat01_parent IS NULL
 ```
 
 ```sql
 -- 生活保護扶助世帯数（J1104）の副区分だけ
 SELECT DISTINCT cat01, item_name
-FROM e_stat.ssds.j_pref_welfare
+FROM e_stat.social_demographic_statistics.welfare_and_social_security_by_prefecture_annual
 WHERE cat01_parent = 'J1104'
 ```
 
@@ -88,13 +88,13 @@ WHERE cat01_parent = 'J1104'
 
 親自身がデータを持たないこともあります。定義に「大分類、小分類等の分類項目名（データはない）も併せて記載しています」とあるとおりで、`A1601`（未婚人口）のように副区分だけが公開されている系統があります。
 
-## 指標を探す: item_catalog
+## 指標を探す: items
 
-どの `cat01` を使えばよいかは `item_catalog` を `item_name` で検索して調べます。`item_code` がそのまま各カテゴリテーブルの `cat01` になります。`#` で始まる item_code は算出指標の定義で、各カテゴリテーブルには収録されていないため除外します。
+どの `cat01` を使えばよいかは `items` を `item_name` で検索して調べます。`item_code` がそのまま各カテゴリテーブルの `cat01` になります。`#` で始まる item_code は算出指標の定義で、各カテゴリテーブルには収録されていないため除外します。
 
 ```sql
 SELECT DISTINCT table_title, item_code, item_name, unit
-FROM e_stat.ssds.item_catalog
+FROM e_stat.social_demographic_statistics.items
 WHERE item_name LIKE '%総人口%'
   AND item_code NOT LIKE '#%'
 ORDER BY item_code
@@ -107,7 +107,7 @@ LIMIT 20
 
 ```sql
 SELECT year, value AS population
-FROM e_stat.ssds.a_pref_population
+FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
 WHERE cat01 = 'A1101' AND area_name = '全国'
 ORDER BY year
 ```
@@ -118,33 +118,33 @@ ORDER BY year
 
 ```sql
 SELECT area_name, value AS population
-FROM e_stat.ssds.a_pref_population
+FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual
 WHERE cat01 = 'A1101'
   AND area_name <> '全国'
-  AND year = (SELECT MAX(year) FROM e_stat.ssds.a_pref_population WHERE cat01 = 'A1101')
+  AND year = (SELECT MAX(year) FROM e_stat.social_demographic_statistics.population_and_households_by_prefecture_annual WHERE cat01 = 'A1101')
 ORDER BY population DESC
 LIMIT 10
 ```
 
 指標によって収録の終わる年が違うため、最新年は `cat01` ごとに求めます。テーブル全体の `MAX(year)` を使うと、その年に値のない指標が空になります。
 
-市区町村単位で見たい場合は `a_municipal_population` 以下の `*_municipal_*` テーブルを使います。`area_name` は `茨城県 つくば市` のように県名と市区町村名が入ります。
+市区町村単位で見たい場合は `population_and_households_by_city_annual` 以下の `*_municipal_*` テーブルを使います。`area_name` は `茨城県 つくば市` のように県名と市区町村名が入ります。
 
 ## 分野一覧（SSDS）
 
 | 分野 | 都道府県テーブル | 市区町村テーブル |
 |------|----------------|----------------|
-| A 人口・世帯 | a_pref_population | a_municipal_population |
-| B 自然環境 | b_pref_land | b_municipal_land |
-| C 経済基盤 | c_pref_economy | c_municipal_economy |
-| D 行政基盤 | d_pref_administration | d_municipal_administration |
-| E 教育 | e_pref_education | e_municipal_education |
-| F 労働 | f_pref_labor | f_municipal_labor |
-| G 文化・スポーツ | g_pref_culture | g_municipal_culture |
-| H 居住 | h_pref_housing | h_municipal_housing |
-| I 健康・医療 | i_pref_health | i_municipal_health |
-| J 福祉・社会保障 | j_pref_welfare | j_municipal_welfare |
-| K 安全 | k_pref_safety | k_municipal_safety |
+| A 人口・世帯 | population_and_households_by_prefecture_annual | population_and_households_by_city_annual |
+| B 自然環境 | natural_environment_by_prefecture_annual | natural_environment_by_city_annual |
+| C 経済基盤 | economic_base_by_prefecture_annual | economic_base_by_city_annual |
+| D 行政基盤 | administrative_base_by_prefecture_annual | administrative_base_by_city_annual |
+| E 教育 | education_by_prefecture_annual | education_by_city_annual |
+| F 労働 | labor_by_prefecture_annual | labor_by_city_annual |
+| G 文化・スポーツ | culture_and_sports_by_prefecture_annual | culture_and_sports_by_city_annual |
+| H 居住 | housing_by_prefecture_annual | housing_by_city_annual |
+| I 健康・医療 | health_and_medical_care_by_prefecture_annual | health_and_medical_care_by_city_annual |
+| J 福祉・社会保障 | welfare_and_social_security_by_prefecture_annual | welfare_and_social_security_by_city_annual |
+| K 安全 | safety_by_prefecture_annual | safety_by_city_annual |
 
 ## 補足: データ出典
 
@@ -175,20 +175,20 @@ J1102 のように「うち」項目だけが並んでいて親に届かない�
 合計行と行政区をどちらも含みます。市区町村単位で数えるときは
 `soumu.code.municipality` の `is_municipality` で絞ります。
 
-## 補足: 指標別の収録年（ssds.series_coverage）
+## 補足: 指標別の収録年（social_demographic_statistics.series_coverages）
 
 収録年は指標ごとに違います。毎年更新される系列と、国勢調査ベースで5年ごとの系列が
 同じテーブルに混在するため、テーブル全体の `MAX(year)` は「どこまで新しいか」の
-答えになりません。`a_pref_population` はテーブルとしては 2025 年まで入っていますが、
+答えになりません。`population_and_households_by_prefecture_annual` はテーブルとしては 2025 年まで入っていますが、
 2025 年に届く指標は 594 のうち 12 だけで、307 は 2020 年で止まります。
 
-`ssds.series_coverage` が指標ごとの収録年を持っています。22テーブル分をまとめた
+`social_demographic_statistics.series_coverages` が指標ごとの収録年を持っています。22テーブル分をまとめた
 約 5,000 行の表で、22テーブルを走査せずに引けます。
 
 ```sql
 SELECT table_name, cat01, item_name, min_year, max_year, year_count
-FROM e_stat.ssds.series_coverage
-WHERE table_name = 'c_municipal_economy'
+FROM e_stat.social_demographic_statistics.series_coverages
+WHERE table_name = 'economic_base_by_city_annual'
   AND cat01 IN ('C120110', 'C120120')
 ```
 
@@ -196,14 +196,14 @@ WHERE table_name = 'c_municipal_economy'
 
 収録年は地域をまたいだ和です。`max_year` は「どこかの地域で」その年まで入っていることを
 表すので、地域を1つに絞って使うときは、その地域にその年の行があるかを別に確かめます
-（`c_municipal_economy` では199指標中114指標で最新年が地域ごとに違います）。
+（`economic_base_by_city_annual` では199指標中114指標で最新年が地域ごとに違います）。
 
-## 補足: ssds.item_catalog
+## 補足: social_demographic_statistics.items
 
 社会・人口統計体系（SSDS）の基礎データ項目一覧。
 都道府県・市区町村の全22表で利用可能な統計指標とその分類体系を提供する。
 
-## 補足: ssds.series_coverage
+## 補足: social_demographic_statistics.series_coverages
 
 社会・人口統計体系（SSDS）22表の指標（cat01）ごとに、値が入っている最も古い年と最も新しい年、 および年数を収録する。
 指標を指定してこの表を引くと、実データを走査せずに収録年が分かる。

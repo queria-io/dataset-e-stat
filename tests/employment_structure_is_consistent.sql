@@ -1,4 +1,4 @@
--- employment_structure.employment_status の整合を検証する。結果が0行ならテスト成功。
+-- employment_structure.population_by_employment_status の整合を検証する。結果が0行ならテスト成功。
 --
 -- 値は百人単位に丸めた推定値なので、内訳の足し算は丸めの幅を許す。実測の最大ずれは
 -- 男女の合計と総数で100人、年齢階級の合計と総数で200人。
@@ -11,7 +11,7 @@
 -- 調査年が2つそろうこと、比較できた組が1つも無い場合も落とす。
 
 WITH s AS (
-    SELECT * FROM {{ ref('employment_status') }}
+    SELECT * FROM {{ ref('employment_structure_population_by_employment_status') }}
 ),
 
 keys AS (

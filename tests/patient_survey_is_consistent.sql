@@ -1,4 +1,4 @@
--- patient_survey.rate_by_disease が、原典の構造どおりに読めていることを検証する。
+-- patient_survey.patient_rates_by_disease_and_prefecture が、原典の構造どおりに読めていることを検証する。
 -- 結果が0行ならテスト成功。
 --
 -- 原典（令和5年患者調査 都道府県編 第37表）は 傷病分類60 × 都道府県48（全国を含む）×
@@ -13,7 +13,7 @@
 -- NULL を含む組も許容誤差に収まる）。
 
 WITH mart AS (
-    SELECT * FROM {{ ref('rate_by_disease') }}
+    SELECT * FROM {{ ref('patient_survey_patient_rates_by_disease_and_prefecture') }}
 ),
 
 chapter_sums AS (
@@ -55,9 +55,9 @@ UNION ALL
 SELECT '都道府県コードが 00（全国）と 01〜47 の48種でない', CAST(COUNT(DISTINCT prefecture_code) AS VARCHAR)
 FROM mart
 HAVING COUNT(DISTINCT prefecture_code) <> 48
-    OR COUNT(*) FILTER (WHERE prefecture_code = '00' AND prefecture_name <> '全国') > 0
-    OR COUNT(*) FILTER (WHERE prefecture_code = '13' AND prefecture_name <> '東京') > 0
-    OR COUNT(*) FILTER (WHERE prefecture_code = '47' AND prefecture_name <> '沖縄') > 0
+    OR COUNT(*) FILTER (WHERE prefecture_code = '00' AND prefecture <> '全国') > 0
+    OR COUNT(*) FILTER (WHERE prefecture_code = '13' AND prefecture <> '東京') > 0
+    OR COUNT(*) FILTER (WHERE prefecture_code = '47' AND prefecture <> '沖縄') > 0
 
 UNION ALL
 

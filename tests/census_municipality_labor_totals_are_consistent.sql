@@ -40,7 +40,7 @@ WITH labor_force AS (
         COALESCE(SUM(value) FILTER (
             WHERE labor_status_code IN ('21', '22', '23')
         ), 0) AS not_in_labor_force_sum
-    FROM {{ ref('census_municipality_labor_force') }}
+    FROM {{ ref('census_population_by_labor_status_and_city') }}
     GROUP BY area, sex_code
 ),
 
@@ -63,7 +63,7 @@ employment_status AS (
         COALESCE(SUM(value) FILTER (
             WHERE employment_status_code IN ('1', '2')
         ), 0) AS reprint_sum
-    FROM {{ ref('census_municipality_employment_status') }}
+    FROM {{ ref('census_employed_persons_by_employment_status_and_city') }}
     GROUP BY area, sex_code
 ),
 
@@ -74,7 +74,7 @@ labor_force_by_sex AS (
         labor_status_code AS category_code,
         COALESCE(MAX(value) FILTER (WHERE sex_code = '0'), 0) AS both_sexes,
         COALESCE(SUM(value) FILTER (WHERE sex_code IN ('1', '2')), 0) AS male_female
-    FROM {{ ref('census_municipality_labor_force') }}
+    FROM {{ ref('census_population_by_labor_status_and_city') }}
     GROUP BY area, labor_status_code
 ),
 
@@ -84,7 +84,7 @@ employment_status_by_sex AS (
         employment_status_code AS category_code,
         COALESCE(MAX(value) FILTER (WHERE sex_code = '0'), 0) AS both_sexes,
         COALESCE(SUM(value) FILTER (WHERE sex_code IN ('1', '2')), 0) AS male_female
-    FROM {{ ref('census_municipality_employment_status') }}
+    FROM {{ ref('census_employed_persons_by_employment_status_and_city') }}
     GROUP BY area, employment_status_code
 )
 

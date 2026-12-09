@@ -1,4 +1,4 @@
--- code.municipality_name の整合を検証する。結果が0行ならテスト成功。
+-- code.municipality_names の整合を検証する。結果が0行ならテスト成功。
 --
 -- 1. 同じコードの有効期間が重ならない
 -- 2. 同じ日に、同じ都道府県で同じ qualified_name が 2 つのコードを指さない。
@@ -7,7 +7,7 @@
 -- 3. 今も有効な行の数が、今の一覧の行数と同じ (区間のまとめ方で行を落としていない)
 -- 4. 今のコード (current_area_code) は今も有効なコードを指す
 -- 5. 合併で無くなったコードの 95% 以上に今のコードが付く (引き継ぎ先の読み取りが崩れたら落ちる)
-WITH m AS (SELECT * FROM {{ ref('municipality_name') }}),
+WITH m AS (SELECT * FROM {{ ref('code_municipality_names') }}),
 
 current_rows AS (
     SELECT DISTINCT area_code FROM m WHERE valid_to IS NULL
@@ -23,10 +23,10 @@ overlap AS (
 ),
 
 ambiguous AS (
-    SELECT 'ambiguous: ' || a.pref_name || a.qualified_name || ' ' || a.valid_from AS problem
+    SELECT 'ambiguous: ' || a.prefecture || a.qualified_name || ' ' || a.valid_from AS problem
     FROM m a
     JOIN m b
-        ON a.pref_name = b.pref_name
+        ON a.prefecture = b.prefecture
         AND a.qualified_name = b.qualified_name
         AND a.area_code < b.area_code
         AND NOT (a.area_code BETWEEN '01695' AND '01700' OR b.area_code BETWEEN '01695' AND '01700')

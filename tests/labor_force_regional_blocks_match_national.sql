@@ -13,7 +13,7 @@
 
 WITH quarterly AS (
     SELECT sex_code, age_class_code, labor_status_code, area, time, value
-    FROM {{ ref('labor_force') }}
+    FROM {{ ref('labor_population_by_labor_status') }}
     WHERE frequency = '四半期' AND industry_code = '000'
 ),
 area_counts AS (

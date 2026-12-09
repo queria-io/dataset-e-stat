@@ -21,11 +21,11 @@
 
 -- 元表が揃っていないカタログ (手元で取り込む前) では検査しない。0 行の表を検査して落とすと
 -- 他のテーブルの更新まで止まるため。
--- depends_on: {{ ref('municipality_migration') }}
+-- depends_on: {{ ref('migration_movers_by_city_annual') }}
 {% if migration_od_sources_loaded() %}
 {#- 手元の load は対象のモデルだけをビルドするので、municipality_migration がカタログに無い。
     そのときは 2) を飛ばし、毎日の Sync (全体のビルド) で検査する -#}
-{% set migration = load_relation(ref('municipality_migration')) if execute else none %}
+{% set migration = load_relation(ref('migration_movers_by_city_annual')) if execute else none %}
 {% set tables = [
     ('municipality_migration_destination', 'origin', 'destination', 'outflow'),
     ('municipality_migration_origin', 'destination', 'origin', 'inflow'),

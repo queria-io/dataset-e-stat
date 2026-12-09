@@ -1,4 +1,4 @@
--- エネルギー消費統計調査の都道府県別の表 (energy_consumption.prefecture_industry・
+-- エネルギー消費統計調査の都道府県別の表 (energy_consumption.consumption_by_prefecture_and_industry_annual・
 -- prefecture_energy_type) の整合を検証する。結果が0行ならテスト成功。
 --
 -- 計と内訳が同じ列に並ぶ表なので、次の足し算がどの年度でもそろう。値は実数なので
@@ -13,11 +13,11 @@
 -- 最新年度まで年度が連続し、各年度に全国+47都道府県 × 46業種・37種別がそろうことも見る。
 
 WITH ind AS (
-    SELECT * FROM {{ ref('prefecture_industry') }}
+    SELECT * FROM {{ ref('energy_consumption_consumption_by_prefecture_and_industry_annual') }}
 ),
 
 en AS (
-    SELECT * FROM {{ ref('prefecture_energy_type') }}
+    SELECT * FROM {{ ref('energy_consumption_consumption_by_prefecture_and_energy_type_annual') }}
 ),
 
 prefecture_sums AS (

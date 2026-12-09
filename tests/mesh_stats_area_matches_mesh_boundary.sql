@@ -8,5 +8,5 @@ FROM (
     UNION
     SELECT DISTINCT area FROM {{ ref('raw_mesh_establishment') }}
 ) AS s
-LEFT JOIN {{ ref('mesh_1km') }} AS b ON b.mesh_code = s.area
+LEFT JOIN {{ ref('boundary_mesh_1km_boundaries') }} AS b ON b.mesh_code = s.area
 WHERE b.mesh_code IS NULL

@@ -37,7 +37,7 @@ WITH raw_cells AS (
 ),
 
 mart AS (
-    SELECT * FROM {{ ref('municipality_use') }}
+    SELECT * FROM {{ ref('building_starts_construction_starts_by_use_and_city_annual') }}
 ),
 
 expected_years AS (

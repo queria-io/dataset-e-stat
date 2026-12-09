@@ -4,10 +4,10 @@
 
 | テーブル | 内容 | 区分の列 | 主な値 |
 |---------|------|---------|-------|
-| settlement_balance | 都道府県・市区町村・一部事務組合の決算収支 | fiscal_year / survey_scope / entity_kind / area_code | revenue_total / expenditure_total / real_balance / real_single_year_balance |
-| fiscal_capacity | 市区町村の財政力指数と標準財政規模 | fiscal_year / area_code | fiscal_capacity_index / standard_fiscal_scale / standard_revenue / standard_demand |
+| settlement_balance_by_local_government_annual | 都道府県・市区町村・一部事務組合の決算収支 | fiscal_year / survey_scope / entity_kind / area_code | revenue_total / expenditure_total / real_balance / real_single_year_balance |
+| fiscal_capacity_by_city_annual | 市区町村の財政力指数と標準財政規模 | fiscal_year / city_code | fiscal_capacity_index / standard_fiscal_scale / standard_revenue / standard_demand |
 
-`settlement_balance` は1989年度から2024年度までの156,892行、`fiscal_capacity` は2014年度から2024年度までの19,151行です。金額の単位はすべて千円です。
+`settlement_balance_by_local_government_annual` は1989年度から2024年度までの156,892行、`fiscal_capacity_by_city_annual` は2014年度から2024年度までの19,151行です。金額の単位はすべて千円です。
 
 出典: [地方財政状況調査](https://www.e-stat.go.jp/stat-search/files?toukei=00200251)（総務省）
 
@@ -26,8 +26,8 @@
 
 ```sql
 -- 歳出総額の多い市区町村（2024年度）
-SELECT entity_name, pref_name, expenditure_total, real_balance
-FROM e_stat.local_finance.settlement_balance
+SELECT entity_name, prefecture, expenditure_total, real_balance
+FROM e_stat.local_finance.settlement_balance_by_local_government_annual
 WHERE fiscal_year = 2024 AND entity_kind = 'municipality'
 ORDER BY expenditure_total DESC
 LIMIT 10;
@@ -35,15 +35,15 @@ LIMIT 10;
 
 ## 他のテーブルと結合する
 
-`area_code` は5桁の標準地域コードで、`soumu.code.municipality` や census 系の `area` と同じ体系です。6桁の全国地方公共団体コードは `lg_code` に別に入っています。一部事務組合は市区町村ではないので、`area_code` で `soumu.code.municipality` を引いても当たりません。
+`city_code`（settlement_balance_by_local_government_annual では `area_code`）は5桁の標準地域コードで、`soumu.code.municipality` や census 系の `area` と同じ体系です。6桁の全国地方公共団体コードは `local_government_code` に別に入っています。一部事務組合は市区町村ではないので、`area_code` で `soumu.code.municipality` を引いても当たりません。
 
 ```sql
--- 財政力の弱い市区町村の決算規模（2024年度）。2つの表は area_code で結合する
-SELECT c.entity_name, c.pref_name, c.fiscal_capacity_index,
+-- 財政力の弱い市区町村の決算規模（2024年度）。2つの表は fiscal_year と標準地域コードで結合する
+SELECT c.entity_name, c.prefecture, c.fiscal_capacity_index,
     s.expenditure_total, s.real_balance
-FROM e_stat.local_finance.fiscal_capacity c
-JOIN e_stat.local_finance.settlement_balance s
-    USING (fiscal_year, area_code)
+FROM e_stat.local_finance.fiscal_capacity_by_city_annual c
+JOIN e_stat.local_finance.settlement_balance_by_local_government_annual s
+    ON s.fiscal_year = c.fiscal_year AND s.area_code = c.city_code
 WHERE c.fiscal_year = 2024 AND s.entity_kind = 'municipality'
 ORDER BY c.fiscal_capacity_index
 LIMIT 10;
@@ -63,7 +63,7 @@ LIMIT 10;
 
 ## 財政力指数は市区町村だけ・2014年度から
 
-`fiscal_capacity` は調査表の表紙から取っています。列に名前が付くのは市町村分の2014年度決算以降で、それ以前は「列001」…という無名の90列になり、同じ位置が年度によって別の項目を指します（2005年度決算の列009は財政力指数、2009年度決算の列009は臨時財政対策債発行可能額）。位置から当てにいくと黙って別の値が入るので取っていません。都道府県の表紙は財政力の列を持たないため、この表は市区町村だけです。
+`fiscal_capacity_by_city_annual` は調査表の表紙から取っています。列に名前が付くのは市町村分の2014年度決算以降で、それ以前は「列001」…という無名の90列になり、同じ位置が年度によって別の項目を指します（2005年度決算の列009は財政力指数、2009年度決算の列009は臨時財政対策債発行可能額）。位置から当てにいくと黙って別の値が入るので取っていません。都道府県の表紙は財政力の列を持たないため、この表は市区町村だけです。
 
 一部事務組合と広域連合は地方交付税の算定対象ではなく、原典でも全項目が0で入るので落としています。`soumu.code.municipality` が市区町村として数える1,747件のうち、北方領土の6村は調査の対象外で行がありません。
 
@@ -71,14 +71,14 @@ LIMIT 10;
 
 ```sql
 -- 財政力指数の高い市区町村（2024年度）
-SELECT entity_name, pref_name, fiscal_capacity_index, standard_fiscal_scale
-FROM e_stat.local_finance.fiscal_capacity
+SELECT entity_name, prefecture, fiscal_capacity_index, standard_fiscal_scale
+FROM e_stat.local_finance.fiscal_capacity_by_city_annual
 WHERE fiscal_year = 2024
 ORDER BY fiscal_capacity_index DESC
 LIMIT 10;
 ```
 
-## 補足: local_finance.fiscal_capacity
+## 補足: local_finance.fiscal_capacity_by_city_annual
 
 地方財政状況調査の表紙にある市区町村の財政力。
 財政力指数と、その計算に使う基準財政収入額・基準財政需要額、地方交付税の算定の基礎になる標準財政規模を年度で収録する。
@@ -87,7 +87,7 @@ LIMIT 10;
 1741市区町村 × 11年度 = 19,151行で、政令指定都市は市単位の1行（行政区の行は無い）、東京23区は区ごとの行。
 出典: 総務省 地方財政状況調査。
 
-## 補足: local_finance.settlement_balance
+## 補足: local_finance.settlement_balance_by_local_government_annual
 
 普通会計の歳入総額・歳出総額と、そこから出る実質収支・単年度収支・実質単年度収支を、都道府県・市区町村・一部事務組合ごとに年度で収録する。
 1989年度決算から毎年途切れなく続く全数調査で、標本ではない。

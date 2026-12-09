@@ -30,7 +30,7 @@ WITH age_sum AS (
         SUM(net_inflow) AS net_inflow,
         COUNT(*) FILTER (WHERE outflow IS NULL) AS outflow_nulls,
         COUNT(*) FILTER (WHERE net_inflow IS NULL) AS net_inflow_nulls
-    FROM {{ ref('municipality_migration_age') }}
+    FROM {{ ref('migration_movers_by_age_and_city_annual') }}
     GROUP BY area, year, sex_code, nationality_code
 ),
 
@@ -42,7 +42,7 @@ compared AS (
         -- 突き合わせられるよう、1つでも欠けていれば NULL に寄せる。
         CASE WHEN a.outflow_nulls = 0 THEN a.outflow END AS out_sum,
         CASE WHEN a.net_inflow_nulls = 0 THEN a.net_inflow END AS net_sum
-    FROM {{ ref('municipality_migration') }} t
+    FROM {{ ref('migration_movers_by_city_annual') }} t
     LEFT JOIN age_sum a
         ON a.area = t.area AND a.year = t.year
         AND a.sex_code = t.sex_code AND a.nationality_code = t.nationality_code
@@ -51,7 +51,7 @@ compared AS (
 
 age_by_year AS (
     SELECT year, LIST_SORT(ARRAY_AGG(DISTINCT age_code)) AS codes
-    FROM {{ ref('municipality_migration_age') }}
+    FROM {{ ref('migration_movers_by_age_and_city_annual') }}
     GROUP BY year
 )
 
@@ -59,7 +59,7 @@ SELECT '行が無い、または収録が2014年から始まっていない' AS 
     COALESCE(CAST(min_year AS VARCHAR), 'empty') AS detail
 FROM (
     SELECT COUNT(*) AS rows, MIN(year) AS min_year
-    FROM {{ ref('municipality_migration_age') }}
+    FROM {{ ref('migration_movers_by_age_and_city_annual') }}
 )
 WHERE rows = 0 OR min_year <> 2014
 
@@ -83,7 +83,7 @@ UNION ALL
 SELECT '年齢の表にあって総数の表に無い',
     a.area || ' ' || CAST(a.year AS VARCHAR) || ' ' || a.sex_code || ' ' || a.nationality_code
 FROM age_sum a
-LEFT JOIN {{ ref('municipality_migration') }} t
+LEFT JOIN {{ ref('migration_movers_by_city_annual') }} t
     ON t.area = a.area AND t.year = a.year
     AND t.sex_code = a.sex_code AND t.nationality_code = a.nationality_code
 WHERE t.area IS NULL
@@ -93,7 +93,7 @@ UNION ALL
 SELECT '地域×年×性別×国籍×年齢が一意でない',
     area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' '
         || nationality_code || ' ' || age_code
-FROM {{ ref('municipality_migration_age') }}
+FROM {{ ref('migration_movers_by_age_and_city_annual') }}
 GROUP BY area, year, sex_code, nationality_code, age_code
 HAVING COUNT(*) > 1
 
@@ -102,7 +102,7 @@ UNION ALL
 SELECT '転入超過数 <> 転入者数 - 転出者数',
     area || ' ' || CAST(year AS VARCHAR) || ' ' || sex_code || ' '
         || nationality_code || ' ' || age_code
-FROM {{ ref('municipality_migration_age') }}
+FROM {{ ref('migration_movers_by_age_and_city_annual') }}
 WHERE inflow IS NOT NULL AND outflow IS NOT NULL AND net_inflow IS NOT NULL
     AND net_inflow <> inflow - outflow
 

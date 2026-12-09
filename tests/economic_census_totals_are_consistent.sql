@@ -44,7 +44,7 @@ WITH by_industry AS (
         COALESCE(SUM(employees) FILTER (
             WHERE industry_code IN ('AB', 'CR')
         ), 0) AS employee_top_level_sum
-    FROM {{ ref('establishment_industry') }}
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
     WHERE organization_code = '0'
     GROUP BY area
 ),
@@ -58,8 +58,8 @@ by_subdivision AS (
         COALESCE(SUM(c.establishments), 0) AS child_establishments,
         COALESCE(p.employees, 0) AS parent_employees,
         COALESCE(SUM(c.employees), 0) AS child_employees
-    FROM {{ ref('establishment_industry') }} p
-    JOIN {{ ref('establishment_industry') }} c
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }} p
+    JOIN {{ ref('economic_census_establishments_by_industry_and_city') }} c
         ON c.area = p.area
         AND c.organization_code = p.organization_code
         AND c.parent_industry = p.industry_code
@@ -80,7 +80,7 @@ by_organization AS (
         COALESCE(SUM(employees) FILTER (
             WHERE organization_code IN ('1', '2', '3')
         ), 0) AS employee_breakdown_sum
-    FROM {{ ref('establishment_industry') }}
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
     GROUP BY area, industry_code
 )
 

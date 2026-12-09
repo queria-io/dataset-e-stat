@@ -1,4 +1,4 @@
--- production.monthly が、原典の構造どおりに読めていることを検証する。結果が0行ならテスト成功。
+-- production.output_shipments_and_inventory_by_product_monthly が、原典の構造どおりに読めていることを検証する。結果が0行ならテスト成功。
 --
 -- 1. 2022年1月から最新の月まで月の抜けが無い
 -- 2. キー（調査票・品目・アイテム・月）が一意
@@ -6,7 +6,7 @@
 -- 4. 負の値は品種振替と投入（石油製品の品種間の振り替え）にだけある
 
 WITH m AS (
-    SELECT * FROM {{ ref('monthly') }}
+    SELECT * FROM {{ ref('production_output_shipments_and_inventory_by_product_monthly') }}
 ),
 
 months AS (

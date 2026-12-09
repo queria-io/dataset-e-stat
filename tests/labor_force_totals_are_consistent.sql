@@ -25,7 +25,7 @@ WITH pivoted AS (
         MAX(value) FILTER (WHERE labor_status_code = '08') AS unemployed,
         MAX(value) FILTER (WHERE labor_status_code = '03') AS at_work,
         MAX(value) FILTER (WHERE labor_status_code = '07') AS on_leave
-    FROM {{ ref('labor_force') }}
+    FROM {{ ref('labor_population_by_labor_status') }}
     WHERE industry_code = '000'
     GROUP BY frequency, sex_code, age_class_code, area, time
 ),

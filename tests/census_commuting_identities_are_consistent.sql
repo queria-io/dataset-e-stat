@@ -54,7 +54,7 @@ WITH daytime AS (
         COALESCE(MAX(value) FILTER (WHERE location_code = '1'), 0) AS daytime,
         COALESCE(MAX(value) FILTER (WHERE location_code = '0R1'), 0) AS outflow,
         COALESCE(MAX(value) FILTER (WHERE location_code = '1R1'), 0) AS inflow
-    FROM {{ ref('census_municipality_daytime_population') }}
+    FROM {{ ref('census_daytime_population_by_city') }}
     GROUP BY area, sex_code
 ),
 
@@ -65,7 +65,7 @@ daytime_by_sex AS (
         location_code AS category_code,
         COALESCE(MAX(value) FILTER (WHERE sex_code = '0'), 0) AS both_sexes,
         COALESCE(SUM(value) FILTER (WHERE sex_code IN ('1', '2')), 0) AS male_female
-    FROM {{ ref('census_municipality_daytime_population') }}
+    FROM {{ ref('census_daytime_population_by_city') }}
     GROUP BY area, location_code
 ),
 
@@ -78,7 +78,7 @@ flow AS (
         COALESCE(SUM(value) FILTER (WHERE destination_area_level <> 'total'), 0) AS total_parts,
         COALESCE(MAX(value) FILTER (WHERE destination_area = '99998'), 0) AS unknown_municipality,
         COALESCE(MAX(value) FILTER (WHERE destination_area = '99999'), 0) AS unknown_destination
-    FROM {{ ref('census_commuting_flow') }}
+    FROM {{ ref('census_commuting_flows_by_city') }}
     GROUP BY area, sex_code
 ),
 
@@ -88,7 +88,7 @@ flow_by_sex AS (
         destination_area AS category_code,
         COALESCE(MAX(value) FILTER (WHERE sex_code = '0'), 0) AS both_sexes,
         COALESCE(SUM(value) FILTER (WHERE sex_code IN ('1', '2')), 0) AS male_female
-    FROM {{ ref('census_commuting_flow') }}
+    FROM {{ ref('census_commuting_flows_by_city') }}
     GROUP BY area, destination_area
 ),
 
@@ -102,7 +102,7 @@ flow_by_destination AS (
         COALESCE(SUM(value) FILTER (
             WHERE area_level IN ('city', 'town_village')
         ), 0) AS municipality_sum
-    FROM {{ ref('census_commuting_flow') }}
+    FROM {{ ref('census_commuting_flows_by_city') }}
     GROUP BY destination_area, sex_code
 ),
 
@@ -124,7 +124,7 @@ cross_table AS (
                 WHERE location_code IN ('0022', '003')
             ), 0) AS commuters,
             COALESCE(MAX(value) FILTER (WHERE location_code = '0034'), 0) AS unknown_municipality
-        FROM {{ ref('census_municipality_daytime_population') }}
+        FROM {{ ref('census_daytime_population_by_city') }}
         GROUP BY area, sex_code
     ) d USING (area, sex_code)
 )
