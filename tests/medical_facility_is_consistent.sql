@@ -36,7 +36,7 @@
 {% set skipped_years = [2013] %}
 
 WITH f AS (
-    SELECT * FROM {{ ref('municipality_facility') }}
+    SELECT * FROM {{ ref('medical_facility_medical_facilities_by_city_annual') }}
 ),
 
 municipality_sum AS (

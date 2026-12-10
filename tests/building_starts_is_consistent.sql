@@ -37,7 +37,7 @@ WITH raw_cells AS (
 ),
 
 mart AS (
-    SELECT * FROM {{ ref('municipality_use') }}
+    SELECT * FROM {{ ref('building_starts_construction_starts_by_use_and_city_annual') }}
 ),
 
 expected_years AS (
@@ -45,23 +45,23 @@ expected_years AS (
 ),
 
 totals AS (
-    SELECT area, area_level, parent_area, year, buildings, floor_area, construction_cost
+    SELECT area_code, area_level, parent_area, year, buildings, floor_area, construction_cost
     FROM mart
     WHERE use_code = '11'
 ),
 
 use_sums AS (
-    SELECT area, year,
+    SELECT area_code, year,
         SUM(buildings) AS buildings,
         SUM(floor_area) AS floor_area,
         COUNT(*) - COUNT(floor_area) AS null_floor_area
     FROM mart
     WHERE use_code <> '11'
-    GROUP BY area, year
+    GROUP BY area_code, year
 ),
 
 ward_sums AS (
-    SELECT parent_area AS area, year,
+    SELECT parent_area AS area_code, year,
         SUM(buildings) AS buildings,
         SUM(floor_area) AS floor_area,
         COUNT(*) - COUNT(floor_area) AS null_floor_area
@@ -71,7 +71,7 @@ ward_sums AS (
 ),
 
 null_floor_area AS (
-    SELECT area, year, use_code FROM mart WHERE floor_area IS NULL
+    SELECT area_code, year, use_code FROM mart WHERE floor_area IS NULL
 ),
 
 known_null_floor_area AS (
@@ -79,7 +79,7 @@ known_null_floor_area AS (
         {%- for area, year, use_code in known_null_floor_area %}
         ('{{ area }}', {{ year }}, '{{ use_code }}'){{ "," if not loop.last }}
         {%- endfor %}
-    ) AS t(area, year, use_code)
+    ) AS t(area_code, year, use_code)
 ),
 
 -- EXCEPT は UNION ALL と同じ優先順位で左から結合するので、下の並びに直接
@@ -89,17 +89,17 @@ unexpected_null_floor_area AS (
 ),
 
 level_mismatch AS (
-    SELECT DISTINCT p.area, p.area_level, m.area_kind
+    SELECT DISTINCT p.area_code, p.area_level, m.area_kind
     FROM mart p
-    JOIN {{ ref('current_area') }} m ON m.area_code = p.area
+    JOIN {{ ref('current_area') }} m ON m.area_code = p.area_code
     WHERE (p.area_level = 'municipality' AND NOT m.is_municipality)
         OR (p.area_level = 'ward' AND m.area_kind <> 'ward')
 ),
 
 latest_unresolved_areas AS (
-    SELECT DISTINCT p.area
+    SELECT DISTINCT p.area_code
     FROM mart p
-    LEFT JOIN {{ ref('current_area') }} m ON m.area_code = p.area
+    LEFT JOIN {{ ref('current_area') }} m ON m.area_code = p.area_code
     WHERE p.year = (SELECT MAX(year) FROM mart) AND m.area_code IS NULL
 )
 
@@ -125,9 +125,9 @@ HAVING COUNT(*) > 1
 
 UNION ALL
 
-SELECT '地域×年に用途の19区分がそろわない', area || ' ' || CAST(year AS VARCHAR)
+SELECT '地域×年に用途の19区分がそろわない', area_code || ' ' || CAST(year AS VARCHAR)
 FROM mart
-GROUP BY area, year
+GROUP BY area_code, year
 HAVING COUNT(DISTINCT use_code) <> 19 OR COUNT(*) FILTER (WHERE use_code = '11') <> 1
 
 UNION ALL
@@ -138,66 +138,66 @@ WHERE area_level IS NULL OR area_level NOT IN ('municipality', 'ward')
 
 UNION ALL
 
-SELECT '地域コードが5桁でないか、都道府県・集計行のコード', area
-FROM (SELECT DISTINCT area FROM mart)
-WHERE NOT regexp_matches(area, '^[0-4][0-9][0-9]{3}$')
-    OR area LIKE '%000' OR area = '13100'
+SELECT '地域コードが5桁でないか、都道府県・集計行のコード', area_code
+FROM (SELECT DISTINCT area_code FROM mart)
+WHERE NOT regexp_matches(area_code, '^[0-4][0-9][0-9]{3}$')
+    OR area_code LIKE '%000' OR area_code = '13100'
 
 UNION ALL
 
 SELECT '都道府県が47そろわない年がある',
-    CAST(year AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT LEFT(area, 2)) AS VARCHAR)
+    CAST(year AS VARCHAR) || ' ' || CAST(COUNT(DISTINCT LEFT(area_code, 2)) AS VARCHAR)
 FROM totals
 WHERE area_level = 'municipality'
 GROUP BY year
-HAVING COUNT(DISTINCT LEFT(area, 2)) <> 47
+HAVING COUNT(DISTINCT LEFT(area_code, 2)) <> 47
 
 UNION ALL
 
-SELECT '計の建築物の数が 0 以下か NULL', area || ' ' || CAST(year AS VARCHAR)
+SELECT '計の建築物の数が 0 以下か NULL', area_code || ' ' || CAST(year AS VARCHAR)
 FROM totals
 WHERE buildings IS NULL OR buildings <= 0
 
 UNION ALL
 
-SELECT '建築物の数が NULL', area || ' ' || CAST(year AS VARCHAR) || ' ' || use_code
+SELECT '建築物の数が NULL', area_code || ' ' || CAST(year AS VARCHAR) || ' ' || use_code
 FROM mart
 WHERE buildings IS NULL
 
 UNION ALL
 
-SELECT '負の値がある', area || ' ' || CAST(year AS VARCHAR) || ' ' || use_code
+SELECT '負の値がある', area_code || ' ' || CAST(year AS VARCHAR) || ' ' || use_code
 FROM mart
 WHERE buildings < 0 OR floor_area < 0 OR construction_cost < 0
 
 UNION ALL
 
 SELECT '床面積の秘匿が既知の1セル以外にある',
-    area || ' ' || CAST(year AS VARCHAR) || ' ' || use_code
+    area_code || ' ' || CAST(year AS VARCHAR) || ' ' || use_code
 FROM unexpected_null_floor_area
 
 UNION ALL
 
-SELECT '用途の合計が計と一致しない', t.area || ' ' || CAST(t.year AS VARCHAR)
+SELECT '用途の合計が計と一致しない', t.area_code || ' ' || CAST(t.year AS VARCHAR)
 FROM totals t
-JOIN use_sums u USING (area, year)
+JOIN use_sums u USING (area_code, year)
 WHERE t.buildings <> u.buildings
     OR (u.null_floor_area = 0 AND t.floor_area <> u.floor_area)
 
 UNION ALL
 
-SELECT '区の合計が政令指定都市と一致しない', t.area || ' ' || CAST(t.year AS VARCHAR)
+SELECT '区の合計が政令指定都市と一致しない', t.area_code || ' ' || CAST(t.year AS VARCHAR)
 FROM totals t
-JOIN ward_sums w USING (area, year)
+JOIN ward_sums w USING (area_code, year)
 WHERE t.buildings <> w.buildings
     OR (w.null_floor_area = 0 AND t.floor_area <> w.floor_area)
 
 UNION ALL
 
-SELECT '区の親が municipality の行に無い', w.area || ' ' || CAST(w.year AS VARCHAR)
+SELECT '区の親が municipality の行に無い', w.area_code || ' ' || CAST(w.year AS VARCHAR)
 FROM ward_sums w
-LEFT JOIN totals t ON t.area = w.area AND t.year = w.year AND t.area_level = 'municipality'
-WHERE t.area IS NULL
+LEFT JOIN totals t ON t.area_code = w.area_code AND t.year = w.year AND t.area_level = 'municipality'
+WHERE t.area_code IS NULL
 
 UNION ALL
 
@@ -217,11 +217,11 @@ HAVING COUNT(construction_cost) * 10 < COUNT(*) * 9
 
 UNION ALL
 
-SELECT '最新年の地域コードが標準地域コードに無い', area
+SELECT '最新年の地域コードが標準地域コードに無い', area_code
 FROM latest_unresolved_areas
 
 UNION ALL
 
 SELECT '標準地域コードの階層区分と area_level が食い違う',
-    area || ' ' || area_level || ' ' || area_kind
+    area_code || ' ' || area_level || ' ' || area_kind
 FROM level_mismatch

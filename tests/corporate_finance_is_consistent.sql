@@ -19,14 +19,14 @@
 --    金融業、保険業の和にちょうど一致する（実測で差0）。範囲ごとの表の読み違いを見る
 
 WITH q AS (
-    SELECT * FROM {{ ref('quarterly_statements') }}
+    SELECT * FROM {{ ref('corporate_finance_financial_statements_by_industry_quarterly') }}
 ),
 
 a AS (
-    SELECT * FROM {{ ref('annual_statements') }}
+    SELECT * FROM {{ ref('corporate_finance_financial_statements_by_industry_annual') }}
 ),
 
-expected_series (scope, seasonally_adjusted, first_time) AS (
+expected_series (scope, is_seasonally_adjusted, first_time) AS (
     VALUES
         -- 2007年度以前を手元から取り込んだ後は、金融業、保険業以外の業種は全期間（1954年4〜6月期から）
         ('nonfinancial', false, '{{ "19542" if local_source_loaded("corporate_finance_nonfinancial_quarterly_pre2008") else "20082" }}'),
@@ -42,11 +42,11 @@ expected_series (scope, seasonally_adjusted, first_time) AS (
 ),
 
 quarter_series AS (
-    SELECT scope, seasonally_adjusted, min(time) AS first_time,
+    SELECT scope, is_seasonally_adjusted, min(time) AS first_time,
         count(DISTINCT time) AS periods,
         (max(year) * 4 + max_by(quarter, time)) - (min(year) * 4 + min_by(quarter, time)) + 1 AS expected_periods
     FROM q
-    GROUP BY scope, seasonally_adjusted
+    GROUP BY scope, is_seasonally_adjusted
 ),
 
 annual_series AS (
@@ -57,11 +57,11 @@ annual_series AS (
 ),
 
 series_checks AS (
-    SELECT 'quarterly series ' || e.scope || ' ' || e.seasonally_adjusted AS check_name,
+    SELECT 'quarterly series ' || e.scope || ' ' || e.is_seasonally_adjusted AS check_name,
         coalesce(s.first_time || ' / ' || s.periods, 'missing') AS actual,
         e.first_time || ' / ' || coalesce(s.expected_periods, 0) AS expected
     FROM expected_series e
-    LEFT JOIN quarter_series s USING (scope, seasonally_adjusted)
+    LEFT JOIN quarter_series s USING (scope, is_seasonally_adjusted)
     WHERE s.first_time IS DISTINCT FROM e.first_time OR s.periods <> s.expected_periods
     UNION ALL
     SELECT 'annual series ' || e.scope,
@@ -75,16 +75,16 @@ series_checks AS (
     LEFT JOIN annual_series s USING (scope)
     WHERE s.first_time IS DISTINCT FROM e.first_time OR s.periods <> s.expected_periods
     UNION ALL
-    SELECT 'unexpected scope ' || scope || ' ' || seasonally_adjusted, '', ''
+    SELECT 'unexpected scope ' || scope || ' ' || is_seasonally_adjusted, '', ''
     FROM quarter_series
-    WHERE (scope, seasonally_adjusted) NOT IN (SELECT (scope, seasonally_adjusted) FROM expected_series)
+    WHERE (scope, is_seasonally_adjusted) NOT IN (SELECT (scope, is_seasonally_adjusted) FROM expected_series)
 ),
 
 duplicates AS (
     SELECT 'quarterly duplicate ' || scope || ' ' || item_code || ' ' || industry_code || ' ' || size_code || ' ' || time AS check_name,
         count(*)::VARCHAR AS actual, '1' AS expected
     FROM q
-    GROUP BY scope, seasonally_adjusted, item_code, industry_code, size_code, time
+    GROUP BY scope, is_seasonally_adjusted, item_code, industry_code, size_code, time
     HAVING count(*) > 1
     UNION ALL
     SELECT 'annual duplicate ' || scope || ' ' || item_code || ' ' || industry_code || ' ' || size_code || ' ' || time,
@@ -104,7 +104,7 @@ missing_units AS (
 nonfinancial AS (
     SELECT item_code, industry_code, size_code, time, value
     FROM q
-    WHERE scope = 'nonfinancial' AND NOT seasonally_adjusted AND unit = '百万円'
+    WHERE scope = 'nonfinancial' AND NOT is_seasonally_adjusted AND unit = '百万円'
 ),
 
 size_sums AS (
@@ -156,7 +156,7 @@ scope_sums AS (
         (max(value) FILTER (WHERE scope = 'nonfinancial') + max(value) FILTER (WHERE scope = 'finance_insurance'))::VARCHAR AS actual,
         max(value) FILTER (WHERE scope = 'all_industries')::VARCHAR AS expected
     FROM q
-    WHERE NOT seasonally_adjusted
+    WHERE NOT is_seasonally_adjusted
         AND item IN ('母集団(当期末)', '経常利益(当期末)')
         AND scope IN ('all_industries', 'nonfinancial', 'finance_insurance')
         AND (scope <> 'nonfinancial' OR industry_code = '104')

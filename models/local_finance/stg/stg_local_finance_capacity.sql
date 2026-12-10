@@ -3,9 +3,9 @@
 SELECT
     fiscal_year,
     entity_category_code,
-    lg_code,
-    LEFT(lg_code, 5) AS area_code,
-    pref_name,
+    lg_code AS local_government_code,
+    LEFT(lg_code, 5) AS city_code,
+    pref_name AS prefecture,
     entity_name,
     standard_revenue,
     standard_demand,

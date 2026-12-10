@@ -23,7 +23,7 @@ WITH area AS (
 ),
 
 ev AS (
-    SELECT * FROM {{ ref('vital_events') }}
+    SELECT * FROM {{ ref('vital_statistics_vital_events_by_city_annual') }}
 ),
 
 -- 都道府県ごとに、市区町村の合計と都道府県の行を並べる。vital_events は政令指定都市の
@@ -42,41 +42,41 @@ pref_check AS (
     SELECT 'births_by_mother_age', year, prefecture_code,
         SUM(births) FILTER (WHERE area_kind = 'prefecture'),
         SUM(births) FILTER (WHERE area_kind IN ('municipality', 'ward'))
-    FROM {{ ref('births_by_mother_age') }} GROUP BY ALL
+    FROM {{ ref('vital_statistics_births_by_mother_age_and_city_annual') }} GROUP BY ALL
     UNION ALL
     SELECT 'deaths_by_age', year, prefecture_code,
         SUM(deaths) FILTER (WHERE area_kind = 'prefecture'),
         SUM(deaths) FILTER (WHERE area_kind IN ('municipality', 'ward'))
-    FROM {{ ref('deaths_by_age') }} WHERE prefecture_code IS NOT NULL GROUP BY ALL
+    FROM {{ ref('vital_statistics_deaths_by_age_and_city_annual') }} WHERE prefecture_code IS NOT NULL GROUP BY ALL
     UNION ALL
     SELECT 'deaths_by_cause', year, prefecture_code,
         SUM(deaths) FILTER (WHERE area_kind = 'prefecture'),
         SUM(deaths) FILTER (WHERE area_kind IN ('municipality', 'ward'))
-    FROM {{ ref('deaths_by_cause') }}
+    FROM {{ ref('vital_statistics_deaths_by_cause_and_city_annual') }}
     WHERE prefecture_code IS NOT NULL AND cause_code = 'Se00' GROUP BY ALL
 ),
 
 totals AS (
     SELECT year, area_code, area_kind, 'births_by_mother_age' AS t, SUM(births) AS v
-    FROM {{ ref('births_by_mother_age') }} GROUP BY ALL
+    FROM {{ ref('vital_statistics_births_by_mother_age_and_city_annual') }} GROUP BY ALL
     UNION ALL
     SELECT year, area_code, area_kind, 'deaths_by_age', SUM(deaths)
-    FROM {{ ref('deaths_by_age') }} GROUP BY ALL
+    FROM {{ ref('vital_statistics_deaths_by_age_and_city_annual') }} GROUP BY ALL
     UNION ALL
     SELECT year, area_code, area_kind, 'deaths_by_cause', SUM(deaths)
-    FROM {{ ref('deaths_by_cause') }} WHERE cause_code = 'Se00' GROUP BY ALL
+    FROM {{ ref('vital_statistics_deaths_by_cause_and_city_annual') }} WHERE cause_code = 'Se00' GROUP BY ALL
 ),
 
 nationwide_check AS (
     SELECT 'deaths_by_age' AS t, year,
         SUM(deaths) FILTER (WHERE area_kind = 'nationwide') AS nationwide,
         SUM(deaths) FILTER (WHERE area_kind IN ('prefecture', 'foreign', 'unknown')) AS parts
-    FROM {{ ref('deaths_by_age') }} GROUP BY ALL
+    FROM {{ ref('vital_statistics_deaths_by_age_and_city_annual') }} GROUP BY ALL
     UNION ALL
     SELECT 'deaths_by_cause', year,
         SUM(deaths) FILTER (WHERE area_kind = 'nationwide'),
         SUM(deaths) FILTER (WHERE area_kind IN ('prefecture', 'foreign', 'unknown'))
-    FROM {{ ref('deaths_by_cause') }} WHERE cause_code = 'Se00' GROUP BY ALL
+    FROM {{ ref('vital_statistics_deaths_by_cause_and_city_annual') }} WHERE cause_code = 'Se00' GROUP BY ALL
 ),
 
 years AS (
@@ -84,13 +84,13 @@ years AS (
         COUNT(DISTINCT year) AS n FROM ev
     UNION ALL
     SELECT 'births_by_mother_age', MIN(year), MAX(year), COUNT(DISTINCT year)
-    FROM {{ ref('births_by_mother_age') }}
+    FROM {{ ref('vital_statistics_births_by_mother_age_and_city_annual') }}
     UNION ALL
     SELECT 'deaths_by_age', MIN(year), MAX(year), COUNT(DISTINCT year)
-    FROM {{ ref('deaths_by_age') }}
+    FROM {{ ref('vital_statistics_deaths_by_age_and_city_annual') }}
     UNION ALL
     SELECT 'deaths_by_cause', MIN(year), MAX(year), COUNT(DISTINCT year)
-    FROM {{ ref('deaths_by_cause') }}
+    FROM {{ ref('vital_statistics_deaths_by_cause_and_city_annual') }}
 )
 
 SELECT 'area_kind or area_code is null' AS failure, area AS detail
@@ -125,10 +125,10 @@ INNER JOIN ev AS e USING (year, area_code)
 WHERE t.t IN ('deaths_by_age', 'deaths_by_cause') AND t.v <> e.deaths
 UNION ALL
 SELECT 'male + female != total: births_by_mother_age', year || ' ' || area_code || ' ' || mother_age_code
-FROM {{ ref('births_by_mother_age') }} WHERE births <> births_male + births_female
+FROM {{ ref('vital_statistics_births_by_mother_age_and_city_annual') }} WHERE births <> births_male + births_female
 UNION ALL
 SELECT 'male + female != total: deaths_by_age', year || ' ' || area_code || ' ' || age_code
-FROM {{ ref('deaths_by_age') }} WHERE deaths <> deaths_male + deaths_female
+FROM {{ ref('vital_statistics_deaths_by_age_and_city_annual') }} WHERE deaths <> deaths_male + deaths_female
 UNION ALL
 SELECT 'nationwide != prefecture + foreign + unknown: ' || t, year || ' ' || nationwide || ' / ' || parts
 FROM nationwide_check WHERE nationwide IS DISTINCT FROM parts

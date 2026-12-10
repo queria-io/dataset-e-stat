@@ -1,12 +1,12 @@
 # 住民基本台帳人口移動報告 市区町村別の転入・転出（migration スキーマ）
 
-市区町村ごとに、何人が入ってきて何人が出ていったかを毎年数えた表です。住民票の異動届にもとづく実績なので、将来推計人口と違って推計値ではありません。テーブルは `e_stat.migration.municipality_migration`。
+市区町村ごとに、何人が入ってきて何人が出ていったかを毎年数えた表です。住民票の異動届にもとづく実績なので、将来推計人口と違って推計値ではありません。テーブルは `e_stat.migration.movers_by_city_annual`。
 
 | テーブル | 内容 | 区分の列 | 主な値 |
 |---------|------|---------|-------|
-| municipality_migration | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数 | area / year / sex_code / nationality_code | inflow / outflow / net_inflow |
-| municipality_migration_destination | 前住地ごとの転出先別の転出者数（年齢10歳階級・男女別、2012年から） | origin_code / destination_code / year / sex_code / age_code | movers |
-| municipality_migration_origin | 現住地ごとの転入元別の転入者数（年齢10歳階級・男女別、2012年から） | destination_code / origin_code / year / sex_code / age_code | movers |
+| movers_by_city_annual | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数 | area_code / year / sex_code / nationality_code | inflow / outflow / net_inflow |
+| movers_by_destination_city_annual | 前住地ごとの転出先別の転出者数（年齢10歳階級・男女別、2012年から） | origin_code / destination_code / year / sex_code / age_code | movers |
+| movers_by_origin_city_annual | 現住地ごとの転入元別の転入者数（年齢10歳階級・男女別、2012年から） | destination_code / origin_code / year / sex_code / age_code | movers |
 
 2010年から2025年までの210,927行です。市区町村をまたぐ移動だけを数えるので、同一市区町村内の引っ越しと国外との出入りは入りません。全国の転入超過数は、どの移動も転入と転出の両方に数えられるため定義上 0 になります。
 
@@ -18,7 +18,7 @@
 
 ## 地域の粒度を必ず絞る
 
-area には市区町村のほかに集計行が縦に並びます。`area_level` を絞らずに合計すると何重にも数えます。
+area_code には市区町村のほかに集計行が縦に並びます。`area_level` を絞らずに合計すると何重にも数えます。
 
 | area_level | 内容 | 地域数 |
 |---|---|---|
@@ -47,7 +47,7 @@ area には市区町村のほかに集計行が縦に並びます。`area_level`
 
 ```sql
 SELECT area_name, inflow, outflow, net_inflow
-FROM e_stat.migration.municipality_migration
+FROM e_stat.migration.movers_by_city_annual
 WHERE year = 2025 AND area_level = 'municipality'
   AND sex_code = '0' AND nationality_code = '60000'
 ORDER BY net_inflow DESC
@@ -62,8 +62,8 @@ LIMIT 10
 
 ```sql
 SELECT year, inflow, outflow, net_inflow
-FROM e_stat.migration.municipality_migration
-WHERE area = '13104' AND sex_code = '0' AND nationality_code = '61000'
+FROM e_stat.migration.movers_by_city_annual
+WHERE area_code = '13104' AND sex_code = '0' AND nationality_code = '61000'
 ORDER BY year
 ```
 
@@ -73,10 +73,10 @@ ORDER BY year
 
 ```sql
 SELECT area_name, SUM(net_inflow) AS total
-FROM e_stat.migration.municipality_migration
+FROM e_stat.migration.movers_by_city_annual
 WHERE year >= 2020 AND area_level = 'municipality'
   AND sex_code = '0' AND nationality_code = '60000'
-GROUP BY area, area_name
+GROUP BY area_code, area_name
 HAVING MIN(net_inflow) > 0
 ORDER BY total DESC
 LIMIT 10
@@ -88,7 +88,7 @@ LIMIT 10
 SELECT area_name,
     MAX(net_inflow) FILTER (WHERE nationality_code = '61000') AS japanese,
     MAX(net_inflow) FILTER (WHERE nationality_code = '62000') AS foreign_national
-FROM e_stat.migration.municipality_migration
+FROM e_stat.migration.movers_by_city_annual
 WHERE year = 2025 AND area_level = 'prefecture' AND sex_code = '0'
 GROUP BY area_name
 ORDER BY japanese DESC
@@ -99,13 +99,13 @@ LIMIT 10
 
 ## 人口と並べる
 
-area は `soumu.code.municipality` の `area_code` や census 系の `area` と同じ標準地域コード（5桁）です。`census.census_municipality` と結合すると人口あたりの転入超過を出せます。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` と結合するときは桁を揃えます。
+area_code は `soumu.code.municipalities` の `area_code` や census 系の `area_code` と同じ標準地域コード（5桁）です。`census.population_and_households_by_city_2020` と結合すると人口あたりの転入超過を出せます。全国地方公共団体コード（6桁）とは別体系なので、`lg_code` と結合するときは桁を揃えます。
 
 ```sql
 SELECT m.area_name, c.population, m.net_inflow,
     ROUND(m.net_inflow * 1000.0 / c.population, 2) AS net_per_1k
-FROM e_stat.migration.municipality_migration m
-JOIN e_stat.census.census_municipality c ON c.area = m.area
+FROM e_stat.migration.movers_by_city_annual m
+JOIN e_stat.census.population_and_households_by_city_2020 c ON c.area_code = m.area_code
 WHERE m.year = 2025 AND m.area_level = 'municipality'
   AND m.sex_code = '0' AND m.nationality_code = '60000'
   AND c.population > 50000
@@ -113,11 +113,11 @@ ORDER BY net_per_1k DESC
 LIMIT 10
 ```
 
-## resident_registry.population の転入・転出との違い
+## resident_registry.population_by_city_annual の転入・転出との違い
 
-同じ住民票の異動から作られる数が `resident_registry.population` にもあります（`moved_in_domestic` / `moved_out_domestic`）。対象期間は2014年以降どちらも暦年で同じですが（住基のほうは調査期日1月1日の直前1年間なので、`year = 2026` の行が2025年にあたります）、別々に集計された統計なので値は一致しません。2025年の全国・日本人の国内転入は、この表が4,528,254人、住基の動態が4,523,542人です。
+同じ住民票の異動から作られる数が `resident_registry.population_by_city_annual` にもあります（`moved_in_domestic` / `moved_out_domestic`）。対象期間は2014年以降どちらも暦年で同じですが（住基のほうは調査期日1月1日の直前1年間なので、`year = 2026` の行が2025年にあたります）、別々に集計された統計なので値は一致しません。2025年の全国・日本人の国内転入は、この表が4,528,254人、住基の動態が4,523,542人です。
 
-全国で転入と転出が一致するのはこの表だけです。住基の動態は同じ2025年の全国・日本人で国内転入4,523,542人・国内転出4,544,769人と差が残ります。転入超過を見るならこの表、国外との出入りや出生・死亡まで含めて人口の増減を追うなら `resident_registry.population` を使い、系列は片方で通します。
+全国で転入と転出が一致するのはこの表だけです。住基の動態は同じ2025年の全国・日本人で国内転入4,523,542人・国内転出4,544,769人と差が残ります。転入超過を見るならこの表、国外との出入りや出生・死亡まで含めて人口の増減を追うなら `resident_registry.population_by_city_annual` を使い、系列は片方で通します。
 
 ## 年齢階級の内訳は持っていない
 
@@ -131,7 +131,7 @@ LIMIT 10
 
 ## どこへ出て、どこから来たか
 
-`municipality_migration_destination`（転出先別）と `municipality_migration_origin`（転入元別）は、市区町村の間の移動者数を前住地（`origin_*`）と現住地（`destination_*`）の組で持つ表です。出典は住民基本台帳人口移動報告の[参考表](https://www.stat.go.jp/data/idou/sankouhyo.htm)で、年齢10歳階級（`age_code` 501=0～9歳 … 507=60歳以上、508=不詳/その他、000=総数）・男女別に2012年から入っています。
+`movers_by_destination_city_annual`（転出先別）と `movers_by_origin_city_annual`（転入元別）は、市区町村の間の移動者数を前住地（`origin_*`）と現住地（`destination_*`）の組で持つ表です。出典は住民基本台帳人口移動報告の[参考表](https://www.stat.go.jp/data/idou/sankouhyo.htm)で、年齢10歳階級（`age_code` 501=0～9歳 … 507=60歳以上、508=不詳/その他、000=総数）・男女別に2012年から入っています。
 
 転出先別は前住地が表の主で、全国の都道府県・市区町村・区がそろいます。転出先の側は、その年の移動者の総数が10人以上の都道府県・市区町村・区だけが個別の行になり、残りは「その他の県」（`other_prefectures`）「その他の市町村」（`other_municipalities`）「その他の区」（`other_wards`）にまとまります。転入元別はその逆で、現住地が表の主です。2つの表は同じ移動を別の向きから数えたものです。両方の表に個別の行がある組は値が一致します（2024年の市区町村・区の組で実測）。個別に立つ相手は表の主ごとに決まるので、片方の表にしか無い組があります。小さな町村からの転出先を見るときは、転入元別の表に相手の側から立っている行も使えます。
 
@@ -139,7 +139,7 @@ LIMIT 10
 
 ```sql
 SELECT destination_name, movers
-FROM e_stat.migration.municipality_migration_destination
+FROM e_stat.migration.movers_by_destination_city_annual
 WHERE year = 2024 AND origin_code = '30201'
   AND sex_code = '0' AND age_code = '503'
   AND destination_level = 'municipality'
@@ -159,7 +159,7 @@ LIMIT 10
 
 2017年以前は日本人移動者（`nationality_code` 61000）、2018年以降は外国人を含む移動者（60000）の表です。2017年と2018年の間に外国人の分だけ段差があります。政令指定都市の区の名称は、2019年以前が「札幌市中央区」、2020年以降が「中央区」です。区はコードで引きます。
 
-相手の総数は `municipality_migration` の転出者数（転出先別）・転入者数（転入元別）に一致します。
+相手の総数は `movers_by_city_annual` の転出者数（転出先別）・転入者数（転入元別）に一致します。
 
 年の途中で市町村の合併や政令指定都市への移行があった年は、相手の側の内訳の和が上位の行より少なくなります。2012年は熊本市が4月に区を設置したため、1〜3月の熊本市との移動が区の行に入りません。2014年は栃木市が4月に岩舟町を編入したため、栃木市を表の主とする行では、編入前の岩舟町との移動が栃木県の内訳のどの行にも入りません。
 
@@ -167,10 +167,10 @@ LIMIT 10
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| municipality_migration | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数（年次） | area / area_level / year / sex_code / nationality_code / inflow / outflow / net_inflow |
-| municipality_migration_age | 上の表を年齢5歳階級（0～4歳 … 85～89歳、90歳以上）に分けたもの（2014年から） | 上の列 + age_code / age |
-| municipality_migration_destination | 前住地ごとの転出先別の転出者数（年齢10歳階級・男女別、2012年から） | origin_code / destination_code / destination_level / year / sex_code / age_code / movers |
-| municipality_migration_origin | 現住地ごとの転入元別の転入者数（年齢10歳階級・男女別、2012年から） | destination_code / origin_code / origin_level / year / sex_code / age_code / movers |
+| movers_by_city_annual | 全国・都道府県・市区町村・区別の転入者数・転出者数・転入超過数（年次） | area_code / area_level / year / sex_code / nationality_code / inflow / outflow / net_inflow |
+| movers_by_age_and_city_annual | 上の表を年齢5歳階級（0～4歳 … 85～89歳、90歳以上）に分けたもの（2014年から） | 上の列 + age_code / age |
+| movers_by_destination_city_annual | 前住地ごとの転出先別の転出者数（年齢10歳階級・男女別、2012年から） | origin_code / destination_code / destination_level / year / sex_code / age_code / movers |
+| movers_by_origin_city_annual | 現住地ごとの転入元別の転入者数（年齢10歳階級・男女別、2012年から） | destination_code / origin_code / origin_level / year / sex_code / age_code / movers |
 
 #### 国籍区分で収録の始まる年が違う
 
@@ -181,14 +181,14 @@ LIMIT 10
 
 #### 年齢5歳階級の内訳
 
-`municipality_migration_age` は年齢を19区分（`age_code` 201=0～4歳 から 218=85～89歳、
+`movers_by_age_and_city_annual` は年齢を19区分（`age_code` 201=0～4歳 から 218=85～89歳、
 402=90歳以上）に分けた表です。5歳階級の統計表は2014年からしか無く、2013年以前は3区分
-だけなので、収録は2014年からです。年齢の総数は `municipality_migration` にあります。
+だけなので、収録は2014年からです。年齢の総数は `movers_by_city_annual` にあります。
 
 総数には年齢階級のどれにも入らない移動者が含まれるため、19区分の和は総数をわずかに
 下回ります（全国で最大38人、都道府県で最大0.41%）。
 
-## 補足: migration.municipality_migration
+## 補足: migration.movers_by_city_annual
 
 住民票の異動届にもとづく実績で、推計ではない。
 市区町村をまたぐ移動だけを数え、同一市区町村内の移動と国外との出入りは含まない。
@@ -196,7 +196,7 @@ LIMIT 10
 2010年から続くのは日本人移動者だけで、外国人を含む「移動者」は2018年から、「外国人移動者」は2020年からしか無い。
 地域には全国・都道府県・市区町村・政令指定都市の区・特別区のほかに、市部／郡部・郡・北海道の振興局・東京の支庁という集計行が同じ列に入っている。
 
-## 補足: migration.municipality_migration_age
+## 補足: migration.movers_by_age_and_city_annual
 
 住民基本台帳人口移動報告の市区町村別 転入者数・転出者数・転入超過数を、年齢5歳階級（0～4歳 … 85～89歳、90歳以上の19区分）に分けた年次の表。
 住民票の異動届にもとづく実績で、推計ではない。

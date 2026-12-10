@@ -2,8 +2,8 @@
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| bsi | 景況判断（貴社・国内）・従業員数判断・設備判断の BSI。調査期 × 業種 × 規模 × 当期・翌期・翌々期 | survey_time / indicator / horizon / size / industry_code / value |
-| sales_profit_investment_outlook | 売上高・経常利益・設備投資の見通し（金額・前年同期比）。調査期 × 年度 × 業種 | survey_time / outlook_table / fiscal_year / half / industry_code / item / measure / value |
+| business_survey_index_by_industry_quarterly | 景況判断（貴社・国内）・従業員数判断・設備判断の BSI。調査期 × 業種 × 規模 × 当期・翌期・翌々期 | survey_time / indicator / horizon / size / industry_code / value |
+| sales_profit_investment_outlook_by_industry_quarterly | 売上高・経常利益・設備投資の見通し（金額・前年同期比）。調査期 × 年度 × 業種 | survey_time / outlook_table / fiscal_year / half / industry_code / item / measure / value |
 
 内閣府・財務省の法人企業景気予測調査です。資本金1千万円以上の法人に、四半期ごとに景況の判断と
 売上高・経常利益・設備投資の見通しを聞いています。2004年4〜6月期の調査から収録しています。
@@ -17,7 +17,7 @@ BSI は「上昇」と答えた企業の割合から「下降」の割合を引�
 ```sql
 -- 最新の調査期の景況判断（貴社）、全産業
 SELECT survey_name, horizon, size, value
-FROM e_stat.business_outlook.bsi
+FROM e_stat.business_outlook.business_survey_index_by_industry_quarterly
 WHERE indicator = '景況判断（貴社）' AND industry_code = '10'
 QUALIFY survey_time = max(survey_time) OVER ()
 ORDER BY horizon_code, size_code;

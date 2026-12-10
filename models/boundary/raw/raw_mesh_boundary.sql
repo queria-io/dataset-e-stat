@@ -1,4 +1,3 @@
-{{ config(materialized='table') }}
 
 -- 配布単位である 1次メッシュのコード。pipelines/mesh_boundary.py の MESH1_CODES と対。
 -- 標準地域メッシュ（JIS X 0410）の区画は固定なのでこの一覧も固定。

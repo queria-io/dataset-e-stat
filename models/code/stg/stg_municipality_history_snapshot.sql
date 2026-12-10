@@ -6,7 +6,7 @@
 SELECT
     CAST(as_of AS DATE) AS as_of,
     area_code,
-    pref_name,
+    pref_name AS prefecture,
     CASE WHEN name IS NOT NULL AND regexp_matches(parent_name, '(郡|市)$') THEN parent_name END AS parent_name,
     CASE WHEN name IS NOT NULL AND regexp_matches(parent_name, '(郡|市)$') THEN parent_kana END AS parent_kana,
     coalesce(name, parent_name) AS name,

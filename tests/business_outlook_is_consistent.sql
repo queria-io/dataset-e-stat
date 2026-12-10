@@ -12,11 +12,11 @@
 
 {% if local_source_loaded('business_outlook_conditions_bsi') %}
 WITH bsi AS (
-    SELECT * FROM {{ ref('bsi') }}
+    SELECT * FROM {{ ref('business_outlook_business_survey_index_by_industry_quarterly') }}
 ),
 
 outlook AS (
-    SELECT * FROM {{ ref('sales_profit_investment_outlook') }}
+    SELECT * FROM {{ ref('business_outlook_sales_profit_investment_outlook_by_industry_quarterly') }}
 ),
 
 quarters AS (

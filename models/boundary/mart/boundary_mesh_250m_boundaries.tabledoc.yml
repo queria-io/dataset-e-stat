@@ -1,0 +1,43 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 250mメッシュ境界
+  en: 250 m mesh boundaries
+description:
+  ja: |-
+    250mメッシュ（4分の1地域メッシュ）の境界ポリゴンを持つテーブルです。統計値は持たず、mesh_code で census.population_by_mesh_250m などの250mメッシュ統計と結合して地図にします。
+
+    - 1kmメッシュ境界（mesh_1km）にある区画をそれぞれ16に分けたもので、統計GIS が配る250mメッシュ境界と区画も座標も同じです
+    - 全国で約800万区画あります。mesh_80km_code か mesh_1km_code で範囲を絞ってから使ってください
+  en: |-
+    A table of the boundary polygons of 250 m meshes (quarter-size standard grid squares). It has no statistical values. Join it with 250 m mesh statistics such as census.population_by_mesh_250m on mesh_code to draw maps.
+
+    - Each cell of the 1 km mesh boundaries (mesh_1km) is divided into 16. The cells and coordinates are the same as the 250 m mesh boundaries that the Statistical GIS distributes.
+    - There are about 8 million cells nationwide. Filter by mesh_80km_code or mesh_1km_code to limit the range before you use it.
+topics:
+  - e-stat
+  - メッシュ
+  - 境界
+  - GIS
+  - 地域メッシュ統計
+  - 250mメッシュ
+sources:
+  - id: statmap-boundary-q
+    url: https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=Q&coordsys=1&format=gml
+columns:
+  - name: mesh_code
+    title: 250mメッシュコード（10桁）
+    description: 4分の1地域メッシュのコード（10桁）。上8桁が3次メッシュ（1km）、9桁目が2分の1地域メッシュ（500m）、10桁目が4分の1地域メッシュ（250m）の位置。census.population_by_mesh_250m の mesh_code と同じ体系
+    entity: mesh
+  - name: mesh_1km_code
+    title: 3次メッシュコード（8桁）
+    description: mesh_code の上8桁。mesh_1km の mesh_code と結合できる
+    entity: mesh
+  - name: mesh_80km_code
+    title: 1次メッシュコード（4桁）
+    description: mesh_code の上4桁。上位区画である1次メッシュ（約80km四方）のコード
+  - name: mesh_500m_code
+    title: 2分の1地域メッシュコード（9桁）
+    description: mesh_code の上9桁。上8桁が3次メッシュ、9桁目が3次メッシュ内の500mメッシュの位置（1=南西、2=南東、3=北西、4=北東）
+  - name: geometry
+    title: メッシュポリゴン
+    description: 'CRS: EPSG:4612。緯度方向7.5秒・経度方向11.25秒の長方形'

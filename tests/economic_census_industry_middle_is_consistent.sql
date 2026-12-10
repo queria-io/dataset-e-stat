@@ -1,6 +1,6 @@
--- 経済センサス 産業中分類別の表 (establishment_industry_middle) の整合を検証する。結果が0行ならテスト成功。
+-- 経済センサス 産業中分類別の表 (establishments_by_industry_middle_and_city) の整合を検証する。結果が0行ならテスト成功。
 --
--- 1. 地域の段ごとの数が establishment_industry と同じ (全国1・都道府県47・市町村と特別区部1,719・
+-- 1. 地域の段ごとの数が establishments_by_industry_and_city と同じ (全国1・都道府県47・市町村と特別区部1,719・
 --    区199) で、地域 × 産業が1行ずつ (130区分) そろっている。area_level が付かない地域も見る
 -- 2. 全国の全産業が原典の値 (事業所数 5,156,063・従業者数 57,949,915) に一致する。表章項目の
 --    コードが振り直されると mart の列が丸ごと 0 になるので、値そのもので見る
@@ -10,19 +10,19 @@
 --    小さい区分がある)
 
 WITH m AS (
-    SELECT * FROM {{ ref('establishment_industry_middle') }}
+    SELECT * FROM {{ ref('economic_census_establishments_by_industry_middle_and_city') }}
 ),
 
 level_counts AS (
     SELECT
         'area_level ' || COALESCE(l.area_level, 'NULL') AS check_name,
-        COUNT(DISTINCT m.area) AS actual,
+        COUNT(DISTINCT m.area_code) AS actual,
         l.expected
     FROM (VALUES ('national', 1), ('prefecture', 47), ('municipality', 1719), ('ward', 199))
         AS l (area_level, expected)
     LEFT JOIN m USING (area_level)
     GROUP BY ALL
-    HAVING COUNT(DISTINCT m.area) <> l.expected
+    HAVING COUNT(DISTINCT m.area_code) <> l.expected
     UNION ALL
     SELECT 'area_level NULL', COUNT(*), 0
     FROM m
@@ -31,9 +31,9 @@ level_counts AS (
 ),
 
 cells AS (
-    SELECT 'cells ' || area AS check_name, COUNT(*) AS actual, 130 AS expected
+    SELECT 'cells ' || area_code AS check_name, COUNT(*) AS actual, 130 AS expected
     FROM m
-    GROUP BY area
+    GROUP BY area_code
     HAVING COUNT(*) <> 130 OR COUNT(DISTINCT industry_code) <> 130
 ),
 
@@ -41,10 +41,10 @@ national AS (
     SELECT 'national ' || x.name AS check_name, x.actual, x.expected
     FROM (
         SELECT 'establishments' AS name, MAX(establishments) AS actual, 5156063 AS expected
-        FROM m WHERE area = '00000' AND industry_code = 'AR'
+        FROM m WHERE area_code = '00000' AND industry_code = 'AR'
         UNION ALL
         SELECT 'employees', MAX(employees), 57949915
-        FROM m WHERE area = '00000' AND industry_code = 'AR'
+        FROM m WHERE area_code = '00000' AND industry_code = 'AR'
     ) AS x
     WHERE x.actual IS DISTINCT FROM x.expected
 ),
@@ -57,13 +57,13 @@ area_totals AS (
         WHERE industry_code = 'AR' AND area_level IN ('prefecture', 'municipality')
         GROUP BY area_level
     ) AS s
-    CROSS JOIN (SELECT establishments, employees FROM m WHERE area = '00000' AND industry_code = 'AR') AS n
+    CROSS JOIN (SELECT establishments, employees FROM m WHERE area_code = '00000' AND industry_code = 'AR') AS n
     WHERE s.establishments <> n.establishments OR s.employees <> n.employees
 ),
 
 children AS (
     SELECT
-        c.area,
+        c.area_code,
         c.parent_industry,
         SUM(c.establishments) AS establishments,
         SUM(c.employees) AS employees,
@@ -71,21 +71,21 @@ children AS (
         BOOL_OR(c.industry_level = 4 OR c.parent_industry = 'AB') AS upper_bound_only
     FROM m AS c
     WHERE c.parent_industry IS NOT NULL
-    GROUP BY c.area, c.parent_industry
+    GROUP BY c.area_code, c.parent_industry
     UNION ALL
-    SELECT area, 'AR', SUM(establishments), SUM(employees), FALSE
+    SELECT area_code, 'AR', SUM(establishments), SUM(employees), FALSE
     FROM m
     WHERE industry_code IN ('AB', 'CR')
-    GROUP BY area
+    GROUP BY area_code
 ),
 
 hierarchy AS (
     SELECT
-        'hierarchy ' || p.area || ' ' || p.industry_code AS check_name,
+        'hierarchy ' || p.area_code || ' ' || p.industry_code AS check_name,
         c.establishments AS actual,
         p.establishments AS expected
     FROM children AS c
-    JOIN m AS p ON p.area = c.area AND p.industry_code = c.parent_industry
+    JOIN m AS p ON p.area_code = c.area_code AND p.industry_code = c.parent_industry
     WHERE CASE
         WHEN c.upper_bound_only
             THEN c.establishments > p.establishments OR c.employees > p.employees

@@ -7,7 +7,7 @@
 -- ここで落とす。
 
 SELECT *
-FROM {{ ref('census_municipality') }}
+FROM {{ ref('census_population_and_households_by_city_2020') }}
 WHERE area_level = 'national'
   AND (
     population IS NULL

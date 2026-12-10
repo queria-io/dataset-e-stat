@@ -4,7 +4,7 @@
 {{ config(materialized='ephemeral') }}
 
 WITH designated_city AS (
-    SELECT pref_code, name AS designated_city_name, area_code
+    SELECT prefecture_code, name AS designated_city_name, area_code
     FROM {{ ref('current_area') }}
     WHERE area_kind = 'designated_city'
 )
@@ -21,5 +21,5 @@ SELECT
 FROM {{ ref('stg_vital_statistics_area') }} AS a
 LEFT JOIN designated_city AS d
     ON a.area_kind = 'designated_city'
-    AND d.pref_code = a.prefecture_code
+    AND d.prefecture_code = a.prefecture_code
     AND d.designated_city_name = a.area_name

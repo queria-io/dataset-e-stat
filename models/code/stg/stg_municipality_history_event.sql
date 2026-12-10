@@ -2,7 +2,7 @@
 SELECT
     pattern,
     area_code,
-    pref_name,
+    pref_name AS prefecture,
     parent_name,
     name,
     CAST(effective_date AS DATE) AS effective_date,

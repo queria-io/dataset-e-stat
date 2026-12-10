@@ -1,9 +1,15 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: e_stat
-title: e-Stat 統計データ
-description: |-
-  e-Stat の API と統計GIS から取得した日本の公的統計です。社会・人口統計体系、国勢調査、経済センサスなど約 30 の統計を、スキーマごとに収録しています。
-  出典は政府統計の総合窓口（e-Stat）と各統計の作成府省です。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+title:
+  ja: e-Stat 統計データ
+  en: e-Stat statistics
+description:
+  ja: |-
+    e-Stat の API と統計GIS から取得した日本の公的統計です。社会・人口統計体系、国勢調査、経済センサスなど約 30 の統計を、スキーマごとに収録しています。
+    出典は政府統計の総合窓口（e-Stat）と各統計の作成府省です。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+  en: |-
+    Japanese official statistics obtained from the e-Stat API and Statistical GIS. The dataset has about 30 statistics, including the System of Social and Demographic Statistics, the Population Census, and the Economic Census, one schema each.
+    The sources are the Portal Site of Official Statistics of Japan (e-Stat) and the ministries and agencies that compile each statistic. This service uses the API function of e-Stat, but the content of the service is not guaranteed by the government.
 image: cover.png
 topics:
   - 法人企業景気予測調査
@@ -288,9 +294,9 @@ temporal_coverage: {start: "1970", end: null}
 spatial_coverage: [JP]
 update_frequency: daily
 schemas:
-  - name: main
-    title: e-Stat 統計データ
-  - name: ssds
+  - name: catalog
+    title: 統計表カタログ
+  - name: social_demographic_statistics
     title: 社会・人口統計体系
     documents:
       - docs/ssds/index.md
@@ -352,13 +358,13 @@ schemas:
     title: 小売物価統計調査
   - name: welfare_facility
     title: 社会福祉施設等調査
-  - name: kaigo_service
+  - name: long_term_care_services
     title: 介護サービス施設・事業所調査
     documents:
       - docs/kaigo_service/index.md
   - name: medical_facility
     title: 医療施設調査
-  - name: kaigo_insurance
+  - name: long_term_care_insurance
     title: 介護保険事業状況報告
     documents:
       - docs/kaigo_insurance/index.md

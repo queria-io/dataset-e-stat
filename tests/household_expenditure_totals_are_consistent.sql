@@ -14,22 +14,22 @@
 ] %}
 
 WITH scoped AS (
-    SELECT cat02, area, time, cat01, value
-    FROM {{ ref('expenditure') }}
-    WHERE cat01 IN ('001100000'{% for g in major_groups %}, '{{ g }}'{% endfor %})
+    SELECT cat02, area_code, time, item_code, value
+    FROM {{ ref('household_expenditure_by_item') }}
+    WHERE item_code IN ('001100000'{% for g in major_groups %}, '{{ g }}'{% endfor %})
 ),
 pivoted AS (
     SELECT
         cat02,
-        area,
+        area_code,
         time,
-        MAX(value) FILTER (WHERE cat01 = '001100000') AS total,
-        SUM(value) FILTER (WHERE cat01 <> '001100000') AS parts,
-        COUNT(value) FILTER (WHERE cat01 <> '001100000') AS group_count
+        MAX(value) FILTER (WHERE item_code = '001100000') AS total,
+        SUM(value) FILTER (WHERE item_code <> '001100000') AS parts,
+        COUNT(value) FILTER (WHERE item_code <> '001100000') AS group_count
     FROM scoped
-    GROUP BY cat02, area, time
+    GROUP BY cat02, area_code, time
 )
-SELECT cat02, area, time, total, parts, total - parts AS difference
+SELECT cat02, area_code, time, total, parts, total - parts AS difference
 FROM pivoted
 WHERE total IS NOT NULL
   AND group_count = {{ major_groups | length }}

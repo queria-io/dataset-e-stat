@@ -7,7 +7,7 @@ FROM read_parquet('data/{{ topic }}/source_file.parquet')
 
 {% macro e_stat_source_file_stg(raw_model) %}
 SELECT
-    url,
+    url AS source_url,
     page_url,
     sha256,
     bytes::BIGINT AS bytes,

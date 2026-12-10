@@ -25,12 +25,12 @@ coded AS (
         l.prefecture_name,
         l.municipality_code,
         l.municipality_name,
-        p.pref_code AS prefecture_code,
-        p.pref_code || coalesce(l.municipality_code, '000') AS code5,
+        p.prefecture_code AS prefecture_code,
+        p.prefecture_code || coalesce(l.municipality_code, '000') AS code5,
         l.municipality_name IN ('東京都外', '大阪市外') AS is_outside
     FROM labels l
     LEFT JOIN {{ ref('current_area') }} p
-        ON p.area_kind = 'prefecture' AND p.pref_name = l.prefecture_name
+        ON p.area_kind = 'prefecture' AND p.prefecture = l.prefecture_name
 )
 
 SELECT

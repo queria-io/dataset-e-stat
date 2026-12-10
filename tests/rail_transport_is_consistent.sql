@@ -12,7 +12,7 @@
 -- 2020年4月から最新月までの月がすべてあり、各月に7業態 × 3区分がそろうことを見る。
 
 WITH mart AS (
-    SELECT * FROM {{ ref('passengers_monthly') }}
+    SELECT * FROM {{ ref('rail_transport_passengers_by_operator_type_monthly') }}
 ),
 
 v AS (

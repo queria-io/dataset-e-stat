@@ -6,5 +6,5 @@
 -- 行数も値も変わらないので黙って通る。ここで落とす。
 
 SELECT DISTINCT indicator_code, unit
-FROM {{ ref('labor_force_rate') }}
+FROM {{ ref('labor_employment_indicators_by_age') }}
 WHERE indicator IS NULL

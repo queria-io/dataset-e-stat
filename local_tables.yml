@@ -6,7 +6,7 @@
 # (.github/workflows/check-updates.yml が毎週回す)。
 #
 # updated_date は取り込んだときの e-Stat の更新日 (getStatsData の
-# TABLE_INF.UPDATED_DATE、e_stat.main.stats_catalog の updated_date と同じ値)。
+# TABLE_INF.UPDATED_DATE、e_stat.catalog.statistics_tables の updated_date と同じ値)。
 # e-Stat 側の値がこれと変わると見張りが issue を立てる。取り込み直すときは
 # ここを新しい日付に直してから fetch する (fetch は食い違うと止まる)。
 #
@@ -15,7 +15,7 @@
 groups:
   census_2025:
     title: 令和7年国勢調査 人口等基本集計（全国・都道府県・市区町村）
-    dbt_select: "+census_municipality_2025 +census_municipality_age_2025"
+    dbt_select: "+census_population_and_households_by_city_2025 +census_population_by_age_and_city_2025"
     tables:
       - name: census_2025_municipality_population
         stats_data_id: "0004065881"
@@ -35,7 +35,7 @@ groups:
         primary_key: [cat01, cat02, cat03, area]
   medical_facility:
     title: 医療施設調査 市区町村別の病院・一般診療所・歯科診療所の数と病床数（2008〜2024年）
-    dbt_select: "+municipality_facility"
+    dbt_select: "+medical_facility_medical_facilities_by_city_annual"
     # 市区町村がどの二次医療圏に属するかは、地域軸の並び (二次医療圏の行のあとに
     # その圏の市区町村が続く) にしか無い。並びを <軸>_order として残す
     class_order: true
@@ -184,7 +184,7 @@ groups:
     fetcher: kaigo_insurance
     stats_code: "00450351"
     catalog_modified_date: "2026-08-27"
-    dbt_select: "kaigo_insurance_union_member path:models/kaigo_insurance"
+    dbt_select: "long_term_care_insurance_union_members path:models/long_term_care_insurance"
     tables:
       - name: kaigo_insurance_insured
         updated_date: "2026-08-27"
@@ -212,11 +212,11 @@ groups:
     # 統計表ファイル (Excel) でだけ配られる。取得とパースは pipelines/school_municipality.py の
     # fetch_local。見張り方は kaigo_insurance と同じで、学校基本調査全体のファイルの最終更新日を
     # catalog_modified_date に記録し、表の updated_date は同じ日付にそろえる。都道府県別の
-    # 学年別児童生徒数 (school.enrollment_by_grade) は CI の Sync が別に取る
+    # 学年別児童生徒数 (school.students_by_grade_and_prefecture_annual) は CI の Sync が別に取る
     fetcher: school_municipality
     stats_code: "00400001"
     catalog_modified_date: "2026-09-02"
-    dbt_select: "raw_school_municipality_schools raw_school_municipality_students raw_school_municipality_teachers school_municipality_area municipality_schools municipality_students municipality_teachers"
+    dbt_select: "raw_school_municipality_schools raw_school_municipality_students raw_school_municipality_teachers school_municipality_area school_schools_by_city_annual school_students_by_grade_and_city_annual school_teachers_by_position_and_city_annual"
     # 都道府県の計の行は市区町村コードが NULL なので primary_key は置かない
     tables:
       - name: school_municipality_schools
@@ -233,7 +233,7 @@ groups:
     # 最新の施行日を書き、Check updates はこれと比べる。表の updated_date は同じ日付にそろえる
     fetcher: municipality_history
     catalog_modified_date: "2024-01-01"
-    dbt_select: "+municipality_name"
+    dbt_select: "+code_municipality_names"
     tables:
       - name: municipality_history_event
         updated_date: "2024-01-01"
@@ -261,7 +261,7 @@ groups:
         primary_key: [tab, cat01, cat02, area, time]
   economic_census_retail:
     title: 令和3年経済センサス‐活動調査 卸売業，小売業に関する集計 産業編（市区町村表）
-    dbt_select: "+retail_municipality"
+    dbt_select: "+economic_census_retail_establishments_by_city"
     # 市区町村表は2つに分かれる。第1表は産業小分類別で、地域は市・特別区部・区と
     # 郡部の合計まで (町村ごとの行が無い)。第2表は産業中分類別で、地域は町村と
     # 一部の政令指定都市。市は第1表、町村は第2表から取り、中分類の粒度でそろえる
@@ -277,7 +277,7 @@ groups:
         primary_key: [tab, cat01, area]
   economic_census_shopping_district:
     title: 令和3年経済センサス‐活動調査 立地環境特性編 商業集積地区別
-    dbt_select: "+shopping_district"
+    dbt_select: "+economic_census_establishments_by_shopping_district"
     tables:
       - name: economic_census_shopping_district
         stats_data_id: "0004015880"
@@ -285,7 +285,7 @@ groups:
         primary_key: [tab, cat01, cat02]
   economic_structure:
     title: 経済構造実態調査 企業産業別の企業等数・売上・費用・付加価値、事業区分別の費用内訳、都道府県別の事業所数・売上（2019〜2025年）
-    dbt_select: "+enterprise_industry +cost_composition +establishment_prefecture"
+    dbt_select: "+economic_structure_enterprise_statistics_by_industry_annual +economic_structure_cost_composition_by_business_annual +economic_structure_establishments_by_prefecture_and_industry_annual"
     # 毎年の調査で、調査年ごとに統計表が別になる。2021年は経済センサス‐活動調査の年で
     # この調査は行われていない。2024年は経済センサス‐基礎調査の確報を反映した参考値の表
     # (0004054008 など) も出ているが、ほかの年と同じ基準の当初の表を取る。
@@ -362,7 +362,7 @@ groups:
         primary_key: [tab, cat01, area, time]
   enterprise_activity:
     title: 経済産業省企業活動基本調査 確報 産業別・都道府県別・資本金規模別の財務、研究開発、外資系企業、子会社の表（2020〜2025年調査）
-    dbt_select: "+industry_finance +prefecture_finance +capital_size_finance +research_development +foreign_affiliated_finance +subsidiary_count"
+    dbt_select: "+enterprise_activity_financials_by_industry_annual +enterprise_activity_financials_by_prefecture_annual +enterprise_activity_financials_by_capital_size_annual +enterprise_activity_research_and_development_by_industry_annual +enterprise_activity_foreign_affiliate_financials_by_industry_annual +enterprise_activity_subsidiaries_by_industry_annual"
     # 調査年ごとに統計表が別になり、表番号も年で変わるので表題で選んでいる。
     # 2019年以前の調査は行の軸（産業×内訳×年度をつないだ名称）の書き方が違うので、別のグループ
     # (enterprise_activity_legacy) にしている。次の調査年の表は stats_data_id を足して取る。
@@ -569,7 +569,7 @@ groups:
         updated_date: "2025-11-13"
   business_outlook:
     title: 法人企業景気予測調査 BSI（景況・従業員数・設備）と売上高・経常利益・設備投資の見通し（業種別、2004年4〜6月期〜）
-    dbt_select: "+bsi +sales_profit_investment_outlook"
+    dbt_select: "+business_outlook_business_survey_index_by_industry_quarterly +business_outlook_sales_profit_investment_outlook_by_industry_quarterly"
     # 四半期ごとに調査し、同じ統計表に新しい調査期を足して更新される (表の ID は変わらない)。
     # 毎日の Sync では取らず、手元から取り込む。新しい調査期が出ると Check updates が表の更新日の
     # 変化で issue を立てるので、updated_date を直して fetch と load を回し直す。
@@ -607,7 +607,7 @@ groups:
         primary_key: [tab, cat01, cat02, cat04, time]
   enterprise_activity_legacy:
     title: 経済産業省企業活動基本調査 確報 2010〜2019年調査（enterprise_activity と同じ7種類の表）
-    dbt_select: "+industry_finance +prefecture_finance +capital_size_finance +research_development +foreign_affiliated_finance +subsidiary_count"
+    dbt_select: "+enterprise_activity_financials_by_industry_annual +enterprise_activity_financials_by_prefecture_annual +enterprise_activity_financials_by_capital_size_annual +enterprise_activity_research_and_development_by_industry_annual +enterprise_activity_foreign_affiliate_financials_by_industry_annual +enterprise_activity_subsidiaries_by_industry_annual"
     # 2020年以降の調査 (enterprise_activity) と同じ表の、それより前の調査。表側の名称の書き方が違い
     # (全角空白で区切り、大分類にコードが付かない、年度は時系列の行にしか付かない)、
     # stg_enterprise_activity_legacy で読み分ける。表頭（測定項目）は2020年以降と数と並びが同じなので、
@@ -882,7 +882,7 @@ groups:
     # 初回の Sync が上限を超えるため)。それより前の期をここで手元から1回だけ取る。
     # 表は四半期ごとに更新されて updated_date が進むが、取った期の値は変わらないので watch: false
     # にして Check updates では見張らない。取り直すときは updated_date を e-Stat の値に直す。
-    dbt_select: "+quarterly_statements +annual_statements"
+    dbt_select: "+corporate_finance_financial_statements_by_industry_quarterly +corporate_finance_financial_statements_by_industry_annual"
     tables:
       - name: corporate_finance_nonfinancial_quarterly_pre2008
         stats_data_id: "0003060191"
@@ -903,7 +903,7 @@ groups:
     # 市区町村から市区町村への移動者数。年に 1 表ずつ、転出先別と転入元別の 2 種類がある。
     # 1 表が 500 万セル前後あり、14 年 × 2 種類を CI で毎日取り直すと Sync の上限を超えるので手元で取る。
     # 新しい年の表は Check updates が issue を立てるので、表を 2 つ足して fetch と load を回す。
-    dbt_select: "+municipality_migration_destination +municipality_migration_origin"
+    dbt_select: "+migration_movers_by_destination_city_annual +migration_movers_by_origin_city_annual"
     tables:
       - name: migration_od_outflow_2012
         stats_data_id: "0003150320"

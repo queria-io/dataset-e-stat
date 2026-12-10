@@ -1,4 +1,4 @@
--- crop.vegetable_production の整合を検証する。結果が0行ならテスト成功。
+-- crop.vegetable_production_by_prefecture_annual の整合を検証する。結果が0行ならテスト成功。
 --
 -- 地域はパイプラインが名前から当てている。年代で地域コードが 08000 → 1020 と変わり、
 -- N0001 が平成16年産では関東農政局、平成26年産では全国を指すので、コードでつなぐと
@@ -20,13 +20,13 @@
 -- stg は BIGINT に丸めるので、原典が整数で公表される前提を raw で確かめる。
 
 WITH v AS (
-    SELECT * FROM {{ ref('vegetable_production') }}
+    SELECT * FROM {{ ref('crop_vegetable_production_by_prefecture_annual') }}
 ),
 
 prefecture_max AS (
     SELECT year, crop, season, subset, MAX(harvest_t) AS max_harvest
     FROM v
-    WHERE area <> '00000'
+    WHERE area_code <> '00000'
     GROUP BY ALL
 ),
 
@@ -35,18 +35,18 @@ cabbage AS (
     SELECT
         year,
         MAX(harvest_t) FILTER (
-            WHERE crop = 'キャベツ' AND area = '00000' AND subset IS NULL
+            WHERE crop = 'キャベツ' AND area_code = '00000' AND subset IS NULL
                 AND season = '計'
         ) AS total,
         SUM(harvest_t) FILTER (
-            WHERE crop = 'キャベツ' AND area = '00000' AND subset IS NULL
+            WHERE crop = 'キャベツ' AND area_code = '00000' AND subset IS NULL
                 AND season IN ('春', '夏秋', '冬')
         ) AS seasons,
         COUNT(harvest_t) FILTER (
             WHERE crop = 'キャベツ' AND season = '計' AND subset IS NULL
-                AND area IN ('00000', '10000', '23000')
+                AND area_code IN ('00000', '10000', '23000')
         ) AS main_n,
-        COUNT(DISTINCT area) AS area_n
+        COUNT(DISTINCT area_code) AS area_n
     FROM v
     GROUP BY year
 ),
@@ -57,7 +57,7 @@ years AS (
 ),
 
 non_integer AS (
-    SELECT year, area
+    SELECT year, area AS area_code
     FROM {{ ref('raw_crop_vegetable_prefecture') }}
     WHERE planted_area_ha <> ROUND(planted_area_ha)
         OR yield_kg_per_10a <> ROUND(yield_kg_per_10a)
@@ -65,9 +65,9 @@ non_integer AS (
         OR shipment_t <> ROUND(shipment_t)
 )
 
-SELECT 'duplicate_key' AS check_name, year, area, COUNT(*) AS difference
+SELECT 'duplicate_key' AS check_name, year, area_code, COUNT(*) AS difference
 FROM v
-GROUP BY year, crop, season, subset, area
+GROUP BY year, crop, season, subset, area_code
 HAVING COUNT(*) > 1
 
 UNION ALL
@@ -77,7 +77,7 @@ FROM v
 JOIN prefecture_max p
     ON p.year = v.year AND p.crop = v.crop AND p.season = v.season
     AND p.subset IS NOT DISTINCT FROM v.subset
-WHERE v.area = '00000' AND v.harvest_t < p.max_harvest
+WHERE v.area_code = '00000' AND v.harvest_t < p.max_harvest
 
 UNION ALL
 SELECT 'unknown_season', year, season, NULL
@@ -101,11 +101,11 @@ FROM cabbage
 WHERE area_n <> 48
 
 UNION ALL
-SELECT 'non_integer_value', year, area, NULL
+SELECT 'non_integer_value', year, area_code, NULL
 FROM non_integer
 
 UNION ALL
-SELECT 'negative_value', year, area, NULL
+SELECT 'negative_value', year, area_code, NULL
 FROM v
 WHERE planted_area_ha < 0 OR yield_kg_per_10a < 0 OR harvest_t < 0 OR shipment_t < 0
 

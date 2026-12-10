@@ -2,8 +2,8 @@
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| quarterly_statements | 四半期別調査の調査項目（売上高・利益・資産・負債・設備投資・人員など）を業種・資本金規模・四半期ごとに縦に持つ。原数値と季節調整値 | scope / seasonally_adjusted / item_code / item / unit / industry_code / size_code / time / year / quarter / fiscal_year / value |
-| annual_statements | 年次別調査の調査項目（付加価値などを含む）を業種・資本金規模・年度ごとに縦に持つ | scope / item_code / item / unit / industry_code / size_code / time / fiscal_year / value |
+| financial_statements_by_industry_quarterly | 四半期別調査の調査項目（売上高・利益・資産・負債・設備投資・人員など）を業種・資本金規模・四半期ごとに縦に持つ。原数値と季節調整値 | scope / is_seasonally_adjusted / item_code / item / unit / industry_code / size_code / time / year / quarter / fiscal_year / value |
+| financial_statements_by_industry_annual | 年次別調査の調査項目（付加価値などを含む）を業種・資本金規模・年度ごとに縦に持つ | scope / item_code / item / unit / industry_code / size_code / time / fiscal_year / value |
 
 財務省の法人企業統計調査の時系列データです。営利法人の財務諸表を、業種と資本金規模で集計した推計値です。
 四半期別調査は資本金1千万円以上の法人、年次別調査は資本金1千万円未満も含む法人が対象です。
@@ -26,7 +26,7 @@
 | banking ほか5つ | 銀行業、貸金業等、金融商品取引業、その他の金融商品取引業等、保険業、その他の保険業 |
 
 調査項目のコードは表ごとに振られています。原数値の `001` は母集団、季節調整値の `001` は売上高です。
-`scope`（と `seasonally_adjusted`）で絞ってから `item_code` を使います。金融業、保険業の各業種の表には
+`scope`（と `is_seasonally_adjusted`）で絞ってから `item_code` を使います。金融業、保険業の各業種の表には
 売上高が無く、銀行業と保険業は経常収益、ほかは営業収益で持つなど、項目の並びも違います。
 
 全産業（金融業、保険業を含む）の母集団と経常利益は、nonfinancial の全産業（`industry_code` = `104`）と
@@ -49,16 +49,16 @@ finance_insurance の和にちょうど一致します。
 
 ## 季節調整値
 
-季節調整値（`seasonally_adjusted` = true）は金融業、保険業以外の業種の全規模について、売上高・営業利益・
+季節調整値（`is_seasonally_adjusted` = true）は金融業、保険業以外の業種の全規模について、売上高・営業利益・
 経常利益・設備投資（ソフトウェアを除く・含む）の5項目だけがあります。同じ期を原数値も持つので、
-`seasonally_adjusted` で分けます。業種は全産業・製造業・非製造業の3つで、季節調整値の全産業（`104`）は
+`is_seasonally_adjusted` で分けます。業種は全産業・製造業・非製造業の3つで、季節調整値の全産業（`104`）は
 「全産業」と名付けられていますが金融業、保険業を含みません。
 
 ```sql
 -- 全産業（金融業、保険業を除く）の売上高（季節調整値）
 SELECT time_name, round(value / 1e6, 1) AS sales_trillion_yen
-FROM e_stat.corporate_finance.quarterly_statements
-WHERE scope = 'nonfinancial' AND seasonally_adjusted
+FROM e_stat.corporate_finance.financial_statements_by_industry_quarterly
+WHERE scope = 'nonfinancial' AND is_seasonally_adjusted
   AND item_code = '001' AND industry_code = '104' AND size_code = '26'
 ORDER BY time DESC;
 ```
@@ -71,7 +71,7 @@ ORDER BY time DESC;
 ```sql
 -- 2025年度 資本金規模別の経常利益（金融業、保険業以外の全産業）
 SELECT size_name, round(value / 1e6, 1) AS ordinary_profit_trillion_yen
-FROM e_stat.corporate_finance.annual_statements
+FROM e_stat.corporate_finance.financial_statements_by_industry_annual
 WHERE scope = 'nonfinancial' AND fiscal_year = 2025
   AND item = '経常利益(当期末)' AND industry_code = '104'
   AND size_code IN ('25', '24', '19', '16')

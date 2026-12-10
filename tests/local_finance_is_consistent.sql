@@ -27,13 +27,13 @@
 ] %}
 
 WITH expected_years AS (
-    SELECT UNNEST(RANGE(1989, (SELECT MAX(fiscal_year) FROM {{ ref('settlement_balance') }}) + 1))
+    SELECT UNNEST(RANGE(1989, (SELECT MAX(fiscal_year) FROM {{ ref('local_finance_settlement_balance_by_local_government_annual') }}) + 1))
         AS fiscal_year
 ),
 
 identity_violations AS (
-    SELECT fiscal_year, survey_scope, COALESCE(lg_code, 'total') AS entity
-    FROM {{ ref('settlement_balance') }}
+    SELECT fiscal_year, survey_scope, COALESCE(local_government_code, 'total') AS entity
+    FROM {{ ref('local_finance_settlement_balance_by_local_government_annual') }}
     WHERE balance <> revenue_total - expenditure_total
         OR real_balance <> balance - carryover_resources
         OR real_single_year_balance <> single_year_balance + reserve_fund
@@ -62,7 +62,7 @@ scope_counts AS (
         COUNT(*) FILTER (WHERE b.entity_kind = 'total') AS totals,
         COUNT(*) FILTER (WHERE b.entity_kind = 'prefecture') AS prefectures
     FROM expected_scopes x
-    LEFT JOIN {{ ref('settlement_balance') }} b
+    LEFT JOIN {{ ref('local_finance_settlement_balance_by_local_government_annual') }} b
         ON b.fiscal_year = x.fiscal_year AND b.survey_scope = x.survey_scope
     GROUP BY x.fiscal_year, x.survey_scope
 ),
@@ -72,7 +72,7 @@ entity_sums AS (
         SUM(revenue_total) AS revenue_total,
         SUM(expenditure_total) AS expenditure_total,
         SUM(real_balance) AS real_balance
-    FROM {{ ref('settlement_balance') }}
+    FROM {{ ref('local_finance_settlement_balance_by_local_government_annual') }}
     WHERE entity_kind <> 'total'
     GROUP BY fiscal_year, survey_scope
 ),
@@ -84,7 +84,7 @@ totals AS (
         t.revenue_total AS total_revenue, e.revenue_total AS sum_revenue,
         t.expenditure_total AS total_expenditure, e.expenditure_total AS sum_expenditure,
         t.real_balance AS total_real_balance, e.real_balance AS sum_real_balance
-    FROM {{ ref('settlement_balance') }} t
+    FROM {{ ref('local_finance_settlement_balance_by_local_government_annual') }} t
     LEFT JOIN entity_sums e USING (fiscal_year, survey_scope)
     WHERE t.entity_kind = 'total'
 ),
@@ -92,9 +92,9 @@ totals AS (
 capacity_years AS (
     SELECT fiscal_year,
         COUNT(*) AS rows,
-        COUNT(DISTINCT lg_code) AS entities,
-        COUNT(DISTINCT LEFT(area_code, 2)) AS prefs
-    FROM {{ ref('fiscal_capacity') }}
+        COUNT(DISTINCT local_government_code) AS entities,
+        COUNT(DISTINCT LEFT(city_code, 2)) AS prefs
+    FROM {{ ref('local_finance_fiscal_capacity_by_city_annual') }}
     GROUP BY fiscal_year
 ),
 
@@ -116,7 +116,7 @@ SELECT '決算収支の行が無い、または収録が1989年度から始ま�
     COALESCE(CAST(min_year AS VARCHAR), 'empty') AS detail
 FROM (
     SELECT COUNT(*) AS rows, MIN(fiscal_year) AS min_year
-    FROM {{ ref('settlement_balance') }}
+    FROM {{ ref('local_finance_settlement_balance_by_local_government_annual') }}
 )
 WHERE rows = 0 OR min_year <> 1989
 
@@ -124,17 +124,17 @@ UNION ALL
 
 SELECT '収録されていない年度がある', CAST(e.fiscal_year AS VARCHAR)
 FROM expected_years e
-LEFT JOIN (SELECT DISTINCT fiscal_year FROM {{ ref('settlement_balance') }}) y
+LEFT JOIN (SELECT DISTINCT fiscal_year FROM {{ ref('local_finance_settlement_balance_by_local_government_annual') }}) y
     USING (fiscal_year)
 WHERE y.fiscal_year IS NULL
 
 UNION ALL
 
 SELECT '年度×調査表×団体コードが一意でない',
-    CAST(fiscal_year AS VARCHAR) || ' ' || survey_scope || ' ' || lg_code
-FROM {{ ref('settlement_balance') }}
-WHERE lg_code IS NOT NULL
-GROUP BY fiscal_year, survey_scope, lg_code
+    CAST(fiscal_year AS VARCHAR) || ' ' || survey_scope || ' ' || local_government_code
+FROM {{ ref('local_finance_settlement_balance_by_local_government_annual') }}
+WHERE local_government_code IS NOT NULL
+GROUP BY fiscal_year, survey_scope, local_government_code
 HAVING COUNT(*) > 1
 
 UNION ALL
@@ -177,9 +177,9 @@ FROM repaired_identity_gaps
 UNION ALL
 
 SELECT '財政力指数が取りうる範囲を外れている',
-    CAST(fiscal_year AS VARCHAR) || ' ' || lg_code || ' '
+    CAST(fiscal_year AS VARCHAR) || ' ' || local_government_code || ' '
         || CAST(fiscal_capacity_index AS VARCHAR)
-FROM {{ ref('fiscal_capacity') }}
+FROM {{ ref('local_finance_fiscal_capacity_by_city_annual') }}
 WHERE fiscal_capacity_index IS NULL
     OR fiscal_capacity_index <= 0
     OR fiscal_capacity_index > 5
@@ -192,7 +192,7 @@ SELECT '財政力の年度が2014年度から始まっていない、または�
 FROM (
     SELECT MIN(fiscal_year) AS min_year, MAX(fiscal_year) AS max_year,
         COUNT(DISTINCT fiscal_year) AS n
-    FROM {{ ref('fiscal_capacity') }}
+    FROM {{ ref('local_finance_fiscal_capacity_by_city_annual') }}
 )
 WHERE min_year <> 2014 OR n <> max_year - min_year + 1
 
@@ -210,6 +210,6 @@ WHERE rows <> entities OR prefs <> 47
 UNION ALL
 
 SELECT '財政力に市区町村でない団体が混じっている',
-    CAST(fiscal_year AS VARCHAR) || ' ' || lg_code || ' ' || COALESCE(entity_name, '')
-FROM {{ ref('fiscal_capacity') }}
-WHERE SUBSTR(lg_code, 3, 1) IN ('8', '9')
+    CAST(fiscal_year AS VARCHAR) || ' ' || local_government_code || ' ' || COALESCE(entity_name, '')
+FROM {{ ref('local_finance_fiscal_capacity_by_city_annual') }}
+WHERE SUBSTR(local_government_code, 3, 1) IN ('8', '9')

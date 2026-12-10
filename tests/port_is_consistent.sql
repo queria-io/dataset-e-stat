@@ -10,7 +10,7 @@
 -- 2010年から最新年まで、2018年を除くすべての年があることを見る。
 
 WITH mart AS (
-    SELECT * FROM {{ ref('cargo_tonnage_annual') }}
+    SELECT * FROM {{ ref('port_cargo_tonnage_by_port_annual') }}
 ),
 
 ports AS (

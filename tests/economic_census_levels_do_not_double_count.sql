@@ -1,7 +1,7 @@
 -- establishment_industry の粒度が二重計上なく全国を覆うことを検証する。
 -- 結果が0行ならテスト成功。
 --
--- area には全国・都道府県・市区町村・特別区部・行政区が縦に並んでいる。日本全域を
+-- area_code には全国・都道府県・市区町村・特別区部・行政区が縦に並んでいる。日本全域を
 -- ちょうど1回覆うのは prefecture だけ、および municipality だけで、
 -- ward(政令指定都市の行政区・特別区・境界未定地域)は municipality の内訳にあたる。
 -- 特別区は ward で、その親「特別区部」(13100)が municipality に立つ。
@@ -16,7 +16,7 @@ WITH totals AS (
         SUM(employees) FILTER (WHERE area_level = 'national') AS national_employees,
         SUM(employees) FILTER (WHERE area_level = 'prefecture') AS prefecture_employees,
         SUM(employees) FILTER (WHERE area_level = 'municipality') AS municipality_employees
-    FROM {{ ref('establishment_industry') }}
+    FROM {{ ref('economic_census_establishments_by_industry_and_city') }}
     WHERE industry_code = 'AR' AND organization_code = '0'
 )
 SELECT * FROM totals

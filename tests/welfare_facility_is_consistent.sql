@@ -51,7 +51,7 @@
 {% set ungrouped_types = ['婦人保護施設', '女性自立支援施設'] %}
 
 WITH stats AS (
-    SELECT * FROM {{ ref('facility_statistics') }}
+    SELECT * FROM {{ ref('welfare_facility_facilities_by_type_and_prefecture_annual') }}
 ),
 
 -- 1) 施設の種類の段の合計と総数

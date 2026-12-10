@@ -1,6 +1,6 @@
-# 介護サービス施設・事業所調査（insurance_facility）
+# 介護サービス施設・事業所調査（insurance_facilities_by_city_annual）
 
-介護老人福祉施設（特別養護老人ホーム）・介護老人保健施設・介護医療院・介護療養型医療施設の施設数と定員を、市区町村別・施設の種類別に収録します。テーブルは `e_stat.kaigo_service.insurance_facility`。2001年から2024年までの534,444行で、調査日は毎年10月1日です。
+介護老人福祉施設（特別養護老人ホーム）・介護老人保健施設・介護医療院・介護療養型医療施設の施設数と定員を、市区町村別・施設の種類別に収録します。テーブルは `e_stat.long_term_care_services.insurance_facilities_by_city_annual`。2001年から2024年までの534,444行で、調査日は毎年10月1日です。
 
 出典: [厚生労働省 介護サービス施設・事業所調査](https://www.e-stat.go.jp/stat-search/files?toukei=00450042)
 
@@ -12,7 +12,7 @@
 
 ```sql
 SELECT area_name, prefecture_name, value AS capacity
-FROM e_stat.kaigo_service.insurance_facility
+FROM e_stat.long_term_care_services.insurance_facilities_by_city_annual
 WHERE survey_year = 2024
   AND facility_type = '介護老人福祉施設'
   AND measure = 'capacity'
@@ -33,7 +33,7 @@ SELECT
     SUM(value) FILTER (WHERE area_kind = 'nationwide') AS nationwide,
     SUM(value) FILTER (WHERE area_kind IN ('municipality', 'designated_city')) AS summed,
     SUM(value) FILTER (WHERE area_kind IN ('municipality', 'designated_city', 'ward')) AS with_wards
-FROM e_stat.kaigo_service.insurance_facility
+FROM e_stat.long_term_care_services.insurance_facilities_by_city_annual
 WHERE survey_year = 2024
   AND facility_type = '介護老人福祉施設'
   AND measure = 'capacity'
@@ -50,7 +50,7 @@ WHERE survey_year = 2024
 ```sql
 -- 全国の定員の推移。基本票にそろえる
 SELECT survey_year, facility_type, value AS capacity
-FROM e_stat.kaigo_service.insurance_facility
+FROM e_stat.long_term_care_services.insurance_facilities_by_city_annual
 WHERE area_kind = 'nationwide'
   AND measure = 'capacity'
   AND survey_form = '基本票'
@@ -71,13 +71,13 @@ ORDER BY survey_year, facility_type
 
 ## 地域コードは調査時点のもの
 
-`area_code` は調査した年の標準地域コードです。平成の大合併で消えたコードも入っているので、2001年〜2024年調査に出る3,785コードのうち、現行の `soumu.code.municipality` に残るのは1,960です。
+`area_code` は調査した年の標準地域コードです。平成の大合併で消えたコードも入っているので、2001年〜2024年調査に出る3,785コードのうち、現行の `soumu.code.municipalities` に残るのは1,960です。
 
 ```sql
 -- 現行の市区町村だけに絞る
 SELECT f.area_name, f.value
-FROM e_stat.kaigo_service.insurance_facility f
-JOIN soumu.code.municipality m ON m.area_code = f.area_code
+FROM e_stat.long_term_care_services.insurance_facilities_by_city_annual f
+JOIN soumu.code.municipalities m ON m.area_code = f.area_code
 WHERE f.survey_year = 2024
   AND f.facility_type = '介護老人保健施設'
   AND f.measure = 'capacity'
@@ -86,7 +86,7 @@ ORDER BY f.value DESC
 LIMIT 10
 ```
 
-年をまたいで同じ市区町村を追うときは `code.municipality_change` で新旧のコードをつなぎます。収録は2007年4月2日以降の変更だけなので、平成の大合併のピーク（1999年〜2006年）はつながりません。
+年をまたいで同じ市区町村を追うときは `code.municipality_changes` で新旧のコードをつなぎます。収録は2007年4月2日以降の変更だけなので、平成の大合併のピーク（1999年〜2006年）はつながりません。
 
 全国の行があるのは2004年調査からです。2001年〜2003年調査は都道府県から始まります。
 
@@ -96,19 +96,19 @@ LIMIT 10
 
 ## この調査に入っていない施設
 
-保育所・障害者支援施設・児童養護施設・養護老人ホームなどは、この調査ではなく社会福祉施設等調査の対象です。[社会福祉施設の施設数・定員・従事者数](../../models/welfare_facility/mart/facility_statistics.md)を参照してください。
+保育所・障害者支援施設・児童養護施設・養護老人ホームなどは、この調査ではなく社会福祉施設等調査の対象です。[社会福祉施設の施設数・定員・従事者数](../../models/welfare_facility/mart/welfare_facility_facilities_by_type_and_prefecture_annual.md)を参照してください。
 
-訪問介護・通所介護などの居宅サービス事業所と地域密着型サービスの事業所数は、下の `service_establishment` にあります。
+訪問介護・通所介護などの居宅サービス事業所と地域密着型サービスの事業所数は、下の `service_establishments_by_prefecture_annual` にあります。
 
-事業所1件ごとの名簿が必要なときは mhlw データセットの `kaigo.establishment` を参照してください。あちらは現時点の一覧で、年次の増減はこの表でしか追えません。
+事業所1件ごとの名簿が必要なときは mhlw データセットの `long_term_care.establishments` を参照してください。あちらは現時点の一覧で、年次の増減はこの表でしか追えません。
 
 ## 値が NULL の行
 
 その年その市区町村にその種類の施設が無い行は NULL です。値が入るのは年・指標ごとに51.7%〜72.3%の行なので、集計の前に `value IS NOT NULL` で絞るか、`SUM` の NULL 無視に任せます。
 
-## 居宅サービス・地域密着型サービスの事業所数（service_establishment）
+## 居宅サービス・地域密着型サービスの事業所数（service_establishments_by_prefecture_annual）
 
-訪問介護・通所介護・訪問看護ステーション・居宅介護支援・認知症対応型共同生活介護（グループホーム）などの事業所数を、都道府県別・サービスの種類別に収録します。テーブルは `e_stat.kaigo_service.service_establishment`。基本票の4表（居宅サービス・介護予防サービス・地域密着型サービス・地域密着型介護予防サービス）を1つにしたもので、2013年から2024年までの46,087行です。
+訪問介護・通所介護・訪問看護ステーション・居宅介護支援・認知症対応型共同生活介護（グループホーム）などの事業所数を、都道府県別・サービスの種類別に収録します。テーブルは `e_stat.long_term_care_services.service_establishments_by_prefecture_annual`。基本票の4表（居宅サービス・介護予防サービス・地域密着型サービス・地域密着型介護予防サービス）を1つにしたもので、2013年から2024年までの46,087行です。
 
 - survey_year: 調査年
 - area_code / area_name / area_kind: 標準地域コード / 地域名 / 集計の段（`nationwide` / `prefecture` / `designated_city` / `core_city`）
@@ -119,7 +119,7 @@ LIMIT 10
 
 ```sql
 SELECT area_name, value AS establishments
-FROM e_stat.kaigo_service.service_establishment
+FROM e_stat.long_term_care_services.service_establishments_by_prefecture_annual
 WHERE survey_year = 2024
   AND area_kind = 'prefecture'
   AND service_type = '訪問介護'
@@ -133,7 +133,7 @@ LIMIT 10
 
 行は全国・47都道府県と、その再掲の指定都市・中核市までで、市区町村の粒度はありません。足し合わせて全国になるのは `area_kind = 'prefecture'` の行だけです。指定都市と中核市は都道府県の内数なので、混ぜると二重に数えます。中核市は年とともに増えます（2013年調査42市 → 2024年調査62市）。
 
-原典の行見出しは地域名だけなので、`area_code` は `soumu.code.municipality` の現行の名前から当てています。
+原典の行見出しは地域名だけなので、`area_code` は `soumu.code.municipalities` の現行の名前から当てています。
 
 ### 通所介護は2016年に半分が地域密着型へ移る
 
@@ -143,7 +143,7 @@ LIMIT 10
 SELECT survey_year,
     SUM(value) FILTER (WHERE service_type = '通所介護') AS day_service,
     SUM(value) FILTER (WHERE service_type = '地域密着型通所介護') AS community_day_service
-FROM e_stat.kaigo_service.service_establishment
+FROM e_stat.long_term_care_services.service_establishments_by_prefecture_annual
 WHERE area_kind = 'nationwide'
 GROUP BY survey_year
 ORDER BY survey_year
@@ -155,8 +155,8 @@ ORDER BY survey_year
 
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
-| insurance_facility | 市区町村別・施設の種類別の介護保険施設数・定員 | survey_year / area_code / area_name / area_kind / prefecture_code / prefecture_name / facility_type / survey_form / measure / value |
-| service_establishment | 都道府県別・サービスの種類別の居宅サービス・地域密着型サービスの事業所数 | survey_year / area_code / area_name / area_kind / prefecture_code / prefecture_name / service_category / service_type / value |
+| insurance_facilities_by_city_annual | 市区町村別・施設の種類別の介護保険施設数・定員 | survey_year / area_code / area_name / area_kind / prefecture_code / prefecture_name / facility_type / survey_form / measure / value |
+| service_establishments_by_prefecture_annual | 都道府県別・サービスの種類別の居宅サービス・地域密着型サービスの事業所数 | survey_year / area_code / area_name / area_kind / prefecture_code / prefecture_name / service_category / service_type / value |
 
 1セル1行の縦持ちで、指標は `measure` で選びます（`facility_count` 施設数、`capacity` 定員、
 `fte_workers` 常勤換算従事者数）。常勤換算従事者数が入るのは2017年調査までです。値が入るのは
@@ -168,10 +168,10 @@ ORDER BY survey_year
 `area_kind` が `municipality` と `designated_city` の行だけです。行政区（`ward`）を混ぜると
 2024年の介護老人福祉施設の定員が全国604,469人に対して724,785人になります。
 
-## 補足: kaigo_service.insurance_facility
+## 補足: long_term_care_services.insurance_facilities_by_city_annual
 
 介護サービス施設・事業所調査の介護保険施設数・定員を、市区町村別・施設の種類別に1セル1行で収録する。
-これらの施設は社会福祉施設等調査（welfare_facility.facility_statistics）には1行も入らない。
+これらの施設は社会福祉施設等調査（welfare_facility.facilities_by_type_and_prefecture_annual）には1行も入らない。
 収録は2001年〜2024年調査の24年、534,444行。
 地域は市区町村まで下りる。
 全国・47都道府県・市区町村に加えて、政令指定都市の行政区の行がある。
@@ -182,7 +182,7 @@ area_code は調査時点の標準地域コードなので、平成の大合併�
 介護医療院は2018年調査から表に出る（62施設・定員4,533人 → 2024年調査で917施設・定員52,837人）。
 https://www.e-stat.go.jp/stat-search/files?toukei=00450042厚生労働省ポータル: https://www.mhlw.go.jp/toukei/list/24-22-2.html
 
-## 補足: kaigo_service.service_establishment
+## 補足: long_term_care_services.service_establishments_by_prefecture_annual
 
 収録は2013年〜2024年調査の12年、46,087行。
 サービスの種類は制度改正で入れ替わる。

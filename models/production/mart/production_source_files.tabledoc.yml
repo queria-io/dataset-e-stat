@@ -1,0 +1,45 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 経済産業省生産動態統計の取得ファイル
+  en: Source files of the Current Survey of Production
+description:
+  ja: |-
+    e-Stat から取得した経済産業省生産動態統計の月報の統計表（確報）の Excel（年ごとに最新の月のファイル）の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
+
+    - monthly の source_sha256 列とこのテーブルの sha256 列で、各行をどのファイルから作ったかを確認できます
+    - 同じファイルを取得し直して中身が変わったときは、sha256 ごとに行が分かれます
+    - ファイル本体は保存していません。source_url から取得し直せます
+  en: |-
+    A list of the Excel files of the statistical tables of the monthly report (final figures) of the Current Survey of Production of the Ministry of Economy, Trade and Industry, fetched from e-Stat (the file for the latest month of each year). One row is one file, with the URL it was fetched from, the page that lists it, the retrieval time, and the sha256 of the file.
+
+    - Match the source_sha256 column of monthly with the sha256 column of this table to see which file each row was built from.
+    - When a file is fetched again and its content has changed, the rows are separated by sha256.
+    - The files themselves are not stored. You can fetch them again from source_url.
+topics:
+  - e-stat
+  - 経済産業省生産動態統計
+  - 取得ファイル
+sources: [files-00550200]
+columns:
+  - name: source_url
+    title: ファイルの URL
+  - name: page_url
+    title: 掲載ページの URL
+    description: e-Stat でファイルが掲載されていたページの URL。取得できなかったときは NULL
+  - name: sha256
+    title: sha256
+    description: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+    description: 取得したときの応答の Content-Type
+  - name: retrieved_at
+    title: 取得日時
+    description: ファイルを取得した日時（UTC）
+  - name: etag
+    title: ETag
+    description: 取得したときの応答の ETag ヘッダー。無ければ NULL
+  - name: last_modified
+    title: Last-Modified
+    description: 取得したときの応答の Last-Modified ヘッダー。無ければ NULL
