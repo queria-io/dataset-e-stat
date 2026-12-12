@@ -42,6 +42,16 @@ SCHEMA = pa.schema(
 )
 
 
+def attach_working_catalog(con) -> None:
+    """fdl checkout した作業中の DuckLake を読み取り専用で開く。"""
+    con.execute("INSTALL ducklake; LOAD ducklake; INSTALL sqlite; LOAD sqlite; INSTALL httpfs; LOAD httpfs")
+    working = os.environ["FDL_WORKING"].replace("'", "''")
+    # profiles.yml と同じく、この実行で書いたデータファイルは FDL_DATA_PATH から読む
+    data_path = os.environ.get("FDL_DATA_PATH", "").replace("'", "''")
+    options = f", DATA_PATH '{data_path}', OVERRIDE_DATA_PATH true" if data_path else ""
+    con.execute(f"ATTACH 'ducklake:sqlite:{working}' AS previous (READ_ONLY{options})")
+
+
 @contextmanager
 def previous_catalog():
     """fdl clone が用意した前回のカタログを読み取り専用で開く。"""
@@ -53,13 +63,8 @@ def previous_catalog():
 
     con = duckdb.connect()
     try:
-        con.execute("INSTALL ducklake; LOAD ducklake; INSTALL sqlite; LOAD sqlite; INSTALL httpfs; LOAD httpfs")
-        escaped = working.replace("'", "''")
-        # profiles.yml と同じく、この実行で書いたデータファイルは FDL_DATA_PATH から読む
-        data_path = os.environ.get("FDL_DATA_PATH", "").replace("'", "''")
-        options = f", DATA_PATH '{data_path}', OVERRIDE_DATA_PATH true" if data_path else ""
+        attach_working_catalog(con)
         con.execute("SET TimeZone = 'UTC'")
-        con.execute(f"ATTACH 'ducklake:sqlite:{escaped}' AS previous (READ_ONLY{options})")
         yield con
     finally:
         con.close()
