@@ -6,11 +6,11 @@ description:
   ja: |-
     令和2年国勢調査の町丁・字等別の境界ポリゴンと人口・世帯数を持つテーブルです。key_code で census の小地域のテーブルと結合します。
 
-    - 水面調査区と飛び地などの重複ポリゴンは除いています
+    水面調査区と飛び地などの重複ポリゴンは除いています。飛び地や島を含めて位置検索するには、boundary.small_area_boundary_parts を使います。
   en: |-
     A table of the boundary polygons, populations, and numbers of households of the towns and small areas (chome, aza, and similar) of the 2020 Population Census. Join it with the small area tables of census on key_code.
 
-    - Water survey districts and overlapping polygons such as enclaves are excluded.
+    Water survey districts and nonrepresentative polygons such as enclaves are excluded. For point lookups that include enclaves and islands, use boundary.small_area_boundary_parts.
 topics:
   - e-stat
   - 国勢調査
