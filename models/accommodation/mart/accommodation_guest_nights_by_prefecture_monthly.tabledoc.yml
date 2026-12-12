@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県別の月間延べ宿泊者数
+  en: Monthly guest nights by prefecture
+description:
+  ja: 観光庁「宿泊旅行統計調査」第2表の、宿泊施設所在地の都道府県別・月別の延べ宿泊者数と外国人延べ宿泊者数（人泊）です。年確定が公表された年には確定ファイルの月次値を使用し、以降の月には第2次速報値を使用します。2026年1月調査から推計の層化基準が従業者数から客室数に変わりました。
+  en: Table 2 of the Japan Tourism Agency's Overnight Travel Statistics Survey provides total and foreign guest nights by month and prefecture of the accommodation establishment. Monthly values from the final annual release supersede the second preliminary estimates. The survey changed its stratification criterion from number of employees to number of guest rooms in January 2026.
+topics:
+  - e-stat
+  - 観光
+  - 宿泊
+licenses:
+  - JP-PDL-1.0
+primary_key: [month, prefecture_code]
+sources:
+  - id: overnight-travel-statistics
+    title: 宿泊旅行統計調査（観光庁）
+    url: https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html
+columns:
+  - name: month
+    title: 調査月
+    description: 調査月の初日（DATE）
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 宿泊施設所在地の都道府県コード（01～47の2桁表記）
+    entity: prefecture
+  - name: guest_nights
+    title: 延べ宿泊者数
+    description: 全体の延べ宿泊者数（人泊）。宿泊目的割合不詳を含みます。原表の「-」（該当数字なし）はNULLです
+  - name: foreign_guest_nights
+    title: 外国人延べ宿泊者数
+    description: 総数のうち国内に住所を有しない外国人宿泊者の延べ人数（人泊）。住所の有無で回答しにくい施設では国籍で回答しています。原表の「-」（該当数字なし）はNULLです
+  - name: release_status
+    title: 公表区分
+    description: final は年確定ファイルに収録された当月値、second_preliminary は月次の第2次速報値
+  - name: source_url
+    title: 取得ファイルのURL
+    description: 取得台帳 source_files の source_url と照合できます
+  - name: source_sha256
+    title: 取得ファイルのSHA-256
+    description: 同じURLの訂正を識別するため、source_files の sha256 と照合できます

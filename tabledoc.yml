@@ -406,6 +406,10 @@ schemas:
     title: 交通事故統計月報
     documents:
       - docs/traffic_accident/index.md
+  - name: accommodation
+    title: 宿泊旅行統計調査
+    documents:
+      - docs/accommodation/index.md
   - name: port
     title: 港湾調査
   - name: patient_survey

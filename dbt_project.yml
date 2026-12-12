@@ -32,6 +32,13 @@ models:
     # raw と stg は出荷しないので ephemeral にする (dataset-shared の README「層の切り方」)。
     # mart は table にする。view だと fdl が profile (列の値の範囲) を作れない。
     # 行数が多くて view にしている mart は、ファイルの config で view を指定する
+    accommodation:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     boundary:
       raw:
         +materialized: ephemeral
