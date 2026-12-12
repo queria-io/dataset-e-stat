@@ -27,7 +27,8 @@
 24. production:        経済産業省生産動態統計 月報の統計表を取得 (getDataCatalog + Excel DL)
 25. job_placement:     一般職業紹介状況 都道府県別の求人数・求職者数・求人倍率を取得 (getDataCatalog + Excel DL)
 26. traffic_accident: 交通事故統計月報 都道府県別の月中の発生件数・死者数・負傷者数 (getDataCatalog + CSV DL)
-27. dbt:               dbt ビルド
+27. accommodation:    宿泊旅行統計調査 第2表の都道府県別延べ宿泊者数 (観光庁の Excel)
+28. dbt:               dbt ビルド
 
 250mメッシュ統計はここでは取り込まない。量が多く CI のメモリに収まらないので、
 手元で load_local_mesh.py を回してロードする (README「手元でだけ取り込むテーブル」)。
@@ -42,6 +43,7 @@ import yaml
 from dbt.cli.main import dbtRunner
 
 from pipelines import create_pipeline, prune_pipeline_state
+from pipelines.accommodation import build_accommodation
 from pipelines.census_boundary import download_boundary
 from pipelines.census_commuting import (
     COMMUTING_TABLES,
@@ -121,17 +123,17 @@ def main():
         tables_config = yaml.safe_load(f)
 
     # 1. 国勢調査境界データ (Shapefile DL)
-    logger.info("1/27: census_boundary (国勢調査境界データ)")
+    logger.info("1/28: census_boundary (国勢調査境界データ)")
     download_boundary("data/census_boundary")
 
     # 2. 1kmメッシュ境界データ (統計GIS GML DL、API 不要)
-    logger.info("2/27: mesh_boundary (1kmメッシュ境界データ)")
+    logger.info("2/28: mesh_boundary (1kmメッシュ境界データ)")
     download_mesh_boundary("data/mesh_boundary")
 
     # 3. 日本標準産業分類 (e-Stat 統計分類 CSV DL、API 不要)
-    logger.info("3/27: industry_code (日本標準産業分類)")
+    logger.info("3/28: industry_code (日本標準産業分類)")
     build_industry_code("data/industry_code")
-    logger.info("3/27: classification_code (職業・商品・ICD-10 などの統計分類)")
+    logger.info("3/28: classification_code (職業・商品・ICD-10 などの統計分類)")
     build_classification_code("data/classification_code")
 
     pipeline = create_pipeline()
@@ -139,12 +141,12 @@ def main():
     app_id = os.environ["ESTAT_API_KEY"]
 
     # 4. 統計表カタログ (全件取得)
-    logger.info("4/27: stats_list (統計表カタログ)")
+    logger.info("4/28: stats_list (統計表カタログ)")
     info = pipeline.run(stats_list_resource(app_id))
     logger.info(f"  {info}")
 
     # 5. メタ情報 (直近3日間に更新された統計表のみ)
-    logger.info("5/27: meta_info (メタ情報)")
+    logger.info("5/28: meta_info (メタ情報)")
     updated_ids = fetch_updated_ids(app_id, days=3)
     if updated_ids:
         info = pipeline.run(meta_info_resource(app_id, updated_ids))
@@ -153,7 +155,7 @@ def main():
         logger.info("  skip (no updates)")
 
     # 6. 社会・人口統計体系(SSDS) データ
-    logger.info("6/27: ssds (社会・人口統計体系)")
+    logger.info("6/28: ssds (社会・人口統計体系)")
     info = pipeline.run(create_source(app_id, tables_config))
     logger.info(f"  {info}")
 
@@ -162,7 +164,7 @@ def main():
     loaded = {} if refetch_all(date.today()) else loaded_updated_dates(pipeline)
 
     # 7. 国勢調査 小地域(町丁・字等)統計データ
-    logger.info("7/27: census_small_area (小地域統計)")
+    logger.info("7/28: census_small_area (小地域統計)")
     for spec in SMALL_AREA_TABLES:
         tables = fetch_small_area_ids(app_id, spec["title_prefix"])
         if not tables:
@@ -179,7 +181,7 @@ def main():
         )
 
     # 8. 国勢調査・経済センサス 1kmメッシュ統計データ
-    logger.info("8/27: mesh_stats (1kmメッシュ統計)")
+    logger.info("8/28: mesh_stats (1kmメッシュ統計)")
     # fetch_mesh_ids は 0 件のとき例外を投げる。表題が変わってロードが飛ばされても
     # dbt は前回分でビルドが通ってしまい、CI が緑のままテーブルが更新されなくなるため。
     for spec in MESH_STATS_TABLES:
@@ -197,96 +199,100 @@ def main():
         )
 
     # 9. 国勢調査 市区町村・都道府県別 基本集計
-    logger.info("9/27: census_municipality (市区町村・都道府県別 基本集計)")
+    logger.info("9/28: census_municipality (市区町村・都道府県別 基本集計)")
     ids = fetch_municipality_ids(app_id, MUNICIPALITY_TABLES)
     info = pipeline.run(create_municipality_source(app_id, ids))
     logger.info(f"  {info}")
 
     # 10. 住民基本台帳に基づく人口・世帯数・人口動態
-    logger.info("10/27: resident_registry (住民基本台帳 人口・世帯数・人口動態)")
+    logger.info("10/28: resident_registry (住民基本台帳 人口・世帯数・人口動態)")
     build_resident_registry("data/resident_registry", app_id)
 
     # 11. 経済センサス‐活動調査 産業横断的集計
-    logger.info("11/27: economic_census (経済センサス 産業横断的集計)")
+    logger.info("11/28: economic_census (経済センサス 産業横断的集計)")
     ids = fetch_economic_census_ids(app_id, ECONOMIC_CENSUS_TABLES)
     info = pipeline.run(create_economic_census_source(app_id, ids))
     logger.info(f"  {info}")
 
     # 12. 国勢調査 従業地・通学地による人口・就業状態等集計
-    logger.info("12/27: census_commuting (従業地・通学地集計)")
+    logger.info("12/28: census_commuting (従業地・通学地集計)")
     ids = fetch_municipality_ids(app_id, COMMUTING_TABLES, context="census_commuting")
     info = pipeline.run(create_commuting_source(app_id, ids))
     logger.info(f"  {info}")
 
     # 13. 工業統計調査 市区町村別、産業中分類別統計
-    logger.info("13/27: manufacture (工業統計調査 市区町村別・産業中分類別)")
+    logger.info("13/28: manufacture (工業統計調査 市区町村別・産業中分類別)")
     manufacture_ids = fetch_manufacture_ids(app_id)
     info = pipeline.run(create_manufacture_source(app_id, manufacture_ids))
     logger.info(f"  {info}")
 
     # 14. 地方財政状況調査 決算収支・財政力
-    logger.info("14/27: local_finance (地方財政状況調査)")
+    logger.info("14/28: local_finance (地方財政状況調査)")
     build_local_finance("data/local_finance", app_id)
 
     # 15. 社会福祉施設等調査 施設数・定員・在所者数・従事者数
-    logger.info("15/27: welfare_facility (社会福祉施設等調査)")
+    logger.info("15/28: welfare_facility (社会福祉施設等調査)")
     build_welfare_facility("data/welfare_facility", app_id)
 
     # 16. 介護サービス施設・事業所調査 介護保険施設数・定員・居宅サービス等の事業所数
-    logger.info("16/27: kaigo_service (介護サービス施設・事業所調査)")
+    logger.info("16/28: kaigo_service (介護サービス施設・事業所調査)")
     build_kaigo_service("data/kaigo_service", app_id)
 
     # 17. 賃金構造基本統計調査 都道府県別・産業別の賃金
-    logger.info("17/27: wage_structure (賃金構造基本統計調査)")
+    logger.info("17/28: wage_structure (賃金構造基本統計調査)")
     build_wage_structure("data/wage_structure", app_id)
 
     # 18. 学校基本調査 小学校・中学校の学年別児童生徒数
-    logger.info("18/27: school (学校基本調査)")
+    logger.info("18/28: school (学校基本調査)")
     build_school("data/school", app_id)
 
     # 19. 学校保健統計調査 都道府県別の身長・体重
-    logger.info("19/27: school_health (学校保健統計調査)")
+    logger.info("19/28: school_health (学校保健統計調査)")
     build_school_health("data/school_health", app_id)
 
     # 20. 作物統計調査 野菜の都道府県別 (getStatsList + getStatsData)
-    logger.info("20/27: crop (作物統計調査 野菜)")
+    logger.info("20/28: crop (作物統計調査 野菜)")
     # 更新日が前回と同じ表は、前回置いた応答を使う。毎月 1 日は全表を取り直す
     build_crop(
         "data/crop", app_id, pipeline=pipeline, refetch_all=refetch_all(date.today())
     )
 
     # 21. 建設工事受注動態統計調査 公共工事の発注機関別・施工都道府県別請負契約額
-    logger.info("21/27: construction_orders (建設工事受注動態統計調査 公共工事)")
+    logger.info("21/28: construction_orders (建設工事受注動態統計調査 公共工事)")
     build_construction_orders("data/construction_orders", app_id)
 
     # 22. 普通貿易統計 品別国別表のうち、手元で取り込んだ年 (local_tables.yml の trade グループの
     # through_year) より後の年。年の途中は毎月データセットが差し替わり、確報で前の月も直るので、
     # 毎回取り直して置き換える
-    logger.info("22/27: trade (普通貿易統計 品別国別表 新しい年)")
+    logger.info("22/28: trade (普通貿易統計 品別国別表 新しい年)")
     with open(Path(__file__).parent / "local_tables.yml") as f:
         trade_group = yaml.safe_load(f)["groups"]["trade"]
     build_trade_recent("data/trade", app_id, int(trade_group["catalog_filter"]["through_year"]))
 
     # 23. 商業動態統計調査 業種別商業販売額。全期間が 1 つの Excel (約 0.4MB) で、毎月の公表で
     # 過去の月も直るので、毎回取り直して置き換える
-    logger.info("23/27: commerce (商業動態統計調査 業種別商業販売額)")
+    logger.info("23/28: commerce (商業動態統計調査 業種別商業販売額)")
     build_commerce_sales("data/commerce", app_id)
 
     # 24. 経済産業省生産動態統計 月報の統計表（2022年から）。年ごとに最新の月のファイルを取り直す
-    logger.info("24/27: production (経済産業省生産動態統計)")
+    logger.info("24/28: production (経済産業省生産動態統計)")
     build_production("data/production", app_id)
 
     # 25. 一般職業紹介状況（職業安定業務統計） 都道府県（受理地・就業地）別の労働市場関係指標。
     # 全期間が 2 つの Excel (約 4MB) で、季節調整値は毎年 1 月分の公表で過去の月も直るので、毎回取り直して置き換える
-    logger.info("25/27: job_placement (一般職業紹介状況)")
+    logger.info("25/28: job_placement (一般職業紹介状況)")
     build_job_placement("data/job_placement", app_id)
 
     # 26. 交通事故統計月報 表4-1。訂正を反映するため、毎回すべての月の CSV を取り直す
-    logger.info("26/27: traffic_accident (交通事故統計月報)")
+    logger.info("26/28: traffic_accident (交通事故統計月報)")
     build_traffic_accident("data/traffic_accident", app_id)
 
-    # 27. dbt ビルド
-    logger.info("27/27: dbt build")
+    # 27. 宿泊旅行統計調査 第2表。年確定と第2次速報の Excel を取り直す
+    logger.info("27/28: accommodation (宿泊旅行統計調査)")
+    build_accommodation("data/accommodation")
+
+    # 28. dbt ビルド
+    logger.info("28/28: dbt build")
     dbt_build()
 
 
