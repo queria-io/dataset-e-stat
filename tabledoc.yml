@@ -290,6 +290,11 @@ contributors:
     url: https://www.cao.go.jp/
     roles: [rightsHolder]
 
+  - id: npa
+    title: 警察庁
+    url: https://www.npa.go.jp/
+    roles: [rightsHolder]
+
 temporal_coverage: {start: "1970", end: null}
 spatial_coverage: [JP]
 update_frequency: daily

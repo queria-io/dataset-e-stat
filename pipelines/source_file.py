@@ -12,6 +12,7 @@ source_files テーブルにし、raw の各行に元のファイルの sha256 (
 import logging
 import os
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.error import HTTPError
 
@@ -41,16 +42,13 @@ SCHEMA = pa.schema(
 )
 
 
-def previous_rows(schema: str) -> list[dict]:
-    """前のバージョンの <schema>.source_files。fdl checkout した作業中のカタログから読む。
-
-    移行用: 改名前のバージョンは <schema>.source_file (url 列) なので、source_files が無いときはそちらから読む。
-    公開中のバージョンがすべて source_files になった後の最初の変更で、この分岐を消す。
-    """
+@contextmanager
+def previous_catalog():
+    """fdl clone が用意した前回のカタログを読み取り専用で開く。"""
     working = os.environ.get("FDL_WORKING")
     if not working:
-        logger.info(f"  {schema}: FDL_WORKING が無いので、前のバージョンのファイル一覧は引き継がない")
-        return []
+        yield None
+        return
     import duckdb
 
     con = duckdb.connect()
@@ -62,29 +60,51 @@ def previous_rows(schema: str) -> list[dict]:
         options = f", DATA_PATH '{data_path}', OVERRIDE_DATA_PATH true" if data_path else ""
         con.execute("SET TimeZone = 'UTC'")
         con.execute(f"ATTACH 'ducklake:sqlite:{escaped}' AS previous (READ_ONLY{options})")
-        tables = {
-            name: url_column
-            for name, url_column in (("source_files", "source_url"), ("source_file", "url"))
-            if con.execute(
-                "SELECT count(*) FROM information_schema.tables "
-                "WHERE table_catalog = 'previous' AND table_schema = ? AND table_name = ?",
-                [schema, name],
-            ).fetchone()[0]
-        }
-        if not tables:
-            return []
-        table, url_column = next(iter(tables.items()))
-        columns = ", ".join(
-            "strftime(retrieved_at, '%Y-%m-%dT%H:%M:%S+00:00') AS retrieved_at"
-            if c == "retrieved_at"
-            else f"{url_column} AS url"
-            if c == "url"
-            else c
-            for c in SCHEMA.names
-        )
-        return con.execute(f"SELECT {columns} FROM previous.{schema}.{table}").fetch_arrow_table().to_pylist()
+        yield con
     finally:
         con.close()
+
+
+def previous_rows(schema: str) -> list[dict]:
+    """前のバージョンの <schema>.source_files。fdl checkout した作業中のカタログから読む。
+
+    移行用: 改名前のバージョンは <schema>.source_file (url 列) なので、source_files が無いときはそちらから読む。
+    公開中のバージョンがすべて source_files になった後の最初の変更で、この分岐を消す。
+    """
+    with previous_catalog() as con:
+        if con is None:
+            logger.info("  %s: FDL_WORKING が無いので、前のバージョンのファイル一覧は引き継がない", schema)
+        return read_previous_rows(con, schema)
+
+
+def previous_table_exists(con, schema: str, table: str) -> bool:
+    return con is not None and bool(
+        con.execute(
+            "SELECT count(*) FROM information_schema.tables "
+            "WHERE table_catalog = 'previous' AND table_schema = ? AND table_name = ?",
+            [schema, table],
+        ).fetchone()[0]
+    )
+
+
+def read_previous_rows(con, schema: str) -> list[dict]:
+    tables = {
+        name: url_column
+        for name, url_column in (("source_files", "source_url"), ("source_file", "url"))
+        if previous_table_exists(con, schema, name)
+    }
+    if not tables:
+        return []
+    table, url_column = next(iter(tables.items()))
+    columns = ", ".join(
+        "strftime(retrieved_at, '%Y-%m-%dT%H:%M:%S+00:00') AS retrieved_at"
+        if c == "retrieved_at"
+        else f"{url_column} AS url"
+        if c == "url"
+        else c
+        for c in SCHEMA.names
+    )
+    return con.execute(f"SELECT {columns} FROM previous.{schema}.{table}").fetch_arrow_table().to_pylist()
 
 
 def fetch(url: str, path: Path, previous: list[dict], page_url: str | None = None) -> dict:
