@@ -6,7 +6,7 @@ SELECT
     CAST(cat01_metadata->>'$.level' AS INTEGER) AS industry_level,
     NULLIF(cat01_metadata->>'$.parent_code', '') AS parent_industry_code,
     time,
-    MAKE_DATE(CAST(LEFT(time, 4) AS INTEGER), CAST(RIGHT(time, 2) AS INTEGER), 1) AS month_start,
+    MAKE_DATE(CAST(LEFT(time, 4) AS INTEGER), CAST(RIGHT(time, 2) AS INTEGER), 1) AS month,
     SUBSTR(time, 5, 2) = '90' AS is_preliminary,
     CAST(value AS BIGINT) AS sales_million_yen
 FROM {{ ref('raw_service_industry_sales_monthly') }}

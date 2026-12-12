@@ -47,7 +47,7 @@
 | `business_outlook` | 法人企業景気予測調査 | [説明](docs/business_outlook/index.md) |
 | `building_starts` | 建築着工統計調査 | [説明](models/building_starts/mart/building_starts_construction_starts_by_use_and_city_annual.md) |
 | `commerce` | 商業動態統計調査 | [説明](models/commerce/mart/commerce_sales_by_business_monthly.md) |
-| `service_industry` | サービス産業動態統計調査（全国・産業別の月次売上高） | [説明](models/service_industry/mart/service_industry_sales_by_industry_monthly.tabledoc.yml) |
+| `service_industry` | サービス産業動態統計調査（全国・産業別の月次売上高） | [説明](models/service_industry/mart/service_industry_sales_by_industry_monthly.md) |
 | `job_placement` | 一般職業紹介状況（職業安定業務統計） | [説明](docs/job_placement/index.md) |
 | `construction` | 建設総合統計・建設工事受注動態統計調査 | [説明](docs/construction/index.md) |
 | `rail_transport` | 鉄道輸送統計調査 | [説明](models/rail_transport/mart/rail_transport_passengers_by_operator_type_monthly.md) |
