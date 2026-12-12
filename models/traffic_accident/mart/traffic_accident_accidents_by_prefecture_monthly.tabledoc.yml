@@ -1,0 +1,38 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県別の月中の交通事故発生状況
+  en: Monthly traffic accidents by prefecture
+description:
+  ja: 警察庁「交通事故統計月報」表4-1から、都道府県ごとの月中の人身事故発生件数、24時間以内死者数、負傷者数を収録します。1行は1都道府県の1か月分です。警察庁は12月末について別資料を案内しています。
+  en: Table 4-1 of the National Police Agency's Monthly Traffic Accident Statistics gives counts of injury or fatal crashes, persons who died within 24 hours, and injured persons. Each row covers one prefecture and one survey month. The agency lists year-end figures in a separate report.
+topics:
+  - e-stat
+  - 交通事故
+primary_key: [month, prefecture_code]
+sources:
+  - id: files-00130002
+    url: https://www.e-stat.go.jp/stat-search/files?layout=dataset&toukei=00130002&tstat=000001032727
+columns:
+  - name: month
+    title: 調査月
+    description: 調査月の初日（DATE）
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 01～47の2桁表記
+  - name: source_region_code
+    title: 原表の地域コード
+    description: 表4-1に記載されたコード。表記の桁数と、一部の岩手・宮城の県名と一致しない値も保存しています
+  - name: source_prefecture_name
+    title: 原表の都道府県名
+    description: 警察庁の略称。北海道は「北海道 計」の行を北海道と表示します
+  - name: accident_count_provisional
+    title: 人身事故の発生件数（速報値）
+  - name: fatality_count_final
+    title: 事故から24時間以内の死者数（表4-1の確定値）
+  - name: injured_count_provisional
+    title: 負傷者数（速報値）
+  - name: stat_infid
+    title: e-Stat の統計表ファイル ID
+  - name: source_sha256
+    title: 取得ファイルの SHA-256
+    description: source_files の sha256 と照合できます
