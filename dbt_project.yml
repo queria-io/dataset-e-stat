@@ -81,6 +81,13 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    service_industry:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     construction:
       raw:
         +materialized: ephemeral

@@ -392,6 +392,8 @@ schemas:
     title: 建築着工統計調査
   - name: commerce
     title: 商業動態統計調査
+  - name: service_industry
+    title: サービス産業動態統計調査
   - name: job_placement
     title: 一般職業紹介状況（職業安定業務統計）
     documents:

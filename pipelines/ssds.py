@@ -4,6 +4,8 @@ import dlt
 import pyarrow as pa
 from estat_api_dlt_helper import estat_source, estat_table
 
+from pipelines.service_industry_sales import RESOURCE_NAME, sales_resource
+
 
 def drop_stat_inf(table: pa.Table) -> pa.Table:
     """行ごとに複製される stat_inf (統計表メタ) 列を落とす。
@@ -20,6 +22,9 @@ def drop_stat_inf(table: pa.Table) -> pa.Table:
 
 
 def _build_table(app_id: str, t: dict):
+    if t["name"] == RESOURCE_NAME:
+        return sales_resource(app_id, t).add_map(drop_stat_inf)
+
     # api_params は取得そのものを絞る (cdCat01 等)。分類軸の一部しか要らない表で
     # 全量を取ると、使わない区分のために取得も保存も何倍にもなる。取得後に
     # dbt で捨てるのでは API の往復が減らない。
