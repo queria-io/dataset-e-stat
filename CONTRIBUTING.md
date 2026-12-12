@@ -79,8 +79,18 @@ Check updates は表の更新日の代わりに、その政府統計コードの
 取るので、取得に 30 分ほどかかります。`catalog_modified_date` には廃置分合等の一覧の最新の施行日を書き、
 Check updates はこれと比べます。
 
-在留外国人統計の `foreign_residents` グループは、[e-Stat の配布一覧](https://www.e-stat.go.jp/stat-search/files?toukei=00250012)
-で確認した全半期のT1を取得します。`uv run python load_local.py fetch foreign_residents` で取得でき、APIキーは不要です。
-新しい期を収録するときは `through_period` を進め、既存の期を残して `periods` に新しい期を足します。
-訂正時は該当期の配布IDとSHA-256を確認し、T1の明細行数と同じ半期の第1表（01-1）の総数で照合します。
-`catalog_modified_date` と各表の `updated_date` もそろえて、全期間を取り直します。
+### 在留外国人統計
+
+`foreign_residents` の週次監視と取得は、[e-Statの配布一覧](https://www.e-stat.go.jp/stat-search/files?toukei=00250012&layout=dataset)
+のT1を、半期ごとの配布IDと公開・更新日で照合します。新しい期を追加するときは
+`through_period` を進め、既存の期を残して `periods` に新しい期を足します。追加・訂正では
+T1の配布ID・公開（更新）日・SHA-256・明細行数と、同じ半期の第1表（01-1）の総数を確認します。
+`catalog_modified_date` と各表の `updated_date` は `published_on` の最大日付にそろえます。
+
+`uv run python load_local.py fetch foreign_residents` はAPIキー不要です。
+一覧と設定が一致してから、保全指定のない各期を毎回ダウンロードしてSHA-256を照合します。
+一覧のIDと日付が変わらない配布内容の差し替えは、週次監視では検出できません。
+保全指定のない期は、次のダウンロード時にSHA-256で検出します。
+配布終了などで取り直せない期は、既存カタログに取り込み済みの場合に `archived: true` を付けます。
+ロード前に作業カタログでその期の明細・人数・出典を照合します。初回ロードには各期の元ファイルが必要です。
+保全した期が再配布されて配布IDか更新日が変わったら、保全指定を外して訂正を取り込みます。

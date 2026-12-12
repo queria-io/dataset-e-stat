@@ -1,4 +1,5 @@
 import hashlib
+import os
 import shutil
 import tempfile
 import unittest
@@ -11,11 +12,16 @@ import pyarrow.parquet as pq
 from openpyxl import Workbook
 
 from pipelines import foreign_residents as residents
+from scripts import check_local_updates
 
 JUNE = date(2024, 6, 30)
 DECEMBER = date(2024, 12, 31)
 HEADER = ("国籍・地域", "在留資格", "性別", "年齢", "都道府県", "在留外国人数")
-PREFECTURES = [f"{i:02}：{i}県" for i in range(1, 48)] + ["48：未定・不詳"]
+PREFECTURES = [f"{code}：{name}" for code, name in residents.PREFECTURE_NAMES.items()]
+JUNE_ID = "000040228085"
+DECEMBER_ID = "000040292372"
+JUNE_PUBLISHED = "2024-12-13"
+DECEMBER_PUBLISHED = "2025-07-11"
 
 
 class ForeignResidentsTests(unittest.TestCase):
@@ -70,6 +76,7 @@ class ForeignResidentsTests(unittest.TestCase):
     def entry(self, file, infid, count=2):
         return {
             "stat_infid": infid,
+            "published_on": JUNE_PUBLISHED if infid == JUNE_ID else DECEMBER_PUBLISHED,
             "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
             "rows": len(PREFECTURES),
             "total": len(PREFECTURES) * count,
@@ -79,7 +86,7 @@ class ForeignResidentsTests(unittest.TestCase):
         for period in (JUNE, DECEMBER):
             with self.subTest(period=period):
                 file = self.workbook(period)
-                table = residents.parse_t1(file, period, self.entry(file, "001"))
+                table = residents.parse_t1(file, period, self.entry(file, JUNE_ID))
                 unknown = table.to_pylist()[-1]
                 self.assertEqual(unknown["prefecture_code"], "48")
                 self.assertEqual(unknown["prefecture_name"], "未定・不詳")
@@ -94,6 +101,7 @@ class ForeignResidentsTests(unittest.TestCase):
             ("性別", "3：その他"),
             ("性別", "4:その他"),
             ("都道府県", "49：未定・不詳"),
+            ("都道府県", "01：沖縄県"),
             ("都道府県", "48：沖縄県"),
             ("年齢", "不詳"),
             (residents.AGE_GROUP_HEADER, "02_５～９歳"),
@@ -105,17 +113,17 @@ class ForeignResidentsTests(unittest.TestCase):
             with self.subTest(field=field, value=value):
                 file = self.workbook(DECEMBER, bad_cell=(field, value))
                 with self.assertRaisesRegex(ValueError, "2 行目"):
-                    residents.parse_t1(file, DECEMBER, self.entry(file, "002"))
+                    residents.parse_t1(file, DECEMBER, self.entry(file, DECEMBER_ID))
 
     def test_duplicate_wrong_period_and_total(self):
         file = self.workbook(JUNE, duplicate=True)
         with self.assertRaisesRegex(ValueError, "重複"):
-            residents.parse_t1(file, JUNE, self.entry(file, "001"))
+            residents.parse_t1(file, JUNE, self.entry(file, JUNE_ID))
         file = self.workbook(JUNE)
         with self.assertRaisesRegex(ValueError, "データシート"):
-            residents.parse_t1(file, DECEMBER, self.entry(file, "001"))
+            residents.parse_t1(file, DECEMBER, self.entry(file, JUNE_ID))
         with self.assertRaisesRegex(ValueError, "人数照合"):
-            residents.parse_t1(file, JUNE, self.entry(file, "001", count=3))
+            residents.parse_t1(file, JUNE, self.entry(file, JUNE_ID, count=3))
 
     def test_missing_half_year(self):
         for missing in (JUNE, DECEMBER):
@@ -129,13 +137,14 @@ class ForeignResidentsTests(unittest.TestCase):
         self.workbook(JUNE)
         self.workbook(DECEMBER)
         originals = {
-            "001": self.root / f"{JUNE}.xlsx",
-            "002": self.root / f"{DECEMBER}.xlsx",
+            JUNE_ID: self.root / f"{JUNE}.xlsx",
+            DECEMBER_ID: self.root / f"{DECEMBER}.xlsx",
         }
-        june_entry = self.entry(originals["001"], "001")
-        december_entry = self.entry(originals["002"], "002")
+        june_entry = self.entry(originals[JUNE_ID], JUNE_ID)
+        december_entry = self.entry(originals[DECEMBER_ID], DECEMBER_ID)
         spec = {
             "through_period": str(DECEMBER),
+            "catalog_modified_date": DECEMBER_PUBLISHED,
             "periods": {str(JUNE): june_entry, str(DECEMBER): december_entry},
             "tables": self.tables,
         }
@@ -143,8 +152,8 @@ class ForeignResidentsTests(unittest.TestCase):
         missing = False
 
         def fetch(url, path, previous, page_url):
-            infid = "001" if "statInfId=001" in url else "002"
-            if missing and infid == "002":
+            infid = JUNE_ID if f"statInfId={JUNE_ID}" in url else DECEMBER_ID
+            if missing and infid == DECEMBER_ID:
                 raise HTTPError(url, 404, "Not Found", None, None)
             shutil.copyfile(originals[infid], path)
             return {
@@ -153,23 +162,33 @@ class ForeignResidentsTests(unittest.TestCase):
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             }
 
-        with patch.object(residents.source_file, "fetch", side_effect=fetch):
+        releases = {
+            JUNE: (JUNE_ID, JUNE_PUBLISHED),
+            DECEMBER: (DECEMBER_ID, DECEMBER_PUBLISHED),
+        }
+        with (
+            patch.object(residents.catalog, "releases", return_value=releases),
+            patch.object(residents.source_file, "fetch", side_effect=fetch),
+        ):
             residents.fetch_local(None, spec, self.path)
             old_data, old_ledger = [self.path(t).read_bytes() for t in self.tables]
             self.workbook(DECEMBER, count=3)
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 residents.fetch_local(None, spec, self.path)
             spec["periods"][str(DECEMBER)] = self.entry(
-                originals["002"], "002", count=3
+                originals[DECEMBER_ID], DECEMBER_ID, count=3
             )
             missing = True
-            with self.assertRaises(HTTPError):
+            with self.assertRaisesRegex(ValueError, "再試行しても取得できない"):
                 residents.fetch_local(None, spec, self.path)
             self.assertEqual(
                 [self.path(t).read_bytes() for t in self.tables], [old_data, old_ledger]
             )
+            with self.assertRaisesRegex(ValueError, "Parquet"):
+                residents.validate_local(spec, self.path)
             missing = False
             residents.fetch_local(None, spec, self.path)
+            residents.validate_local(spec, self.path)
 
         rows = pq.read_table(self.path(self.tables[0])).to_pylist()
         self.assertEqual({row["as_of_date"] for row in rows}, {JUNE, DECEMBER})
@@ -177,3 +196,134 @@ class ForeignResidentsTests(unittest.TestCase):
             sum(row["resident_count"] for row in rows if row["as_of_date"] == DECEMBER),
             144,
         )
+
+    def test_removed_workbook_can_only_be_loaded_from_existing_catalog(self):
+        first = self.entry(self.workbook(JUNE), JUNE_ID)
+        latest_file = self.workbook(DECEMBER)
+        latest = self.entry(latest_file, DECEMBER_ID)
+        spec = {
+            "through_period": str(DECEMBER),
+            "catalog_modified_date": DECEMBER_PUBLISHED,
+            "periods": {str(JUNE): first, str(DECEMBER): latest},
+            "tables": self.tables,
+        }
+
+        def fetch(url, path, previous, page_url):
+            self.assertIn(DECEMBER_ID, url)
+            shutil.copyfile(latest_file, path)
+            return {"url": url, "sha256": latest["sha256"]}
+
+        with (
+            patch.object(
+                residents.catalog,
+                "releases",
+                return_value={DECEMBER: (DECEMBER_ID, DECEMBER_PUBLISHED)},
+            ),
+            patch.object(residents.source_file, "fetch", side_effect=fetch) as download,
+        ):
+            with self.assertRaisesRegex(ValueError, "配布一覧にありません"):
+                residents.fetch_local(None, spec, self.path)
+            download.assert_not_called()
+            first["archived"] = True
+            residents.fetch_local(None, spec, self.path)
+            download.assert_called_once()
+
+        target = self.root / "missing.sqlite"
+        with (
+            patch.dict(os.environ, {"FDL_WORKING": str(target)}),
+            self.assertRaisesRegex(ValueError, f"{JUNE}: archived"),
+        ):
+            residents.validate_local(spec, self.path)
+        self.assertFalse(target.exists())
+
+    def test_catalog_stops_stale_manifest_before_download(self):
+        spec = {
+            "through_period": str(JUNE),
+            "catalog_modified_date": JUNE_PUBLISHED,
+            "periods": {str(JUNE): self.entry(self.workbook(JUNE), JUNE_ID)},
+            "tables": self.tables,
+        }
+        releases = {
+            JUNE: (JUNE_ID, JUNE_PUBLISHED),
+            DECEMBER: (DECEMBER_ID, DECEMBER_PUBLISHED),
+        }
+        with (
+            patch.object(residents.catalog, "releases", return_value=releases),
+            patch.object(residents.source_file, "fetch") as download,
+        ):
+            with self.assertRaisesRegex(ValueError, "T1 が公開されました"):
+                residents.fetch_local(None, spec, self.path)
+            download.assert_not_called()
+            spec["catalog_modified_date"] = DECEMBER_PUBLISHED
+            with self.assertRaisesRegex(ValueError, "published_on"):
+                residents.fetch_local(None, spec, self.path)
+
+    def test_pinned_identifiers_validated_before_network(self):
+        for field, invalid in (("stat_infid", 400228085), ("sha256", "NOT_A_SHA")):
+            entry = self.entry(self.workbook(JUNE), JUNE_ID)
+            entry[field] = invalid
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                residents.periods(
+                    {
+                        "through_period": str(JUNE),
+                        "catalog_modified_date": JUNE_PUBLISHED,
+                        "periods": {str(JUNE): entry},
+                    }
+                )
+
+
+class CatalogTests(unittest.TestCase):
+    def test_official_listing_distinguishes_t1_from_t2_and_follows_updates_by_period(
+        self,
+    ):
+        def article(number, infid, updated, region):
+            return f"""
+            <article class="stat-resource_list-item stat-resource_list-item-dataset">
+              <span class="stat-sp">調査年月&nbsp;&nbsp;</span>2024年12月
+              <span class="stat-sp">公開（更新）日&nbsp;&nbsp;</span>{updated}
+              <a href="/stat-search/file-download?statInfId={infid}&fileKind=0">EXCEL</a>
+              <span class="stat-separator">{number}</span>
+              <span class="stat-separator">在留外国人統計テーブルデータ（国籍・地域別　{region}　年齢・性別）</span>
+            </article>
+            """
+
+        html = (
+            '<div class="stat-paginate-index rig">1/2ページ</div>'
+            + article("24-12-t1", DECEMBER_ID, DECEMBER_PUBLISHED, "都道府県別")
+            + article("24-12-t2", "000040292373", "2025-07-28", "市区町村別")
+        )
+        found, last = residents.catalog.parse_page(html, 1)
+        self.assertEqual(last, 2)
+        self.assertEqual(found, {DECEMBER: (DECEMBER_ID, DECEMBER_PUBLISHED)})
+        with self.assertRaisesRegex(ValueError, "ページが進まない"):
+            residents.catalog.parse_page(html, 2)
+        with self.assertRaisesRegex(ValueError, "配布情報"):
+            residents.catalog.parse_page(html.replace("24-12-t1", "unknown"), 1)
+
+        spec = {
+            "title": "在留外国人統計",
+            "fetcher": "foreign_residents",
+            "periods": {
+                str(DECEMBER): {
+                    "stat_infid": DECEMBER_ID,
+                    "published_on": DECEMBER_PUBLISHED,
+                }
+            },
+        }
+        with patch.object(residents.catalog, "releases", return_value=found):
+            self.assertEqual(check_local_updates.changed_tables("unused", spec), [])
+        corrected, _ = residents.catalog.parse_page(
+            html.replace(DECEMBER_PUBLISHED, "2025-07-30"), 1
+        )
+        with patch.object(residents.catalog, "releases", return_value=corrected):
+            lines = check_local_updates.changed_tables("unused", spec)
+        self.assertIn("2025-07-30", lines[0])
+        self.assertNotIn("2025-07-28", lines[0])
+        body = check_local_updates.issue_body("foreign_residents", spec, lines)
+        for expected in (
+            "periods",
+            "through_period",
+            "archived: true",
+            "CONTRIBUTING.md",
+        ):
+            self.assertIn(expected, body)

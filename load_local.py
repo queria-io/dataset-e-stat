@@ -9,7 +9,7 @@ sync の中はファイルのロードと対象の dbt だけで数分になり�
     uv run --env-file .env python load_local.py fetch census_2025   # 取得 (data/local/ に保存)
     FDL_TOKEN=... scripts/build.sh --env-file .env python load_local.py load census_2025
 
-fetch は表ごとに Parquet を書き、書き終えた表は次から飛ばす。取得した表の e-Stat の
+統計表 API の fetch は表ごとに Parquet を書き、書き終えた表は次から飛ばす。取得した表の e-Stat の
 更新日が local_tables.yml の updated_date と食い違うと止まる (見張りの基準がずれるため)。
 Parquet の名前に updated_date を入れるので、yml の日付を直すと前の取得分は読まれず、
 fetch は取り直し、load は取り直す前なら止まる。
@@ -165,14 +165,14 @@ def main():
         raise SystemExit(f"使い方: load_local.py fetch|load <group> (受け取った引数: {args})")
     command, group = args
     spec = load_group(group)
+    fetcher = importlib.import_module(f"pipelines.{spec['fetcher']}") if "fetcher" in spec else None
 
     if command == "fetch":
         app_id = os.environ["ESTAT_API_KEY"] if spec.get("requires_api_key", True) else None
-        if "fetcher" in spec:
+        if fetcher:
             # e-Stat のデータベースに無く、統計表ファイルで配られる統計。
             # pipelines/<fetcher>.py の fetch_local が表ごとの Parquet を書く
-            module = importlib.import_module(f"pipelines.{spec['fetcher']}")
-            module.fetch_local(app_id, spec, lambda t: cache_path(group, t))
+            fetcher.fetch_local(app_id, spec, lambda t: cache_path(group, t))
             return
         for table in spec["tables"]:
             fetch(app_id, group, table, keep_order=spec.get("class_order", False))
@@ -180,6 +180,8 @@ def main():
 
     # 一部の表だけを更新しないように、ロードより先に全表が揃っていることを確かめる
     resources = [cached_resource(group, t) for t in spec["tables"]]
+    if validate := getattr(fetcher, "validate_local", None):
+        validate(spec, lambda t: cache_path(group, t))
 
     # 宛先から dlt の状態を読み戻さない (load_local_mesh.py と同じ理由。_source の
     # _dlt_pipeline_state が大きく、R2 越しに読むと時間切れになる)。replace で全件を
@@ -189,7 +191,10 @@ def main():
         f"estat_local_{group}", preserve_insertion_order=spec.get("preserve_insertion_order", False)
     )
     info = pipeline.run(resources)
+    info.raise_on_failed_jobs()
     logger.info(f"  {group}: {info}")
+    if validate_loaded := getattr(fetcher, "validate_loaded", None):
+        validate_loaded(spec)
     dbt_build(select=spec["dbt_select"])
 
 

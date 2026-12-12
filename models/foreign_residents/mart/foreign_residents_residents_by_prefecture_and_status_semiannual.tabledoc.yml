@@ -9,7 +9,7 @@ topics:
   - 在留外国人
   - 在留資格
   - e-stat
-primary_key: [as_of_date, prefecture_code, nationality_code, residence_status_code, sex_code, age]
+primary_key: [as_of_date, source_prefecture_code, nationality_code, residence_status_code, sex_code, age]
 sources:
   - id: files-00250012
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00250012
@@ -22,13 +22,17 @@ columns:
     description: 5桁の都道府県コード。「未定・不詳」はNULLです。
     entity: prefecture
   - name: prefecture_code
+    title: 都道府県コード
+    description: 01～47の2桁表記。「未定・不詳」はNULLです。
+    entity: prefecture
+  - name: source_prefecture_code
     title: 原表の都道府県コード
     description: 01～47の2桁表記。48は「未定・不詳」です。
   - name: prefecture
     title: 原表の都道府県名
   - name: region_code
     title: 州コード
-    description: 国籍・地域コードの先頭2桁です。07は無国籍です。
+    description: 国籍・地域コードの先頭2桁です。01はアジア、02はヨーロッパ、03はアフリカ、04は北アメリカ、05は南アメリカ、06はオセアニア、07は無国籍です。
   - name: nationality_code
     title: 原表の国籍・地域コード
     description: 州コード2桁と国籍・地域番号3桁をアンダースコアでつないだ値です。

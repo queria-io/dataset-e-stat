@@ -25,26 +25,31 @@ groups:
     periods:
       "2024-06-30":
         stat_infid: "000040228085"
+        published_on: "2024-12-13"
         sha256: 8751d0ff6e4289e7c7ff885bc7026f353cf4e076f325b8cc8dcca049d12cc8b0
         rows: 434972
         total: 3588956
       "2024-12-31":
         stat_infid: "000040292372"
+        published_on: "2025-07-11"
         sha256: c523f699fed40f1bc7d2a975199c0669918e374c408a7423ce510c60500b3fb4
         rows: 444173
         total: 3768977
       "2025-06-30":
         stat_infid: "000040379765"
+        published_on: "2025-12-12"
         sha256: 18a765b29c8ba37e78254e0eb588499545fc7bf8738b69ea5e7deced38c99539
         rows: 457836
         total: 3956619
       "2025-12-31":
         stat_infid: "000040472265"
+        published_on: "2026-07-10"
         sha256: 3a7c603c42927fc441ba0c062777223754d238df904bd15a034220dffd229a86
         rows: 468641
         total: 4125395
       "2026-06-30":
         stat_infid: "000040545186"
+        published_on: "2026-12-11"
         sha256: 563d53f97e7a99cea868aff4ce52d125d670f52346075057a1a2c58990395fc0
         rows: 477472
         total: 4281026

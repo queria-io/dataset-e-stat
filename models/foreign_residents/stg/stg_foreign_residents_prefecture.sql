@@ -1,7 +1,8 @@
 SELECT
     as_of_date,
     CASE WHEN prefecture_code <> '48' THEN prefecture_code || '000' END AS area_code,
-    prefecture_code,
+    nullif(prefecture_code, '48') AS prefecture_code,
+    prefecture_code AS source_prefecture_code,
     prefecture_name AS prefecture,
     left(nationality_code, 2) AS region_code,
     nationality_code,
