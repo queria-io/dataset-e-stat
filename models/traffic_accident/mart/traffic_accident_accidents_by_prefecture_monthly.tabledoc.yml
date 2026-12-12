@@ -17,6 +17,7 @@ columns:
     title: 調査月
     description: 調査月の初日（DATE）
   - name: prefecture_code
+    entity: prefecture
     title: 都道府県コード
     description: 01～47の2桁表記
   - name: source_region_code

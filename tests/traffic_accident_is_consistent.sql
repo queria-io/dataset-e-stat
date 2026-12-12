@@ -42,3 +42,12 @@ WHERE f.source_url IS NULL
     OR m.accident_count_provisional IS NULL OR m.accident_count_provisional < 0
     OR m.fatality_count_final IS NULL OR m.fatality_count_final < 0
     OR m.injured_count_provisional IS NULL OR m.injured_count_provisional < 0
+
+UNION ALL
+SELECT NULL::DATE, 'no monthly rows'
+WHERE NOT EXISTS (SELECT 1 FROM monthly)
+UNION ALL
+SELECT NULL::DATE, 'duplicate source file'
+FROM {{ ref('traffic_accident_source_files') }}
+GROUP BY source_url, sha256
+HAVING count(*) > 1
