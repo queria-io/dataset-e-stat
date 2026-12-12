@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 交通事故統計月報の取得ファイル
+  en: Source files of the Monthly Traffic Accident Statistics
+description:
+  ja: 警察庁「交通事故統計月報」表4-1の CSV の取得記録です。同一 URL で内容が変わった場合は、SHA-256 ごとに記録します。
+  en: Retrieval records for Table 4-1 CSV files from the National Police Agency. A change in content at the same URL creates a separate record for the new SHA-256 digest.
+topics:
+  - e-stat
+  - 交通事故
+  - 取得ファイル
+primary_key: [source_url, sha256]
+sources:
+  - id: files-00130002
+    url: https://www.e-stat.go.jp/stat-search/files?layout=dataset&toukei=00130002&tstat=000001032727
+columns:
+  - name: source_url
+    title: ファイルの URL
+  - name: page_url
+    title: 掲載ページの URL
+  - name: sha256
+    title: SHA-256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得日時（UTC）
+  - name: etag
+    title: ETag
+  - name: last_modified
+    title: Last-Modified
