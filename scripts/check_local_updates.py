@@ -24,6 +24,11 @@ from pathlib import Path
 
 import yaml
 
+if __package__:
+    from . import foreign_residents_catalog
+else:
+    import foreign_residents_catalog
+
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData"
 CATALOG_API = "https://api.e-stat.go.jp/rest/3.0/app/json/getDataCatalog"
@@ -132,6 +137,8 @@ def _matches(title: dict, catalog_filter: dict) -> bool:
 
 
 def changed_tables(app_id: str, group: dict) -> list[str]:
+    if group.get("fetcher") == "foreign_residents":
+        return foreign_residents_catalog.changes(group, foreign_residents_catalog.releases())
     if group.get("fetcher") == "municipality_history":
         # 統計表データベースに無い「市区町村を探す」の一覧。廃置分合等の最新の施行日で見る
         now = latest_municipality_change()
@@ -160,6 +167,16 @@ def changed_tables(app_id: str, group: dict) -> list[str]:
 
 
 def issue_body(name: str, group: dict, lines: list[str]) -> str:
+    if group.get("fetcher") == "foreign_residents":
+        return "\n".join([
+            f"{group['title']}の配布情報が変わりました。",
+            "",
+            *lines,
+            "",
+            "1. local_tables.yml の periods を照合し、新期なら through_period も進める。訂正は該当期の配布ID・公開（更新）日・SHA-256・明細行数と第1表総数を確認する。",
+            "2. 配布が終わった期は設定から消さず、取込済みの明細と出典があることを確認して archived: true を付ける。",
+            "3. CONTRIBUTING.md の在留外国人統計の手順に従い、日付をそろえて fetch とローカル検証を行う。",
+        ])
     return "\n".join(
         [
             f"{group['title']}（local_tables.yml の {name}）の統計表が e-Stat で更新されました。",

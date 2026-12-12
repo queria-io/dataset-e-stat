@@ -32,6 +32,7 @@
 | `labor` | 労働力調査 | [説明](docs/labor/index.md) |
 | `production` | 経済産業省生産動態統計 | [説明](models/production/mart/production_output_shipments_and_inventory_by_product_monthly.md) |
 | `manufacture` | 工業統計調査 | [説明](models/manufacture/mart/manufacture_manufacturing_by_industry_and_city_annual.md) |
+| `foreign_residents` | 在留外国人統計（都道府県別・半期末） | [説明](docs/foreign_residents/index.md) |
 | `migration` | 住民基本台帳人口移動報告 | [説明](docs/migration/index.md) |
 | `local_finance` | 地方財政状況調査 | [説明](docs/local_finance/index.md) |
 | `retail_price` | 小売物価統計調査 | [説明](models/retail_price/mart/retail_price_average_prices_by_item_and_city_annual.md) |

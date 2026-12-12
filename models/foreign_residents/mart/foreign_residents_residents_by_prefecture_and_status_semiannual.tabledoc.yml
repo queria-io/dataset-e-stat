@@ -1,0 +1,59 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県・在留資格別の在留外国人数（半期末）
+  en: Foreign residents by prefecture and residence status at half-year end
+description:
+  ja: 出入国在留管理庁「在留外国人統計」の都道府県別テーブルデータ（T1）を加工した表です。2024年6月末以降の6月末・12月末を対象に、都道府県、国籍・地域、在留資格、性別、年齢の組ごとの在留外国人数を収録します。
+  en: Adapted from the Immigration Services Agency of Japan's Statistics on Foreign Residents (prefecture-level file T1). Counts are broken down by prefecture, nationality or region, residence status, sex, and age at the end of June and December from June 2024 onward.
+topics:
+  - 在留外国人
+  - 在留資格
+  - e-stat
+primary_key: [as_of_date, source_prefecture_code, nationality_code, residence_status_code, sex_code, age]
+sources:
+  - id: files-00250012
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00250012
+columns:
+  - name: as_of_date
+    title: 調査時点
+    description: 6月30日または12月31日
+  - name: area_code
+    title: 標準地域コード
+    description: 5桁の都道府県コード。「未定・不詳」はNULLです。
+    entity: prefecture
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 01～47の2桁表記。「未定・不詳」はNULLです。
+    entity: prefecture
+  - name: source_prefecture_code
+    title: 原表の都道府県コード
+    description: 01～47の2桁表記。48は「未定・不詳」です。
+  - name: prefecture
+    title: 原表の都道府県名
+  - name: region_code
+    title: 州コード
+    description: 国籍・地域コードの先頭2桁です。01はアジア、02はヨーロッパ、03はアフリカ、04は北アメリカ、05は南アメリカ、06はオセアニア、07は無国籍です。
+  - name: nationality_code
+    title: 原表の国籍・地域コード
+    description: 州コード2桁と国籍・地域番号3桁をアンダースコアでつないだ値です。
+  - name: nationality_name
+    title: 原表の国籍・地域名
+  - name: residence_status_code
+    title: 原表の在留資格コード
+  - name: residence_status_name
+    title: 原表の在留資格名
+  - name: sex_code
+    title: 原表の性別コード
+  - name: sex
+    title: 原表の性別
+  - name: age
+    title: 年齢
+    description: 0～79は各歳、80は「80歳以上」です。
+  - name: age_group
+    title: 年齢の5歳階級
+    description: 各歳の値から全期間で同じ表記にそろえています。80歳以上は一つの区分です。
+  - name: resident_count
+    title: 在留外国人数（人）
+  - name: source_sha256
+    title: 取得ファイルのSHA-256
+    description: source_files の sha256 と照合できます。

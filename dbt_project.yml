@@ -130,6 +130,13 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    foreign_residents:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     energy_consumption:
       raw:
         +materialized: ephemeral
