@@ -1,2 +1,2 @@
 SELECT *
-FROM read_parquet('data/accommodation/prefecture_monthly.parquet')
+FROM read_parquet('data/accommodation/current/prefecture_monthly.parquet')

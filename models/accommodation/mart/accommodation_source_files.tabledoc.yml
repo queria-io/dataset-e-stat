@@ -3,8 +3,8 @@ title:
   ja: 宿泊旅行統計調査の取得ファイル
   en: Source files of the Overnight Travel Statistics Survey
 description:
-  ja: 観光庁「宿泊旅行統計調査」第2表の取得に使ったExcelファイルの台帳です。同じURLで内容が変わると、SHA-256ごとに記録します。
-  en: Retrieval records for the Excel workbooks used to read Table 2 of the Japan Tourism Agency's Overnight Travel Statistics Survey. Each distinct digest is recorded for a URL.
+  ja: 観光庁「宿泊旅行統計調査」第2表の配布ファイルを取得した際にQueriaが作成した台帳です。同じURLで内容が変わると、SHA-256ごとに記録します。
+  en: Queria compiles these records when retrieving Excel workbooks for Table 2 of the Japan Tourism Agency's Overnight Travel Statistics Survey. Each distinct digest is recorded for a URL.
 topics:
   - e-stat
   - 宿泊
@@ -16,6 +16,9 @@ sources:
   - id: overnight-travel-statistics
     title: 宿泊旅行統計調査（観光庁）
     url: https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html
+  - id: tourism-agency-terms
+    title: 観光庁サイトの利用条件（公共データ利用規約 第1.0版）
+    url: https://www.mlit.go.jp/kankocho/site-policy.html
 columns:
   - name: source_url
     title: ファイルのURL
