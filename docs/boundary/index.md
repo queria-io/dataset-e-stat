@@ -60,12 +60,14 @@ LIMIT 5
 たとえば石巻市鮎川浜にある島の点を、原典と同じ経度・緯度の順に指定して検索できます。
 
 ```sql
-SELECT DISTINCT key_code, prefecture, city_and_county, area_name
+SELECT DISTINCT key_code, city_code, local_government_code, prefecture, city_and_county, area_name
 FROM e_stat.boundary.small_area_boundary_parts
 WHERE ST_Covers(geometry, ST_Point(141.56758835, 38.29123278))
 ```
 
 同じ `key_code` に複数の図形があるため、人口などの集計と結合するときは位置検索で得た地域コードを重複排除します。境界線上の点や都道府県間で図形が重なる場所では、複数の地域が一致することがあります。都道府県をまたぐ飛び地は所属先の都道府県コードを持ちます。原典は都道府県間で図形を接合しておらず、境界線にずれや隙間がある場合があります。図形は原典どおりで、一部に `ST_IsValid` が偽を返す図形もあります。
+
+`city_code` は2020年国勢調査時点の5桁の標準地域コードで、`local_government_code` は検査数字を付けた6桁のコードです。仙台市青葉区ならそれぞれ `04101` と `041017` です。政令指定都市の本市単位で集計するときは、行政区を本市に対応付けてください。代表境界表の `city_code` は都道府県内の3桁です。2つの境界表の結合には `key_code` を使います。
 
 出典は e-Stat（政府統計の総合窓口）の[令和2年国勢調査 町丁・字等別境界データ](https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020&coordsys=1&format=gml&datum=2011)です。配布データから対象の図形・属性を抽出して作成しています。[定義書](https://www.e-stat.go.jp/help/data-definition-information/downloaddata/A002005212020.pdf)、[境界データの注意事項](https://www.e-stat.go.jp/sites/default/files/pdf/gis/notes/00200521.pdf)、[e-Stat利用規約](https://www.e-stat.go.jp/terms-of-use)を参照してください。
 

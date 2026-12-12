@@ -17,12 +17,20 @@ topics:
   - 境界
   - GIS
   - 小地域
+  - 飛び地
+  - 島
+  - 町丁目
+  - 位置検索
 temporal_coverage: {start: "2020", end: "2020"}
 sources:
   - id: statmap-boundary-a
     url: https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020&coordsys=1&format=gml&datum=2011
   - id: small-area-boundary-definition
     url: https://www.e-stat.go.jp/help/data-definition-information/downloaddata/A002005212020.pdf
+  - id: municipal-identifier
+    url: https://www.e-stat.go.jp/help/municipalities/cities
+  - id: local-government-code
+    url: https://data.e-gov.go.jp/data/ja/dataset/soumu_20140909_0395
 columns:
   - name: key_code
     title: 地域コード
@@ -35,18 +43,24 @@ columns:
   - name: prefecture
     title: 都道府県名
   - name: city_code
-    title: 市区町村番号
-    description: 都道府県内の3桁コード。prefecture_code と連結した5桁が標準地域コード
+    title: 標準地域コード（5桁）
+    description: 2020年国勢調査の都道府県番号と市区町村番号を連結した5桁コード。政令指定都市では行政区まで識別する
+    entity: city
+  - name: local_government_code
+    title: 全国地方公共団体コード（6桁）
+    description: city_code に検査数字を付けた6桁コード。政令指定都市の行政区は区のコードを保持する
+    entity: city
   - name: city_and_county
     title: 市区町村名
   - name: area_name
     title: 町丁・字等名称
+    description: 原典で名称が記録されていない区画ではNULL
   - name: duplicate_symbol
     title: 特殊記号E
     description: 同一の地域コードに複数の境界がある場合、E1が代表、E2以降がその他の境界。境界が1件の地域では通常NULL
   - name: enclave_symbol
     title: 特殊記号D
-    description: Dは飛び地、D1は抜け地を表す原典の記号
+    description: 飛び地はD、それ以外はNULL。原典のD1は町丁・字等のコードが割り当てられていない抜け地で、収録範囲から外れる
   - name: island_symbol
     title: 特殊記号I
     description: Iは島を表す原典の記号

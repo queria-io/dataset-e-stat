@@ -16,7 +16,7 @@ matches AS (
             WHERE b.key_code = e.key_code
               AND b.duplicate_symbol IS NOT DISTINCT FROM e.duplicate_symbol
               AND b.prefecture_code = LEFT(e.key_code, 2)
-              AND b.city_code = SUBSTRING(e.key_code, 3, 3)
+              AND b.city_code = LEFT(e.key_code, 5)
         ) AS expected_count
     FROM examples AS e
     LEFT JOIN {{ ref('boundary_small_area_boundary_parts') }} AS b
