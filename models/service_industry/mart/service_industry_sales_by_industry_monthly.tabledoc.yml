@@ -1,0 +1,53 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 事業活動の産業別売上高（全国・月次）
+  en: Sales by industry of business activity (Japan, monthly)
+description:
+  ja: |-
+    総務省統計局「サービス産業動態統計調査結果」の時系列第1表から、全国の売上（収入）金額を調査月・産業別に収録しています。2025年1月以降の税込の実額（百万円）です。出典を基に Queria が加工しました。
+
+    原典にある2013年1月〜2024年12月の値は、旧「サービス産業動向調査」を標本交替などに合わせて接続した調整値です。このテーブルの収録範囲は現行調査の開始月以降です。速報は確報や訂正の公表に合わせて置き換わります。
+
+    計と内訳が同じ列に並びます。サービス産業全体を見る場合は「サービス産業計」（industry_code = '01000'）、大分類を比較する場合は industry_level = 3 で絞ります。
+  en: |-
+    Nationwide sales (income) by survey month and industry of business activity, from time series table 1 of the Statistics Bureau of Japan's Monthly Survey on Service Industries. Figures are in millions of yen, including consumption tax, from January 2025 onward. Processed by Queria.
+
+    The source provides linked values for January 2013 through December 2024, adjusted from the previous Monthly Survey on Service Industries. This table covers the current survey from its first month. Preliminary figures are replaced as final or corrected results are published.
+
+    Totals and breakdowns share the same column. Use industry_code = '01000' for the service industry total or industry_level = 3 to compare industry divisions.
+topics:
+  - e-stat
+  - サービス産業動態統計調査
+  - 売上高
+  - 産業分類
+  - 月次
+sources:
+  - id: dbview-0004024060
+    url: https://www.e-stat.go.jp/dbview?sid=0004024060
+  - id: service-industry-methodology
+    url: https://www.stat.go.jp/data/mbss/yougo.html
+columns:
+  - name: industry_code
+    title: 産業区分コード
+    description: この統計表の5桁の分類コード。00000は合計、01000はサービス産業計、20000はその他。日本標準産業分類のコードとは別体系
+  - name: industry_name
+    title: 産業区分名
+    description: e-Stat の区分名。集約された中分類や調査対象に関する注記を含む
+  - name: industry_level
+    title: 産業区分の階層
+    description: 1は合計、2はサービス産業計とその他、3は大分類、4は中分類相当、5は中分類の内訳
+  - name: parent_industry_code
+    title: 上位の産業区分コード
+    description: 原典で指定された直上の区分のコード。合計は NULL
+  - name: time
+    title: e-Stat の時間軸コード
+    description: 速報の YYYY90MMMM は確報で YYYY00MMMM に変わる。月単位で結合する場合は month_start を使う
+  - name: month_start
+    title: 調査月
+    description: 暦月の初日。industry_code と合わせて行を特定する
+  - name: is_preliminary
+    title: 速報値
+    description: e-Stat の時間軸で速報（p）とされた月は true、確報は false
+  - name: sales_million_yen
+    title: 売上（収入）金額
+    description: 消費税込みの売上（収入）金額（百万円）。原典の欠測は NULL
