@@ -1,13 +1,13 @@
 # e-Stat 統計データ
 
-政府統計の総合窓口（e-Stat）の API、統計表ファイル、統計GIS から取得した日本の公的統計を、SQL で検索・集計できるテーブルにしたデータセットです。社会・人口統計体系（SSDS）を中心に、国勢調査、経済センサス、人口動態調査など約 30 の統計をスキーマごとに収録しています。
+政府統計の総合窓口（e-Stat）のAPI、統計表ファイル、統計GISと、観光庁が配布する統計表ファイルから取得した日本の公的統計を、SQLで検索・集計できるデータセットです。社会・人口統計体系（SSDS）を中心に、国勢調査、経済センサス、人口動態調査など約30の統計をスキーマごとに収録しています。
 
 ## 出典と利用条件
 
 - [e-Stat（政府統計の総合窓口）](https://www.e-stat.go.jp/)と[統計GIS](https://www.e-stat.go.jp/gis)
 - 各統計の作成府省（総務省統計局・経済産業省・厚生労働省・国税庁・農林水産省・国土交通省など）
 
-[政府標準利用規約（第2.0版）](https://www.e-stat.go.jp/terms-of-use)に従います。
+e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://www.e-stat.go.jp/terms-of-use)が適用されます。`accommodation` スキーマは[観光庁「宿泊旅行統計調査」](https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html)の配布物をQueriaが加工して作成したもので、[観光庁の利用条件（公共データ利用規約第1.0版）](https://www.mlit.go.jp/kankocho/site-policy.html)が適用されます。
 
 このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
 
@@ -51,6 +51,7 @@
 | `construction` | 建設総合統計・建設工事受注動態統計調査 | [説明](docs/construction/index.md) |
 | `rail_transport` | 鉄道輸送統計調査 | [説明](models/rail_transport/mart/rail_transport_passengers_by_operator_type_monthly.md) |
 | `traffic_accident` | 交通事故統計月報（都道府県別の月中の発生件数・死者数・負傷者数） | [説明](docs/traffic_accident/index.md) |
+| `accommodation` | 宿泊旅行統計調査（都道府県別・月別の延べ宿泊者数） | [説明](docs/accommodation/index.md) |
 | `port` | 港湾調査 | [説明](models/port/mart/port_cargo_tonnage_by_port_annual.md) |
 | `patient_survey` | 患者調査（令和5年・傷病分類別の受療率） | [説明](models/patient_survey/mart/patient_survey_patient_rates_by_disease_and_prefecture.md) |
 | `population_estimates` | 人口推計 | [説明](models/population_estimates/mart/population_estimates_population_by_prefecture_annual.md) |

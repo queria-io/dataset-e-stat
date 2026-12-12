@@ -5,11 +5,13 @@ title:
   en: e-Stat statistics
 description:
   ja: |-
-    e-Stat の API、統計表ファイル、統計GIS から取得した日本の公的統計です。社会・人口統計体系、国勢調査、経済センサスなど約 30 の統計を、スキーマごとに収録しています。
+    e-Stat の API、統計表ファイル、統計GISと、観光庁の配布ファイルから取得した日本の公的統計です。社会・人口統計体系、国勢調査、経済センサスなど約 30 の統計を、スキーマごとに収録しています。
     出典は政府統計の総合窓口（e-Stat）と各統計の作成府省です。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+    e-Stat 提供分には政府標準利用規約（第2.0版）が適用されます。accommodation スキーマは観光庁「宿泊旅行統計調査」の配布ファイルをQueriaが加工して作成したもので、公共データ利用規約（第1.0版）が適用されます。
   en: |-
-    Japanese official statistics obtained from the e-Stat API, downloadable statistical tables, and Statistical GIS. The dataset has about 30 statistics, including the System of Social and Demographic Statistics, the Population Census, and the Economic Census, one schema each.
+    Japanese official statistics obtained from the e-Stat API, downloadable statistical tables, Statistical GIS, and workbooks from the Japan Tourism Agency. The dataset has about 30 statistics, including the System of Social and Demographic Statistics, the Population Census, and the Economic Census, one schema each.
     The sources are the Portal Site of Official Statistics of Japan (e-Stat) and the ministries and agencies that compile each statistic. This service uses the API function of e-Stat, but the content of the service is not guaranteed by the government.
+    Data from e-Stat uses the Government of Japan Standard Terms of Use 2.0. Queria processes the Japan Tourism Agency's Overnight Travel Statistics Survey workbooks for the accommodation schema, which uses the Public Data License 1.0.
 image: cover.png
 topics:
   - 法人企業景気予測調査
@@ -157,11 +159,18 @@ topics:
 language: ja
 licenses:
   - JP-GOV-STD-2.0
+  - JP-PDL-1.0
 
 sources:
   - id: e-stat
     title: e-Stat（政府統計の総合窓口）
     url: https://www.e-stat.go.jp/
+  - id: overnight-travel-statistics
+    title: 宿泊旅行統計調査（観光庁）
+    url: https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html
+  - id: tourism-agency-terms
+    title: 観光庁サイトの利用条件（公共データ利用規約 第1.0版）
+    url: https://www.mlit.go.jp/kankocho/site-policy.html
   - id: gis
     title: 統計GIS 境界データ・小地域集計
     url: https://www.e-stat.go.jp/gis
@@ -406,6 +415,10 @@ schemas:
     title: 交通事故統計月報
     documents:
       - docs/traffic_accident/index.md
+  - name: accommodation
+    title: 宿泊旅行統計調査
+    documents:
+      - docs/accommodation/index.md
   - name: port
     title: 港湾調査
   - name: patient_survey
