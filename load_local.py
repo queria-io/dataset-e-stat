@@ -14,8 +14,8 @@ fetch は表ごとに Parquet を書き、書き終えた表は次から飛ば�
 Parquet の名前に updated_date を入れるので、yml の日付を直すと前の取得分は読まれず、
 fetch は取り直し、load は取り直す前なら止まる。
 
-fetcher を書いたグループ (ファイルで配られる統計) は pipelines/<fetcher>.py の fetch_local が
-取得し、表ごとの updated_date の代わりに catalog_modified_date で食い違いを見る。
+fetcher を書いたグループ (ファイルで配られる統計) の取得と配布物の照合は
+pipelines/<fetcher>.py の fetch_local が行う。
 """
 
 import importlib
@@ -146,9 +146,10 @@ def cached_resource(group: str, spec: dict):
 
     @dlt.resource(
         name=spec["name"],
-        write_disposition="replace",
+        write_disposition=spec.get("write_disposition", "replace"),
         # 全国の行の保険者名のように NULL の入る列は主キーにできないので、無いグループもある
         primary_key=spec.get("primary_key"),
+        merge_key=spec.get("merge_key"),
         # estat_table と同じ契約。列の型が変わったら黙って広げずに落とす
         schema_contract={"tables": "evolve", "columns": "evolve", "data_type": "freeze"},
     )
@@ -166,7 +167,7 @@ def main():
     spec = load_group(group)
 
     if command == "fetch":
-        app_id = os.environ["ESTAT_API_KEY"]
+        app_id = os.environ["ESTAT_API_KEY"] if spec.get("requires_api_key", True) else None
         if "fetcher" in spec:
             # e-Stat のデータベースに無く、統計表ファイルで配られる統計。
             # pipelines/<fetcher>.py の fetch_local が表ごとの Parquet を書く
@@ -177,7 +178,7 @@ def main():
             fetch(app_id, group, table, keep_order=spec.get("class_order", False))
         return
 
-    # 全部揃っていないと、replace で一部の表だけが新しくなる。ロードより先に揃いを確かめる
+    # 一部の表だけを更新しないように、ロードより先に全表が揃っていることを確かめる
     resources = [cached_resource(group, t) for t in spec["tables"]]
 
     # 宛先から dlt の状態を読み戻さない (load_local_mesh.py と同じ理由。_source の

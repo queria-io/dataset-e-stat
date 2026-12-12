@@ -78,3 +78,9 @@ Check updates は表の更新日の代わりに、その政府統計コードの
 「市区町村を探す」の画面からダウンロードします。1970年4月1日と廃置分合等の施行日ごとに市区町村コードの一覧を
 取るので、取得に 30 分ほどかかります。`catalog_modified_date` には廃置分合等の一覧の最新の施行日を書き、
 Check updates はこれと比べます。
+
+在留外国人統計の `foreign_residents` グループは、[e-Stat の配布一覧](https://www.e-stat.go.jp/stat-search/files?toukei=00250012)
+で確認した全半期のT1を取得します。`uv run python load_local.py fetch foreign_residents` で取得でき、APIキーは不要です。
+新しい期を収録するときは `through_period` を進め、既存の期を残して `periods` に新しい期を足します。
+訂正時は該当期の配布IDとSHA-256を確認し、T1の明細行数と同じ半期の第1表（01-1）の総数で照合します。
+`catalog_modified_date` と各表の `updated_date` もそろえて、全期間を取り直します。

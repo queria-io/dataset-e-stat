@@ -33,6 +33,8 @@ topics:
   - HS コード
   - 統計
   - 政府統計
+  - 在留外国人
+  - 在留資格
   - e-Stat
   - 社会・人口統計体系
   - SSDS
@@ -189,6 +191,9 @@ sources:
   - id: kouri
     title: 小売物価統計調査（総務省統計局）
     url: https://www.stat.go.jp/data/kouri/
+  - id: files-00250012
+    title: 在留外国人統計（出入国在留管理庁）
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00250012
   - id: files-00450041
     title: 社会福祉施設等調査（厚生労働省）
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00450041
@@ -257,6 +262,10 @@ sources:
     url: https://www.customs.go.jp/toukei/info/
 
 contributors:
+  - id: isa
+    title: 出入国在留管理庁
+    url: https://www.moj.go.jp/isa/
+    roles: [rightsHolder]
   - id: stat
     title: 総務省統計局
     url: https://www.stat.go.jp/
@@ -346,6 +355,10 @@ schemas:
     title: 経済産業省生産動態統計
   - name: manufacture
     title: 工業統計調査
+  - name: foreign_residents
+    title: 在留外国人統計
+    documents:
+      - docs/foreign_residents/index.md
   - name: migration
     title: 住民基本台帳人口移動報告
     documents:

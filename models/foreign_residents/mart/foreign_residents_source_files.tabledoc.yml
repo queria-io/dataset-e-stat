@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 在留外国人統計の取得ファイル
+  en: Source files for the Statistics on Foreign Residents
+description:
+  ja: 出入国在留管理庁「在留外国人統計」の都道府県別テーブルデータ（T1）の取得記録です。同じURLの内容が訂正された場合はSHA-256ごとに記録します。
+  en: Retrieval records for prefecture-level T1 workbooks. A corrected workbook at the same URL is recorded under a new SHA-256 digest.
+topics:
+  - 在留外国人
+  - 取得ファイル
+  - e-stat
+primary_key: [source_url, sha256]
+sources:
+  - id: files-00250012
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00250012
+columns:
+  - name: source_url
+    title: ファイルの URL
+  - name: page_url
+    title: 掲載ページの URL
+  - name: sha256
+    title: SHA-256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得日時（UTC）
+  - name: etag
+    title: ETag
+  - name: last_modified
+    title: Last-Modified

@@ -13,6 +13,52 @@
 # グループを足すときは tables と dbt_select を書く。dbt_select は load のあとに
 # ビルドするノードで、テストも併せて回る。
 groups:
+  foreign_residents:
+    title: 在留外国人統計 都道府県別テーブルデータ（T1）
+    fetcher: foreign_residents
+    requires_api_key: false
+    stats_code: "00250012"
+    catalog_modified_date: "2026-12-11"
+    dbt_select: "path:models/foreign_residents"
+    through_period: "2026-06-30"
+    # 第1表（各半期の 01-1）の総数と T1 の明細行数。訂正は該当期の配布物と照合して更新する。
+    periods:
+      "2024-06-30":
+        stat_infid: "000040228085"
+        sha256: 8751d0ff6e4289e7c7ff885bc7026f353cf4e076f325b8cc8dcca049d12cc8b0
+        rows: 434972
+        total: 3588956
+      "2024-12-31":
+        stat_infid: "000040292372"
+        sha256: c523f699fed40f1bc7d2a975199c0669918e374c408a7423ce510c60500b3fb4
+        rows: 444173
+        total: 3768977
+      "2025-06-30":
+        stat_infid: "000040379765"
+        sha256: 18a765b29c8ba37e78254e0eb588499545fc7bf8738b69ea5e7deced38c99539
+        rows: 457836
+        total: 3956619
+      "2025-12-31":
+        stat_infid: "000040472265"
+        sha256: 3a7c603c42927fc441ba0c062777223754d238df904bd15a034220dffd229a86
+        rows: 468641
+        total: 4125395
+      "2026-06-30":
+        stat_infid: "000040545186"
+        sha256: 563d53f97e7a99cea868aff4ce52d125d670f52346075057a1a2c58990395fc0
+        rows: 477472
+        total: 4281026
+    tables:
+      - name: foreign_residents_prefecture
+        updated_date: "2026-12-11"
+        primary_key: [as_of_date, prefecture_code, nationality_code, residence_status_code, sex_code, age]
+        # 期単位で差し替え、訂正で消えた明細を削除して、取得対象外の既存期は保持する。
+        merge_key: as_of_date
+        write_disposition: {disposition: merge, strategy: delete-insert}
+      - name: foreign_residents_source_file
+        updated_date: "2026-12-11"
+        primary_key: [url, sha256]
+        write_disposition: {disposition: merge, strategy: insert-only}
   census_2025:
     title: 令和7年国勢調査 人口等基本集計（全国・都道府県・市区町村）
     dbt_select: "+census_population_and_households_by_city_2025 +census_population_by_age_and_city_2025"
