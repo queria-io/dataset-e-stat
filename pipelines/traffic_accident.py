@@ -6,12 +6,14 @@ import json
 import logging
 import re
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from http.client import HTTPException
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -25,6 +27,9 @@ LIST_URL = "https://www.e-stat.go.jp/stat-search/files?layout=dataset&toukei=001
 DOWNLOAD_URL = "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId="
 TABLE_NAME = "都道府県別交通事故発生状況（月中）"
 FIRST_YEAR = 2021
+# 初回の Apply でも、実 CSV で確認済みの月を欠いたまま公開しない。
+VERIFIED_THROUGH = date(2026, 10, 1)
+CATALOG_ATTEMPTS = 5
 HEADER = [
     "地域コード", "管区・支局", "都道府県・方面本部",
     "件", "増減数", "増減率", "人", "増減数", "増減率", "順位", "人", "増減数", "増減率",
@@ -62,54 +67,90 @@ SCHEMA = pa.schema(
 )
 
 
+def _catalog_response(app_id: str, start: int) -> dict:
+    params = urlencode(
+        {
+            "appId": app_id,
+            "statsCode": "00130002",
+            "searchWord": TABLE_NAME,
+            "dataType": "CSV",
+            "limit": 100,
+            "startPosition": start,
+        }
+    )
+    request = Request(f"{CATALOG_URL}?{params}", headers={"User-Agent": source_file.USER_AGENT})
+    for attempt in range(CATALOG_ATTEMPTS):
+        try:
+            with urlopen(request, timeout=120) as res:
+                return json.load(res)["GET_DATA_CATALOG"]
+        except HTTPError as error:
+            reason = f"HTTP {error.code}"
+            retryable = error.code == 429 or 500 <= error.code < 600
+        except (OSError, HTTPException) as error:
+            reason = type(error).__name__
+            retryable = True
+        except (ValueError, KeyError):
+            reason = "応答の形式が不正"
+            retryable = False
+        # URL と元の例外には appId が含まれ得る。
+        if not retryable or attempt == CATALOG_ATTEMPTS - 1:
+            raise RuntimeError(f"表4-1の getDataCatalog の取得に失敗: {reason}")
+        delay = 2 ** attempt
+        logger.warning("  表4-1の getDataCatalog: %s、%d秒後に再試行", reason, delay)
+        time.sleep(delay)
+
+
 def catalog_pages(app_id: str):
     start = 1
     while True:
-        params = urlencode(
-            {
-                "appId": app_id,
-                "statsCode": "00130002",
-                "searchWord": TABLE_NAME,
-                "dataType": "CSV",
-                "limit": 100,
-                "startPosition": start,
-            }
-        )
-        try:
-            with urlopen(f"{CATALOG_URL}?{params}", timeout=120) as res:
-                body = json.load(res)["GET_DATA_CATALOG"]
-        except (URLError, TimeoutError) as error:
-            # 例外に appId を含むリクエスト URL を出さない。
-            raise RuntimeError(f"表4-1の getDataCatalog の取得に失敗: {type(error).__name__}") from None
-        if body["RESULT"]["STATUS"] not in (EstatStatus.OK, EstatStatus.PARTIAL):
-            raise RuntimeError(f"表4-1の getDataCatalog: status={body['RESULT']['STATUS']}")
+        body = _catalog_response(app_id, start)
+        status = body["RESULT"]["STATUS"]
+        if not isinstance(status, int):
+            raise RuntimeError("表4-1の getDataCatalog: STATUS が不正")
+        if status == EstatStatus.NO_DATA:
+            return
+        if status not in (EstatStatus.OK, EstatStatus.PARTIAL):
+            raise RuntimeError(f"表4-1の getDataCatalog: status={status}")
         listing = body["DATA_CATALOG_LIST_INF"]
-        items = listing["DATA_CATALOG_INF"]
+        items = listing.get("DATA_CATALOG_INF") or []
         yield from [items] if isinstance(items, dict) else items
         next_key = listing.get("RESULT_INF", {}).get("NEXT_KEY")
         if not next_key:
             return
-        if int(next_key) <= start:
-            raise RuntimeError(f"表4-1の NEXT_KEY {next_key} が startPosition {start} から進まない")
-        start = int(next_key)
+        try:
+            next_position = int(next_key)
+        except (ValueError, TypeError):
+            raise RuntimeError("表4-1の getDataCatalog: NEXT_KEY が不正") from None
+        if next_position <= start:
+            raise RuntimeError(f"表4-1の NEXT_KEY {next_position} が startPosition {start} から進まない")
+        start = next_position
 
 
-def select_files(items, today: date) -> dict[date, str]:
+def expected_months(through: date) -> set[date]:
+    # 警察庁の月報は1～11月。12月末は別資料に案内される。
+    return {
+        date(year, month, 1)
+        for year in range(FIRST_YEAR, through.year + 1) for month in range(1, 12)
+        if date(year, month, 1) <= through
+    }
+
+
+def select_files(items, today: date, *, required_months: set[date] | None = None) -> dict[date, str]:
     """公開側の日付で月ごとの CSV を選ぶ。日付で決まらない場合は停止する。"""
     candidates: dict[date, set[tuple[date, date, str]]] = {}
     for item in items:
-        title = item["DATASET"]["TITLE"]
-        if title["TABULATION_CATEGORY"] != "交通事故統計月報" or title["CYCLE"] != "月次":
+        title = (item.get("DATASET") or {}).get("TITLE") or {}
+        if title.get("TABULATION_CATEGORY") != "交通事故統計月報" or title.get("CYCLE") != "月次":
             continue
-        year, month = divmod(int(title["SURVEY_DATE"]), 100)
-        if year < FIRST_YEAR:
-            continue
-        period = date(year, month, 1)
-        resources = item["RESOURCES"]["RESOURCE"]
+        resources = (item.get("RESOURCES") or {}).get("RESOURCE") or []
         for resource in [resources] if isinstance(resources, dict) else resources:
-            table = resource["TITLE"]
-            if (table["TABLE_NO"], table["TABLE_NAME"], resource["FORMAT"]) != ("4-1", TABLE_NAME, "CSV"):
+            table = resource.get("TITLE") or {}
+            if (table.get("TABLE_NO"), table.get("TABLE_NAME"), resource.get("FORMAT")) != ("4-1", TABLE_NAME, "CSV"):
                 continue
+            year, month = divmod(int(title["SURVEY_DATE"]), 100)
+            if year < FIRST_YEAR:
+                continue
+            period = date(year, month, 1)
             url = urlsplit(resource["URL"])
             query = parse_qs(url.query)
             ids = query.get("statInfId", [])
@@ -131,20 +172,23 @@ def select_files(items, today: date) -> dict[date, str]:
         if len(winners) != 1:
             raise ValueError(f"{period:%Y-%m}: 同じ公開・更新日の CSV が複数ある: {sorted(winners)}")
         files[period] = winners.pop()
-    if not files or len(set(files.values())) != len(files):
-        raise ValueError("表4-1の CSV が見つからないか、同一 ID が複数月にある")
+    if len(set(files.values())) != len(files):
+        raise ValueError("表4-1の同一ファイル ID が複数月にある")
 
-    latest = max(files)
+    latest = max(files, default=None)
+    expected = (required_months or set()) | (expected_months(latest) if latest else set())
+    if missing := expected - files.keys():
+        labels = ", ".join(period.strftime("%Y-%m") for period in sorted(missing))
+        raise ValueError(
+            f"表4-1の CSV が見つからない調査月: {labels}。"
+            "e-Stat の掲載と CSV の提供を確認し、対象月が復旧してから再実行してください"
+        )
+    if latest is None:
+        raise ValueError("表4-1の CSV が見つからない")
     lag = (today.year - latest.year) * 12 + today.month - latest.month
-    if not 0 <= lag <= 3:
+    max_lag = 4 if latest.month == 11 else 3
+    if not 0 <= lag <= max_lag:
         raise ValueError(f"表4-1の最新月 {latest:%Y-%m} が {today:%Y-%m} から想定外の範囲にある")
-    # 警察庁の月報は1～11月。12月末は別資料に案内される。
-    missing = [
-        period for year in range(FIRST_YEAR, latest.year + 1) for month in range(1, 12)
-        if (period := date(year, month, 1)) <= latest and period not in files
-    ]
-    if missing:
-        raise ValueError(f"表4-1の CSV が見つからない調査月: {', '.join(p.strftime('%Y-%m') for p in missing)}")
     return files
 
 
@@ -236,8 +280,15 @@ def parse_csv(body: bytes, month: date, stat_infid: str, sha256: str) -> list[di
 
 
 def build_traffic_accident(dest_dir: str, app_id: str) -> None:
-    files = select_files(catalog_pages(app_id), date.today())
-    previous = source_file.previous_rows("traffic_accident")
+    required_months = expected_months(VERIFIED_THROUGH)
+    with source_file.previous_catalog() as con:
+        if source_file.previous_table_exists(con, "traffic_accident", "accidents_by_prefecture_monthly"):
+            previous_months = con.execute(
+                "SELECT DISTINCT month FROM previous.traffic_accident.accidents_by_prefecture_monthly"
+            ).fetchall()
+            required_months.update(row[0] for row in previous_months)
+        files = select_files(catalog_pages(app_id), date.today(), required_months=required_months)
+        previous = source_file.read_previous_rows(con, "traffic_accident")
     dest = Path(dest_dir)
     dest.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest) as tmp_dir:
