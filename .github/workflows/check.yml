@@ -1,0 +1,11 @@
+name: Check
+
+# Apply がビルドの前に止まる検査 (モデルの層・記述) と単体テストを、マージの前に流す
+on:
+  pull_request:
+
+jobs:
+  check:
+    uses: queria-io/dataset-shared/.github/workflows/check.yml@ci/reusable-check
+    with:
+      tests: tests
