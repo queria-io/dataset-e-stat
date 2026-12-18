@@ -57,6 +57,10 @@ FDL_TOKEN=... scripts/build.sh --env-file .env python load_local.py load census_
 
 `local_tables.yml` の `updated_date` は取り込んだときの e-Stat の更新日です。毎週
 Check updates のワークフローが e-Stat の更新日と比べ、変わっていたら issue を立てます。
+住民基本台帳人口移動報告の参考表のように大きな表をまとめて確認するときは、グループに
+`list_stats_code` で政府統計コードを指定します。`getStatsList` の全期間の一覧で
+統計表 ID ごとに更新日を照合し、一覧に ID または更新日がない表は `getStatsData` で確認します。
+
 表に `watch: false` を付けると見張りから外れます。毎期更新される統計表の過去の期だけを取る表
 （`api_params` の `cdTimeTo` で期を絞った corporate_finance_history）に使います。この表の境目は
 tables.yml の `initial_time` と接しているので、動かすときは両方を一緒に直します。

@@ -8,7 +8,7 @@ CI の Sync はこれらの表を e-Stat から取らないので、e-Stat 側�
     ESTAT_API_KEY=... python scripts/check_local_updates.py --dry-run
 
 依存は標準ライブラリと PyYAML、issue を立てる gh だけ。プロジェクトの依存
-(dbt・dlt) を入れずに数十秒で回すため。
+(dbt・dlt) は不要。
 """
 
 import csv
@@ -25,9 +25,9 @@ from pathlib import Path
 import yaml
 
 if __package__:
-    from . import foreign_residents_catalog
+    from . import check_new_tables, foreign_residents_catalog
 else:
-    import foreign_residents_catalog
+    import check_new_tables, foreign_residents_catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData"
@@ -153,13 +153,23 @@ def changed_tables(app_id: str, group: dict) -> list[str]:
         if now == str(group["catalog_modified_date"]):
             return []
         return [f"- 統計表ファイル（{group['stats_code']}）: {group['catalog_modified_date']} → {now}"]
+    # 大きい表は 1 件の照会でも時間がかかる。全期間の一覧から表 ID で更新日を引く。
+    dates = {}
+    if code := group.get("list_stats_code"):
+        for table in check_new_tables.tables(app_id, code, 1):
+            table_id = table["@id"]
+            value = check_new_tables.text(table.get("UPDATED_DATE"))
+            if table_id in dates and dates[table_id] != value:
+                raise RuntimeError(f"{table_id}: 一覧の更新日が一致しない")
+            dates[table_id] = value
     lines = []
     for t in group["tables"]:
         # 毎期更新される統計表の過去の期だけを取った表。表の更新日は新しい期が出るたびに進むが、
         # 取った期の値は変わらないので見張らない
         if t.get("watch") is False:
             continue
-        now = updated_date(app_id, t["stats_data_id"])
+        table_id = t["stats_data_id"]
+        now = dates.get(table_id) or updated_date(app_id, table_id)
         # YAML で引用符を落とすと updated_date が date になるので、文字列に揃えて比べる
         if now != str(t["updated_date"]):
             lines.append(f"- {t['name']}（{t['stats_data_id']}）: {t['updated_date']} → {now}")
