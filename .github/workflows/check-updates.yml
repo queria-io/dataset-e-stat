@@ -27,10 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
-      - run: uv run --no-project --with pyyaml python -u scripts/check_local_updates.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - id: scan
+        run: uv run --no-project --with pyyaml python -u scripts/check_local_updates.py ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
+          ESTAT_CHECK_RECOVERY: ${{ vars.ESTAT_CHECK_RECOVERY }}
           ESTAT_API_KEY: ${{ secrets.ESTAT_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+      - name: Recovered e-Stat read
+        if: steps.scan.outputs.recovered == 'true'
+        run: echo '一時的な取得失敗を読み直して確認完了' >> "$GITHUB_STEP_SUMMARY"
 
   # 更新日確認の失敗やタイムアウトにかかわらず、新しい表を確認する
   check-new-tables:
@@ -39,7 +44,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
-      - run: uv run --no-project --with pyyaml python scripts/check_new_tables.py --days ${{ inputs.days || '7' }} ${{ inputs.dry_run && '--dry-run' || '' }}
+      - id: scan
+        run: uv run --no-project --with pyyaml python scripts/check_new_tables.py --days ${{ inputs.days || '7' }} ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
+          ESTAT_CHECK_RECOVERY: ${{ vars.ESTAT_CHECK_RECOVERY }}
           ESTAT_API_KEY: ${{ secrets.ESTAT_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+      - name: Recovered e-Stat read
+        if: steps.scan.outputs.recovered == 'true'
+        run: echo '一時的な取得失敗を読み直して確認完了' >> "$GITHUB_STEP_SUMMARY"
