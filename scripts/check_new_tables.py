@@ -44,17 +44,19 @@ def text(x) -> str:
     return x.get("$", "") if isinstance(x, dict) else str(x or "")
 
 
-def fetch_page(app_id: str, stats_code: str, search_kind: int, since: dt.date, until: dt.date, start: int) -> dict:
-    query = urllib.parse.urlencode(
-        {
-            "appId": app_id,
-            "statsCode": stats_code,
-            "searchKind": search_kind,
-            "updatedDate": f"{since:%Y%m%d}-{until:%Y%m%d}",
-            "limit": LIMIT,
-            "startPosition": start,
-        }
-    )
+def fetch_page(
+    app_id: str, stats_code: str, search_kind: int, since: dt.date | None, until: dt.date | None, start: int
+) -> dict:
+    params = {
+        "appId": app_id,
+        "statsCode": stats_code,
+        "searchKind": search_kind,
+        "limit": LIMIT,
+        "startPosition": start,
+    }
+    if since is not None and until is not None:
+        params["updatedDate"] = f"{since:%Y%m%d}-{until:%Y%m%d}"
+    query = urllib.parse.urlencode(params)
     with urllib.request.urlopen(f"{API}?{query}", timeout=120) as res:
         body = json.load(res)["GET_STATS_LIST"]
     status = int(body["RESULT"]["STATUS"])
@@ -64,8 +66,12 @@ def fetch_page(app_id: str, stats_code: str, search_kind: int, since: dt.date, u
     return as_dict(body.get("DATALIST_INF"))
 
 
-def tables(app_id: str, stats_code: str, search_kind: int, since: dt.date, until: dt.date) -> list[dict]:
-    """since〜until に更新された統計表。ページを最後までたどる。"""
+def tables(
+    app_id: str, stats_code: str, search_kind: int, since: dt.date | None = None, until: dt.date | None = None
+) -> list[dict]:
+    """更新期間を省略すると全期間の統計表を返す。"""
+    if (since is None) != (until is None):
+        raise ValueError("更新期間は開始日と終了日を両方指定してください")
     out, start = [], 1
     while True:
         listing = fetch_page(app_id, stats_code, search_kind, since, until, start)
@@ -73,6 +79,8 @@ def tables(app_id: str, stats_code: str, search_kind: int, since: dt.date, until
         next_key = as_dict(listing.get("RESULT_INF")).get("NEXT_KEY")
         if not next_key:
             return out
+        if int(next_key) <= start:
+            raise RuntimeError(f"{stats_code}: NEXT_KEY {next_key} が {start} から進まない")
         start = int(next_key)
 
 

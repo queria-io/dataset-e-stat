@@ -82,3 +82,7 @@ ORDER BY value DESC;
 - `soumu.code.municipalities` などの 5 桁の地域コードは、全国地方公共団体コード（6 桁、チェックディジット付き）とは別の体系です。`lg_code` や `address_br` と結合するときは桁と体系を統一してください。
 - 国勢調査の小地域の `area_code` は `boundary.small_area_boundaries` の `key_code` と同じ体系です。小地域の統計を地図に載せるときはこの列で結合します。
 - 飛び地や島を含めて位置から町丁・字等を検索するときは、[`boundary.small_area_boundary_parts`](docs/boundary/index.md) を使います。
+
+## 更新の確認
+
+手元で取り込んだ統計表は毎週、e-Stat の更新日と照合します。住民基本台帳人口移動報告の参考表は統計表一覧でまとめて確認します。[更新の手順](CONTRIBUTING.md)に確認方法をまとめています。
