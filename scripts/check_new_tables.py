@@ -18,10 +18,14 @@ import subprocess
 import sys
 import traceback
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import yaml
+
+if __package__:
+    from . import check_reads
+else:
+    import check_reads
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsList"
@@ -57,13 +61,21 @@ def fetch_page(
     if since is not None and until is not None:
         params["updatedDate"] = f"{since:%Y%m%d}-{until:%Y%m%d}"
     query = urllib.parse.urlencode(params)
-    with urllib.request.urlopen(f"{API}?{query}", timeout=120) as res:
-        body = json.load(res)["GET_STATS_LIST"]
+    body = json.loads(check_reads.reads.read(f"{API}?{query}"))["GET_STATS_LIST"]
     status = int(body["RESULT"]["STATUS"])
     # 1 = 該当なし
     if status not in (0, 1, 2):
         raise RuntimeError(f"{stats_code}: e-Stat がエラー {status} を返した: {body['RESULT']['ERROR_MSG']}")
-    return as_dict(body.get("DATALIST_INF"))
+    listing = as_dict(body.get("DATALIST_INF"))
+    if status == 1:
+        if start != 1 or listing.get("TABLE_INF"):
+            raise RuntimeError(f"{stats_code}: 該当なしと取得済みの一覧が矛盾")
+        return {}
+    rows = listing.get("TABLE_INF")
+    if (not rows or not isinstance(rows, (dict, list))
+            or (isinstance(rows, list) and not all(isinstance(t, dict) for t in rows))):
+        raise RuntimeError(f"{stats_code}: 統計表一覧が不完全")
+    return listing
 
 
 def tables(
@@ -91,6 +103,8 @@ def new_tables(app_id: str, stat: dict, since: dt.date, until: dt.date) -> list[
         for kind in stat.get("search_kinds", [1])
         for t in tables(app_id, stat["stats_code"], kind, since, until)
     }
+    if any(not text(t.get("OPEN_DATE")) for t in found.values()):
+        raise RuntimeError("統計表の公開日が不明")
     return [t for t in found.values() if text(t.get("OPEN_DATE")) >= f"{since:%Y-%m-%d}"]
 
 
@@ -140,6 +154,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--days", type=int, default=7)
     args = parser.parse_args()
+    check_reads.reads = check_reads.scheduled(7 * 60)
     app_id = os.environ["ESTAT_API_KEY"]
     until = dt.date.today() - dt.timedelta(days=1)
     since = until - dt.timedelta(days=args.days - 1)
@@ -165,6 +180,7 @@ def main() -> None:
         subprocess.run(["gh", "issue", "create", "--title", title, "--body", body], check=True)
     if failed:
         raise SystemExit(f"取得できなかった統計: {failed}")
+    check_reads.reads.finish()
 
 
 if __name__ == "__main__":

@@ -25,9 +25,9 @@ from pathlib import Path
 import yaml
 
 if __package__:
-    from . import check_new_tables, foreign_residents_catalog
+    from . import check_new_tables, check_reads, foreign_residents_catalog
 else:
-    import check_new_tables, foreign_residents_catalog
+    import check_new_tables, check_reads, foreign_residents_catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData"
@@ -40,12 +40,14 @@ def updated_date(app_id: str, stats_data_id: str) -> str:
     query = urllib.parse.urlencode(
         {"appId": app_id, "statsDataId": stats_data_id, "limit": 1, "metaGetFlg": "N"}
     )
-    with urllib.request.urlopen(f"{API}?{query}", timeout=120) as res:
-        body = json.load(res)["GET_STATS_DATA"]
+    body = json.loads(check_reads.reads.read(f"{API}?{query}"))["GET_STATS_DATA"]
     status = int(body["RESULT"]["STATUS"])
     if status != 0:
         raise RuntimeError(f"{stats_data_id}: e-Stat がエラー {status} を返した: {body['RESULT']['ERROR_MSG']}")
-    return body["STATISTICAL_DATA"]["TABLE_INF"]["UPDATED_DATE"]
+    value = body["STATISTICAL_DATA"]["TABLE_INF"]["UPDATED_DATE"]
+    if not isinstance(value, str) or not value.strip():
+        raise RuntimeError(f"{stats_data_id}: 統計表の更新日が不明")
+    return value
 
 
 def catalog_modified_date(app_id: str, stats_code: str, catalog_filter: dict | None = None) -> str:
@@ -68,8 +70,7 @@ def catalog_modified_date(app_id: str, stats_code: str, catalog_filter: dict | N
             params["surveyYears"] = f"198001-{catalog_filter['through_year']}12"
             params["dataType"] = catalog_filter["data_type"]
         query = urllib.parse.urlencode(params)
-        with urllib.request.urlopen(f"{CATALOG_API}?{query}", timeout=120) as res:
-            body = json.load(res)["GET_DATA_CATALOG"]
+        body = json.loads(check_reads.reads.read(f"{CATALOG_API}?{query}"))["GET_DATA_CATALOG"]
         status = int(body["RESULT"]["STATUS"])
         if status not in (0, 2):
             raise RuntimeError(f"{stats_code}: e-Stat がエラー {status} を返した: {body['RESULT']['ERROR_MSG']}")
@@ -83,6 +84,8 @@ def catalog_modified_date(app_id: str, stats_code: str, catalog_filter: dict | N
                 latest = max(latest, r["LAST_MODIFIED_DATE"])
         next_key = listing.get("RESULT_INF", {}).get("NEXT_KEY")
         if not next_key:
+            if not latest:
+                raise RuntimeError(f"{stats_code}: 更新日のあるファイルがない")
             return latest
         if int(next_key) <= start:
             raise RuntimeError(f"{stats_code}: NEXT_KEY {next_key} が startPosition {start} から進まない")
@@ -216,6 +219,7 @@ def open_issue_exists(title: str) -> bool:
 
 def main() -> None:
     dry_run = "--dry-run" in sys.argv[1:]
+    check_reads.reads = check_reads.scheduled(15 * 60)
     app_id = os.environ["ESTAT_API_KEY"]
     groups = yaml.safe_load((ROOT / "local_tables.yml").read_text())["groups"]
     # 1 つのグループで e-Stat が答えなくても (障害、表の差し替えで ID が消えた など)、
@@ -239,6 +243,7 @@ def main() -> None:
         subprocess.run(["gh", "issue", "create", "--title", title, "--body", body], check=True)
     if failed:
         raise SystemExit(f"更新日を取れなかったグループ: {failed}")
+    check_reads.reads.finish()
 
 
 if __name__ == "__main__":

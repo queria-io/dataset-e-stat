@@ -47,11 +47,11 @@ class UpdatesTest(unittest.TestCase):
         self.assertEqual([c.args[1] for c in individual.call_args_list], ["a", "b"])
 
     def test_repeated_page_fails(self):
-        with patch("urllib.request.urlopen", return_value=page([], 1)):
+        with patch("urllib.request.urlopen", return_value=page({"@id":"x"}, 1)):
             with self.assertRaisesRegex(RuntimeError, "NEXT_KEY"):
                 new.tables("unused", "x", 1)
 
     def test_new_tables_keeps_date_filter(self):
-        with patch("urllib.request.urlopen", return_value=page([])) as get:
+        with patch("urllib.request.urlopen", return_value=page({"@id":"x"})) as get:
             new.tables("unused", "x", 1, date(2026, 11, 3), date(2026, 11, 9))
         self.assertIn("updatedDate=20261103-20261109", get.call_args.args[0])
