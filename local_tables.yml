@@ -70,19 +70,19 @@ groups:
     tables:
       - name: census_2025_municipality_population
         stats_data_id: "0004065881"
-        updated_date: "2026-12-10"
+        updated_date: "2026-12-18"
         primary_key: [cat01, area]
       - name: census_2025_municipality_household
         stats_data_id: "0004065901"
-        updated_date: "2026-12-10"
+        updated_date: "2026-12-18"
         primary_key: [tab, cat01, area]
       - name: census_2025_municipality_change
         stats_data_id: "0004065882"
-        updated_date: "2026-12-10"
+        updated_date: "2026-12-18"
         primary_key: [tab, area]
       - name: census_2025_municipality_age
         stats_data_id: "0004065920"
-        updated_date: "2026-12-10"
+        updated_date: "2026-12-18"
         primary_key: [cat01, cat02, cat03, area]
   medical_facility:
     title: 医療施設調査 市区町村別の病院・一般診療所・歯科診療所の数と病床数（2008〜2024年）
