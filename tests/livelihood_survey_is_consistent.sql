@@ -10,7 +10,7 @@
    - 平均可処分所得金額が1994年以降で NULL。1993年までは大規模調査の年 (1985・1988・1991年) だけにある
    - 1世帯当たり平均所得金額 ÷ 平均世帯人員 が世帯人員1人当たり平均所得金額とずれる。
      平均所得金額は0.1万円、平均世帯人員は0.01人の単位で丸めてあるので、丸めで生じうる幅
-     (0.05 + 平均所得金額 × 0.005 ÷ (平均世帯人員 − 0.005)²) まで許す。2024年の表の実測の最大ずれは
+     (0.05 + 0.05 ÷ 平均世帯人員 + 平均所得金額 × 0.005 ÷ (平均世帯人員 − 0.005)²) まで許す。2024年の表の実測の最大ずれは
      2018年の0.40万円。可処分所得は金額不詳の世帯を除いた平均なので、この関係は成り立たず検査しない
    - 等価所得が世帯人員1人当たりと1世帯当たりの間に無い #}
 WITH t AS (
@@ -66,7 +66,8 @@ per_member AS (
         ABS(income_per_household / household_members - income_per_member) AS difference
     FROM t
     WHERE ABS(income_per_household / household_members - income_per_member)
-        > 0.05 + income_per_household * 0.005 / POWER(household_members - 0.005, 2)
+        > 0.05 + 0.05 / household_members
+            + income_per_household * 0.005 / POWER(household_members - 0.005, 2)
 ),
 
 equivalent AS (
