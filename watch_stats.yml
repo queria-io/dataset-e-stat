@@ -37,3 +37,5 @@ stats:
     title: 鉄道輸送統計調査
   - stats_code: "00450022"
     title: 患者調査
+  - stats_code: "00450061"
+    title: 国民生活基礎調査

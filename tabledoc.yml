@@ -453,6 +453,8 @@ schemas:
     title: 作物統計調査
   - name: household_structure
     title: 全国家計構造調査
+  - name: livelihood_survey
+    title: 国民生活基礎調査
   - name: vital_statistics
     title: 人口動態調査
 
