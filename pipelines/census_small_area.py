@@ -3,8 +3,9 @@
 小地域統計は getStatsList のデフォルト(searchKind=1)では返らない。searchKind=2
 を指定して都道府県別の statsDataId を動的に収集し、各 ID を getStatsData で取得する。
 estat_table は 1 ID = 1 リソースのため、apply_hints で出力先テーブル名を揃えて
-47 都道府県を 1 テーブルへ merge する。area コードは境界データ small_area の
-key_code と同一体系で、key_code = area で結合できる。
+47 都道府県を 1 テーブルへ merge する。令和2年の表の area コードは境界データ
+small_area の key_code と同一体系で、key_code = area で結合できる。平成27年の表は
+平成27年のコードで、境界やコードが変わった地域では一致しない。
 """
 
 import logging
