@@ -42,11 +42,11 @@ columns:
     description: 地域の粒度。national=全国計、prefecture=都道府県、municipality=市区町村。集計行と明細行が同じ表に同居するので、絞らずに合計すると重複する。municipality には郡・政令指定都市の合計・行政区も含まれる
   - name: area_code
     title: 標準地域コード（5桁）
-    description: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系。政令市とその区、郡とその町村を数え分けるには、このコードで soumu.code.municipalities を引いて area_kind / is_municipality を見る。全国計の行と、コードを持たない行では NULL
+    description: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系。政令市とその区、郡とその町村を数え分けるには、このコードで soumu.code.municipalities を引いて area_kind / is_municipality を見る。全国計の行と、local_government_code が NULL の行では NULL
     entity: city
   - name: local_government_code
     title: 全国地方公共団体コード（6桁）
-    description: 全国地方公共団体コード（6桁・チェックデジット付き）。元データの団体コードそのまま。全国計の行は NULL。東京都の島しょ集計行と2009年の北方領土6村もコードを持たず NULL になる
+    description: 全国地方公共団体コード（6桁・チェックデジット付き）。元データの団体コードそのまま。全国計の行は NULL。東京都の島しょ集計行は2008年以前（2002年を除く）、北方領土6村は2009年にコードを持たず NULL になる
     entity: city
   - name: prefecture
     title: 都道府県名
@@ -65,4 +65,4 @@ columns:
     description: 年齢階級の上限（歳、この年齢を含む）。最上位の「以上」の階級では NULL。最上位の階級は2014年までが80歳以上、2015年からが100歳以上
   - name: population
     title: 人口（人）
-    description: 人口（人）。外国人住民は、男が1〜9人・女が1〜9人・男女計が49人以下のいずれかに当たる市区町村の年齢階級別の値が非公表で NULL になる。その市区町村を含む全国・都道府県・郡・政令市の値と、総計の住民区分の値は非公表分を含まないので、年齢階級の合計が総数より小さくなる
+    description: 人口（人）。外国人住民は、男が1〜9人・女が1〜9人・男女計が49人以下のいずれかに当たる市区町村の年齢階級別の値が非公表で NULL になる。その市区町村を含む都道府県・郡・政令市の行と、その市区町村の総計の住民区分の行は非公表分を含まないので、年齢階級の合計が総数より小さくなる。全国の行は非公表分を含むので、都道府県の行の合計と一致しない。年齢不詳の住民も総数にだけ入る
