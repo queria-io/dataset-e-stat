@@ -10,7 +10,7 @@
 7. census_small_area:  国勢調査小地域(町丁・字等)統計取得 (searchKind=2 + getStatsData)、更新された表だけ
 8. mesh_stats:         1kmメッシュ統計取得 (searchKind=2 + getStatsData)、更新された表だけ
 9. census_municipality: 国勢調査 市区町村・都道府県別 基本集計取得 (getStatsData)
-10. resident_registry: 住民基本台帳 人口・世帯数・人口動態取得 (getDataCatalog + Excel DL)
+10. resident_registry: 住民基本台帳 人口・世帯数・人口動態・年齢階級別人口取得 (getDataCatalog + Excel DL)
 11. economic_census:   経済センサス‐活動調査 産業横断的集計取得 (getStatsData)
 12. census_commuting:  国勢調査 従業地・通学地集計取得 (getStatsData)
 13. manufacture:       工業統計調査 市区町村別・産業中分類別統計取得 (getStatsData)
@@ -204,8 +204,8 @@ def main():
     info = pipeline.run(create_municipality_source(app_id, ids))
     logger.info(f"  {info}")
 
-    # 10. 住民基本台帳に基づく人口・世帯数・人口動態
-    logger.info("10/28: resident_registry (住民基本台帳 人口・世帯数・人口動態)")
+    # 10. 住民基本台帳に基づく人口・世帯数・人口動態・年齢階級別人口
+    logger.info("10/28: resident_registry (住民基本台帳 人口・世帯数・人口動態・年齢階級別人口)")
     build_resident_registry("data/resident_registry", app_id)
 
     # 11. 経済センサス‐活動調査 産業横断的集計
