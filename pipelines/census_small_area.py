@@ -24,15 +24,22 @@ logger = logging.getLogger(__name__)
 
 # 国勢調査(政府統計コード)
 CENSUS_STATS_CODE = "00200521"
-# 令和2年国勢調査
+# 取り込む調査年の既定値 (令和2年国勢調査)。表ごとに survey_year で変えられる
 SURVEY_YEAR = 2020
 
 # 取り込む小地域統計表。title_prefix は統計表名から末尾の都道府県名を除いた接頭辞。
+# survey_year を省いた表は令和2年 (SURVEY_YEAR)。
 # どの表も次元は cat01(主分類)・cat02(秘匿・合算区分)・area で、primary_key も共通。
 SMALL_AREA_TABLES = [
     {
         "name": "census_small_area_age",
         "title_prefix": "年齢（５歳階級、４区分）別、男女別人口",
+        "primary_key": ["cat01", "cat02", "area"],
+    },
+    {
+        "name": "census_small_area_age_2015",
+        "title_prefix": "年齢（５歳階級、４区分）別、男女別人口",
+        "survey_year": 2015,
         "primary_key": ["cat01", "cat02", "area"],
     },
     {
@@ -68,13 +75,16 @@ SMALL_AREA_TABLES = [
 ]
 
 
-def fetch_small_area_ids(app_id: str, title_prefix: str) -> dict[str, str | None]:
+def fetch_small_area_ids(
+    app_id: str, title_prefix: str, survey_year: int = SURVEY_YEAR
+) -> dict[str, str | None]:
     """指定表題の国勢調査小地域統計表 ID を都道府県分収集する。
 
     Args:
         app_id: e-Stat API アプリケーション ID。
         title_prefix: 統計表名の接頭辞(都道府県名を除いた表題)。
             例: "年齢（５歳階級、４区分）別、男女別人口"
+        survey_year: 国勢調査の調査年。
 
     Returns:
         条件に合致する statsDataId と e-Stat の更新日 (通常 47 件)。
@@ -83,7 +93,7 @@ def fetch_small_area_ids(app_id: str, title_prefix: str) -> dict[str, str | None
     result = client.get_stats_list(
         statsCode=CENSUS_STATS_CODE,
         searchKind=2,
-        surveyYears=SURVEY_YEAR,
+        surveyYears=survey_year,
     )
     stats_list = result.get("GET_STATS_LIST", {})
     status = stats_list.get("RESULT", {}).get("STATUS")
