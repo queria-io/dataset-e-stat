@@ -6,6 +6,7 @@ sources:
     schema: _source
     tables:
       - name: census_small_area_age
+      - name: census_small_area_age_2015
       - name: census_small_area_household
       - name: census_small_area_industry
       - name: census_small_area_housing

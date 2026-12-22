@@ -7,6 +7,7 @@
 
 {% set census_marts = [
     'census_population_by_age_and_small_area',
+    'census_population_by_age_and_small_area_2015',
     'census_households_by_family_type_and_small_area',
     'census_employed_persons_by_industry_and_small_area',
     'census_households_by_tenure_and_small_area',

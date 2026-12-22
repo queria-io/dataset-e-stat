@@ -5,6 +5,7 @@
 | テーブル | 内容 | 主分類（item_code） | value |
 |---------|------|----------------|-------|
 | population_by_age_and_small_area | 男女・年齢別人口 | 男女・年齢区分 | 人口 |
+| population_by_age_and_small_area_2015 | 男女・年齢別人口（平成27年国勢調査） | 男女・年齢区分 | 人口 |
 | households_by_family_type_and_small_area | 世帯の家族類型別一般世帯数 | 家族類型 | 一般世帯数 |
 | employed_persons_by_industry_and_small_area | 産業大分類別就業者数 | 産業大分類 | 就業者数 |
 | households_by_tenure_and_small_area | 住宅の所有関係別一般世帯数 | 住宅の種類・所有の関係 | 一般世帯数 |
@@ -12,7 +13,9 @@
 | households_by_building_type_and_small_area | 住宅の建て方別世帯数 | 住宅の建て方 | 主世帯数 |
 | households_by_economic_type_and_small_area | 世帯の経済構成別一般世帯数 | 世帯の経済構成 | 一般世帯数 |
 
-7表とも `area_code` / `area_name` / `area_level` / `item_code` / 主分類名 / `cat02` / `secrecy` / `unit` / `value` の9カラムです。主分類の名称列だけテーブルごとに `age_class` / `family_type` / `industry` / `tenure` / `household_size` / `building_type` / `economic_type` と名前が違います。
+8表とも `area_code` / `area_name` / `area_level` / `item_code` / 主分類名 / `cat02` / `secrecy` / `unit` / `value` の9カラムです。主分類の名称列だけテーブルごとに `age_class` / `family_type` / `industry` / `tenure` / `household_size` / `building_type` / `economic_type` と名前が違います。
+
+`population_by_age_and_small_area_2015` は平成27年国勢調査の同じ表です。`area_code` は平成27年の町丁・字等のコードで、令和2年とは境界やコードが変わった地域で一致しません。
 
 `households_by_size_and_small_area` は `item_code` によって単位が違います。`0010`〜`0060` は世帯数、`0070` は一般世帯人員（人）、`0080` は1世帯当たり人員（人／世帯）です。
 
