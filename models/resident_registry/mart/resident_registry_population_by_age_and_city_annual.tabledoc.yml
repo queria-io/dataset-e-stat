@@ -1,0 +1,68 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 住民基本台帳 年齢階級別人口（市区町村別・男女別・年次）
+  en: Basic Resident Register population by age group (by municipality and sex, annual)
+description:
+  ja: |-
+    住民基本台帳に基づく人口を、全国・都道府県・市区町村ごとに男女別・5歳階級別で1995年から年次で持つテーブルです。
+
+    - 調査期日は2014年以降が1月1日、2013年以前が3月31日です
+    - 最上位の年齢階級は2014年までが80歳以上、2015年からが100歳以上です
+    - 住民区分（総計・日本人・外国人）、地域の粒度、性別の計が同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The population based on the Basic Resident Register by sex and five-year age group, for the nation, prefectures, and municipalities, annually since 1995.
+
+    - The survey date is January 1 from 2014 and March 31 through 2013.
+    - The top age group is 80 and over through 2014 and 100 and over from 2015.
+    - Resident categories (total, Japanese, and foreign), area granularities, and the total of both sexes are in the same columns, so filter before you sum.
+topics:
+  - e-stat
+  - 住民基本台帳
+  - 住基人口
+  - 人口
+  - 年齢階級
+  - 年齢別人口
+  - 男女別
+  - 市区町村
+  - 都道府県
+  - 外国人住民
+sources: [jinkou_jinkoudoutai-setaisuu]
+columns:
+  - name: reference_date
+    title: 調査期日（2014年以降は1月1日、2013年以前は3月31日）
+    description: 人口の調査期日。2014年以降は1月1日、2013年以前は3月31日
+  - name: year
+    title: 年（reference_date の年）
+    description: reference_date の年。年次の時系列を並べるときの軸
+  - name: resident_kind
+    title: 住民区分（total / japanese / foreign）
+    description: 住民区分。total=総計、japanese=日本人住民、foreign=外国人住民。3区分が同じ列に縦に積まれるので、絞らずに合計すると二重に数える。3区分に分かれるのは2013年以降で、2012年以前は住民基本台帳が日本人住民のみを対象としていたため japanese だけになる
+  - name: area_level
+    title: 地域の粒度（national / prefecture / municipality）
+    description: 地域の粒度。national=全国計、prefecture=都道府県、municipality=市区町村。集計行と明細行が同じ表に同居するので、絞らずに合計すると重複する。municipality には郡・政令指定都市の合計・行政区も含まれる
+  - name: area_code
+    title: 標準地域コード（5桁）
+    description: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系。政令市とその区、郡とその町村を数え分けるには、このコードで soumu.code.municipalities を引いて area_kind / is_municipality を見る。全国計の行と、local_government_code が NULL の行では NULL
+    entity: city
+  - name: local_government_code
+    title: 全国地方公共団体コード（6桁）
+    description: 全国地方公共団体コード（6桁・チェックデジット付き）。元データの団体コードそのまま。全国計の行は NULL。東京都の島しょ集計行は2008年以前（2002年を除く）、北方領土6村は2009年にコードを持たず NULL になる
+    entity: city
+  - name: prefecture
+    title: 都道府県名
+    description: 都道府県名。全国計の行では NULL
+  - name: city_and_county
+    title: 市区町村名
+    description: 市区町村名。元データの表記そのままで、郡に属する町村は「宮古郡多良間村」、政令市の区は「札幌市中央区」のように上位の名称が前に付く。全国計・都道府県の行では NULL
+  - name: sex
+    title: 性別（total / male / female）
+    description: 性別。total=男女計、male=男、female=女。男女計も同じ列に縦に積まれるので、絞らずに合計すると二重に数える
+  - name: age_from
+    title: 年齢階級の下限（歳）
+    description: 年齢階級の下限（歳）。0から5歳刻み
+  - name: age_to
+    title: 年齢階級の上限（歳）
+    description: 年齢階級の上限（歳、この年齢を含む）。最上位の「以上」の階級では NULL。最上位の階級は2014年までが80歳以上、2015年からが100歳以上
+  - name: population
+    title: 人口（人）
+    description: 人口（人）。外国人住民は、男が1〜9人・女が1〜9人・男女計が49人以下のいずれかに当たる市区町村の年齢階級別の値が非公表で NULL になる。その市区町村を含む都道府県・郡・政令市の行と、その市区町村の総計の住民区分の行は非公表分を含まないので、年齢階級の合計が総数より小さくなる。全国の行は非公表分を含むので、都道府県の行の合計と一致しない。年齢不詳の住民も総数にだけ入る

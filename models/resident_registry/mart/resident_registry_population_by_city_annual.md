@@ -6,6 +6,7 @@
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
 | population_by_city_annual | 住民基本台帳に基づく人口・世帯数・人口動態（年次） | reference_date / resident_kind / area_level / area_code / population_total / households / births / deaths / moved_in_total / moved_out_total |
+| population_by_age_and_city_annual | 住民基本台帳に基づく男女別・5歳階級別人口（年次、1995年以降） | reference_date / resident_kind / area_level / area_code / sex / age_from / age_to / population |
 
 ## 調査期日と動態の対象期間
 
@@ -65,6 +66,32 @@ soumu.code.municipalities と同じ標準地域コードです。東京都の島
 `social_change`（社会増減数）は増減数から自然増減数を引いた値で、転入転出だけでなく
 職権記載・職権消除・帰化・国籍喪失といったその他の増減も含みます。
 `moved_in_total - moved_out_total` とは一致しません。
+
+## 年齢階級別人口
+
+`population_by_age_and_city_annual` は同じ調査の年齢階級別人口で、1995年から年次で続きます。
+地域・性別・年齢階級ごとに1行で、`resident_kind` と `area_level` の意味と注意は
+population_by_city_annual と同じです。`sex` は total（男女計）・male・female が縦に積まれます。
+
+年齢階級は5歳刻みで、`age_from` が下限、`age_to` が上限（その年齢を含む）です。最上位の
+階級は2014年までが80歳以上、2015年からが100歳以上で、`age_to` は NULL です。2015年以降の
+年齢構成を2014年以前と比べるときは、80歳以上を合算してそろえます。
+
+```sql
+-- 2026年1月1日時点の世田谷区の年齢階級別人口（総計・男女計）
+SELECT age_from, age_to, population
+FROM population_by_age_and_city_annual
+WHERE year = 2026 AND resident_kind = 'total' AND sex = 'total'
+  AND local_government_code = '131121'
+ORDER BY age_from;
+```
+
+年齢階級の合計は population_by_city_annual の人口と一致しないことがあります。年齢不詳の住民は
+人口にだけ入ります。外国人住民は、男が1〜9人・女が1〜9人・男女計が49人以下のいずれかに
+当たる市区町村の年齢階級別の値が非公表で、`population` が NULL になります。その市区町村を
+含む都道府県・郡・政令市の行と、その市区町村の総計（total）の区分の行は非公表分を含みません。
+全国の行は非公表分を含むので、外国人住民と総計の区分では都道府県の行の合計が全国の行と
+一致しません（2026年の外国人住民で6,215人の差）。
 
 出典: 総務省 住民基本台帳に基づく人口、人口動態及び世帯数。
 https://www.soumu.go.jp/main_sosiki/jichi_gyousei/daityo/jinkou_jinkoudoutai-setaisuu.html
