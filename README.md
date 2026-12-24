@@ -86,3 +86,14 @@ ORDER BY value DESC;
 ## 更新の確認
 
 手元で取り込んだ統計表は毎週、e-Stat の更新日と照合します。住民基本台帳人口移動報告の参考表は統計表一覧でまとめて確認します。[更新の手順](CONTRIBUTING.md)に確認方法をまとめています。
+
+## 差分更新
+
+次のテーブルは 800 万〜7,200 万行あるので、毎日のビルドでは変わった分だけを書き直します（dataset-shared の `replace_partitions`）。毎回すべての行を作ってから前のバージョンと比べるので、結果は全件を作り直したときと同じです。
+
+| テーブル | 分割 |
+| --- | --- |
+| `boundary.mesh_250m_boundaries` | 1 次メッシュ（`mesh_80km_code`） |
+| `census.population_by_mesh_250m` | 1 次メッシュ（`mesh_80km_code`） |
+| `migration.movers_by_origin_city_annual` | 年（`year`） |
+| `migration.movers_by_destination_city_annual` | 年（`year`） |

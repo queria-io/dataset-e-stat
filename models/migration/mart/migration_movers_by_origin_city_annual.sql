@@ -1,6 +1,10 @@
 {# 参考表のうち転入元別の表 (現住地ごとに転入元を並べる)。キーは年・前住地・現住地・性別・年齢。 #}
-{# 約7,200万行あるので、mart の既定 (table) にせず view にする。毎日の CI で全行を複製しないため。 #}
-{{ config(materialized='view') }}
+{# 約7,200万行あるので、変わった年だけを書く。毎日の CI で全行を書き直さないため。 #}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='replace_partitions',
+    partitioned_by='year'
+) }}
 SELECT
     year,
     origin_code,
