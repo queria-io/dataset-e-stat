@@ -54,12 +54,7 @@ from pipelines.census_municipality import (
     create_municipality_source,
     fetch_municipality_ids,
 )
-from pipelines.census_small_area import (
-    SMALL_AREA_TABLES,
-    SURVEY_YEAR,
-    create_small_area_source,
-    fetch_small_area_ids,
-)
+from pipelines.census_small_area import load_small_area
 from pipelines.classification_code import build_classification_code
 from pipelines.commerce import build_commerce_sales
 from pipelines.construction_orders import build_construction_orders
@@ -166,22 +161,7 @@ def main():
 
     # 7. 国勢調査 小地域(町丁・字等)統計データ
     logger.info("7/28: census_small_area (小地域統計)")
-    for spec in SMALL_AREA_TABLES:
-        tables = fetch_small_area_ids(
-            app_id, spec["title_prefix"], spec.get("survey_year", SURVEY_YEAR)
-        )
-        if not tables:
-            logger.info(f"  skip {spec['name']} (no tables)")
-            continue
-        load_changed(
-            pipeline,
-            spec["name"],
-            tables,
-            loaded,
-            lambda ids, spec=spec: create_small_area_source(
-                app_id, ids, spec["name"], spec["primary_key"]
-            ),
-        )
+    load_small_area(app_id, refresh=refetch_all(date.today()))
 
     # 8. 国勢調査・経済センサス 1kmメッシュ統計データ
     logger.info("8/28: mesh_stats (1kmメッシュ統計)")
