@@ -6,12 +6,12 @@ description:
   ja: |-
     人口動態統計の出生数を、都道府県・市区町村ごとに母の年齢別・子の性別で2015年から持つテーブルです。
 
-    - 全国の行は無いので、都道府県を合計してください
+    - 全国の行はありません。都道府県を合計した値は、住所が外国・不詳の出生を含まないので、公表されている全国の出生数より少し小さくなります（2023年は 727,269 と 727,288）
     - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
   en: |-
     The number of births in the Vital Statistics by prefecture and municipality, by mother's age and child's sex, since 2015.
 
-    - There is no national row, so sum the prefectures.
+    - There is no national row. The sum of the prefectures excludes births whose place of residence is abroad or unknown, so it is slightly smaller than the published national total (727,269 against 727,288 for 2023).
     - Area granularities are in the same column, so filter by area_kind before you sum.
 topics:
   - e-stat

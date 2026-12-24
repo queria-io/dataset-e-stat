@@ -409,7 +409,7 @@ groups:
         primary_key: [tab, cat01, area, time]
       - name: economic_structure_establishment_2025
         stats_data_id: "0004068497"
-        updated_date: "2026-10-28"
+        updated_date: "2026-12-23"
         primary_key: [tab, cat01, area, time]
   enterprise_activity:
     title: 経済産業省企業活動基本調査 確報 産業別・都道府県別・資本金規模別の財務、研究開発、外資系企業、子会社の表（2020〜2025年調査）
@@ -628,33 +628,33 @@ groups:
       # BSI項目 業種別。cat01=当期・翌期・翌々期、cat02=規模、cat03=業種、cat04=貴社・国内
       - name: business_outlook_conditions_bsi
         stats_data_id: "0003325983"
-        updated_date: "2026-09-11"
+        updated_date: "2026-12-10"
         primary_key: [tab, cat01, cat02, cat03, cat04, time]
       # BSI項目 業種別。cat01=当期・翌期・翌々期、cat02=規模、cat03=業種
       - name: business_outlook_employment_bsi
         stats_data_id: "0003326004"
-        updated_date: "2026-09-11"
+        updated_date: "2026-12-10"
         primary_key: [tab, cat01, cat02, cat03, time]
       - name: business_outlook_equipment_bsi
         stats_data_id: "0003326002"
-        updated_date: "2026-09-11"
+        updated_date: "2026-12-10"
         primary_key: [tab, cat01, cat02, cat03, time]
       # 計数項目 業種別。tab=金額・前年同期比、cat01=時期（半期）、cat02=業種、cat04=項目
       - name: business_outlook_sales_profit_current
         stats_data_id: "0003326060"
-        updated_date: "2026-09-11"
+        updated_date: "2026-12-10"
         primary_key: [tab, cat01, cat02, cat04, time]
       - name: business_outlook_investment_current
         stats_data_id: "0003326044"
-        updated_date: "2026-09-11"
+        updated_date: "2026-12-10"
         primary_key: [tab, cat01, cat02, cat04, time]
       - name: business_outlook_sales_profit_next
         stats_data_id: "0003326161"
-        updated_date: "2026-09-11"
+        updated_date: "2026-12-10"
         primary_key: [tab, cat01, cat02, cat04, time]
       - name: business_outlook_investment_next
         stats_data_id: "0003326163"
-        updated_date: "2026-09-11"
+        updated_date: "2026-12-10"
         primary_key: [tab, cat01, cat02, cat04, time]
   enterprise_activity_legacy:
     title: 経済産業省企業活動基本調査 確報 2010〜2019年調査（enterprise_activity と同じ7種類の表）
