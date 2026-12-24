@@ -2,7 +2,7 @@
 
 就業状態・従業上の地位・雇用形態別の15歳以上人口を、地域・男女・配偶関係・教育・年齢階級ごとに収録します。テーブルは `e_stat.employment_structure.population_by_employment_status`。調査は5年ごとで、2017年と2022年の2回分、114,480行です。有業率（有業者 ÷ 15歳以上人口）と非正規の割合（非正規 ÷ (正規 + 非正規)）を都道府県や大きな市で比べられます。
 
-出典: [総務省統計局 就業構造基本調査](https://www.stat.go.jp/data/shugyou/)
+出典: [総務省統計局 就業構造基本調査](https://www.e-stat.go.jp/statistics/00200532)
 
 ## 都道府県で並べる
 
@@ -94,4 +94,4 @@ ORDER BY area_name, year
 area_kind で段を分けて比べる。
 就業状態（status）は「総数 ⊃ うち有業者 ⊃ うち雇用者 ⊃ うち正規／うち非正規 ⊃ うちパート・アルバイト」の入れ子で、内訳ではなく「うち」の行が縦に積まれている。
 標本調査による推定値で、値は百人単位に丸められている。
-2017年 https://www.e-stat.go.jp/dbview?sid=00032227862022年 https://www.e-stat.go.jp/dbview?sid=0004008431統計局ポータル: https://www.stat.go.jp/data/shugyou/
+2017年 https://www.e-stat.go.jp/dbview?sid=00032227862022年 https://www.e-stat.go.jp/dbview?sid=0004008431統計局ポータル: https://www.e-stat.go.jp/statistics/00200532
