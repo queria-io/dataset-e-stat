@@ -1,9 +1,13 @@
 {# 250mメッシュ（4分の1地域メッシュ）の区画。
    統計GIS の250mメッシュ境界は、1kmメッシュ境界にある区画をそれぞれ16に分けたものと区画も座標も同じ。
    ダウンロードせずに mesh_1km から JIS X 0410 の規則で作る。
-   全国で約800万行あり、毎日の CI で複製しないよう view にする。
+   全国で約800万行あり、毎日の CI で全行を書き直さないよう、変わった1次メッシュだけを書く。
    4分の1地域メッシュの位置: 9桁目と10桁目とも 1=南西 2=南東 3=北西 4=北東。 #}
-{{ config(materialized='view') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='replace_partitions',
+    partitioned_by='mesh_80km_code'
+) }}
 
 WITH quarter(digit, dx, dy) AS (
     VALUES (1, 0, 0), (2, 1, 0), (3, 0, 1), (4, 1, 1)
