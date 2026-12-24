@@ -11,7 +11,7 @@ TABLE = "e_stat._source.census_small_area_age"
 
 
 def run(monkeypatch, tmp_path, con, versions, **options):
-    """統計表 → 更新日 の一覧で 1 回取り込み、取得した統計表を返す。"""
+    """統計表 → 更新日 の一覧で 1 回取り込み、取得した統計表を返す。取得は同時に進むので並べ替える。"""
     fetched = []
 
     def fetch_table(app_id, stats_data_id, out):
@@ -25,7 +25,7 @@ def run(monkeypatch, tmp_path, con, versions, **options):
     monkeypatch.setattr(small_area, "fetch_small_area_ids", lambda *_: versions)
     monkeypatch.setattr(small_area, "fetch_table", fetch_table)
     small_area.load_small_area("app-id", **options)
-    return fetched
+    return sorted(fetched)
 
 
 def areas(con):
