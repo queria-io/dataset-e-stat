@@ -8,6 +8,7 @@
 5. meta_info:          メタ情報取得 (getMetaInfo) — 直近更新分のみ
 6. ssds:               社会・人口統計体系データ取得 (getStatsData)
 7. census_small_area:  国勢調査小地域(町丁・字等)統計取得 (searchKind=2 + getStatsData)、更新された表だけ
+   census_small_area_2025: 令和7年国勢調査の小地域集計の CSV 取得 (e-Stat のファイル一覧)、更新された都道府県だけ
 8. mesh_stats:         1kmメッシュ統計取得 (searchKind=2 + getStatsData)、更新された表だけ
 9. census_municipality: 国勢調査 市区町村・都道府県別 基本集計取得 (getStatsData)
 10. resident_registry: 住民基本台帳 人口・世帯数・人口動態・年齢階級別人口取得 (getDataCatalog + Excel DL)
@@ -55,6 +56,7 @@ from pipelines.census_municipality import (
     fetch_municipality_ids,
 )
 from pipelines.census_small_area import load_small_area
+from pipelines.census_small_area_2025 import load_small_area_2025
 from pipelines.classification_code import build_classification_code
 from pipelines.commerce import build_commerce_sales
 from pipelines.construction_orders import build_construction_orders
@@ -162,6 +164,8 @@ def main():
     # 7. 国勢調査 小地域(町丁・字等)統計データ
     logger.info("7/28: census_small_area (小地域統計)")
     load_small_area(app_id, refresh=refetch_all(date.today()))
+    # 令和7年は統計表データベースに無く、配布されている CSV を都道府県ごとに取り込む
+    load_small_area_2025(refresh=refetch_all(date.today()))
 
     # 8. 国勢調査・経済センサス 1kmメッシュ統計データ
     logger.info("8/28: mesh_stats (1kmメッシュ統計)")

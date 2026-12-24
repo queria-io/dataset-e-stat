@@ -1,4 +1,4 @@
-# 令和2年国勢調査 小地域集計（census スキーマ）
+# 国勢調査 小地域集計（census スキーマ）
 
 町丁・字等の単位で、年齢・世帯・住宅・産業を集計したデータです。市区町村より細かい粒度で人の分布を見たいときに使います。境界データと結合すれば、そのまま地図に載せられます。
 
@@ -13,13 +13,53 @@
 | households_by_building_type_and_small_area | 住宅の建て方別世帯数 | 住宅の建て方 | 主世帯数 |
 | households_by_economic_type_and_small_area | 世帯の経済構成別一般世帯数 | 世帯の経済構成 | 一般世帯数 |
 
-8表とも `area_code` / `area_name` / `area_level` / `item_code` / 主分類名 / `cat02` / `secrecy` / `unit` / `value` の9カラムです。主分類の名称列だけテーブルごとに `age_class` / `family_type` / `industry` / `tenure` / `household_size` / `building_type` / `economic_type` と名前が違います。
+令和2年と平成27年の8表とも `area_code` / `area_name` / `area_level` / `item_code` / 主分類名 / `cat02` / `secrecy` / `unit` / `value` の9カラムです。主分類の名称列だけテーブルごとに `age_class` / `family_type` / `industry` / `tenure` / `household_size` / `building_type` / `economic_type` と名前が違います。
 
 `population_by_age_and_small_area_2015` は平成27年国勢調査の同じ表です。`area_code` は平成27年の町丁・字等のコードで、令和2年とは境界やコードが変わった地域で一致しません。
 
 `households_by_size_and_small_area` は `item_code` によって単位が違います。`0010`〜`0060` は世帯数、`0070` は一般世帯人員（人）、`0080` は1世帯当たり人員（人／世帯）です。
 
 出典: [統計GIS 小地域集計](https://www.e-stat.go.jp/gis)
+
+## 令和7年国勢調査の表
+
+令和7年（2025年）の表は、名前の末尾に `_2025` が付きます。産業と世帯の経済構成の表は、令和7年の小地域集計がまだ公表されていないため、令和2年だけです。
+
+| テーブル | 内容 |
+|---------|------|
+| population_and_households_by_small_area_2025 | 人口・世帯数・日本人と外国人・平均年齢・世帯の種類（1地域1行） |
+| population_by_age_and_small_area_2025 | 男女・年齢別人口 |
+| households_by_family_type_and_small_area_2025 | 世帯の家族類型別一般世帯数 |
+| households_by_size_and_small_area_2025 | 世帯人員別一般世帯数 |
+| households_by_tenure_and_small_area_2025 | 住宅の所有関係別一般世帯数 |
+| households_by_building_type_and_small_area_2025 | 住宅の建て方別世帯数 |
+
+令和2年の表との違いは次のとおりです。
+
+- 秘匿の地域の `value` は NULL です（令和2年の表は 0）。実数が合算の地域に含まれる点は同じです
+- 令和2年の表に無い項目（75歳以上の5歳階級、単独世帯、給与住宅など）は `item_code` が NULL です。名称の列で選びます。年齢の表は `sex`・`age_from`・`age_to`・`age_level` でも選べます
+- 人口と世帯数だけを使うときは `population_and_households_by_small_area_2025` を使ってください。`population`（男女別を含む）と `households` は秘匿が無く、すべての地域に実数があります
+
+| area_level | 地域数 | 総人口 |
+|-----------|-------:|-------:|
+| municipality | 1,892 | 122,972,528 |
+| small_area | 103,154 | 122,972,528 |
+| small_area_detail | 149,268 | 79,698,146 |
+
+```sql
+-- 2020年から2025年の人口の増減を、町丁・字等の単位で（コードが同じ地域だけ）
+SELECT n.area_code, n.area_name, o.value AS population_2020, n.population AS population_2025
+FROM e_stat.census.population_and_households_by_small_area_2025 n
+JOIN e_stat.census.population_by_age_and_small_area o USING (area_code)
+WHERE o.item_code = '0010' AND o.secrecy = '無し' AND n.area_level = 'small_area' AND n.area_code LIKE '13101%'
+ORDER BY n.population DESC
+```
+
+`area_code` は令和7年の区域のコードです。令和2年の区域を持つ `boundary.small_area_boundaries` と結合すると、総人口の 98.4% にあたる地域が一致します。区が再編された浜松市など、2020年の後にコードが変わった地域は一致しません。コードが同じでも、区域が変わっている地域があります。
+
+出典: [令和7年国勢調査 小地域集計](https://www.e-stat.go.jp/stat-search/files?toukei=00200521&tstat=000001230925&tclass1=000001230926&tclass2=000001250569)
+
+以下は令和2年の表の説明です。
 
 ## 地域の粒度は3階層ある
 
