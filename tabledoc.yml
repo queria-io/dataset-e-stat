@@ -220,7 +220,7 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00551005
   - id: shugyou
     title: 就業構造基本調査（総務省統計局）
-    url: https://www.stat.go.jp/data/shugyou/
+    url: https://www.e-stat.go.jp/statistics/00200532
   - id: files-00450091
     title: 賃金構造基本統計調査（厚生労働省）
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00450091
