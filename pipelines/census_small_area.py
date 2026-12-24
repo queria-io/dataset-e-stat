@@ -11,20 +11,17 @@ small_area の key_code と同一体系で、key_code = area で結合できる�
 import logging
 from pathlib import Path
 
-from estat_api_dlt_helper import EstatApiClient, parse_response
+import estat_client as estat
 
-from pipelines import EstatStatus
 from pipelines.loaded_tables import updated_date
-
-# TABLE_INF の COLLECT_AREA 欠落に対応する互換パッチ。import した時点で当たる。
-from pipelines import estat_compat  # noqa: F401
-from pipelines.ssds import drop_stat_inf
 from shared.ingest import ingest, working_catalog, write_batches
 
 logger = logging.getLogger(__name__)
 
 # 国勢調査(政府統計コード)
 CENSUS_STATS_CODE = "00200521"
+# 同時に取得する統計表の数
+WORKERS = 4
 # 取り込む調査年の既定値 (令和2年国勢調査)。表ごとに survey_year で変えられる
 SURVEY_YEAR = 2020
 
@@ -82,21 +79,7 @@ def fetch_small_area_ids(
     Returns:
         条件に合致する statsDataId と e-Stat の更新日 (通常 47 件)。
     """
-    client = EstatApiClient(app_id=app_id, timeout=300)
-    result = client.get_stats_list(
-        statsCode=CENSUS_STATS_CODE,
-        searchKind=2,
-        surveyYears=survey_year,
-    )
-    stats_list = result.get("GET_STATS_LIST", {})
-    status = stats_list.get("RESULT", {}).get("STATUS")
-    if status not in (EstatStatus.OK, EstatStatus.PARTIAL):
-        error_msg = stats_list.get("RESULT", {}).get("ERROR_MSG", "Unknown error")
-        raise RuntimeError(f"small_area: API error (status {status}): {error_msg}")
-
-    tables = stats_list.get("DATALIST_INF", {}).get("TABLE_INF", [])
-    if isinstance(tables, dict):
-        tables = [tables]
+    tables = estat.stats_list(app_id, statsCode=CENSUS_STATS_CODE, searchKind=2, surveyYears=survey_year)
 
     ids: dict[str, str | None] = {}
     for t in tables:
@@ -114,12 +97,7 @@ def fetch_small_area_ids(
 
 def fetch_table(app_id: str, stats_data_id: str, out: Path) -> None:
     """統計表 1 つ (1 都道府県分) を out に Parquet で書く。"""
-    client = EstatApiClient(app_id=app_id, timeout=300)
-    try:
-        pages = client.get_stats_data_generator(stats_data_id)
-        write_batches((drop_stat_inf(parse_response(page)) for page in pages), out)
-    finally:
-        client.close()
+    write_batches(map(estat.to_arrow, estat.stats_data(app_id, stats_data_id)), out)
 
 
 def drop_tables_without_unit(con, names: list[str]) -> None:
@@ -147,5 +125,6 @@ def load_small_area(app_id: str, refresh: bool = False) -> None:
                 tables,
                 lambda sid, out: fetch_table(app_id, sid, out),
                 refresh=refresh,
+                workers=WORKERS,
                 con=con,
             )

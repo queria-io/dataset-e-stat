@@ -9,9 +9,14 @@ dependencies = [
     "dbt-duckdb>=1.10.0",
     "dlt[ducklake,s3]>=1.17.0",
     "estat-api-dlt-helper>=0.3.0",
+    "estat-client[arrow]",
     "pyyaml>=6.0",
     "pandas>=2.0",
     "xlrd>=2.0",
     "openpyxl>=3.1",
     "fdl-cli>=0.19.0",
 ]
+
+# PyPI に出るまではコミットを指定して入れる
+[tool.uv.sources]
+estat-client = { git = "https://github.com/queria-io/estat-client", rev = "858d77808add31177b7280ea9a0a1270040305c6" }
