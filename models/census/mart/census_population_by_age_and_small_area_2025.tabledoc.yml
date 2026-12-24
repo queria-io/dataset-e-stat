@@ -1,0 +1,82 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 小地域別 男女・年齢別人口（令和7年国勢調査）
+  en: Population by sex, age, and small area (2025 Population Census)
+description:
+  ja: |-
+    令和7年国勢調査の小地域（町丁・字等）別の、男女・年齢（5歳階級と再掲の区分）別人口を持つテーブルです。
+
+    - area_code は令和2年の表と同じ体系で、市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）の行があります。area_level で1つの粒度に絞ってから合計してください
+    - 秘匿（cat02 = 3）の地域の value は NULL です。値は合算（cat02 = 2）の地域に含まれます。令和2年の表では 0 が入っています
+    - item_code は令和2年の表と同じ項目だけに付け、令和7年にしか無い項目は NULL です。項目は sex・age_from・age_to・age_level で選べます
+    - sex を1つに絞り、age_level IN ('five_year', 'unknown') の行を合計すると総人口になります
+    - 令和2年の表に無い75歳以上の5歳階級・85歳以上・20〜69歳・年齢不詳の行があります
+  en: |-
+    The population by sex and age (5-year groups and broad groups) for each small area (town or similar) in the 2025 Population Census.
+
+    - area_code uses the same system as the 2020 tables, with rows for municipalities (5 digits), small areas (9 digits), and their subdivisions (11 digits). Filter to one granularity with area_level before you sum.
+    - value is NULL for suppressed areas (cat02 = 3). Their values are included in the merged areas (cat02 = 2). The 2020 tables hold 0 there.
+    - item_code is set only for items that are also in the 2020 table, and is NULL for items new in 2025. Use sex, age_from, age_to, and age_level to pick an item.
+    - With one value of sex, the rows with age_level IN ('five_year', 'unknown') sum to the total population.
+    - It has rows the 2020 table does not have: 5-year groups aged 75 and over, 85 and over, 20 to 69, and unknown age.
+topics:
+- e-stat
+- 国勢調査
+- 令和7年
+- 小地域
+- 町丁字
+- 人口
+- 年齢
+- 高齢化
+temporal_coverage:
+  start: '2025'
+  end: '2025'
+sources:
+- census-2025-small-area
+columns:
+- name: area_code
+  title: 地域コード
+  description: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+  entity: small_area
+- name: area_name
+  title: 町丁・字等名称
+  description: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+- name: area_level
+  title: 地域の粒度
+  description: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+- name: item_code
+  title: 男女・年齢区分コード
+  description: 男女・年齢区分のコード（4桁）。総数は 0010=総数、0020〜0160=0〜4歳から70〜74歳までの5歳階級、0170=15歳未満、0180=15〜64歳、0190=65歳以上、0200=75歳以上。男は 0200、女は 0400 を足したコード。令和2年の表に無い区分は NULL
+  dimension: categorical
+- name: age_class
+  title: 男女・年齢区分名
+  description: 男女と年齢区分をつないだ名称（「　男０～４歳」など）。令和2年の表と同じ表記
+  dimension: categorical
+- name: sex
+  title: 男女
+  description: total=総数、male=男、female=女
+  dimension: categorical
+- name: age_level
+  title: 年齢区分の種類
+  description: total=総数、five_year=5歳階級（100歳以上を含む）、unknown=年齢不詳、broad=5歳階級をまとめた再掲（15歳未満・65歳以上など）
+  dimension: categorical
+- name: age_from
+  title: 年齢の下限
+  description: 区分の下限の年齢（歳）。総数と年齢不詳は NULL
+- name: age_to
+  title: 年齢の上限
+  description: 区分の上限の年齢（歳、その歳を含む）。上限の無い区分・総数・年齢不詳は NULL
+- name: cat02
+  title: 秘匿・合算区分コード
+  description: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿
+  dimension: categorical
+- name: secrecy
+  title: 秘匿・合算区分名（無し/合算/秘匿）
+  description: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域
+  dimension: categorical
+- name: unit
+  title: 単位
+  description: 単位。この表では常に「人」
+- name: value
+  title: 人口
+  description: 人口（人）。日本人・外国人・国籍不詳の合計。秘匿の地域は NULL

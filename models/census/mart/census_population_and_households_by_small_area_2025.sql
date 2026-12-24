@@ -1,0 +1,23 @@
+SELECT
+    area AS area_code,
+    area_name,
+    {{ e_stat_area_level('area') }} AS area_level,
+    population,
+    population_male,
+    population_female,
+    households,
+    cat02,
+    CASE cat02 WHEN '1' THEN '無し' WHEN '2' THEN '合算' WHEN '3' THEN '秘匿' END AS secrecy,
+    merged_into_area AS merged_into_area_code,
+    population_japanese,
+    population_japanese_male,
+    population_japanese_female,
+    population_foreign,
+    population_foreign_male,
+    population_foreign_female,
+    average_age,
+    households_general,
+    households_institutional,
+    household_members_general,
+    household_members_institutional
+FROM {{ ref('stg_census_2025_small_area_population') }}

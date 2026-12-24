@@ -1,0 +1,102 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 小地域別 人口・世帯数・日本人・外国人・平均年齢（令和7年国勢調査）
+  en: Population, households, nationality, and average age by small area (2025 Population Census)
+description:
+  ja: |-
+    令和7年国勢調査の小地域（町丁・字等）ごとの、人口・世帯数・日本人と外国人の人口・平均年齢・世帯の種類を1行に持つテーブルです。
+
+    - area_code は令和2年の表と同じ体系で、市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）の行があります。area_level で1つの粒度に絞ってから合計してください
+    - population・population_male・population_female・households は秘匿が無く、すべての地域に実数があります
+    - ほかの列は、秘匿（cat02 = 3）の地域が NULL で、その値は合算（cat02 = 2）の地域に含まれます。合算の地域では population と合わないので、割合を出すときは無し（cat02 = 1）の地域を使ってください
+    - 日本人と外国人を足しても人口になりません。差は国籍不詳です
+  en: |-
+    The population, households, Japanese and foreign population, average age, and types of household for each small area (town or similar) in the 2025 Population Census, in one row.
+
+    - area_code uses the same system as the 2020 tables, with rows for municipalities (5 digits), small areas (9 digits), and their subdivisions (11 digits). Filter to one granularity with area_level before you sum.
+    - population, population_male, population_female, and households are never suppressed and hold the actual values for every area.
+    - The other columns are NULL for suppressed areas (cat02 = 3), and the merged areas (cat02 = 2) include those values. They do not match population in merged areas, so use areas with cat02 = 1 for ratios.
+    - Japanese and foreign population do not sum to population. The difference is people of unknown nationality.
+topics:
+- e-stat
+- 国勢調査
+- 令和7年
+- 小地域
+- 町丁字
+- 人口
+- 世帯
+- 外国人
+- 平均年齢
+temporal_coverage:
+  start: '2025'
+  end: '2025'
+sources:
+- census-2025-small-area
+columns:
+- name: area_code
+  title: 地域コード
+  description: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+  entity: small_area
+- name: area_name
+  title: 町丁・字等名称
+  description: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+- name: area_level
+  title: 地域の粒度
+  description: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+- name: population
+  title: 人口
+  description: 人口（人）。2025年10月1日現在。秘匿は無い
+- name: population_male
+  title: 人口（男）
+  description: 男の人口（人）。秘匿は無い
+- name: population_female
+  title: 人口（女）
+  description: 女の人口（人）。秘匿は無い
+- name: households
+  title: 世帯数
+  description: 世帯数（世帯）。一般世帯と施設等の世帯の合計。秘匿は無い
+- name: cat02
+  title: 秘匿・合算区分コード
+  description: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿。population・population_male・population_female・households 以外の列に当てはまる
+  dimension: categorical
+- name: secrecy
+  title: 秘匿・合算区分名（無し/合算/秘匿）
+  description: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域。population・population_male・population_female・households 以外の列に当てはまる
+  dimension: categorical
+- name: merged_into_area_code
+  title: 合算先の地域コード
+  description: 秘匿の地域の値を含む地域の area_code。町丁・字等の内訳がそれぞれ別の地域に合算されて合算先が1つに決まらない町丁・字等と、秘匿でない地域は NULL
+  entity: small_area
+- name: population_japanese
+  title: 日本人人口
+  description: 日本人の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: population_japanese_male
+  title: 日本人人口（男）
+  description: 日本人の男の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: population_japanese_female
+  title: 日本人人口（女）
+  description: 日本人の女の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: population_foreign
+  title: 外国人人口
+  description: 外国人の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: population_foreign_male
+  title: 外国人人口（男）
+  description: 外国人の男の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: population_foreign_female
+  title: 外国人人口（女）
+  description: 外国人の女の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: average_age
+  title: 平均年齢
+  description: 平均年齢（歳）。年齢不詳を除いて算出した公表値。秘匿の地域と人のいない地域は NULL
+- name: households_general
+  title: 一般世帯数
+  description: 一般世帯数（世帯）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: households_institutional
+  title: 施設等の世帯数
+  description: 施設等の世帯数（世帯）。寮・病院・施設・自衛隊営舎などに住む世帯。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: household_members_general
+  title: 一般世帯人員
+  description: 一般世帯の世帯人員（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+- name: household_members_institutional
+  title: 施設等の世帯人員
+  description: 施設等の世帯の世帯人員（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む

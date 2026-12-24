@@ -20,6 +20,15 @@ sources:
       - name: census_municipality_employment_status
       - name: census_municipality_daytime_population
       - name: census_commuting_flow
+      # 令和7年国勢調査の小地域集計。配布されている CSV を main.py が取り込む
+      - name: census_2025_small_area_population
+      - name: census_2025_small_area_nationality
+      - name: census_2025_small_area_age
+      - name: census_2025_small_area_household_type
+      - name: census_2025_small_area_household_size
+      - name: census_2025_small_area_household
+      - name: census_2025_small_area_housing
+      - name: census_2025_small_area_building_type
       # 令和7年国勢調査。手元でだけ取り込む (load_local.py census_2025)。CI の main.py はロードしない
       - name: census_2025_municipality_population
       - name: census_2025_municipality_household

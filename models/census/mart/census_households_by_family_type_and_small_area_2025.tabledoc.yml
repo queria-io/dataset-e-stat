@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 小地域別 世帯の家族類型別一般世帯数（令和7年国勢調査）
+  en: General households by family type and small area (2025 Population Census)
+description:
+  ja: |-
+    令和7年国勢調査の小地域（町丁・字等）別の世帯の家族類型別一般世帯数を持つテーブルです。
+
+    - area_code は令和2年の表と同じ体系で、市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）の行があります。area_level で1つの粒度に絞ってから合計してください
+    - 秘匿（cat02 = 3）の地域の value は NULL です。値は合算（cat02 = 2）の地域に含まれます。令和2年の表では 0 が入っています
+    - item_code は令和2年の表と同じ項目だけに付け、令和7年にしか無い項目は NULL です。項目は family_type で選べます
+    - 令和2年の表に無い単独世帯・65歳以上の単独世帯・3世代世帯などの行があります
+    - 親族世帯・非親族を含む世帯・単独世帯・家族類型「不詳」を足すと一般世帯総数になります
+  en: |-
+    The number of general households by family type for each small area (town or similar) in the 2025 Population Census.
+
+    - area_code uses the same system as the 2020 tables, with rows for municipalities (5 digits), small areas (9 digits), and their subdivisions (11 digits). Filter to one granularity with area_level before you sum.
+    - value is NULL for suppressed areas (cat02 = 3). Their values are included in the merged areas (cat02 = 2). The 2020 tables hold 0 there.
+    - item_code is set only for items that are also in the 2020 table, and is NULL for items new in 2025. Use family_type to pick an item.
+    - It has rows the 2020 table does not have, such as one-person households, one-person households aged 65 and over, and three-generation households.
+    - Relatives-only households (親族世帯), households with non-relatives, one-person households, and unknown family type sum to the total.
+topics:
+- e-stat
+- 国勢調査
+- 令和7年
+- 小地域
+- 町丁字
+- 世帯
+- 家族類型
+- 単身世帯
+- 高齢者
+temporal_coverage:
+  start: '2025'
+  end: '2025'
+sources:
+- census-2025-small-area
+columns:
+- name: area_code
+  title: 地域コード
+  description: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+  entity: small_area
+- name: area_name
+  title: 町丁・字等名称
+  description: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+- name: area_level
+  title: 地域の粒度
+  description: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+- name: item_code
+  title: 家族類型コード
+  description: 家族類型のコード（4桁）。0010=一般世帯総数、0020=親族世帯（令和7年の表の「親族のみの世帯」）、0030=核家族世帯、0040=夫婦のみ、0050=夫婦と子供、0060=核家族以外の世帯、0070=6歳未満・0080=18歳未満・0090=65歳以上の世帯員のいる一般世帯。令和7年にしか無い項目は NULL
+  dimension: categorical
+- name: family_type
+  title: 家族類型名
+  description: 項目の名称。先頭の全角空白は内訳の深さを表す。総数と内訳が同じ列に並ぶので、絞らずに合計すると二重に数える
+  dimension: categorical
+- name: cat02
+  title: 秘匿・合算区分コード
+  description: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿
+  dimension: categorical
+- name: secrecy
+  title: 秘匿・合算区分名（無し/合算/秘匿）
+  description: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域
+  dimension: categorical
+- name: unit
+  title: 単位
+  description: 単位。この表では常に「世帯」
+- name: value
+  title: 一般世帯数
+  description: 一般世帯数（世帯）。秘匿の地域は NULL

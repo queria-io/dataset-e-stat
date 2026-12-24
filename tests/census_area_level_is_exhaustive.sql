@@ -13,7 +13,12 @@
     'census_households_by_tenure_and_small_area',
     'census_households_by_size_and_small_area',
     'census_households_by_building_type_and_small_area',
-    'census_households_by_economic_type_and_small_area'
+    'census_households_by_economic_type_and_small_area',
+    'census_population_by_age_and_small_area_2025',
+    'census_households_by_family_type_and_small_area_2025',
+    'census_households_by_tenure_and_small_area_2025',
+    'census_households_by_size_and_small_area_2025',
+    'census_households_by_building_type_and_small_area_2025'
 ] %}
 
 {% for mart in census_marts %}

@@ -176,6 +176,9 @@ sources:
   - id: gis
     title: 統計GIS 境界データ・小地域集計
     url: https://www.e-stat.go.jp/gis
+  - id: census-2025-small-area
+    title: 令和7年国勢調査 小地域集計（e-Stat）
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00200521&tstat=000001230925&tclass1=000001230926&tclass2=000001250569
   - id: cities
     title: 市区町村を探す（e-Stat）
     url: https://www.e-stat.go.jp/municipalities/cities
