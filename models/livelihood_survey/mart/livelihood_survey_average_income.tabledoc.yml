@@ -1,0 +1,58 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 平均所得金額・平均世帯人員の年次推移（国民生活基礎調査）
+  en: Average income and household size by year (Comprehensive Survey of Living Conditions)
+description:
+  ja: |-
+    国民生活基礎調査の、1世帯当たり・世帯人員1人当たり・等価の平均所得金額と平均可処分所得金額、有業人員1人当たり平均稼働所得金額、平均世帯人員、平均有業人員を、所得の年ごとに持つテーブルです。全国の値です。
+
+    - year は所得の年で、調査年（survey_year）の前年です
+    - 2019年の所得は調査をしていないので、その行はありません
+    - 1993年までの平均可処分所得金額は、1985・1988・1991年だけにあります
+  en: |-
+    Average income per household, per household member and equivalized, average disposable income, average earned income per earner, average household size and average number of earners in the Comprehensive Survey of Living Conditions, by income year. Values are for the whole country.
+
+    - year is the year the income was earned, the year before the survey year (survey_year).
+    - The survey did not cover income in 2019, so that year has no row.
+    - Before 1994, average disposable income is only for 1985, 1988 and 1991.
+topics:
+  - e-stat
+  - 国民生活基礎調査
+  - 所得
+  - 可処分所得
+  - 等価所得
+  - 世帯人員
+  - 年次推移
+sources:
+  - id: dbview-0002137112
+    url: https://www.e-stat.go.jp/dbview?sid=0002137112
+columns:
+  - name: year
+    title: 所得の年
+    description: 西暦4桁（1985〜2023）。調査年の前年の1〜12月の所得。2019年は無い。1994年は兵庫県、2010年は岩手県・宮城県・福島県、2011年は福島県、2015年は熊本県を除いた値
+  - name: survey_year
+    title: 調査年
+    description: この値を載せた統計表の調査年（2024）。年次推移の表は調査年ごとに公表され、全行が同じ調査年の表の値
+  - name: income_per_household
+    title: 1世帯当たり平均所得金額（万円）
+  - name: income_per_member
+    title: 世帯人員1人当たり平均所得金額（万円）
+  - name: equivalent_income
+    title: 等価平均所得金額（万円）
+    description: 世帯の所得を世帯人員の平方根で割った値の平均
+  - name: disposable_income_per_household
+    title: 1世帯当たり平均可処分所得金額（万円）
+    description: 所得から税金・社会保険料を引いた額。金額不詳の世帯を除いた平均。2018年から算出方法が変わっている。1986・1987・1989・1990・1992・1993年は NULL
+  - name: disposable_income_per_member
+    title: 世帯人員1人当たり平均可処分所得金額（万円）
+    description: 金額不詳の世帯を除いた平均なので、1世帯当たりの値を平均世帯人員で割った値とは合わない
+  - name: equivalent_disposable_income
+    title: 等価平均可処分所得金額（万円）
+  - name: earned_income_per_earner
+    title: 有業人員1人当たり平均稼働所得金額（万円）
+    description: 稼働所得は雇用者所得・事業所得・農耕畜産所得・家内労働所得の合計
+  - name: household_members
+    title: 平均世帯人員（人）
+    description: 所得票の調査対象の世帯の平均。まかない付きの寮・寄宿舎を含まないので、世帯票の平均世帯人員とは違う
+  - name: earners
+    title: 平均有業人員（人）
