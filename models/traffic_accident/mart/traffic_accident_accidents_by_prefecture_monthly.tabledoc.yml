@@ -3,8 +3,8 @@ title:
   ja: 都道府県別の月中の交通事故発生状況
   en: Monthly traffic accidents by prefecture
 description:
-  ja: 警察庁「交通事故統計月報」表4-1から、都道府県ごとの月中の人身事故発生件数、24時間以内死者数、負傷者数を収録します。1行は1都道府県の1か月分です。警察庁は12月末について別資料を案内しています。
-  en: Table 4-1 of the National Police Agency's Monthly Traffic Accident Statistics gives counts of injury or fatal crashes, persons who died within 24 hours, and injured persons. Each row covers one prefecture and one survey month. The agency lists year-end figures in a separate report.
+  ja: 警察庁「交通事故統計月報」表4-1から、都道府県ごとの月中の人身事故発生件数、24時間以内死者数、負傷者数を収録します。1行は1都道府県の1か月分です。12月の行はありません。警察庁が12月末の値を別の資料で公表するためです。1〜11月を合計しても年間の値にはなりません。
+  en: Table 4-1 of the National Police Agency's Monthly Traffic Accident Statistics gives counts of injury or fatal crashes, persons who died within 24 hours, and injured persons. Each row covers one prefecture and one survey month. There are no rows for December, because the agency publishes year-end figures in a separate report. The sum of January to November is not the annual total.
 topics:
   - e-stat
   - 交通事故

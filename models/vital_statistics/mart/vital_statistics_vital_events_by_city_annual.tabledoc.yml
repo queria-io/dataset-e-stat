@@ -7,11 +7,13 @@ description:
     人口動態統計の出生・死亡・乳児死亡・死産・婚姻・離婚の件数を、都道府県・市区町村ごとに2015年から年1行で持つテーブルです。
 
     - 日本における日本人の事象を住所地で数えます
+    - 全国の行はありません。都道府県を合計した出生と死亡は、住所が外国・不詳の分を含まないので、公表されている全国の値より少し小さくなります（2023年の死亡は 1,575,084 と 1,576,016）
     - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
   en: |-
     The number of births, deaths, infant deaths, stillbirths, marriages, and divorces in the Vital Statistics by prefecture and municipality, one row per year, since 2015.
 
     - Events of Japanese people in Japan are counted by place of residence.
+    - There is no national row. The sums of births and deaths over the prefectures exclude events whose place of residence is abroad or unknown, so they are slightly smaller than the published national totals (1,575,084 against 1,576,016 deaths for 2023).
     - Area granularities are in the same column, so filter by area_kind before you sum.
 topics:
   - e-stat
