@@ -2,17 +2,16 @@
 
 小地域統計は getStatsList のデフォルト(searchKind=1)では返らない。searchKind=2
 を指定して都道府県別の statsDataId を動的に収集し、各 ID を getStatsData で取得する。
-estat_table は 1 ID = 1 リソースのため、apply_hints で出力先テーブル名を揃えて
-47 都道府県を 1 テーブルへ merge する。令和2年の表の area コードは境界データ
+47 都道府県を 1 テーブルにまとめ、更新日が変わった統計表の行だけを入れ替える
+(shared/ingest.py)。令和2年の表の area コードは境界データ
 small_area の key_code と同一体系で、key_code = area で結合できる。平成27年の表は
 平成27年のコードで、境界やコードが変わった地域では一致しない。
 """
 
 import logging
-from typing import List, Optional
+from pathlib import Path
 
-from estat_api_dlt_helper import estat_source, estat_table
-from estat_api_dlt_helper.api.client import EstatApiClient
+from estat_api_dlt_helper import EstatApiClient, parse_response
 
 from pipelines import EstatStatus
 from pipelines.loaded_tables import updated_date
@@ -20,6 +19,7 @@ from pipelines.loaded_tables import updated_date
 # TABLE_INF の COLLECT_AREA 欠落に対応する互換パッチ。import した時点で当たる。
 from pipelines import estat_compat  # noqa: F401
 from pipelines.ssds import drop_stat_inf
+from shared.ingest import ingest, working_catalog, write_batches
 
 logger = logging.getLogger(__name__)
 
@@ -30,48 +30,40 @@ SURVEY_YEAR = 2020
 
 # 取り込む小地域統計表。title_prefix は統計表名から末尾の都道府県名を除いた接頭辞。
 # survey_year を省いた表は令和2年 (SURVEY_YEAR)。
-# どの表も次元は cat01(主分類)・cat02(秘匿・合算区分)・area で、primary_key も共通。
+# どの表も次元は cat01(主分類)・cat02(秘匿・合算区分)・area。
 SMALL_AREA_TABLES = [
     {
         "name": "census_small_area_age",
         "title_prefix": "年齢（５歳階級、４区分）別、男女別人口",
-        "primary_key": ["cat01", "cat02", "area"],
     },
     {
         "name": "census_small_area_age_2015",
         "title_prefix": "年齢（５歳階級、４区分）別、男女別人口",
         "survey_year": 2015,
-        "primary_key": ["cat01", "cat02", "area"],
     },
     {
         "name": "census_small_area_household",
         "title_prefix": "世帯の家族類型別一般世帯数",
-        "primary_key": ["cat01", "cat02", "area"],
     },
     {
         "name": "census_small_area_industry",
         "title_prefix": "産業（大分類）別及び従業上の地位別就業者数",
-        "primary_key": ["cat01", "cat02", "area"],
     },
     {
         "name": "census_small_area_housing",
         "title_prefix": "住宅の所有の関係別一般世帯数",
-        "primary_key": ["cat01", "cat02", "area"],
     },
     {
         "name": "census_small_area_household_size",
         "title_prefix": "世帯人員別一般世帯数",
-        "primary_key": ["cat01", "cat02", "area"],
     },
     {
         "name": "census_small_area_building_type",
         "title_prefix": "住宅の建て方別世帯数",
-        "primary_key": ["cat01", "cat02", "area"],
     },
     {
         "name": "census_small_area_economic_type",
         "title_prefix": "世帯の経済構成別一般世帯数",
-        "primary_key": ["cat01", "cat02", "area"],
     },
 ]
 
@@ -120,34 +112,40 @@ def fetch_small_area_ids(
     return ids
 
 
-def create_small_area_source(
-    app_id: str,
-    stats_data_ids: List[str],
-    table_name: str,
-    primary_key: List[str],
-    maximum_offset: Optional[int] = None,
-):
-    """複数都道府県の小地域統計表を 1 テーブルへ集約するソースを作成する。
+def fetch_table(app_id: str, stats_data_id: str, out: Path) -> None:
+    """統計表 1 つ (1 都道府県分) を out に Parquet で書く。"""
+    client = EstatApiClient(app_id=app_id, timeout=300)
+    try:
+        pages = client.get_stats_data_generator(stats_data_id)
+        write_batches((drop_stat_inf(parse_response(page)) for page in pages), out)
+    finally:
+        client.close()
 
-    各 statsDataId を個別リソースとして取得し、apply_hints で出力先テーブル名を
-    揃えることで 1 テーブルへ merge する。primary_key に area を含めるため
-    都道府県をまたいで行が重複することはない。
 
-    stat_inf は SSDS と同様に除去する。census_small_area_age (47都道府県で
-    1000万行超) では stat_inf を含んだままだと merge SQL が GitHub ランナーの
-    DuckDB memory_limit (約12.4GiB) を超えて OOM になる。
+def drop_tables_without_unit(con, names: list[str]) -> None:
+    """_unit 列の無い表を消し、全部の統計表から作り直す。
+
+    移行用: 公開中のバージョンの表にすべて _unit 列が付いた後の最初の変更で消す。
     """
-    resources = []
-    for sid in stats_data_ids:
-        resource = estat_table(
-            stats_data_id=sid,
-            app_id=app_id,
-            table_name=f"_sa_{sid}",
-            write_disposition="merge",
-            primary_key=primary_key,
-            maximum_offset=maximum_offset,
-        )
-        resource.add_map(drop_stat_inf)
-        resource.apply_hints(table_name=table_name)
-        resources.append(resource)
-    return estat_source(tables=resources, app_id=app_id)
+    columns = con.execute(
+        "SELECT table_name, bool_or(column_name = '_unit') FROM information_schema.columns "
+        "WHERE table_catalog = 'e_stat' AND table_schema = '_source' GROUP BY ALL"
+    ).fetchall()
+    for name in {name for name, has_unit in columns if not has_unit} & set(names):
+        logger.info(f"  {name}: _unit 列が無いので作り直す")
+        con.execute(f'DROP TABLE e_stat._source."{name}"')
+
+
+def load_small_area(app_id: str, refresh: bool = False) -> None:
+    """更新日が変わった統計表だけを取得し、行を入れ替える。refresh なら全部を取り直す。"""
+    with working_catalog("e_stat") as con:
+        drop_tables_without_unit(con, [spec["name"] for spec in SMALL_AREA_TABLES])
+        for spec in SMALL_AREA_TABLES:
+            tables = fetch_small_area_ids(app_id, spec["title_prefix"], spec.get("survey_year", SURVEY_YEAR))
+            ingest(
+                f"e_stat._source.{spec['name']}",
+                tables,
+                lambda sid, out: fetch_table(app_id, sid, out),
+                refresh=refresh,
+                con=con,
+            )
