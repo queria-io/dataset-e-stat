@@ -87,7 +87,7 @@ annotations:
   queria:
     metrics:
       unemployment_rate:
-        title: {ja: 完全失業率, en: Unemployment rate}
+        title: {ja: 完全失業率（月次）, en: Unemployment rate (monthly)}
         aliases: [失業率, unemployment]
         unit: {ja: "%", en: "%"}
         time: {column: time, label: time_name}
