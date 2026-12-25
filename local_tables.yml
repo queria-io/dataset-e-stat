@@ -276,6 +276,20 @@ groups:
         updated_date: "2026-09-02"
       - name: school_municipality_teachers
         updated_date: "2026-09-02"
+  business_register:
+    title: 中間年経済構造統計（試算値） 市区町村別・産業大分類別・経営組織別の事業所数と従業者数（2022〜2023年）
+    # e-Stat に無く、総務省統計局のページで Excel が配られる。取得とパースは
+    # pipelines/business_register.py の fetch_local。年ごとの Excel の URL は公表ページから読む。
+    # catalog_modified_date には Excel の Last-Modified（日本時間の日付）の最も新しいものを書き、
+    # Check updates はこれと比べる。表の updated_date は同じ日付にそろえる
+    fetcher: business_register
+    requires_api_key: false
+    catalog_modified_date: "2026-02-16"
+    dbt_select: "path:models/business_register"
+    tables:
+      - name: business_register_establishment
+        updated_date: "2026-02-16"
+        primary_key: [year, area, industry_code, organization]
   municipality_history:
     title: 市区町村コードと名前の履歴（1970年4月1日以降、e-Stat「市区町村を探す」）
     # 統計表データベースに無く、e-Stat の「市区町村を探す」の画面からダウンロードする。

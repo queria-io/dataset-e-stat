@@ -25,9 +25,9 @@ from pathlib import Path
 import yaml
 
 if __package__:
-    from . import check_new_tables, check_reads, foreign_residents_catalog
+    from . import business_register_catalog, check_new_tables, check_reads, foreign_residents_catalog
 else:
-    import check_new_tables, check_reads, foreign_residents_catalog
+    import business_register_catalog, check_new_tables, check_reads, foreign_residents_catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData"
@@ -142,6 +142,8 @@ def _matches(title: dict, catalog_filter: dict) -> bool:
 def changed_tables(app_id: str, group: dict) -> list[str]:
     if group.get("fetcher") == "foreign_residents":
         return foreign_residents_catalog.changes(group, foreign_residents_catalog.releases())
+    if group.get("fetcher") == "business_register":
+        return business_register_catalog.changes(group, business_register_catalog.releases())
     if group.get("fetcher") == "municipality_history":
         # 統計表データベースに無い「市区町村を探す」の一覧。廃置分合等の最新の施行日で見る
         now = latest_municipality_change()

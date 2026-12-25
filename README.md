@@ -7,7 +7,7 @@
 - [e-Stat（政府統計の総合窓口）](https://www.e-stat.go.jp/)と[統計GIS](https://www.e-stat.go.jp/gis)
 - 各統計の作成府省（総務省統計局・経済産業省・厚生労働省・国税庁・農林水産省・国土交通省など）
 
-e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://www.e-stat.go.jp/terms-of-use)が適用されます。`accommodation` スキーマは[観光庁「宿泊旅行統計調査」](https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html)の配布物をQueriaが加工して作成したもので、[観光庁の利用条件（公共データ利用規約第1.0版）](https://www.mlit.go.jp/kankocho/site-policy.html)が適用されます。
+e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://www.e-stat.go.jp/terms-of-use)が適用されます。`accommodation` スキーマは[観光庁「宿泊旅行統計調査」](https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html)の配布物をQueriaが加工して作成したもので、[観光庁の利用条件（公共データ利用規約第1.0版）](https://www.mlit.go.jp/kankocho/site-policy.html)が適用されます。`business_register` スキーマは[総務省統計局「年次フレームを活用した中間年経済構造統計（試算値）」](https://www.stat.go.jp/info/kenkyu/jsdb/register_index.html)の配布物をQueriaが加工して作成したもので、[統計局ホームページの利用規約（公共データ利用規約第1.0版）](https://www.stat.go.jp/info/riyou.html)が適用されます。
 
 このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
 
@@ -27,6 +27,7 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `resident_registry` | 住民基本台帳の人口・世帯数・人口動態・年齢階級別人口 | [説明](models/resident_registry/mart/resident_registry_population_by_city_annual.md) |
 | `economic_census` | 経済センサス‐活動調査 | [説明](docs/economic_census/index.md) |
 | `economic_structure` | 経済構造実態調査 | [説明](docs/economic_structure/index.md) |
+| `business_register` | 中間年経済構造統計（試算値）。事業所母集団データベースの年次フレームから集計した市区町村別の事業所数・従業者数 | [説明](docs/business_register/index.md) |
 | `enterprise_activity` | 経済産業省企業活動基本調査 | [説明](docs/enterprise_activity/index.md) |
 | `household` | 家計調査 | [説明](docs/household/index.md) |
 | `labor` | 労働力調査 | [説明](docs/labor/index.md) |

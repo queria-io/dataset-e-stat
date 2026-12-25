@@ -123,6 +123,13 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    business_register:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     economic_census:
       raw:
         +materialized: ephemeral

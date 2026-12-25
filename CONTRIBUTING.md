@@ -90,6 +90,11 @@ Check updates は表の更新日の代わりに、その政府統計コードの
 取るので、取得に 30 分ほどかかります。`catalog_modified_date` には廃置分合等の一覧の最新の施行日を書き、
 Check updates はこれと比べます。
 
+中間年経済構造統計（試算値）（business_register グループ、`business_register.trial_establishments_by_city_and_industry_annual`）は、
+総務省統計局のページで Excel が配られます。年ごとの Excel の URL は `scripts/business_register_catalog.py` が
+公表ページから読みます。`catalog_modified_date` には Excel の Last-Modified（日本時間の日付）の最も新しいものを書き、
+Check updates はこれと比べます。新しい年次フレームの公表ページが増えたときも、この日付が進みます。
+
 ### 在留外国人統計
 
 `foreign_residents` の週次監視と取得は、[e-Statの配布一覧](https://www.e-stat.go.jp/stat-search/files?toukei=00250012&layout=dataset)
