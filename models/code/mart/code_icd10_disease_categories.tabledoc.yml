@@ -26,20 +26,44 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/50
 columns:
   - name: revision
-    title: バージョン（2013 / 2003 / 1994）
-    description: 分類のバージョン。ICD-10 のバージョンに対応する。結合では必ずこの列を同じにする
+    title:
+      ja: バージョン（2013 / 2003 / 1994）
+      en: Version (2013 / 2003 / 1994)
+    description:
+      ja: 分類のバージョン。ICD-10 のバージョンに対応する。結合では必ずこの列を同じにする
+      en: Classification version. Corresponds to the ICD-10 version. Always match this column in joins
   - name: table_kind
-    title: 表（major / middle / minor）
-    description: どの疾病分類表の項目か。major=大分類表（コードが a-）、middle=中分類表（b-）、minor=小分類表（c-）。表ごとに別の分類なので、混ぜて数えない
+    title:
+      ja: 表（major / middle / minor）
+      en: Table (major / middle / minor)
+    description:
+      ja: どの疾病分類表の項目か。major=大分類表（コードが a-）、middle=中分類表（b-）、minor=小分類表（c-）。表ごとに別の分類なので、混ぜて数えない
+      en: Which disease classification table the item belongs to. major=major classification table (code starts with a-), middle=middle classification table (b-), minor=minor classification table (c-). Each table is a separate classification, so do not mix them when counting
   - name: code
-    title: 分類コード
-    description: 分類コード。表を表す英小文字と4桁の数字（a-0100 など）で、下2桁が 00 の行が章
+    title:
+      ja: 分類コード
+      en: Classification code
+    description:
+      ja: 分類コード。表を表す英小文字と4桁の数字（a-0100 など）で、下2桁が 00 の行が章
+      en: Classification code. A lowercase letter representing the table and a 4-digit number (a-0100 etc.); rows whose last 2 digits are 00 are chapters
   - name: name
-    title: 項目名
-    description: 分類項目の名称
+    title:
+      ja: 項目名
+      en: Item name
+    description:
+      ja: 分類項目の名称
+      en: Name of the classification item
   - name: parent_code
-    title: 章のコード（章は NULL）
-    description: 項目が属する章のコード（同じ表の下2桁が 00 の行）。章の行は NULL
+    title:
+      ja: 章のコード（章は NULL）
+      en: Chapter code (NULL for chapters)
+    description:
+      ja: 項目が属する章のコード（同じ表の下2桁が 00 の行）。章の行は NULL
+      en: Code of the chapter to which the item belongs (the row in the same table whose last 2 digits are 00). NULL for chapter rows
   - name: icd10_codes
-    title: 含む基本分類のコード
-    description: この項目に含まれる基本分類（code.icd10_categories）のコードの範囲の原文（A00－B99 など）。複数の範囲は区切って並び、「の残り」のような書き方もある
+    title:
+      ja: 含む基本分類のコード
+      en: Codes of included basic classifications
+    description:
+      ja: この項目に含まれる基本分類（code.icd10_categories）のコードの範囲の原文（A00－B99 など）。複数の範囲は区切って並び、「の残り」のような書き方もある
+      en: Original text of the code ranges of the basic classification (code.icd10_categories) included in this item (A00-B99, etc.). Multiple ranges are listed separately, and there are also expressions such as "の残り" (remainder of)

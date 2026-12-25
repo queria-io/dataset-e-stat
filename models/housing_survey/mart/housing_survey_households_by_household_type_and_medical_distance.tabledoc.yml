@@ -26,28 +26,42 @@ temporal_coverage: {start: "2023", end: "2023"}
 sources: [e-stat]
 columns:
   - name: area_code
-    title: 地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように末尾 000
+    title:
+      ja: 地域コード（5桁）
+      en: Area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように末尾 000
+      en: Standard area code. 00000 for the whole country; prefectures end in 000, like 13000
     entity: city
   - name: area_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: area_level
-    title: 地域の粒度
+    title:
+      ja: 地域の粒度
+      en: Area granularity
     description: national=全国、prefecture=都道府県、municipality=政令指定都市と東京都特別区部（13100）
   - name: parent_area
-    title: 1つ上の地域コード
+    title:
+      ja: 1つ上の地域コード
+      en: Parent area code
   - name: household_type_code
     title: 世帯の型コード
     description: 0 総数、1〜6 世帯人員（6 は 6 人以上）、11 65歳未満の単身、12 65歳以上の単身、121 うち75歳以上の単身、21 夫婦のみ、211 高齢夫婦 など。総数・世帯人員・内訳が同じ列に並ぶ
   - name: household_type
-    title: 世帯の型
+    title:
+      ja: 世帯の型
+      en: Household type
   - name: distance_code
     title: 最寄りの医療機関までの距離コード
     description: 0 総数、1 250m未満、2 250〜500m未満、3 500〜1,000m未満、4 1,000m以上
   - name: distance
     title: 最寄りの医療機関までの距離
   - name: households
-    title: 主世帯数
+    title:
+      ja: 主世帯数
+      en: Number of principal households
     description: 主世帯数（世帯）。標本調査の推定値で、丸めてある。原典の「-」は NULL
 metrics:
   - {name: households, agg: sum, expr: households}

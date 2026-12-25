@@ -41,48 +41,108 @@ sources:
     url: https://www.stat.go.jp/info/riyou.html
 columns:
   - name: year
-    title: 年
-    description: 年次フレームの年（西暦4桁）。2022=令和4年次フレーム、2023=令和5年次フレーム
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 年次フレームの年（西暦4桁）。2022=令和4年次フレーム、2023=令和5年次フレーム
+      en: Year of the annual frame (4-digit Western year). 2022=Reiwa 4 annual frame, 2023=Reiwa 5 annual frame
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。コードと名前は年次フレームの時点のもの（浜松市の区は2023年まで再編前の7区）
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。コードと名前は年次フレームの時点のもの（浜松市の区は2023年まで再編前の7区）
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. Codes and names are as of the annual frame (the wards of Hamamatsu City are the 7 wards before reorganization up to 2023)
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+      en: Name of the area ("全国" (nationwide) / "東京都" (Tokyo) / "特別区部" (special ward area) / "千代田区" (Chiyoda City) / "札幌市" (Sapporo City) / "札幌市中央区" (Chuo Ward, Sapporo), etc.)
   - name: area_level
-    title: 地域の粒度
-    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区（198）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも合計が全国の値に一致する。ward は municipality の内訳で、足すと二重に数える'
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区（198）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも合計が全国の値に一致する。ward は municipality の内訳で、足すと二重に数える'
+      en: Granularity of area_code. national=whole country (1), prefecture=prefecture (47), municipality=city, town, village and the special ward area (1,719), ward=ward of a designated city (administrative ward) and special ward (198). Only prefecture, or only municipality, covers all of Japan exactly once; in either case the total matches the national value. ward is a breakdown of municipality, and adding it counts twice
   - name: parent_area
-    title: 上位地域の標準地域コード
-    description: 1つ上の階層の area_code。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+      en: area_code of the level one up. The parent of a prefecture is nationwide, of a city, town, village or the ward area the prefecture, of an administrative ward its city, of a special ward the ward area (13100). NULL for nationwide
   - name: industry_code
-    title: 産業コード
-    description: 産業のコード。AS=全産業、AR=全産業（公務を除く）、AB=農林漁業、CR=非農林漁業（公務を除く）、C〜S=日本標準産業分類の大分類、G1・I2 など=大分類の内訳
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 産業のコード。AS=全産業、AR=全産業（公務を除く）、AB=農林漁業、CR=非農林漁業（公務を除く）、C〜S=日本標準産業分類の大分類、G1・I2 など=大分類の内訳
+      en: Industry code. AS=all industries, AR=all industries (excluding public service), AB=agriculture, forestry and fisheries, CR=non-agricultural industries (excluding public service), C to S=Japan Standard Industrial Classification major groups, G1, I2, etc.=breakdowns of major groups
   - name: industry_name
-    title: 産業名
-    description: industry_code に対応する産業の名称
+    title:
+      ja: 産業名
+      en: Industry name
+    description:
+      ja: industry_code に対応する産業の名称
+      en: Name of the industry corresponding to industry_code
   - name: industry_level
-    title: 産業分類の階層
-    description: 産業分類の階層の深さ。1=AS・AR・AB・CR、2=大分類（C〜S の17区分）、3=大分類の内訳（14区分）。AS = AR + S、CR = C〜R の和が全行で成り立つ。AB + CR は AR より小さい行がある（産業が分からない事業所は AR にだけ入る）。内訳の和も大分類より小さい行がある
+    title:
+      ja: 産業分類の階層
+      en: Industry classification level
+    description:
+      ja: 産業分類の階層の深さ。1=AS・AR・AB・CR、2=大分類（C〜S の17区分）、3=大分類の内訳（14区分）。AS = AR + S、CR = C〜R の和が全行で成り立つ。AB + CR は AR より小さい行がある（産業が分からない事業所は AR にだけ入る）。内訳の和も大分類より小さい行がある
+      en: Depth of the industry classification hierarchy. 1=AS, AR, AB, CR, 2=major groups (17 divisions of C to S), 3=breakdowns of major groups (14 divisions). AS = AR + S and CR = sum of C to R hold in all rows. In some rows AB + CR is smaller than AR (establishments whose industry is unknown are included only in AR). In some rows the sum of breakdowns is also smaller than the major group
   - name: parent_industry
-    title: 上位産業のコード
-    description: 1つ上の階層の industry_code。AR と S の親は AS、AB と CR の親は AR、C〜R の親は CR、内訳の親はその大分類。AS は NULL
+    title:
+      ja: 上位産業のコード
+      en: Parent industry code
+    description:
+      ja: 1つ上の階層の industry_code。AR と S の親は AS、AB と CR の親は AR、C〜R の親は CR、内訳の親はその大分類。AS は NULL
+      en: industry_code of the level one up. The parent of AR and S is AS, of AB and CR is AR, of C-R is CR, and of a breakdown its major division. NULL for AS
   - name: organization_code
-    title: 経営組織コード
-    description: 経営組織のコード。0=総数、1=民営、11=個人、12=法人、121=会社、122=会社以外の法人、13=法人でない団体、2=国、地方公共団体。末尾の1桁を除いたコードが上位の区分。総数 = 民営 + 国、地方公共団体、法人 = 会社 + 会社以外の法人が全行で成り立つ。個人 + 法人 + 法人でない団体は民営より小さい行がある
+    title:
+      ja: 経営組織コード
+      en: Business organization code
+    description:
+      ja: 経営組織のコード。0=総数、1=民営、11=個人、12=法人、121=会社、122=会社以外の法人、13=法人でない団体、2=国、地方公共団体。末尾の1桁を除いたコードが上位の区分。総数 = 民営 + 国、地方公共団体、法人 = 会社 + 会社以外の法人が全行で成り立つ。個人 + 法人 + 法人でない団体は民営より小さい行がある
+      en: Code of the legal organization type. 0=total, 1=private, 11=individual, 12=corporation, 121=company, 122=corporation other than a company, 13=organization without corporate status, 2=national and local governments. The code with the last digit removed is the parent category. total = private + national and local governments, and corporation = company + corporation other than a company, hold for all rows. In some rows individual + corporation + organization without corporate status is smaller than private
   - name: organization
-    title: 経営組織
-    description: organization_code に対応する経営組織の名称
+    title:
+      ja: 経営組織
+      en: Business organization
+    description:
+      ja: organization_code に対応する経営組織の名称
+      en: Name of the management organization corresponding to organization_code
   - name: establishments
-    title: 事業所数
-    description: 事業所数。該当する事業所が無い（原典が「-」）ときは 0
+    title:
+      ja: 事業所数
+      en: Number of establishments
+    description:
+      ja: 事業所数。該当する事業所が無い（原典が「-」）ときは 0
+      en: Number of establishments. 0 when there is no applicable establishment (original source shows "-")
   - name: employees
-    title: 従業者数
-    description: 従業者数（人）。原典が「-」のときは 0
+    title:
+      ja: 従業者数
+      en: Number of persons employed
+    description:
+      ja: 従業者数（人）。原典が「-」のときは 0
+      en: Number of persons employed (persons). 0 when the source data shows "-"
   - name: regular_employees
-    title: 常用雇用者数
-    description: 従業者数のうち常用雇用者の数（人）。原典が「-」のときは 0
+    title:
+      ja: 常用雇用者数
+      en: Number of regular employees
+    description:
+      ja: 従業者数のうち常用雇用者の数（人）。原典が「-」のときは 0
+      en: Number of regular employees among persons employed (persons). 0 when the source data shows "-"
   - name: source_url
-    title: 出典の URL
-    description: この行を読んだ Excel ファイルの URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を読んだ Excel ファイルの URL
+      en: URL of the Excel file from which this row was read

@@ -46,41 +46,93 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003060829
 columns:
   - name: scope
-    title: 対象業種の範囲
-    description: 対象業種の範囲（取り込んだ元の表）。nonfinancial=金融業、保険業以外の業種、all_industries=全産業（金融業、保険業を含む）、finance_insurance=金融業、保険業、banking=銀行業、nondeposit_credit=貸金業、クレジットカード業等非預金信用機関、securities=金融商品取引業（第一種金融商品取引業であって有価証券関連業に限る）、other_securities=その他の金融商品取引業、商品先物取引業、insurance=保険業（その他の保険業を除く）、other_insurance=その他の保険業。調査項目のコードは範囲ごとに振られているので、item_code は同じ scope の中でだけ比べる
+    title:
+      ja: 対象業種の範囲
+      en: Range of covered industries
+    description:
+      ja: 対象業種の範囲（取り込んだ元の表）。nonfinancial=金融業、保険業以外の業種、all_industries=全産業（金融業、保険業を含む）、finance_insurance=金融業、保険業、banking=銀行業、nondeposit_credit=貸金業、クレジットカード業等非預金信用機関、securities=金融商品取引業（第一種金融商品取引業であって有価証券関連業に限る）、other_securities=その他の金融商品取引業、商品先物取引業、insurance=保険業（その他の保険業を除く）、other_insurance=その他の保険業。調査項目のコードは範囲ごとに振られているので、item_code は同じ scope の中でだけ比べる
+      en: Scope of covered industries (the source table ingested). nonfinancial=industries other than finance and insurance, all_industries=all industries (including finance and insurance), finance_insurance=finance and insurance, banking=banking, nondeposit_credit=non-deposit credit institutions such as money lending and credit card businesses, securities=financial instruments business (limited to Type I financial instruments business related to securities), other_securities=other financial instruments business and commodity futures business, insurance=insurance (excluding other insurance), other_insurance=other insurance. Survey item codes are assigned per scope, so compare item_code only within the same scope
   - name: scope_name
-    title: 対象業種の範囲名
-    description: scope に対応する範囲名
+    title:
+      ja: 対象業種の範囲名
+      en: Name of covered industry range
+    description:
+      ja: scope に対応する範囲名
+      en: Name of the range corresponding to scope
   - name: item_code
-    title: 調査項目コード
-    description: 調査項目コード（3桁）。scope ごとに振られたコードで、同じコードでも scope が違えば別の項目を指す。貸借対照表の項目は期末残高で、(当期末) と (前期末) が別の項目になっている
+    title:
+      ja: 調査項目コード
+      en: Survey item code
+    description:
+      ja: 調査項目コード（3桁）。scope ごとに振られたコードで、同じコードでも scope が違えば別の項目を指す。貸借対照表の項目は期末残高で、(当期末) と (前期末) が別の項目になっている
+      en: Survey item code (3 digits). Codes are assigned per scope, so the same code refers to a different item if the scope differs. Balance sheet items are end-of-period balances, and "(当期末)" (end of current period) and "(前期末)" (end of previous period) are separate items
   - name: item
-    title: 調査項目名
-    description: item_code に対応する調査項目名。「売上高(当期末)」のように期の位置が括弧で付く。資産合計と内訳の資産、売上高と売上原価など、合計と内訳が同じ列に並ぶ
+    title:
+      ja: 調査項目名
+      en: Survey item name
+    description:
+      ja: item_code に対応する調査項目名。「売上高(当期末)」のように期の位置が括弧で付く。資産合計と内訳の資産、売上高と売上原価など、合計と内訳が同じ列に並ぶ
+      en: Survey item name corresponding to item_code. The position in the period is given in parentheses, as in "売上高(当期末)" (net sales, end of current period). Totals and breakdowns, such as total assets and component assets or net sales and cost of sales, are in the same column
   - name: unit
-    title: 単位
-    description: 単位。金額は百万円（労働装備率と従業員1人当たり付加価値は万円）、母集団は社、役員数・従業員数は人、金融業、保険業の営業店舗数は店、比率は ％、回転率は 回、回転期間は 月。単位の違う項目や、比率・回転率は足し上げても意味を持たない
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。金額は百万円（労働装備率と従業員1人当たり付加価値は万円）、母集団は社、役員数・従業員数は人、金融業、保険業の営業店舗数は店、比率は ％、回転率は 回、回転期間は 月。単位の違う項目や、比率・回転率は足し上げても意味を持たない
+      en: Unit. Amounts are in million yen (labor equipment ratio and value added per employee in 10,000 yen), the population in companies, numbers of officers and employees in persons, number of business offices of finance and insurance in "店" (offices), ratios in %, turnover ratios in "回" (times), and turnover periods in "月" (months). Summing items with different units, ratios or turnover ratios is meaningless
   - name: industry_code
-    title: 業種コード
-    description: 業種コード（3桁）。104=全産業（金融業、保険業以外の業種の全体）、108=製造業、144=非製造業。製造業・非製造業とその内訳、(集約) の付いた業種とその内訳が同じ列に並ぶので、絞らずに合計すると何重にも数える。「(H20年度まで)」の業種は2008年度までの分類で、2009年度以降は値が無い
+    title:
+      ja: 業種コード
+      en: Industry code
+    description:
+      ja: 業種コード（3桁）。104=全産業（金融業、保険業以外の業種の全体）、108=製造業、144=非製造業。製造業・非製造業とその内訳、(集約) の付いた業種とその内訳が同じ列に並ぶので、絞らずに合計すると何重にも数える。「(H20年度まで)」の業種は2008年度までの分類で、2009年度以降は値が無い
+      en: Industry code (3 digits). 104=all industries (all industries other than finance and insurance), 108=manufacturing, 144=non-manufacturing. Manufacturing, non-manufacturing and their breakdowns, and industries marked ("集約") (aggregated) and their breakdowns, are in the same column, so summing without filtering counts many times over. Industries marked "(H20年度まで)" (up to FY2008) are the classification up to FY2008 and have no values from FY2009
   - name: industry_name
-    title: 業種名
-    description: industry_code に対応する業種名
+    title:
+      ja: 業種名
+      en: Industry name
+    description:
+      ja: industry_code に対応する業種名
+      en: Industry name corresponding to industry_code
   - name: size_code
-    title: 資本金規模コード
-    description: 資本金規模コード（2桁）。26=全規模、25=10億円以上、24=1億円以上10億円未満、19=1千万円以上1億円未満、16=1千万円未満。23=1億円以上、22=1億円未満のような再掲と、19・16 の内訳（21・18・20・17・15・14・13・12・11）も同じ列に並ぶので、絞らずに合計すると何重にも数える。金融業、保険業の範囲は区分が少ない
+    title:
+      ja: 資本金規模コード
+      en: Share capital size code
+    description:
+      ja: 資本金規模コード（2桁）。26=全規模、25=10億円以上、24=1億円以上10億円未満、19=1千万円以上1億円未満、16=1千万円未満。23=1億円以上、22=1億円未満のような再掲と、19・16 の内訳（21・18・20・17・15・14・13・12・11）も同じ列に並ぶので、絞らずに合計すると何重にも数える。金融業、保険業の範囲は区分が少ない
+      en: Capital size code (2 digits). 26=all sizes, 25=1 billion yen or more, 24=100 million to under 1 billion yen, 19=10 million to under 100 million yen, 16=under 10 million yen. Relisted categories such as 23=100 million yen or more and 22=under 100 million yen, and the breakdowns of 19 and 16 (21, 18, 20, 17, 15, 14, 13, 12, 11), are also in the same column, so summing without filtering counts multiple times over. The finance and insurance industry scope has fewer categories
   - name: size_name
-    title: 資本金規模名
-    description: size_code に対応する資本金規模の名称。同じコードでも表によって「1億円以上 - 10億円未満」「1億円 - 10億円」のように表記が違う
+    title:
+      ja: 資本金規模名
+      en: Share capital size name
+    description:
+      ja: size_code に対応する資本金規模の名称。同じコードでも表によって「1億円以上 - 10億円未満」「1億円 - 10億円」のように表記が違う
+      en: Name of the capital size class corresponding to size_code. Even for the same code, the notation differs by table, such as "1億円以上 - 10億円未満" (100 million yen or more - less than 1 billion yen) and "1億円 - 10億円" (100 million yen - 1 billion yen)
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード。YYYY0（20250 = 2025年度）
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード。YYYY0（20250 = 2025年度）
+      en: Time axis code. YYYY0 (20250 = FY2025)
   - name: time_name
-    title: 時間軸名
-    description: 時間軸の名称（2025年度 など）
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: 時間軸の名称（2025年度 など）
+      en: Name of the time axis (e.g. 2025"年度" (FY2025))
   - name: fiscal_year
-    title: 年度
-    description: 年度（4月始まり、西暦4桁）
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 年度（4月始まり、西暦4桁）
+      en: Fiscal year (starting April, 4-digit Western year)
   - name: value
-    title: 統計値
-    description: 統計値。単位は unit。計算結果が値を持たない項目（「*」）は NULL
+    title:
+      ja: 統計値
+      en: Statistical value
+    description:
+      ja: 統計値。単位は unit。計算結果が値を持たない項目（「*」）は NULL
+      en: Statistical value. The unit is unit. NULL for items whose calculation result has no value ("*")

@@ -29,20 +29,44 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/40
 columns:
   - name: revision
-    title: バージョン（2013 / 2003 / 1994）
-    description: 分類のバージョン。2013=ICD-10（2013年版）準拠、2003=ICD-10（2003年版）準拠、1994=e-Stat で ICD-10(1994) と表示されている最初の版。結合では必ずこの列を同じにする
+    title:
+      ja: バージョン（2013 / 2003 / 1994）
+      en: Version (2013 / 2003 / 1994)
+    description:
+      ja: 分類のバージョン。2013=ICD-10（2013年版）準拠、2003=ICD-10（2003年版）準拠、1994=e-Stat で ICD-10(1994) と表示されている最初の版。結合では必ずこの列を同じにする
+      en: Classification version. 2013=conforms to ICD-10 (2013 version), 2003=conforms to ICD-10 (2003 version), 1994=the first version shown as ICD-10(1994) in e-Stat. Always match this column in joins
   - name: level
-    title: 階層（chapter / block / category / subcategory / detail）
-    description: 分類の階層。chapter=章（ローマ数字）、block=中間分類（A00-A09 のような範囲）、category=3桁分類、subcategory=4桁分類、detail=5桁分類。階層が同じ表に並ぶので、件数を数えるときはこの列で1つの階層に絞る
+    title:
+      ja: 階層（chapter / block / category / subcategory / detail）
+      en: Level (chapter / block / category / subcategory / detail)
+    description:
+      ja: 分類の階層。chapter=章（ローマ数字）、block=中間分類（A00-A09 のような範囲）、category=3桁分類、subcategory=4桁分類、detail=5桁分類。階層が同じ表に並ぶので、件数を数えるときはこの列で1つの階層に絞る
+      en: Classification level. chapter=chapter (Roman numerals), block=block (ranges such as A00-A09), category=3-character category, subcategory=4-character category, detail=5-character category. Levels are mixed in the same table, so filter to one level with this column when counting
   - name: code
-    title: 分類コード
-    description: 分類コードの原文。剣印（†）・星印（*）と日本独自の細分の英小文字を含む。2003年版には後ろの英字が抜けた中間分類のコード（U80-89）があり、原文のまま収録している
+    title:
+      ja: 分類コード
+      en: Classification code
+    description:
+      ja: 分類コードの原文。剣印（†）・星印（*）と日本独自の細分の英小文字を含む。2003年版には後ろの英字が抜けた中間分類のコード（U80-89）があり、原文のまま収録している
+      en: Original text of the classification code. Includes dagger (†) and asterisk (*) marks and the lowercase letters of Japan-specific subdivisions. The 2003 version has block codes missing the trailing letter (U80-89), which are recorded as in the source
   - name: name
-    title: 項目名
-    description: 分類項目の名称。章と中間分類は括弧書きで範囲を含む
+    title:
+      ja: 項目名
+      en: Item name
+    description:
+      ja: 分類項目の名称。章と中間分類は括弧書きで範囲を含む
+      en: Name of the classification item. Chapters and blocks include the range in parentheses
   - name: parent_code
-    title: 1つ上の階層のコード（章は NULL）
-    description: 1つ上の階層の分類コード。中間分類は章か外側の中間分類、3桁分類は中間分類（中間分類の無い章では章）、4桁・5桁分類は3桁・4桁分類が入る。章は NULL
+    title:
+      ja: 1つ上の階層のコード（章は NULL）
+      en: Code one level up (NULL for chapters)
+    description:
+      ja: 1つ上の階層の分類コード。中間分類は章か外側の中間分類、3桁分類は中間分類（中間分類の無い章では章）、4桁・5桁分類は3桁・4桁分類が入る。章は NULL
+      en: Classification code of the level one up. Holds the chapter or outer intermediate category for intermediate categories, the intermediate category for 3-digit categories (the chapter in chapters without intermediate categories), and the 3- or 4-digit category for 4- and 5-digit categories. NULL for chapters
   - name: chapter_code
-    title: 章のコード
-    description: その行が属する章のローマ数字。章の行では自分自身
+    title:
+      ja: 章のコード
+      en: Chapter code
+    description:
+      ja: その行が属する章のローマ数字。章の行では自分自身
+      en: Roman numeral of the chapter to which the row belongs. In chapter rows, the chapter itself

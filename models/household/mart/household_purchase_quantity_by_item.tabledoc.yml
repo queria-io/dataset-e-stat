@@ -29,51 +29,111 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0004023606
 columns:
   - name: item_code
-    title: 品目コード
-    description: 品目コード（9桁）。expenditure と同じ体系で、数量を調査している204品目だけが入る
+    title:
+      ja: 品目コード
+      en: Item code
+    description:
+      ja: 品目コード（9桁）。expenditure と同じ体系で、数量を調査している204品目だけが入る
+      en: Item code (9 digits). Same scheme as expenditure; only the 204 items whose quantities are surveyed are included
     dimension: categorical
   - name: item_name
-    title: 品目名
-    description: item_code に対応する品目名。「1.1.1 米」のように分類番号が前置される
+    title:
+      ja: 品目名
+      en: Item name
+    description:
+      ja: item_code に対応する品目名。「1.1.1 米」のように分類番号が前置される
+      en: Item name corresponding to item_code. The classification number is prefixed, as in "1.1.1 米" (rice)
     dimension: categorical
   - name: item_level
-    title: 品目階層
-    description: 品目階層の深さ（2〜5）。数量を調査している品目だけなので、消費支出や10大費目にあたる level=1 の行は無く、level=2 も電気代（1kWh）1項目だけ
+    title:
+      ja: 品目階層
+      en: Item level
+    description:
+      ja: 品目階層の深さ（2〜5）。数量を調査している品目だけなので、消費支出や10大費目にあたる level=1 の行は無く、level=2 も電気代（1kWh）1項目だけ
+      en: Depth of the item hierarchy (2~5). Only items whose quantities are surveyed are included, so there are no level=1 rows for consumption expenditure or the 10 major expense groups, and level=2 has only one item, electricity (1kWh)
   - name: item_parent
-    title: 上位品目コード
-    description: 1つ上の階層の item_code。親自身はこの表に無いことがある（費目は数量を持たないため）
+    title:
+      ja: 上位品目コード
+      en: Parent item code
+    description:
+      ja: 1つ上の階層の item_code。親自身はこの表に無いことがある（費目は数量を持たないため）
+      en: item_code of the level one up. The parent itself may not be in this table (because expense items have no quantity)
   - name: cat02
-    title: 世帯区分コード
-    description: 世帯区分コード。03=二人以上の世帯（2000年〜）、04=そのうち勤労者世帯、01=二人以上の世帯（農林漁家世帯を除く／1985〜2007年,2017年）、02=そのうち勤労者世帯。括弧内は e-Stat の区分名だが、実際は 01/02 が2017年まで、03/04 が2000年〜で、2000〜2017年は両方に行がある。絞らずに集計するとその18年を二重に数える。地域別の内訳を持つのは 03 だけ
+    title:
+      ja: 世帯区分コード
+      en: Household category code
+    description:
+      ja: 世帯区分コード。03=二人以上の世帯（2000年〜）、04=そのうち勤労者世帯、01=二人以上の世帯（農林漁家世帯を除く／1985〜2007年,2017年）、02=そのうち勤労者世帯。括弧内は e-Stat の区分名だが、実際は 01/02 が2017年まで、03/04 が2000年〜で、2000〜2017年は両方に行がある。絞らずに集計するとその18年を二重に数える。地域別の内訳を持つのは 03 だけ
+      en: Household category code. 03=two-or-more-person households (from 2000), 04=of which workers' households, 01=two-or-more-person households (excluding agriculture, forestry and fishery households / 1985-2007, 2017), 02=of which workers' households. The text in parentheses is the e-Stat category name, but in fact 01/02 are up to 2017 and 03/04 are from 2000, with rows in both for 2000-2017. Aggregating without filtering double counts those 18 years. Only 03 has a breakdown by area
     dimension: categorical
   - name: household_type
-    title: 世帯区分名
-    description: cat02 に対応する世帯区分名
+    title:
+      ja: 世帯区分名
+      en: Household category name
+    description:
+      ja: cat02 に対応する世帯区分名
+      en: Household category name corresponding to cat02
     dimension: categorical
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。月次は 00000（全国）だけ。年次は expenditure と同じ53区分で、コードも expenditure と共通
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。月次は 00000（全国）だけ。年次は expenditure と同じ53区分で、コードも expenditure と共通
+      en: Area code (5 digits). Monthly data has only 00000 (nationwide). Annual data has the same 53 categories as expenditure, with codes also shared with expenditure
   - name: area_name
-    title: 地域名
-    description: area_code に対応する地域名。市は「01100 札幌市」のように5桁の標準地域コードが前置される
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: area_code に対応する地域名。市は「01100 札幌市」のように5桁の標準地域コードが前置される
+      en: Area name corresponding to area_code. Cities are prefixed with the 5-digit standard area code, as in "01100 札幌市" (Sapporo City)
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード。月次は 2024000101（2024年1月）、年次は 2024000000 の形で衝突しない
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード。月次は 2024000101（2024年1月）、年次は 2024000000 の形で衝突しない
+      en: Time axis code. Monthly is in the form 2024000101 (January 2024) and annual is 2024000000, so they do not collide
   - name: time_name
-    title: 時間軸名
-    description: 時間軸の名称。「2024年」（年次）と「2024年1月」（月次）が混在する
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: 時間軸の名称。「2024年」（年次）と「2024年1月」（月次）が混在する
+      en: Name of the time axis. "2024年" (annual) and "2024年1月" (monthly) are mixed
   - name: frequency
-    title: 時間軸の粒度
-    description: 時間軸の粒度。月次 または 年次。月次には全国しか無いので、地域別に見るときは年次で絞る
+    title:
+      ja: 時間軸の粒度
+      en: Time axis granularity
+    description:
+      ja: 時間軸の粒度。月次 または 年次。月次には全国しか無いので、地域別に見るときは年次で絞る
+      en: Granularity of the time axis. "月次" (monthly) or "年次" (annual). Monthly is available only for the whole country, so filter to annual when looking by region
   - name: year
-    title: 年
-    description: time から切り出した西暦4桁
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: time から切り出した西暦4桁
+      en: 4-digit Western year extracted from time
   - name: month
-    title: 月
-    description: time から切り出した月（1〜12）。年次の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: time から切り出した月（1〜12）。年次の行は NULL
+      en: Month (1-12) extracted from time. NULL in annual rows
   - name: unit
-    title: 単位
-    description: 数量の単位。品目ごとに違う（1kg・1g・100g・個・本 など）。単位が違う品目の数量は足せない
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 数量の単位。品目ごとに違う（1kg・1g・100g・個・本 など）。単位が違う品目の数量は足せない
+      en: Unit of quantity. Differs by item (1kg, 1g, 100g, "個" (pieces), "本" (sticks/bottles), etc.). Quantities of items with different units cannot be added
   - name: value
-    title: 統計値
-    description: 統計値。元データが非数値だった場合は NULL
+    title:
+      ja: 統計値
+      en: Statistical value
+    description:
+      ja: 統計値。元データが非数値だった場合は NULL
+      en: Statistical value. NULL if the source data was non-numeric

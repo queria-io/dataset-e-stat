@@ -28,25 +28,53 @@ temporal_coverage: {start: "2009", end: "2024"}
 sources: [files-00551005]
 columns:
   - name: fiscal_year
-    title: 年度
-    description: "年度（西暦4桁）。2009〜2024"
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: "年度（西暦4桁）。2009〜2024"
+      en: Fiscal year (4-digit Western year). 2009~2024
   - name: area_code
-    title: 地域コード
-    description: "地域コード（5桁）。00000=全国、XX000=都道府県"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "地域コード（5桁）。00000=全国、XX000=都道府県"
+      en: Area code (5 digits). 00000=nationwide, XX000=prefecture
     entity: prefecture
   - name: area_name
-    title: 地域名
-    description: "地域名（全国、北海道、青森県 など）"
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "地域名（全国、北海道、青森県 など）"
+      en: Area name ("全国" (nationwide), "北海道" (Hokkaido), "青森県" (Aomori Prefecture), etc.)
   - name: prefecture_code
-    title: 都道府県コード
-    description: "都道府県コード（2桁）。全国は NULL"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "都道府県コード（2桁）。全国は NULL"
+      en: Prefecture code (2 digits). NULL for nationwide
     entity: prefecture
   - name: energy_type
-    title: エネルギー種別
-    description: "エネルギー種別（原典の表記）。合計・燃料・非石油系燃料・石油系燃料・電力・熱は計の行"
+    title:
+      ja: エネルギー種別
+      en: Energy type
+    description:
+      ja: "エネルギー種別（原典の表記）。合計・燃料・非石油系燃料・石油系燃料・電力・熱は計の行"
+      en: Energy type (notation in the original source). "合計" (total), "燃料" (fuel), "非石油系燃料" (non-petroleum fuels), "石油系燃料" (petroleum fuels), "電力" (electricity), and "熱" (heat) are total rows
   - name: parent_energy_type
-    title: 上位の種別
-    description: "1つ上の種別。合計は NULL。同じ親の行を足すと親の値になる"
+    title:
+      ja: 上位の種別
+      en: Parent type
+    description:
+      ja: "1つ上の種別。合計は NULL。同じ親の行を足すと親の値になる"
+      en: Type one level up. NULL for total. Adding rows with the same parent gives the parent's value
   - name: energy_tj
-    title: エネルギー消費量（TJ）
-    description: "エネルギー消費量（TJ、熱量換算）"
+    title:
+      ja: エネルギー消費量（TJ）
+      en: Energy consumption (TJ)
+    description:
+      ja: "エネルギー消費量（TJ、熱量換算）"
+      en: Energy consumption (TJ, calorific value basis)

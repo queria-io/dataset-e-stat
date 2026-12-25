@@ -37,23 +37,51 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004055483
 columns:
   - name: year
-    title: 調査年
-    description: 調査年（西暦4桁）。前年1年間の売上・費用を、調査年の6月1日現在の企業等について集計した値。2021年は経済センサス‐活動調査の年でこの調査が無い
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査年（西暦4桁）。前年1年間の売上・費用を、調査年の6月1日現在の企業等について集計した値。2021年は経済センサス‐活動調査の年でこの調査が無い
+      en: Survey year (4-digit Western year). Sales and expenses for the previous 1 year, aggregated for enterprises etc. as of June 1 of the survey year. There is no survey in 2021, the year of the Economic Census for Business Activity
   - name: business_code
-    title: 事業区分コード
-    description: 事業区分のコード（日本標準産業分類の中分類、一部は小分類）。2024年までの表は表内の通し番号を振っていたので、名称の先頭のコードに置き換えている
+    title:
+      ja: 事業区分コード
+      en: Business category code
+    description:
+      ja: 事業区分のコード（日本標準産業分類の中分類、一部は小分類）。2024年までの表は表内の通し番号を振っていたので、名称の先頭のコードに置き換えている
+      en: Business category code (middle group of the Japan Standard Industrial Classification, partly minor group). Tables up to 2024 used serial numbers within the table, which are replaced with the code at the beginning of the name
   - name: business_name
-    title: 事業区分名
-    description: business_code に対応する事業区分名
+    title:
+      ja: 事業区分名
+      en: Business category name
+    description:
+      ja: business_code に対応する事業区分名
+      en: Business category name corresponding to business_code
   - name: cost_item_code
-    title: 費用項目コード
-    description: 費用項目のコード。2024年に一部が「1022-2024」の形に振り直されている
+    title:
+      ja: 費用項目コード
+      en: Expense item code
+    description:
+      ja: 費用項目のコード。2024年に一部が「1022-2024」の形に振り直されている
+      en: Code of the expense item. In 2024, some were reassigned to the form "1022-2024"
   - name: cost_scope
-    title: 費用項目の対象
-    description: どの事業区分の費用項目か。産業共通 はすべての事業区分に共通の項目、そのほかは特定の事業区分（電気業、卸売業、小売業 など）だけの項目。「その他」だけは NULL
+    title:
+      ja: 費用項目の対象
+      en: Target of expense item
+    description:
+      ja: どの事業区分の費用項目か。産業共通 はすべての事業区分に共通の項目、そのほかは特定の事業区分（電気業、卸売業、小売業 など）だけの項目。「その他」だけは NULL
+      en: Which business category the expense item belongs to. "産業共通" (common to all industries) is an item common to all business categories; others are items of a specific business category only (electricity, wholesale, retail, etc.). NULL only for "その他" (other)
   - name: cost_item
-    title: 費用項目名
-    description: 費用項目の名称（給与総額、外注費、燃料費 など）
+    title:
+      ja: 費用項目名
+      en: Expense item name
+    description:
+      ja: 費用項目の名称（給与総額、外注費、燃料費 など）
+      en: Name of the expense item (total salaries, subcontracting costs, fuel costs, etc.)
   - name: share_percent
-    title: 費用に占める割合
-    description: その事業区分の費用総額に占める割合（％）。事業区分ごとに足すと100になる。その事業区分に無い費用項目は NULL
+    title:
+      ja: 費用に占める割合
+      en: Share of expenses
+    description:
+      ja: その事業区分の費用総額に占める割合（％）。事業区分ごとに足すと100になる。その事業区分に無い費用項目は NULL
+      en: Share of the total expenses of the business category (%). Sums to 100 for each business category. NULL for expense items that the business category does not have

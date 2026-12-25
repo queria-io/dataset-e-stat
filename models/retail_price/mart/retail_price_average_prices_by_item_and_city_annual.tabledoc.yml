@@ -26,38 +26,82 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003420453
 columns:
   - name: cat02
-    title: 品目コード
-    description: 品目コード（5桁）。e-Stat の分類軸「銘柄」で、階層は無く全品目が同じ高さに並ぶ。品目番号は item_name の先頭にも付く。2015年1月・2020年1月の符号変更で同じ品目に新旧2つのコードがあることがあり、item_note に移動先の番号が入る
+    title:
+      ja: 品目コード
+      en: Item code
+    description:
+      ja: 品目コード（5桁）。e-Stat の分類軸「銘柄」で、階層は無く全品目が同じ高さに並ぶ。品目番号は item_name の先頭にも付く。2015年1月・2020年1月の符号変更で同じ品目に新旧2つのコードがあることがあり、item_note に移動先の番号が入る
+      en: Item code (5 digits). The e-Stat classification axis "銘柄" (brand/specification); there is no hierarchy and all items are at the same level. The item number is also prefixed to item_name. Due to code changes in January 2015 and January 2020, the same item may have both an old and a new code, and item_note contains the destination number
     dimension: categorical
   - name: item_name
-    title: 品目名
-    description: cat02 に対応する品目名。「1001 うるち米(単一原料米,「コシヒカリ」)」のように品目番号が前置され、末尾に【…】の注記が付くことがある
+    title:
+      ja: 品目名
+      en: Item name
+    description:
+      ja: cat02 に対応する品目名。「1001 うるち米(単一原料米,「コシヒカリ」)」のように品目番号が前置され、末尾に【…】の注記が付くことがある
+      en: Item name corresponding to cat02. The item number is prefixed, as in "1001 うるち米(単一原料米,「コシヒカリ")」 (nonglutinous rice, single variety, Koshihikari), and a 【…】 note may be appended at the end
     dimension: categorical
   - name: item_note
-    title: 品目の注記
-    description: item_name の末尾に付く【…】の注記。調査終了年（【2021年12月調査終了】）、符号変更（【2015年01月から3511 電気代】）、表章単位（【表章単位：割合】）などで、注記の無い品目は NULL。現役の品目だけを見るなら調査終了の注記を除く
+    title:
+      ja: 品目の注記
+      en: Note on item
+    description:
+      ja: item_name の末尾に付く【…】の注記。調査終了年（【2021年12月調査終了】）、符号変更（【2015年01月から3511 電気代】）、表章単位（【表章単位：割合】）などで、注記の無い品目は NULL。現役の品目だけを見るなら調査終了の注記を除く
+      en: '【…】 note at the end of item_name. Survey end year (【2021年12月調査終了】 (survey ended December 2021)), code change (【2015年01月から3511 電気代】 (3511 electricity charges from January 2015)), presentation unit (【表章単位：割合】 (presentation unit: ratio)), etc. NULL for items without a note. To see only current items, exclude those with a survey-ended note'
   - name: area_code
-    title: 地域コード
-    description: "地域コード（5桁）。統計に用いる標準地域コードそのものなので soumu.code.municipalities と直接つながる（実測: 95コード中88。残る7つは政令指定都市へ移行する前の市のコードで、現行の一覧には無い）。cpi.price_indexes_by_item（01A01 形式）や household.expenditure_by_item（01003 形式）とは体系が違い、そちらは area_name の先頭5桁がこのコードにあたる。東京は 13100 特別区部で、特別区をまとめた1行"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "地域コード（5桁）。統計に用いる標準地域コードそのものなので soumu.code.municipalities と直接つながる（実測: 95コード中88。残る7つは政令指定都市へ移行する前の市のコードで、現行の一覧には無い）。cpi.price_indexes_by_item（01A01 形式）や household.expenditure_by_item（01003 形式）とは体系が違い、そちらは area_name の先頭5桁がこのコードにあたる。東京は 13100 特別区部で、特別区をまとめた1行"
+      en: 'Area code (5 digits). It is the standard area code used in statistics itself, so it links directly to soumu.code.municipalities (measured: 88 of 95 codes. The remaining 7 are codes of cities before they became designated cities and are not in the current list). The scheme differs from cpi.price_indexes_by_item (01A01 format) and household.expenditure_by_item (01003 format); for those, the first 5 digits of area_name correspond to this code. Tokyo is 13100 special ward area, a single row combining the special wards'
     entity: city
   - name: area_name
-    title: 市名
-    description: area_code に対応する市の名称。cpi や household と違いコードは前置されない。末尾に【…】の注記が付くことがある
+    title:
+      ja: 市名
+      en: City name
+    description:
+      ja: area_code に対応する市の名称。cpi や household と違いコードは前置されない。末尾に【…】の注記が付くことがある
+      en: Name of the city corresponding to area_code. Unlike cpi and household, no code is prefixed. A note in 【…】 may be appended at the end
   - name: area_note
-    title: 市の注記
-    description: area_name の末尾に付く【…】の注記で、その市のコードが有効な期間。注記の無い市は NULL。政令指定都市への移行や合併で同じ市に複数のコードがある（浦和市 11204 →さいたま市 11244 →さいたま市 11100、新潟市 15201 → 15100 など）ので、市の時系列を通して見るときはコードではなく市の名称で寄せるか、code.municipality_changes で対応させる
+    title:
+      ja: 市の注記
+      en: City note
+    description:
+      ja: area_name の末尾に付く【…】の注記で、その市のコードが有効な期間。注記の無い市は NULL。政令指定都市への移行や合併で同じ市に複数のコードがある（浦和市 11204 →さいたま市 11244 →さいたま市 11100、新潟市 15201 → 15100 など）ので、市の時系列を通して見るときはコードではなく市の名称で寄せるか、code.municipality_changes で対応させる
+      en: Period during which the city's code was valid, given in the 【…】 note at the end of area_name. NULL for cities without a note. The same city has more than one code because of transition to a designated city or mergers (Urawa City 11204 → Saitama City 11244 → Saitama City 11100, Niigata City 15201 → 15100, etc.), so to follow a city's time series, match by city name instead of code, or map with code.municipality_changes
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード。年次だけで 2024000000 の形
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード。年次だけで 2024000000 の形
+      en: Time axis code. Annual only, in the form 2024000000
   - name: time_name
-    title: 時間軸名
-    description: 時間軸の名称。「2024年」
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: 時間軸の名称。「2024年」
+      en: Name of the time axis. "2024年" (year 2024)
   - name: year
-    title: 年
-    description: time から切り出した西暦4桁。2000〜2025で欠けは無い
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: time から切り出した西暦4桁。2000〜2025で欠けは無い
+      en: 4-digit Western year extracted from time. No gaps from 2000 to 2025
   - name: unit
-    title: 単位
-    description: 単位。全行「円」が入るが、火災・地震保険料の5品目だけは実際には保険料率（割合）で、この列では見分けられない。item_note の【表章単位：割合】で判別する。3186・3187 は2024年までが円、2025年から割合
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。全行「円」が入るが、火災・地震保険料の5品目だけは実際には保険料率（割合）で、この列では見分けられない。item_note の【表章単位：割合】で判別する。3186・3187 は2024年までが円、2025年から割合
+      en: 'Unit. All rows contain "円" (yen), but only the 5 items of fire and earthquake insurance premiums are actually premium rates (ratios) and cannot be distinguished by this column. Identify them by 【表章単位：割合】 (tabulation unit: ratio) in item_note. 3186 and 3187 are in yen up to 2024 and ratios from 2025'
   - name: value
-    title: 年平均価格
-    description: 年平均価格。その年その市で調査していない品目は NULL（全体の22%）。公立高校授業料や保育料のように無償化で 0 の行、電気代の燃料費調整単価のように負の行もある
+    title:
+      ja: 年平均価格
+      en: Annual average price
+    description:
+      ja: 年平均価格。その年その市で調査していない品目は NULL（全体の22%）。公立高校授業料や保育料のように無償化で 0 の行、電気代の燃料費調整単価のように負の行もある
+      en: Annual average price. Items not surveyed in that city that year are NULL (22% of the total). Some rows are 0 due to free-of-charge policies, such as public high school tuition and childcare fees, and some are negative, such as the fuel cost adjustment unit price for electricity

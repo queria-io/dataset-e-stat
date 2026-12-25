@@ -32,29 +32,65 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004068497
 columns:
   - name: year
-    title: 調査年
-    description: 調査年（西暦4桁）。この表は2022年から
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査年（西暦4桁）。この表は2022年から
+      en: Survey year (4-digit Western year). This table starts in 2022
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。00000=全国、01000〜47000=都道府県
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。00000=全国、01000〜47000=都道府県
+      en: Area code (5 digits). 00000=nationwide, 01000~47000=prefectures
   - name: area_name
-    title: 地域名
-    description: area_code に対応する地域名
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: area_code に対応する地域名
+      en: Area name corresponding to area_code
   - name: area_level
-    title: 地域の段
-    description: national=全国、prefecture=都道府県。全国と都道府県が同じ列に並ぶ
+    title:
+      ja: 地域の段
+      en: Area tier
+    description:
+      ja: national=全国、prefecture=都道府県。全国と都道府県が同じ列に並ぶ
+      en: national=whole country, prefecture=prefecture. National and prefecture figures are in the same column
   - name: industry_code
-    title: 産業コード
-    description: 日本標準産業分類のコード（AR=全産業、AB=農林漁業、CR=非農林漁業、A〜R=大分類）。AB と CR は2024年から
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 日本標準産業分類のコード（AR=全産業、AB=農林漁業、CR=非農林漁業、A〜R=大分類）。AB と CR は2024年から
+      en: Japan Standard Industrial Classification code (AR=all industries, AB=agriculture, forestry and fisheries, CR=non-agricultural industries, A to R=major groups). AB and CR are from 2024
   - name: industry_name
-    title: 産業名
-    description: industry_code に対応する産業名
+    title:
+      ja: 産業名
+      en: Industry name
+    description:
+      ja: industry_code に対応する産業名
+      en: Industry name corresponding to industry_code
   - name: industry_level
-    title: 産業の段
-    description: total=全産業、sector=農林漁業・非農林漁業、division=大分類。段の違う行が同じ列に並ぶ
+    title:
+      ja: 産業の段
+      en: Industry level
+    description:
+      ja: total=全産業、sector=農林漁業・非農林漁業、division=大分類。段の違う行が同じ列に並ぶ
+      en: total=all industries, sector=agriculture, forestry and fisheries / non-agriculture and forestry, division=major industry group. Rows of different levels sit in the same column
   - name: establishments
-    title: 事業所数
-    description: 事業所数。個人経営を含まない
+    title:
+      ja: 事業所数
+      en: Number of establishments
+    description:
+      ja: 事業所数。個人経営を含まない
+      en: Number of establishments. Does not include individual proprietorships
   - name: sales_million_yen
-    title: 売上（収入）金額
-    description: 売上（収入）金額（百万円）。全産業・非農林漁業と、建設業（D）・電気・ガス・熱供給・水道業（F）・運輸業、郵便業（H）・金融業、保険業（J）の行は原典に値が無く NULL。大分類の売上を足しても全産業にはならない
+    title:
+      ja: 売上（収入）金額
+      en: Sales (revenue) amount
+    description:
+      ja: 売上（収入）金額（百万円）。全産業・非農林漁業と、建設業（D）・電気・ガス・熱供給・水道業（F）・運輸業、郵便業（H）・金融業、保険業（J）の行は原典に値が無く NULL。大分類の売上を足しても全産業にはならない
+      en: Sales (revenue) amount (million yen). Rows for all industries, non-agriculture, forestry and fisheries, construction (D), electricity, gas, heat supply and water (F), transport and postal activities (H), and finance and insurance (J) have no value in the source data and are NULL. Adding up sales of the major divisions does not give all industries

@@ -25,31 +25,63 @@ temporal_coverage: {start: "2020", end: "2020"}
 sources: [e-stat]
 columns:
   - name: mesh_code
-    title: 3次メッシュコード（8桁）
-    description: 境界データ mesh_1km の mesh_code と同じ体系
+    title:
+      ja: 3次メッシュコード（8桁）
+      en: 3rd-level mesh code (8 digits)
+    description:
+      ja: 境界データ mesh_1km の mesh_code と同じ体系
+      en: Same scheme as mesh_code of the boundary data mesh_1km
     entity: mesh
   - name: mesh_80km_code
-    title: 1次メッシュコード（4桁）
-    description: mesh_code の上4桁。統計表の配布単位で、約80km四方
+    title:
+      ja: 1次メッシュコード（4桁）
+      en: 1st-level mesh code (4 digits)
+    description:
+      ja: mesh_code の上4桁。統計表の配布単位で、約80km四方
+      en: First 4 digits of mesh_code. Distribution unit of the statistical tables, about 80km square
   - name: item_code
-    title: 区分コード
-    description: 年齢別人口・世帯の種類別世帯数等の区分コード（4桁）。0010 が人口総数。総数と内訳が同じ列に並ぶので、item_code を絞らずに value を合計すると重複する
+    title:
+      ja: 区分コード
+      en: Category code
+    description:
+      ja: 年齢別人口・世帯の種類別世帯数等の区分コード（4桁）。0010 が人口総数。総数と内訳が同じ列に並ぶので、item_code を絞らずに value を合計すると重複する
+      en: Code (4 digits) for categories such as population by age and number of households by type. 0010 is total population. Totals and breakdowns are in the same column, so summing value without filtering item_code double-counts
     dimension: categorical
   - name: category
-    title: 区分名
-    description: item_code に対応する区分名
+    title:
+      ja: 区分名
+      en: Category name
+    description:
+      ja: item_code に対応する区分名
+      en: Category name corresponding to item_code
     dimension: categorical
   - name: cat02
-    title: 秘匿・合算区分コード
-    description: 1=無し、2=合算、3=秘匿。人口総数（0010）は秘匿・合算のメッシュもそれぞれ実値を持つので、cat02 を問わず合計してよい。年齢などの内訳は確かめていないので、1メッシュごとに使うときは cat02 = '1' に絞る
+    title:
+      ja: 秘匿・合算区分コード
+      en: Suppression/aggregation category code
+    description:
+      ja: 1=無し、2=合算、3=秘匿。人口総数（0010）は秘匿・合算のメッシュもそれぞれ実値を持つので、cat02 を問わず合計してよい。年齢などの内訳は確かめていないので、1メッシュごとに使うときは cat02 = '1' に絞る
+      en: 1=none, 2=aggregated, 3=suppressed. Total population (0010) has actual values in each suppressed or aggregated mesh, so it may be summed regardless of cat02. Breakdowns such as age have not been checked, so filter to cat02 = '1' when using them mesh by mesh
     dimension: categorical
   - name: suppression
-    title: 秘匿・合算区分名
-    description: cat02 に対応する区分名（無し／合算／秘匿）
+    title:
+      ja: 秘匿・合算区分名
+      en: Suppression/aggregation category name
+    description:
+      ja: cat02 に対応する区分名（無し／合算／秘匿）
+      en: Category name corresponding to cat02 ("無し" (none) / "合算" (combined) / "秘匿" (suppressed))
     dimension: categorical
   - name: unit
-    title: 単位
-    description: 人または世帯
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 人または世帯
+      en: persons or households
   - name: value
-    title: 値
-    description: 人口（人）または世帯数（世帯）
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 人口（人）または世帯数（世帯）
+      en: Population (persons) or number of households (households)

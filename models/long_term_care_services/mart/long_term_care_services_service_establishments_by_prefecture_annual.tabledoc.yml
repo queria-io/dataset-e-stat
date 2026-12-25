@@ -32,31 +32,67 @@ topics:
 sources: [files-00450042]
 columns:
   - name: survey_year
-    title: 調査年
-    description: "調査年。毎年10月1日現在の調査で、2013〜2024で欠けは無い"
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: "調査年。毎年10月1日現在の調査で、2013〜2024で欠けは無い"
+      en: Survey year. Survey as of October 1 each year, with no gaps in 2013-2024
   - name: area_code
-    title: 地域コード
-    description: "統計に用いる標準地域コード（5桁）。原典の行見出しは地域名だけなので、soumu.code.municipalities の現行の名前から当てている。全国は 00000"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "統計に用いる標準地域コード（5桁）。原典の行見出しは地域名だけなので、soumu.code.municipalities の現行の名前から当てている。全国は 00000"
+      en: Standard area code used in statistics (5 digits). The row headings in the original are only area names, so it is assigned from the current names in soumu.code.municipalities. Nationwide is 00000
     entity: city
   - name: area_name
-    title: 地域名
-    description: "地域の名称。都道府県は原典が2023年調査まで略称（「青森」）で出すので、接尾辞を補って正式名にそろえている"
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "地域の名称。都道府県は原典が2023年調査まで略称（「青森」）で出すので、接尾辞を補って正式名にそろえている"
+      en: Name of the area. The source gives prefectures in short form ("青森" (Aomori)) through the 2023 survey, so suffixes are added to unify them to official names
   - name: area_kind
-    title: 集計の段
-    description: "集計の段。nationwide=全国、prefecture=都道府県、designated_city=指定都市（再掲）、core_city=中核市（再掲）。足し合わせて全国になるのは prefecture だけ"
+    title:
+      ja: 集計の段
+      en: Aggregation level
+    description:
+      ja: "集計の段。nationwide=全国、prefecture=都道府県、designated_city=指定都市（再掲）、core_city=中核市（再掲）。足し合わせて全国になるのは prefecture だけ"
+      en: Aggregation level. nationwide=nationwide, prefecture=prefectures, designated_city=designated cities (relisted), core_city=core cities (relisted). Only prefecture adds up to the nationwide figure
   - name: prefecture_code
-    title: 都道府県コード
-    description: "都道府県コード（2桁）。指定都市・中核市の行はその市がある都道府県。全国の行は NULL"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "都道府県コード（2桁）。指定都市・中核市の行はその市がある都道府県。全国の行は NULL"
+      en: Prefecture code (2 digits). For designated city and core city rows, the prefecture where the city is located. NULL for nationwide rows
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: "都道府県名。soumu.code.municipalities の prefecture。全国の行は NULL"
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: "都道府県名。soumu.code.municipalities の prefecture。全国の行は NULL"
+      en: Prefecture name. prefecture in soumu.code.municipalities. NULL for nationwide rows
   - name: service_category
-    title: サービスの区分
-    description: "サービスの区分。居宅サービス・介護予防サービス・地域密着型サービス・地域密着型介護予防サービスの4つで、原典の表に対応する"
+    title:
+      ja: サービスの区分
+      en: Service classification
+    description:
+      ja: "サービスの区分。居宅サービス・介護予防サービス・地域密着型サービス・地域密着型介護予防サービスの4つで、原典の表に対応する"
+      en: Service category. The 4 categories of in-home services, preventive in-home services, community-based services, and community-based preventive services, corresponding to the tables in the original source
   - name: service_type
-    title: サービスの種類
-    description: "サービスの種類。原典の列見出し。2015年調査までの地域密着型サービスの「〜事業所」の接尾辞は外し、複合型サービスは2015年の改称後の名前（複合型サービス（看護小規模多機能型居宅介護））にそろえている。地域密着型通所介護は2016年調査から、介護予防訪問介護・介護予防通所介護は2017年調査まで"
+    title:
+      ja: サービスの種類
+      en: Type of service
+    description:
+      ja: "サービスの種類。原典の列見出し。2015年調査までの地域密着型サービスの「〜事業所」の接尾辞は外し、複合型サービスは2015年の改称後の名前（複合型サービス（看護小規模多機能型居宅介護））にそろえている。地域密着型通所介護は2016年調査から、介護予防訪問介護・介護予防通所介護は2017年調査まで"
+      en: Type of service. Column headings in the original source. The suffix "〜事業所" (... establishment) of community-based services up to the 2015 survey is removed, and the combined-type service is unified to the name after the 2015 renaming ("複合型サービス(看護小規模多機能型居宅介護)" (combined-type service (small-scale multifunctional in-home care with nursing))). Community-based day care is from the 2016 survey, and preventive home-visit care and preventive day care are up to the 2017 survey
   - name: value
-    title: 事業所数
-    description: "事業所数。原典が「-」（該当なし）の行は NULL"
+    title:
+      ja: 事業所数
+      en: Number of establishments
+    description:
+      ja: "事業所数。原典が「-」（該当なし）の行は NULL"
+      en: Number of establishments. NULL for rows where the original source shows "-" (not applicable)

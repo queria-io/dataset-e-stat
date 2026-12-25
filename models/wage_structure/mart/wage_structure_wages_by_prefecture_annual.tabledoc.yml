@@ -25,46 +25,102 @@ topics:
 sources: [files-00450091]
 columns:
   - name: year
-    title: 調査年
-    description: 調査年（西暦4桁）。2020〜2025
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査年（西暦4桁）。2020〜2025
+      en: Survey year (4-digit Western year). 2020-2025
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。00000=全国、XX000=都道府県
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。00000=全国、XX000=都道府県
+      en: Area code (5 digits). 00000=nationwide, XX000=prefecture
     entity: prefecture
   - name: area_name
-    title: 地域名
-    description: 地域名（全国、北海道、青森県 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域名（全国、北海道、青森県 など）
+      en: Area name ("全国" (nationwide), "北海道" (Hokkaido), "青森県" (Aomori Prefecture), etc.)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 都道府県コード（2桁）。全国は NULL
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 都道府県コード（2桁）。全国は NULL
+      en: Prefecture code (2 digits). NULL for nationwide
     entity: prefecture
   - name: sex_code
-    title: 男女コード
-    description: 男女コード。0=男女計、1=男、2=女。男女計と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: 男女コード。0=男女計、1=男、2=女。男女計と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+      en: Sex code. 0=both sexes, 1=male, 2=female. Both-sexes totals and breakdowns are in the same column, so aggregating without filtering double counts
   - name: sex
-    title: 男女
-    description: sex_code に対応する名称
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: sex_code に対応する名称
+      en: Name corresponding to sex_code
   - name: age
-    title: 平均年齢
-    description: 平均年齢（歳）
+    title:
+      ja: 平均年齢
+      en: Average age
+    description:
+      ja: 平均年齢（歳）
+      en: Average age (years)
   - name: tenure_years
-    title: 平均勤続年数
-    description: 平均勤続年数（年）
+    title:
+      ja: 平均勤続年数
+      en: Average years of service
+    description:
+      ja: 平均勤続年数（年）
+      en: Average years of service (years)
   - name: scheduled_hours
-    title: 所定内実労働時間数
-    description: 所定内実労働時間数（時間）。6月の1か月分
+    title:
+      ja: 所定内実労働時間数
+      en: Scheduled hours actually worked
+    description:
+      ja: 所定内実労働時間数（時間）。6月の1か月分
+      en: Scheduled actual hours worked (hours). For the one month of June
   - name: overtime_hours
-    title: 超過実労働時間数
-    description: 超過実労働時間数（時間）。6月の1か月分
+    title:
+      ja: 超過実労働時間数
+      en: Overtime hours actually worked
+    description:
+      ja: 超過実労働時間数（時間）。6月の1か月分
+      en: Actual overtime hours worked (hours). For the single month of June
   - name: contractual_earnings
-    title: きまって支給する現金給与額
-    description: きまって支給する現金給与額（千円）。6月分の月額で、所定内給与額に超過労働給与額を足したもの
+    title:
+      ja: きまって支給する現金給与額
+      en: Scheduled cash earnings
+    description:
+      ja: きまって支給する現金給与額（千円）。6月分の月額で、所定内給与額に超過労働給与額を足したもの
+      en: Contractual cash earnings (thousand yen). Monthly amount for June, the sum of scheduled earnings and overtime earnings
   - name: scheduled_earnings
-    title: 所定内給与額
-    description: 所定内給与額（千円）。6月分の月額で、きまって支給する現金給与額から超過労働給与額（残業代・休日出勤手当など）を除いたもの。賃金水準の比較には通常この値を使う
+    title:
+      ja: 所定内給与額
+      en: Scheduled cash earnings
+    description:
+      ja: 所定内給与額（千円）。6月分の月額で、きまって支給する現金給与額から超過労働給与額（残業代・休日出勤手当など）を除いたもの。賃金水準の比較には通常この値を使う
+      en: 'Scheduled cash earnings (thousand yen). Monthly amount for June: contractual cash earnings excluding overtime earnings (overtime pay, holiday work allowance, etc.). This value is normally used for comparing wage levels'
   - name: annual_special_earnings
-    title: 年間賞与その他特別給与額
-    description: 年間賞与その他特別給与額（千円）。調査前年1年間の賞与・期末手当などの合計
+    title:
+      ja: 年間賞与その他特別給与額
+      en: Annual bonuses and other special salary payments
+    description:
+      ja: 年間賞与その他特別給与額（千円）。調査前年1年間の賞与・期末手当などの合計
+      en: Annual bonuses and other special salary payments (thousand yen). Total of bonuses, term-end allowances, etc. for the year before the survey
   - name: workers
-    title: 労働者数
-    description: 労働者数（人）。推計値。原典の十人単位を10倍した値
+    title:
+      ja: 労働者数
+      en: Number of workers
+    description:
+      ja: 労働者数（人）。推計値。原典の十人単位を10倍した値
+      en: Number of workers (persons). Estimate. 10 times the value in units of ten persons in the source

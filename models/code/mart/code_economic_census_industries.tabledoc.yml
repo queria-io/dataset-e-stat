@@ -27,23 +27,51 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/80
 columns:
   - name: revision
-    title: 調査年（2014 / 2009）
-    description: 分類を使った経済センサス‐基礎調査の年。2014=平成26年（日本標準産業分類 平成25年改定が基）、2009=平成21年（同 平成19年改定が基）
+    title:
+      ja: 調査年（2014 / 2009）
+      en: Survey year (2014 / 2009)
+    description:
+      ja: 分類を使った経済センサス‐基礎調査の年。2014=平成26年（日本標準産業分類 平成25年改定が基）、2009=平成21年（同 平成19年改定が基）
+      en: Year of the Economic Census for Business Frame that used the classification. 2014 (Heisei 26) is based on the 2013 (Heisei 25) revision of the Japan Standard Industrial Classification, and 2009 (Heisei 21) on the 2007 (Heisei 19) revision
   - name: level
-    title: 階層（major / middle / minor）
-    description: 分類の階層。major=大分類、middle=中分類、minor=小分類。件数を数えるときはこの列で1つの階層に絞る
+    title:
+      ja: 階層（major / middle / minor）
+      en: Level (major / middle / minor)
+    description:
+      ja: 分類の階層。major=大分類、middle=中分類、minor=小分類。件数を数えるときはこの列で1つの階層に絞る
+      en: Classification level. major=major group, middle=medium group, minor=minor group. Filter to one level with this column when counting
   - name: code
-    title: 分類コード
-    description: 分類コード。大分類は英字1文字、中分類は数字2桁、小分類は数字3桁か、数字2桁と英字1文字（32A など）の文字列
+    title:
+      ja: 分類コード
+      en: Classification code
+    description:
+      ja: 分類コード。大分類は英字1文字、中分類は数字2桁、小分類は数字3桁か、数字2桁と英字1文字（32A など）の文字列
+      en: Classification code. A string of 1 letter for major groups, 2 digits for medium groups, and 3 digits or 2 digits and 1 letter (32A etc.) for minor groups
   - name: name
-    title: 項目名
-    description: 分類項目の名称
+    title:
+      ja: 項目名
+      en: Item name
+    description:
+      ja: 分類項目の名称
+      en: Name of the classification item
   - name: parent_code
-    title: 1つ上の階層のコード（大分類は NULL）
-    description: 1つ上の階層の分類コード。中分類なら大分類の英字、小分類なら中分類の2桁が入る。大分類は NULL
+    title:
+      ja: 1つ上の階層のコード（大分類は NULL）
+      en: Code one level up (NULL for major divisions)
+    description:
+      ja: 1つ上の階層の分類コード。中分類なら大分類の英字、小分類なら中分類の2桁が入る。大分類は NULL
+      en: Classification code of the level one up. Holds the major division letter for major groups and the 2 digits of the major group for groups. NULL for major divisions
   - name: major_code
-    title: 大分類のコード
-    description: その行が属する大分類の英字。大分類の行では自分自身
+    title:
+      ja: 大分類のコード
+      en: Major category code
+    description:
+      ja: その行が属する大分類の英字。大分類の行では自分自身
+      en: Alphabetic letter of the major group to which the row belongs. In major group rows, the group itself
   - name: description
-    title: 項目の説明
-    description: 分類項目の説明の原文。大分類・中分類の行には総説が入る
+    title:
+      ja: 項目の説明
+      en: Item description
+    description:
+      ja: 分類項目の説明の原文。大分類・中分類の行には総説が入る
+      en: Original text of the description of the classification item. Major group and medium group rows contain the general remarks

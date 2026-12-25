@@ -23,39 +23,83 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003427113
 columns:
   - name: tab
-    title: 表章項目コード
-    description: 表章項目コード。1=指数、2=前月比・前年比・前年度比、3=前年同月比。3表章が同じ列に縦に積まれているので、tab で絞らないと指数と変化率が混ざる
+    title:
+      ja: 表章項目コード
+      en: Tabulated item code
+    description:
+      ja: 表章項目コード。1=指数、2=前月比・前年比・前年度比、3=前年同月比。3表章が同じ列に縦に積まれているので、tab で絞らないと指数と変化率が混ざる
+      en: Tabulated item code. 1=index, 2=change from previous month, previous year or previous fiscal year, 3=change from the same month of the previous year. The 3 tabulated items are stacked vertically in the same column, so indices and rates of change are mixed unless filtered by tab
     dimension: categorical
   - name: tab_name
-    title: 表章項目名（指数／前月比・前年比・前年度比／前年同月比）
-    description: tab に対応する表章項目名（指数／前月比・前年比・前年度比／前年同月比）
+    title:
+      ja: 表章項目名（指数／前月比・前年比・前年度比／前年同月比）
+      en: Tabulated item name (index / month-on-month, year-on-year, fiscal year-on-year change / change from same month of previous year)
+    description:
+      ja: tab に対応する表章項目名（指数／前月比・前年比・前年度比／前年同月比）
+      en: Tabulated item name corresponding to tab (index / month-on-month, year-on-year, fiscal year-on-year change / change from the same month of the previous year)
     dimension: categorical
   - name: item_code
-    title: 品目コード
-    description: 品目コード（4桁）。0001=総合、0002〜が10大費目から個別品目までの790区分。総合・費目・品目が同じ列に混在するため、item_code を絞らずに集計すると重複する
+    title:
+      ja: 品目コード
+      en: Item code
+    description:
+      ja: 品目コード（4桁）。0001=総合、0002〜が10大費目から個別品目までの790区分。総合・費目・品目が同じ列に混在するため、item_code を絞らずに集計すると重複する
+      en: Item code (4 digits). 0001=all items, 0002 onward are 790 categories from the 10 major expense groups down to individual items. The all-items index, expense groups, and items are mixed in one column, so aggregating without filtering item_code double-counts
     dimension: categorical
   - name: item_name
-    title: 品目名
-    description: item_code に対応する品目名。「0001 総合」のようにコードが前置される
+    title:
+      ja: 品目名
+      en: Item name
+    description:
+      ja: item_code に対応する品目名。「0001 総合」のようにコードが前置される
+      en: Item name corresponding to item_code. The code is prefixed, as in "0001 総合" (all items)
     dimension: categorical
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。00000=全国、00012〜00021=都市階級（大都市・中都市・小都市Ａ・小都市Ｂ／町村）、00042〜00057=地方、01A01 形式が県庁所在市・政令市。標準地域コードとは別体系で、市の標準地域コードは area_name の先頭に付いている。全国・都市階級・地方・市が同じ列に混在するので、area_code を絞らずに集計すると重複する
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。00000=全国、00012〜00021=都市階級（大都市・中都市・小都市Ａ・小都市Ｂ／町村）、00042〜00057=地方、01A01 形式が県庁所在市・政令市。標準地域コードとは別体系で、市の標準地域コードは area_name の先頭に付いている。全国・都市階級・地方・市が同じ列に混在するので、area_code を絞らずに集計すると重複する
+      en: Area code (5 digits). 00000=nationwide, 00012~00021=city classes (large cities, medium cities, small cities A, small cities B/towns and villages), 00042~00057=regions, the 01A01 format is prefectural capitals and designated cities. A scheme separate from the standard area code; the city's standard area code is prefixed to area_name. Nationwide, city classes, regions, and cities are mixed in one column, so aggregating without filtering area_code double-counts
   - name: area_name
-    title: 地域名
-    description: area_code に対応する地域名。全国・都市階級・地方は名称のみ（全国、大都市、北海道地方）、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: area_code に対応する地域名。全国・都市階級・地方は名称のみ（全国、大都市、北海道地方）、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
+      en: Area name corresponding to area_code. Nationwide, city classes and regions are names only ("全国" (nationwide), "大都市" (major cities), "北海道地方" (Hokkaido region)); cities are prefixed with the 5-digit standard area code, as in "01100 札幌市" (Sapporo City). Tokyo is "13100 東京都区部" (Ku-area of Tokyo), one row combining the special wards
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード。月次と年次・年度次が同じ列に混在するので、粒度を統一するにはこのコードか time_name で絞る
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード。月次と年次・年度次が同じ列に混在するので、粒度を統一するにはこのコードか time_name で絞る
+      en: Time axis code. Monthly, annual and fiscal-year values are mixed in the same column, so filter by this code or time_name to unify granularity
   - name: time_name
-    title: 時間軸名
-    description: 時間軸の名称。「2020年」（年次）と「2020年6月」（月次）が混在する。収録は1970年〜2026年6月
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: 時間軸の名称。「2020年」（年次）と「2020年6月」（月次）が混在する。収録は1970年〜2026年6月
+      en: Name of the time axis. "2020年" (annual) and "2020年6月" (monthly) are mixed. Coverage is 1970 to June 2026
   - name: year
-    title: 年
-    description: time_name から抽出した西暦4桁。月次の行も年だけになるので、月まで必要なら time_name を使う
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: time_name から抽出した西暦4桁。月次の行も年だけになるので、月まで必要なら time_name を使う
+      en: 4-digit Western year extracted from time_name. Monthly rows also have only the year, so use time_name if the month is needed
   - name: unit
-    title: 単位
-    description: 単位。tab=2/3（変化率）は「%」、tab=1（指数）は指数なので空
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。tab=2/3（変化率）は「%」、tab=1（指数）は指数なので空
+      en: Unit. "%" for tab=2/3 (rate of change); empty for tab=1 (index) because it is an index
   - name: value
-    title: 統計値
-    description: 統計値。tab=1 は2020年=100 とする指数、tab=2/3 は変化率（%）。元データが非数値だった場合は NULL
+    title:
+      ja: 統計値
+      en: Statistical value
+    description:
+      ja: 統計値。tab=1 は2020年=100 とする指数、tab=2/3 は変化率（%）。元データが非数値だった場合は NULL
+      en: Statistical value. tab=1 is an index with 2020=100, and tab=2/3 is the rate of change (%). NULL if the source data was non-numeric

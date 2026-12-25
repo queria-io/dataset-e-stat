@@ -15,17 +15,27 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00250012
 columns:
   - name: source_url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: page_url
-    title: 掲載ページの URL
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
   - name: sha256
     title: SHA-256
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
   - name: retrieved_at
-    title: 取得日時（UTC）
+    title:
+      ja: 取得日時（UTC）
+      en: Retrieval date and time (UTC)
   - name: etag
     title: ETag
   - name: last_modified

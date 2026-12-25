@@ -27,33 +27,73 @@ sources:
     url: https://www.e-stat.go.jp/statistics/00200553
 columns:
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code・soumu.code.municipalities の area_code と同じ体系
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code・soumu.code.municipalities の area_code と同じ体系
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. Same system as area_code in population_and_households_by_city_2020 and area_code in soumu.code.municipalities
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+      en: Name of the area ("全国" (nationwide) / "東京都" (Tokyo) / "特別区部" (special ward area) / "千代田区" (Chiyoda City) / "札幌市" (Sapporo City) / "札幌市中央区" (Chuo Ward, Sapporo), etc.)
   - name: area_level
-    title: 地域の粒度
-    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区・境界未定地域（199）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも全産業の事業所数が全国の 5,156,063 に一致する。ward は municipality の内訳で、足すと二重に数える'
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区・境界未定地域（199）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも全産業の事業所数が全国の 5,156,063 に一致する。ward は municipality の内訳で、足すと二重に数える'
+      en: Granularity of area_code. national=whole country (1), prefecture=prefecture (47), municipality=city, town, village and the special ward area (1,719), ward=ward of a designated city (administrative ward), special ward and boundary-undetermined area (199). Only prefecture, or only municipality, covers all of Japan exactly once; in either case the number of establishments for all industries matches the national 5,156,063. ward is a breakdown of municipality, and adding it counts twice
   - name: parent_area
-    title: 上位地域の標準地域コード
-    description: 1つ上の階層の area_code。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+      en: area_code of the level one up. The parent of a prefecture is nationwide, of a city, town, village or the ward area the prefecture, of an administrative ward its city, of a special ward the ward area (13100). NULL for nationwide
   - name: industry_code
-    title: 産業分類コード
-    description: 産業分類のコード。AR=全産業（公務を除く）、AB=農林漁業、CR=非農林漁業、A〜R=大分類、G1・I1・M1 などの英字と数字=大分類の内訳、2桁の数字=中分類（日本標準産業分類の中分類コード。75=宿泊業、76=飲食店、77=持ち帰り・配達飲食サービス業 など）。総数と内訳が同じ列に混在する
+    title:
+      ja: 産業分類コード
+      en: Industry classification code
+    description:
+      ja: 産業分類のコード。AR=全産業（公務を除く）、AB=農林漁業、CR=非農林漁業、A〜R=大分類、G1・I1・M1 などの英字と数字=大分類の内訳、2桁の数字=中分類（日本標準産業分類の中分類コード。75=宿泊業、76=飲食店、77=持ち帰り・配達飲食サービス業 など）。総数と内訳が同じ列に混在する
+      en: Industry classification code. AR=all industries (excluding public service), AB=agriculture, forestry and fisheries, CR=non-agricultural industries, A to R=major groups, letters with digits such as G1, I1, M1=breakdowns of major groups, 2-digit numbers=intermediate groups (Japan Standard Industrial Classification intermediate group codes. 75=accommodations, 76=eating and drinking places, 77=food take out and delivery services, etc.). Totals and breakdowns are mixed in the same column
   - name: industry_name
-    title: 産業分類
-    description: industry_code に対応する産業の名称
+    title:
+      ja: 産業分類
+      en: Industry classification
+    description:
+      ja: industry_code に対応する産業の名称
+      en: Name of the industry corresponding to industry_code
   - name: industry_level
-    title: 産業分類の階層
-    description: 産業分類の階層の深さ。1=全産業（AR）・農林漁業（AB）・非農林漁業（CR）、2=大分類18区分（A・B と C〜R）、3=大分類の内訳14区分、4=中分類95区分。AR = AB + CR、CR = その下の大分類の和、大分類 = 内訳の和が全行で成り立つ。重複なく全産業を覆うのは AB と C〜R の17区分で、A + B は AB より小さいことがあるので industry_level = 2 の和は AR に一致しない。中分類の和は親と一致せず、親より小さいことがある（全国の全産業で 1,190 事業所少ない）
+    title:
+      ja: 産業分類の階層
+      en: Industry classification level
+    description:
+      ja: 産業分類の階層の深さ。1=全産業（AR）・農林漁業（AB）・非農林漁業（CR）、2=大分類18区分（A・B と C〜R）、3=大分類の内訳14区分、4=中分類95区分。AR = AB + CR、CR = その下の大分類の和、大分類 = 内訳の和が全行で成り立つ。重複なく全産業を覆うのは AB と C〜R の17区分で、A + B は AB より小さいことがあるので industry_level = 2 の和は AR に一致しない。中分類の和は親と一致せず、親より小さいことがある（全国の全産業で 1,190 事業所少ない）
+      en: Depth of the industry classification hierarchy. 1=all industries (AR), agriculture, forestry and fisheries (AB) and non-agricultural industries (CR), 2=18 major group divisions (A, B and C to R), 3=14 breakdown divisions of major groups, 4=95 intermediate group divisions. AR = AB + CR, CR = sum of the major groups under it, and major group = sum of breakdowns hold in all rows. All industries are covered without overlap by the 17 divisions of AB and C to R; A + B can be smaller than AB, so the sum for industry_level = 2 does not match AR. The sum of intermediate groups does not match the parent and can be smaller (1,190 fewer establishments for all industries nationwide)
   - name: parent_industry
-    title: 上位産業のコード
-    description: 1つ上の階層の industry_code。中分類の親は大分類か大分類の内訳（76 飲食店の親は M2）。AR・AB・CR は NULL
+    title:
+      ja: 上位産業のコード
+      en: Parent industry code
+    description:
+      ja: 1つ上の階層の industry_code。中分類の親は大分類か大分類の内訳（76 飲食店の親は M2）。AR・AB・CR は NULL
+      en: industry_code of the level one up. The parent of a major group is a major division or a breakdown of a major division (the parent of 76 eating and drinking places is M2). NULL for AR, AB and CR
   - name: establishments
-    title: 民営事業所数
-    description: 民営事業所数（事業所）。2021年6月1日現在。原典が「-」（該当数字なし）の区分は 0
+    title:
+      ja: 民営事業所数
+      en: Number of private establishments
+    description:
+      ja: 民営事業所数（事業所）。2021年6月1日現在。原典が「-」（該当数字なし）の区分は 0
+      en: Number of private establishments (establishments). As of June 1, 2021. Categories that are "-" (no applicable figures) in the source are 0
   - name: employees
-    title: 従業者数
-    description: 従業者数（人、男女計）。2021年6月1日現在。原典が「-」（該当数字なし）の区分は 0。事業所があって従業者数が 0 の区分もある
+    title:
+      ja: 従業者数
+      en: Number of persons employed
+    description:
+      ja: 従業者数（人、男女計）。2021年6月1日現在。原典が「-」（該当数字なし）の区分は 0。事業所があって従業者数が 0 の区分もある
+      en: Number of persons employed (persons, total of males and females). As of June 1, 2021. 0 for categories where the source data shows "-" (no applicable figures). Some categories have establishments but 0 persons employed

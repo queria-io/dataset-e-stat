@@ -28,39 +28,87 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0003461887
 columns:
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 地域コード（5桁）。00000=全国、下3桁が000は都道府県、001／002は市部／郡部の集計。標準地域コード（6桁）とは桁が違うので、lg_code や address_br と結合するときは桁を統一する。soumu.code.municipalities の area_code・census 系の area_code と同じ体系
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 地域コード（5桁）。00000=全国、下3桁が000は都道府県、001／002は市部／郡部の集計。標準地域コード（6桁）とは桁が違うので、lg_code や address_br と結合するときは桁を統一する。soumu.code.municipalities の area_code・census 系の area_code と同じ体系
+      en: Area code (5 digits). 00000=nationwide, last 3 digits 000 is a prefecture, 001/002 are totals for cities/districts (gun). The number of digits differs from the standard area code (6 digits), so unify digits when joining to lg_code or address_br. Same scheme as area_code in soumu.code.municipalities and area_code in census tables
     entity: city
   - name: area_name
-    title: 地域名
-    description: area_code に対応する地域名。市区町村は「千代田区」「札幌市」のように名称のみで、都道府県名は付かない
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: area_code に対応する地域名。市区町村は「千代田区」「札幌市」のように名称のみで、都道府県名は付かない
+      en: Area name corresponding to area_code. Municipalities are names only, such as "千代田区" (Chiyoda City) and "札幌市" (Sapporo City), without the prefecture name
   - name: area_level
-    title: 地域の粒度
-    description: area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・政令指定都市・東京都特別区部（通期で1,736）、ward=政令指定都市の区と特別区（201）、county=郡・北海道の振興局・東京の支庁（332）、urban_rural_part=市部／郡部（96）。日本全域をちょうど1回覆うのは municipality だけ。ward は municipality の内訳、county は町村の合計、urban_rural_part は市と町村を別の切り方でまとめた合計で、いずれも足すと二重に数える。2025年は county と urban_rural_part の行が無い（原典が出していない）ので、地域数は年によって変わる
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・政令指定都市・東京都特別区部（通期で1,736）、ward=政令指定都市の区と特別区（201）、county=郡・北海道の振興局・東京の支庁（332）、urban_rural_part=市部／郡部（96）。日本全域をちょうど1回覆うのは municipality だけ。ward は municipality の内訳、county は町村の合計、urban_rural_part は市と町村を別の切り方でまとめた合計で、いずれも足すと二重に数える。2025年は county と urban_rural_part の行が無い（原典が出していない）ので、地域数は年によって変わる
+      en: Granularity of area_code. national=whole country (1), prefecture=prefecture (47), municipality=city, town, village, designated city and the Tokyo special ward area (1,736 over the whole period), ward=ward of a designated city and special ward (201), county=county (gun), Hokkaido subprefectural bureau and Tokyo branch office area (332), urban_rural_part=all cities / all counties (96). Only municipality covers all of Japan exactly once. ward is a breakdown of municipality, county is a total of towns and villages, and urban_rural_part is a total grouping cities and towns/villages by a different division; adding any of them counts twice. 2025 has no county or urban_rural_part rows (the source does not publish them), so the number of areas differs by year
   - name: parent_area
-    title: 上位地域の標準地域コード
-    description: 1つ上の階層の地域コード。市・町村・郡・振興局・支庁・政令指定都市の親は都道府県、区の親は政令指定都市（特別区の親は東京都特別区部 13100）、町村の親は郡または振興局・支庁。全国は NULL。市部／郡部が市・町村と重なるので、ある親の子を全部足すと二重に数える
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の地域コード。市・町村・郡・振興局・支庁・政令指定都市の親は都道府県、区の親は政令指定都市（特別区の親は東京都特別区部 13100）、町村の親は郡または振興局・支庁。全国は NULL。市部／郡部が市・町村と重なるので、ある親の子を全部足すと二重に数える
+      en: Area code of the level one up. The parent of a city, town, village, district, subprefectural bureau, branch office or designated city is the prefecture, of a ward the designated city (of a special ward, the Tokyo special wards area 13100), of a town or village the district or subprefectural bureau/branch office. NULL for nationwide. Since the urban/rural totals overlap cities, towns and villages, adding all children of a parent counts twice
   - name: year
-    title: 年
-    description: 西暦の年。1月から12月までの移動を積んだ年次の値で、年度ではない
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 西暦の年。1月から12月までの移動を積んだ年次の値で、年度ではない
+      en: Western calendar year. Annual value accumulating moves from January to December, not by fiscal year
   - name: sex_code
-    title: 性別コード
-    description: 性別コード。0=総数、1=男、2=女。総数と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+    title:
+      ja: 性別コード
+      en: Sex code
+    description:
+      ja: 性別コード。0=総数、1=男、2=女。総数と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+      en: Sex code. 0=total, 1=male, 2=female. Totals and breakdowns are in the same column, so aggregating without filtering double-counts
   - name: sex
-    title: 性別
-    description: sex_code に対応する性別名（総数／男／女）
+    title:
+      ja: 性別
+      en: Sex
+    description:
+      ja: sex_code に対応する性別名（総数／男／女）
+      en: Sex name corresponding to sex_code (total / male / female)
   - name: nationality_code
-    title: 国籍コード
-    description: 国籍コード。60000=移動者（日本人と外国人の合計）、61000=日本人移動者、62000=外国人移動者。総数と内訳が同じ列にあるので絞らずに集計すると二重に数える。収録の始まりが違い、61000 は2010年から、60000 は2018年から、62000 は2020年から。2012年7月の住民基本台帳法改正で外国人が住民票の対象になるまでの年は 61000 しか無い
+    title:
+      ja: 国籍コード
+      en: Nationality code
+    description:
+      ja: 国籍コード。60000=移動者（日本人と外国人の合計）、61000=日本人移動者、62000=外国人移動者。総数と内訳が同じ列にあるので絞らずに集計すると二重に数える。収録の始まりが違い、61000 は2010年から、60000 は2018年から、62000 は2020年から。2012年7月の住民基本台帳法改正で外国人が住民票の対象になるまでの年は 61000 しか無い
+      en: 'Nationality code. 60000=migrants (total of Japanese and foreigners), 61000=Japanese migrants, 62000=foreign migrants. The total and the breakdown are in the same column, so aggregating without filtering double-counts. Coverage starts differ: 61000 from 2010, 60000 from 2018, 62000 from 2020. For years until foreigners became subject to resident records under the July 2012 amendment of the Basic Resident Register Act, only 61000 exists'
   - name: nationality
-    title: 国籍区分
-    description: nationality_code に対応する国籍区分名（移動者／日本人移動者／外国人移動者）
+    title:
+      ja: 国籍区分
+      en: Nationality category
+    description:
+      ja: nationality_code に対応する国籍区分名（移動者／日本人移動者／外国人移動者）
+      en: Nationality category name corresponding to nationality_code ("移動者" (migrants) / "日本人移動者" (Japanese migrants) / "外国人移動者" (foreign migrants))
   - name: inflow
-    title: 転入者数
-    description: 他市区町村からの転入者数（人）。同一市区町村内の移動と国外からの転入は含まない
+    title:
+      ja: 転入者数
+      en: In-migrants
+    description:
+      ja: 他市区町村からの転入者数（人）。同一市区町村内の移動と国外からの転入は含まない
+      en: Number of in-migrants from other municipalities (persons). Excludes moves within the same municipality and moves in from abroad
   - name: outflow
-    title: 転出者数
-    description: 他市区町村への転出者数（人）。同一市区町村内の移動と国外への転出は含まない。矢祭町の2010〜2014年と国立市の2010〜2011年は原典が欠測値としているため NULL
+    title:
+      ja: 転出者数
+      en: Out-migrants
+    description:
+      ja: 他市区町村への転出者数（人）。同一市区町村内の移動と国外への転出は含まない。矢祭町の2010〜2014年と国立市の2010〜2011年は原典が欠測値としているため NULL
+      en: Number of out-migrants to other municipalities (persons). Excludes moves within the same municipality and moves abroad. NULL for Yamatsuri Town in 2010 to 2014 and Kunitachi City in 2010 to 2011 because the source treats them as missing values
   - name: net_inflow
-    title: 転入超過数
-    description: 転入超過数（人）。inflow - outflow に等しく、負なら転出超過。矢祭町の2010〜2015年と国立市の2010〜2012年は原典が欠測値としているため NULL。原典には「移動前の住所地不詳」（2020年以降）と「その他」（2019年以前）という別枠の表章もあるが、どちらも転入者数にも転入超過数にも含まれず、指しているものが年代で違うのでこの表には取っていない
+    title:
+      ja: 転入超過数
+      en: Net in-migration
+    description:
+      ja: 転入超過数（人）。inflow - outflow に等しく、負なら転出超過。矢祭町の2010〜2015年と国立市の2010〜2012年は原典が欠測値としているため NULL。原典には「移動前の住所地不詳」（2020年以降）と「その他」（2019年以前）という別枠の表章もあるが、どちらも転入者数にも転入超過数にも含まれず、指しているものが年代で違うのでこの表には取っていない
+      en: Net in-migration (persons). Equal to inflow - outflow; negative means net out-migration. NULL for 2010-2015 for Yamatsuri Town and 2010-2012 for Kunitachi City because the original treats them as missing values. The original also has separate items "address before moving unknown" (from 2020) and "other" (through 2019), but neither is included in the number of in-migrants or net in-migration, and what they refer to differs by period, so they are not taken into this table

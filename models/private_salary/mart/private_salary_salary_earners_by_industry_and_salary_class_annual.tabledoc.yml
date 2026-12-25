@@ -28,56 +28,128 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004009620
 columns:
   - name: year
-    title: 年分
-    description: 年分（西暦4桁）。その年の1月〜12月に支払われた給与。2014〜2024
+    title:
+      ja: 年分
+      en: Year of income
+    description:
+      ja: 年分（西暦4桁）。その年の1月〜12月に支払われた給与。2014〜2024
+      en: Tax year (4-digit Western year). Salaries paid from January to December of that year. 2014~2024
   - name: industry_code
-    title: 業種コード
-    description: 業種コード。1〜14が国税庁の業種区分で、15=合計。日本標準産業分類の大分類とは区切りが違い、10 は学術研究，専門・技術サービス業と教育，学習支援業をまとめた区分、14 は農林水産業と鉱業をまとめた区分
+    title:
+      ja: 業種コード
+      en: Industry code
+    description:
+      ja: 業種コード。1〜14が国税庁の業種区分で、15=合計。日本標準産業分類の大分類とは区切りが違い、10 は学術研究，専門・技術サービス業と教育，学習支援業をまとめた区分、14 は農林水産業と鉱業をまとめた区分
+      en: 'Industry code. 1 to 14 are National Tax Agency industry categories and 15=total. The divisions differ from the Japan Standard Industrial Classification major groups: 10 combines scientific research, professional and technical services with education and learning support, and 14 combines agriculture, forestry, fisheries and mining'
   - name: industry
-    title: 業種
-    description: industry_code に対応する業種名
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: industry_code に対応する業種名
+      en: Industry name corresponding to industry_code
   - name: salary_class_code
-    title: 給与階級コード
-    description: 給与階級コード。1〜14が給与階級で、15=計。コードが大きいほど給与が高い
+    title:
+      ja: 給与階級コード
+      en: Salary class code
+    description:
+      ja: 給与階級コード。1〜14が給与階級で、15=計。コードが大きいほど給与が高い
+      en: Salary class code. 1-14 are salary classes and 15=total. The larger the code, the higher the salary
   - name: salary_class
-    title: 給与階級
-    description: salary_class_code に対応する名称。「200万円以下」のように上限だけの名前だが、実際は前の階級の上限を超えこの上限以下の区間
+    title:
+      ja: 給与階級
+      en: Salary class
+    description:
+      ja: salary_class_code に対応する名称。「200万円以下」のように上限だけの名前だが、実際は前の階級の上限を超えこの上限以下の区間
+      en: Name corresponding to salary_class_code. The name gives only the upper limit, such as "200万円以下" (2 million yen or less), but the class is actually the range above the upper limit of the previous class and up to this upper limit
   - name: salary_class_lower
-    title: 給与階級の下限
-    description: 給与階級の下限（万円）。この値を超える給与が入る。計の行は NULL
+    title:
+      ja: 給与階級の下限
+      en: Lower limit of salary class
+    description:
+      ja: 給与階級の下限（万円）。この値を超える給与が入る。計の行は NULL
+      en: Lower limit of the salary class (10,000 yen). Salaries over this value are included. NULL for the total row
   - name: salary_class_upper
-    title: 給与階級の上限
-    description: 給与階級の上限（万円）。この値以下の給与が入る。2,500万円超と計の行は NULL
+    title:
+      ja: 給与階級の上限
+      en: Upper limit of salary class
+    description:
+      ja: 給与階級の上限（万円）。この値以下の給与が入る。2,500万円超と計の行は NULL
+      en: Upper limit of the salary class (10,000 yen). Salaries at or below this value are included. NULL for the over 25 million yen row and the total row
   - name: sex_code
-    title: 性別コード
-    description: 性別コード。1=男、2=女、3=計。計と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+    title:
+      ja: 性別コード
+      en: Sex code
+    description:
+      ja: 性別コード。1=男、2=女、3=計。計と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+      en: Sex code. 1=male, 2=female, 3=total. Totals and breakdowns are in the same column, so aggregating without filtering double-counts
   - name: sex
-    title: 性別
-    description: sex_code に対応する名称
+    title:
+      ja: 性別
+      en: Sex
+    description:
+      ja: sex_code に対応する名称
+      en: Name corresponding to sex_code
   - name: earners
-    title: 給与所得者数
-    description: 給与所得者数（人）。1年を通じて勤務した給与所得者の推計値。原典で「-」のセルは NULL
+    title:
+      ja: 給与所得者数
+      en: Number of salary earners
+    description:
+      ja: 給与所得者数（人）。1年を通じて勤務した給与所得者の推計値。原典で「-」のセルは NULL
+      en: Number of salary earners (persons). Estimate of salary earners who worked throughout the year. Cells with "-" in the original are NULL
   - name: average_age
-    title: 平均年齢
-    description: 平均年齢（歳）
+    title:
+      ja: 平均年齢
+      en: Average age
+    description:
+      ja: 平均年齢（歳）
+      en: Average age (years)
   - name: average_tenure_years
-    title: 平均勤続年数
-    description: 平均勤続年数（年）
+    title:
+      ja: 平均勤続年数
+      en: Average years of service
+    description:
+      ja: 平均勤続年数（年）
+      en: Average years of service (years)
   - name: wages_total
-    title: 給料・手当の総額
-    description: 給料・手当の総額（百万円）。賞与を含まない
+    title:
+      ja: 給料・手当の総額
+      en: Total salaries and allowances
+    description:
+      ja: 給料・手当の総額（百万円）。賞与を含まない
+      en: Total salaries and allowances (million yen). Does not include bonuses
   - name: wages_average
-    title: 給料・手当の平均
-    description: 給料・手当の1人あたり平均（千円）
+    title:
+      ja: 給料・手当の平均
+      en: Average salaries and allowances
+    description:
+      ja: 給料・手当の1人あたり平均（千円）
+      en: Average salaries and allowances per person (thousand yen)
   - name: bonus_total
-    title: 賞与の総額
-    description: 賞与の総額（百万円）。賞与の支払いが無い区分は NULL
+    title:
+      ja: 賞与の総額
+      en: Total bonuses
+    description:
+      ja: 賞与の総額（百万円）。賞与の支払いが無い区分は NULL
+      en: Total bonuses (million yen). NULL for categories with no bonus payments
   - name: bonus_average
-    title: 賞与の平均
-    description: 賞与の1人あたり平均（千円）。賞与の支払いが無い区分は NULL
+    title:
+      ja: 賞与の平均
+      en: Average bonus
+    description:
+      ja: 賞与の1人あたり平均（千円）。賞与の支払いが無い区分は NULL
+      en: Average bonus per person (thousand yen). NULL for categories with no bonus payments
   - name: pay_total
-    title: 給与の総額
-    description: 給与の総額（百万円）。給料・手当と賞与の和で、百万円未満の丸めにより最大1ずれる
+    title:
+      ja: 給与の総額
+      en: Total salaries
+    description:
+      ja: 給与の総額（百万円）。給料・手当と賞与の和で、百万円未満の丸めにより最大1ずれる
+      en: Total salaries (million yen). Sum of salaries, allowances and bonuses; may differ by up to 1 because of rounding below one million yen
   - name: pay_average
-    title: 平均給与
-    description: 給与の1人あたり平均（千円）。給料・手当と賞与の和。国税庁が「平均給与」として公表する値
+    title:
+      ja: 平均給与
+      en: Average salary
+    description:
+      ja: 給与の1人あたり平均（千円）。給料・手当と賞与の和。国税庁が「平均給与」として公表する値
+      en: Average salary per person (thousand yen). Sum of salaries, allowances and bonuses. The value the National Tax Agency publishes as the "average salary"

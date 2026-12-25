@@ -28,31 +28,67 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0002137112
 columns:
   - name: year
-    title: 所得の年
-    description: 西暦4桁（1985〜2023）。調査年の前年の1〜12月の所得。2019年は無い。1994年は兵庫県、2010年は岩手県・宮城県・福島県、2011年は福島県、2015年は熊本県を除いた値
+    title:
+      ja: 所得の年
+      en: Year of income
+    description:
+      ja: 西暦4桁（1985〜2023）。調査年の前年の1〜12月の所得。2019年は無い。1994年は兵庫県、2010年は岩手県・宮城県・福島県、2011年は福島県、2015年は熊本県を除いた値
+      en: 4-digit Western year (1985-2023). Income for January-December of the year before the survey year. There is no 2019. 1994 excludes Hyogo Prefecture, 2010 excludes Iwate, Miyagi and Fukushima prefectures, 2011 excludes Fukushima Prefecture, and 2015 excludes Kumamoto Prefecture
   - name: survey_year
-    title: 調査年
-    description: この値を載せた統計表の調査年（2024）。年次推移の表は調査年ごとに公表され、全行が同じ調査年の表の値
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: この値を載せた統計表の調査年（2024）。年次推移の表は調査年ごとに公表され、全行が同じ調査年の表の値
+      en: Survey year (2024) of the statistical table carrying this value. Annual trend tables are published for each survey year, and all rows are values from the table of the same survey year
   - name: income_per_household
-    title: 1世帯当たり平均所得金額（万円）
+    title:
+      ja: 1世帯当たり平均所得金額（万円）
+      en: Average income per household (10,000 yen)
   - name: income_per_member
-    title: 世帯人員1人当たり平均所得金額（万円）
+    title:
+      ja: 世帯人員1人当たり平均所得金額（万円）
+      en: Average income per household member (10,000 yen)
   - name: equivalent_income
-    title: 等価平均所得金額（万円）
-    description: 世帯の所得を世帯人員の平方根で割った値の平均
+    title:
+      ja: 等価平均所得金額（万円）
+      en: Mean equivalent income (10,000 yen)
+    description:
+      ja: 世帯の所得を世帯人員の平方根で割った値の平均
+      en: Average of household income divided by the square root of the number of household members
   - name: disposable_income_per_household
-    title: 1世帯当たり平均可処分所得金額（万円）
-    description: 所得から税金・社会保険料を引いた額。金額不詳の世帯を除いた平均。2018年から算出方法が変わっている。1986・1987・1989・1990・1992・1993年は NULL
+    title:
+      ja: 1世帯当たり平均可処分所得金額（万円）
+      en: Average disposable income per household (10,000 yen)
+    description:
+      ja: 所得から税金・社会保険料を引いた額。金額不詳の世帯を除いた平均。2018年から算出方法が変わっている。1986・1987・1989・1990・1992・1993年は NULL
+      en: Income minus taxes and social insurance premiums. Average excluding households of unknown amount. The calculation method changed from 2018. NULL for 1986, 1987, 1989, 1990, 1992, and 1993
   - name: disposable_income_per_member
-    title: 世帯人員1人当たり平均可処分所得金額（万円）
-    description: 金額不詳の世帯を除いた平均なので、1世帯当たりの値を平均世帯人員で割った値とは合わない
+    title:
+      ja: 世帯人員1人当たり平均可処分所得金額（万円）
+      en: Average disposable income per household member (10,000 yen)
+    description:
+      ja: 金額不詳の世帯を除いた平均なので、1世帯当たりの値を平均世帯人員で割った値とは合わない
+      en: Because it is an average excluding households of unknown amount, it does not match the per-household value divided by the average number of household members
   - name: equivalent_disposable_income
-    title: 等価平均可処分所得金額（万円）
+    title:
+      ja: 等価平均可処分所得金額（万円）
+      en: Mean equivalent disposable income (10,000 yen)
   - name: earned_income_per_earner
-    title: 有業人員1人当たり平均稼働所得金額（万円）
-    description: 稼働所得は雇用者所得・事業所得・農耕畜産所得・家内労働所得の合計
+    title:
+      ja: 有業人員1人当たり平均稼働所得金額（万円）
+      en: Average earned income per 1 earner (ten thousand yen)
+    description:
+      ja: 稼働所得は雇用者所得・事業所得・農耕畜産所得・家内労働所得の合計
+      en: Earned income is the sum of employee income, business income, farming and livestock income, and piecework income at home
   - name: household_members
-    title: 平均世帯人員（人）
-    description: 所得票の調査対象の世帯の平均。まかない付きの寮・寄宿舎を含まないので、世帯票の平均世帯人員とは違う
+    title:
+      ja: 平均世帯人員（人）
+      en: Average household size (persons)
+    description:
+      ja: 所得票の調査対象の世帯の平均。まかない付きの寮・寄宿舎を含まないので、世帯票の平均世帯人員とは違う
+      en: Average for households covered by the income questionnaire. Does not include dormitories or boarding houses with meals, so differs from the average household size in the household questionnaire
   - name: earners
-    title: 平均有業人員（人）
+    title:
+      ja: 平均有業人員（人）
+      en: Average number of earners (persons)
