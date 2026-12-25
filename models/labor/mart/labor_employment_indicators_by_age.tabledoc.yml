@@ -81,7 +81,8 @@ columns:
     title: 統計値
     description: 統計値（％）。元データが非数値だった場合は NULL
 metrics:
-  - {name: unemployment_rate, agg: average, expr: value}
+  - name: unemployment_rate
+    expr: "avg(value) filter (where indicator_code = '08' and frequency = '月次')"
 annotations:
   queria:
     metrics:
@@ -89,12 +90,12 @@ annotations:
         title: {ja: 完全失業率, en: Unemployment rate}
         aliases: [失業率, unemployment]
         unit: {ja: "%", en: "%"}
-        where: "indicator_code = '08' and frequency = '月次' and age_class_code = '00'"
         time: {column: time, label: time_name}
         by:
           - {column: area_code, label: area_name}
           - {column: sex_code, label: sex}
-        default: {area_code: "00000", sex_code: "0"}
+          - {column: age_class_code, label: age_class}
+        default: {area_code: "00000", sex_code: "0", age_class_code: "00"}
         chart: [trend]
         caveats:
           ja: 労働力調査（基本集計）の月次の値です。季節調整値ではなく原数値です。

@@ -60,8 +60,10 @@ columns:
     title: 統計値
     description: 統計値。tab=1 は2020年=100 とする指数、tab=2/3 は変化率（%）。元データが非数値だった場合は NULL
 metrics:
-  - {name: consumer_price_index, agg: average, expr: value}
-  - {name: consumer_price_index_change, agg: average, expr: value}
+  - name: consumer_price_index
+    expr: "avg(value) filter (where tab = '1' and time_name like '%月')"
+  - name: consumer_price_index_change
+    expr: "avg(value) filter (where tab = '3' and time_name like '%月')"
 annotations:
   queria:
     metrics:
@@ -69,7 +71,6 @@ annotations:
         title: {ja: 消費者物価指数, en: Consumer price index}
         aliases: [CPI, 物価指数, 物価]
         unit: {ja: 2020年=100, en: 2020 = 100}
-        where: "tab = '1' and time_name like '%月'"
         time: {column: time, label: time_name}
         by:
           - {column: area_code, label: area_name}
@@ -83,7 +84,6 @@ annotations:
         title: {ja: 消費者物価指数（前年同月比）, en: Consumer price index (year-on-year change)}
         aliases: [物価上昇率, インフレ率, inflation]
         unit: {ja: "%", en: "%"}
-        where: "tab = '3' and time_name like '%月'"
         time: {column: time, label: time_name}
         by:
           - {column: area_code, label: area_name}
