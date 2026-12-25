@@ -328,7 +328,7 @@ requires-dist = [
     { name = "dbt-duckdb", specifier = ">=1.12.0" },
     { name = "dlt", extras = ["ducklake", "s3"], specifier = ">=1.17.0" },
     { name = "estat-api-dlt-helper", specifier = ">=0.3.0" },
-    { name = "estat-client", extras = ["arrow"], git = "https://github.com/queria-io/estat-client?rev=858d77808add31177b7280ea9a0a1270040305c6" },
+    { name = "estat-client", extras = ["arrow"], specifier = ">=0.1.0" },
     { name = "fdl-cli", specifier = ">=0.19.0" },
     { name = "openpyxl", specifier = ">=3.1" },
     { name = "pandas", specifier = ">=2.0" },
@@ -578,7 +578,11 @@ wheels = [
 [[package]]
 name = "estat-client"
 version = "0.1.0"
-source = { git = "https://github.com/queria-io/estat-client?rev=858d77808add31177b7280ea9a0a1270040305c6#858d77808add31177b7280ea9a0a1270040305c6" }
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f0/ce/ca52af1a6b260a89aae0b6da415f89cac8eda3c91c9b0724f07328eb3724/estat_client-0.1.0.tar.gz", hash = "sha256:e7aa695cfa6e27701556e5dd232611eeaa637ee3da8ed3e9d4ea732e17d65f42", size = 18301, upload-time = "2026-12-25T00:40:59.841Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e6/8d/9e21f4fda26f1b5138da093f4354ee1de2d14ddc174ff848e9e61c551450/estat_client-0.1.0-py3-none-any.whl", hash = "sha256:e10ba32168962441a39d2baff79fb74d8ab26d6b6623820c877e0931c260da3a", size = 8325, upload-time = "2026-12-25T00:40:59.098Z" },
+]
 
 [package.optional-dependencies]
 arrow = [
