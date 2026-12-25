@@ -78,6 +78,7 @@ columns:
       ja: JIS の都道府県コード（2桁）。00=全国。soumu.code と同じ体系
       en: JIS prefecture code (2 digits). 00=nationwide. Same system as soumu.code
     dimension: categorical
+    entity: prefecture
   - name: prefecture
     title:
       ja: 都道府県名

@@ -103,3 +103,37 @@ columns:
     description:
       ja: 統計値。tab=1 は2020年=100 とする指数、tab=2/3 は変化率（%）。元データが非数値だった場合は NULL
       en: Statistical value. tab=1 is an index with 2020=100, and tab=2/3 is the rate of change (%). NULL if the source data was non-numeric
+metrics:
+  - name: consumer_price_index
+    expr: "avg(value) filter (where tab = '1' and time_name like '%月')"
+  - name: consumer_price_index_change
+    expr: "avg(value) filter (where tab = '3' and time_name like '%月')"
+annotations:
+  queria:
+    metrics:
+      consumer_price_index:
+        title: {ja: 消費者物価指数（月次）, en: Consumer price index (monthly)}
+        aliases: [CPI, 物価指数, 物価]
+        unit: {ja: 2020年=100, en: 2020 = 100}
+        time: {column: time, label: time_name}
+        by:
+          - {column: area_code, label: area_name}
+          - {column: item_code, label: item_name}
+        default: {area_code: "00000", item_code: "0001"}
+        chart: [trend]
+        caveats:
+          ja: 月次の総合指数です。品目を指定しないときは「総合」の値です。
+          en: Monthly index. The value for all items is shown when no item is given.
+      consumer_price_index_change:
+        title: {ja: 消費者物価指数（前年同月比）, en: Consumer price index (year-on-year change)}
+        aliases: [物価上昇率, インフレ率, inflation]
+        unit: {ja: "%", en: "%"}
+        time: {column: time, label: time_name}
+        by:
+          - {column: area_code, label: area_name}
+          - {column: item_code, label: item_name}
+        default: {area_code: "00000", item_code: "0001"}
+        chart: [trend]
+        caveats:
+          ja: 月次の前年同月比です。品目を指定しないときは「総合」の値です。
+          en: Monthly change from the same month of the previous year. The value for all items is shown when no item is given.

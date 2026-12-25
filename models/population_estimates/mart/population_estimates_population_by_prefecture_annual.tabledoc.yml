@@ -89,3 +89,21 @@ columns:
       en: Population (thousand persons). Values rounded to the nearest thousand, so male plus female differs from the total of both sexes by up to 1 thousand persons, and the sum of prefectures differs from the nationwide figure by up to 3 thousand persons
 metrics:
   - {name: population, agg: sum, expr: population}
+annotations:
+  queria:
+    metrics:
+      population:
+        title: {ja: 人口, en: Population}
+        aliases: [総人口, 人口推計, 都道府県の人口]
+        unit: {ja: 人, en: persons}
+        scale: 1000
+        time: {column: year}
+        by:
+          - {column: area_code, label: area_name}
+          - {column: sex_code, label: sex}
+          - {column: population_type_code, label: population_type}
+        default: {area_code: "00000", sex_code: "000", population_type_code: "001"}
+        chart: [trend, rank, map]
+        caveats:
+          ja: 各年10月1日現在の総人口（男女計）です。千人単位に丸めた値です。
+          en: Total population (both sexes) as of October 1 each year, rounded to the nearest thousand.
