@@ -68,7 +68,7 @@ annotations:
   queria:
     metrics:
       consumer_price_index:
-        title: {ja: 消費者物価指数, en: Consumer price index}
+        title: {ja: 消費者物価指数（月次）, en: Consumer price index (monthly)}
         aliases: [CPI, 物価指数, 物価]
         unit: {ja: 2020年=100, en: 2020 = 100}
         time: {column: time, label: time_name}
