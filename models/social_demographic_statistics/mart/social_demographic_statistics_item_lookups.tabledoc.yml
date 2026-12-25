@@ -1,7 +1,11 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 'mart のビューが item_name / unit を引くための、item_code で一意な参照表。
-
-  items は掲載統計表ごとに行を持つため、直接 JOIN すると観測値が複製される。'
+description:
+  ja: |-
+    mart のビューが item_name / unit を引くための、item_code で一意な参照表。
+    items は掲載統計表ごとに行を持つため、直接 JOIN すると観測値が複製される。
+  en: |-
+    A reference table, unique by item_code, that the mart views use to look up item_name / unit.
+    items has a row for each statistical table that lists an item, so joining it directly duplicates observations.
 primary_key: [item_code]
 columns:
   - name: item_code
