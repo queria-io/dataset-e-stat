@@ -558,6 +558,10 @@ schemas:
     title:
       ja: 全国家計構造調査
       en: National Survey of Family Income, Consumption and Wealth
+  - name: time_use
+    title:
+      ja: 社会生活基本調査
+      en: Survey on Time Use and Leisure Activities
   - name: livelihood_survey
     title:
       ja: 国民生活基礎調査

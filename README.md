@@ -62,6 +62,7 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `trade` | 普通貿易統計（品別国別表） | [説明](models/trade/mart/trade_exports_imports_by_commodity_and_country_monthly.md) |
 | `crop` | 作物統計調査（野菜） | [説明](models/crop/mart/crop_vegetable_production_by_prefecture_annual.md) |
 | `household_structure` | 全国家計構造調査 | [説明](models/household_structure/mart/household_structure_expenditure_by_income_class.md) |
+| `time_use` | 社会生活基本調査 | [説明](models/time_use/mart/time_use_average_time_by_activity_and_prefecture.md) |
 | `livelihood_survey` | 国民生活基礎調査 | [説明](models/livelihood_survey/mart/livelihood_survey_average_income.md) |
 | `vital_statistics` | 人口動態調査 | [説明](docs/vital_statistics/index.md) |
 | `energy_consumption` | エネルギー消費統計調査 | [説明](docs/energy_consumption/index.md) |

@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: estat_source
+    database: e_stat
+    schema: _source
+    tables:
+      - name: time_use_2006
+      - name: time_use_sample_2006
+      - name: time_use_population_2006
+      - name: time_use_2011
+      - name: time_use_average_2016
+      - name: time_use_participant_average_2016
+      - name: time_use_participation_rate_2016
+      - name: time_use_population_2021
+      - name: time_use_average_2021
+      - name: time_use_participant_average_2021
+      - name: time_use_participation_rate_2021
