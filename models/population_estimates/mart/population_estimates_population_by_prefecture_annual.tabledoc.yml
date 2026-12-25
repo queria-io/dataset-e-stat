@@ -61,7 +61,8 @@ annotations:
       population:
         title: {ja: 人口, en: Population}
         aliases: [総人口, 人口推計, 都道府県の人口]
-        unit: {ja: 千人, en: thousand persons}
+        unit: {ja: 人, en: persons}
+        scale: 1000
         time: {column: year}
         by:
           - {column: area_code, label: area_name}
@@ -70,5 +71,5 @@ annotations:
         default: {area_code: "00000", sex_code: "000", population_type_code: "001"}
         chart: [trend, rank, map]
         caveats:
-          ja: 各年10月1日現在の総人口（男女計）です。千人未満を丸めた値です。
+          ja: 各年10月1日現在の総人口（男女計）です。千人単位に丸めた値です。
           en: Total population (both sexes) as of October 1 each year, rounded to the nearest thousand.
