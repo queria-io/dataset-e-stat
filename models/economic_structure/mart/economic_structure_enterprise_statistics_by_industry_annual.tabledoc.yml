@@ -8,12 +8,16 @@ description:
 
     - 産業・経営組織に総数と内訳が並ぶので、段で絞ってから合計してください
     - 2019・2020年は農林漁業・鉱業・建設業を含みません
+    - 2025年は、令和6年経済センサス‐基礎調査を反映した母集団で集計されています。企業等数は2024年の 2,010,931 から 1,855,312 に減っていて、2024年までの値とそのまま比べられません。公表資料は前年の値を組み替えて比べています
+    - 2025年の付加価値額（全産業）は、社会保険事業団体の運用収入の変動で前年より 7.7% 少なくなっています。公表資料では、社会保険事業団体を除くと 4.8% の増加です
     - 表章項目は measure_code で絞ってください
   en: |-
     Aggregation 1 on enterprises of the Economic Structure Survey, in long format by survey year, enterprise industry (down to minor groups), form of management, and tabulated item. Values are for the whole country and cover 2019, 2020, and 2022 to 2025.
 
     - Industries and forms of management have totals and breakdowns together, so filter by level before you sum.
     - The 2019 and 2020 data do not include agriculture, forestry and fishery, mining, and construction.
+    - The 2025 data are compiled on a population that reflects the 2024 Economic Census for Business Frame. The number of enterprises fell from 2,010,931 in 2024 to 1,855,312, so the values are not directly comparable with 2024 and earlier. The official release compares against restated figures for the previous year.
+    - Value added for all industries in 2025 is 7.7% lower than the previous year because of swings in the investment income of social insurance organizations. The official release reports a 4.8% increase when they are excluded.
     - Filter the tabulated item by measure_code.
 topics:
   - e-stat
