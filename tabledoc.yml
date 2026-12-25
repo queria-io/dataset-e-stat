@@ -327,149 +327,245 @@ spatial_coverage: [JP]
 update_frequency: daily
 schemas:
   - name: catalog
-    title: 統計表カタログ
+    title:
+      ja: 統計表カタログ
+      en: Statistical table catalog
   - name: social_demographic_statistics
-    title: 社会・人口統計体系
+    title:
+      ja: 社会・人口統計体系
+      en: System of Social and Demographic Statistics
     documents:
       - docs/ssds/index.md
   - name: boundary
-    title: 境界データ
+    title:
+      ja: 境界データ
+      en: Boundary data
     documents:
       - docs/boundary/index.md
   - name: corporate_finance
-    title: 法人企業統計調査
+    title:
+      ja: 法人企業統計調査
+      en: Financial Statements Statistics of Corporations by Industry
     documents:
       - docs/corporate_finance/index.md
   - name: cpi
-    title: 消費者物価指数
+    title:
+      ja: 消費者物価指数
+      en: Consumer Price Index
   - name: census
-    title: 国勢調査
+    title:
+      ja: 国勢調査
+      en: Population Census
     documents:
       - docs/census/index.md
   - name: code
-    title: 市区町村名と標準地域コード・統計分類
+    title:
+      ja: 市区町村名と標準地域コード・統計分類
+      en: Municipality names, standard area codes, and statistical classifications
     documents:
       - docs/code/index.md
   - name: resident_registry
-    title: 住民基本台帳に基づく人口・世帯数
+    title:
+      ja: 住民基本台帳に基づく人口・世帯数
+      en: Population and households based on the Basic Resident Register
   - name: economic_census
-    title: 経済センサス‐活動調査
+    title:
+      ja: 経済センサス‐活動調査
+      en: Economic Census for Business Activity
     documents:
       - docs/economic_census/index.md
   - name: economic_structure
-    title: 経済構造実態調査
+    title:
+      ja: 経済構造実態調査
+      en: Annual Business Survey (Economic Structure Survey)
     documents:
       - docs/economic_structure/index.md
   - name: business_register
-    title: 中間年経済構造統計（試算値）
+    title:
+      ja: 中間年経済構造統計（試算値）
+      en: Economic structure statistics for years between Economic Censuses (trial estimates)
     documents:
       - docs/business_register/index.md
   - name: enterprise_activity
-    title: 経済産業省企業活動基本調査
+    title:
+      ja: 経済産業省企業活動基本調査
+      en: Basic Survey of Japanese Business Structure and Activities
     documents:
       - docs/enterprise_activity/index.md
   - name: trade
-    title: 普通貿易統計
+    title:
+      ja: 普通貿易統計
+      en: Trade Statistics
   - name: household
-    title: 家計調査
+    title:
+      ja: 家計調査
+      en: Family Income and Expenditure Survey
     documents:
       - docs/household/index.md
   - name: labor
-    title: 労働力調査
+    title:
+      ja: 労働力調査
+      en: Labour Force Survey
     documents:
       - docs/labor/index.md
   - name: production
-    title: 経済産業省生産動態統計
+    title:
+      ja: 経済産業省生産動態統計
+      en: Current Survey of Production
   - name: manufacture
-    title: 工業統計調査
+    title:
+      ja: 工業統計調査
+      en: Census of Manufactures
   - name: foreign_residents
-    title: 在留外国人統計
+    title:
+      ja: 在留外国人統計
+      en: Statistics on Foreign Residents
     documents:
       - docs/foreign_residents/index.md
   - name: migration
-    title: 住民基本台帳人口移動報告
+    title:
+      ja: 住民基本台帳人口移動報告
+      en: Report on Internal Migration in Japan
     documents:
       - docs/migration/index.md
   - name: local_finance
-    title: 地方財政状況調査
+    title:
+      ja: 地方財政状況調査
+      en: Survey on Local Public Finance
     documents:
       - docs/local_finance/index.md
   - name: retail_price
-    title: 小売物価統計調査
+    title:
+      ja: 小売物価統計調査
+      en: Retail Price Survey
   - name: welfare_facility
-    title: 社会福祉施設等調査
+    title:
+      ja: 社会福祉施設等調査
+      en: Survey of Social Welfare Institutions
   - name: long_term_care_services
-    title: 介護サービス施設・事業所調査
+    title:
+      ja: 介護サービス施設・事業所調査
+      en: Survey of Institutions and Establishments for Long-term Care
     documents:
       - docs/kaigo_service/index.md
   - name: medical_facility
-    title: 医療施設調査
+    title:
+      ja: 医療施設調査
+      en: Survey of Medical Institutions
   - name: long_term_care_insurance
-    title: 介護保険事業状況報告
+    title:
+      ja: 介護保険事業状況報告
+      en: Status Report on Long-term Care Insurance
     documents:
       - docs/kaigo_insurance/index.md
   - name: energy_consumption
-    title: エネルギー消費統計調査
+    title:
+      ja: エネルギー消費統計調査
+      en: Energy Consumption Statistics Survey
     documents:
       - docs/energy_consumption/index.md
   - name: employment_structure
-    title: 就業構造基本調査
+    title:
+      ja: 就業構造基本調査
+      en: Employment Status Survey
   - name: wage_structure
-    title: 賃金構造基本統計調査
+    title:
+      ja: 賃金構造基本統計調査
+      en: Basic Survey on Wage Structure
     documents:
       - docs/wage_structure/index.md
   - name: school
-    title: 学校基本調査
+    title:
+      ja: 学校基本調査
+      en: School Basic Survey
     documents:
       - docs/school/index.md
   - name: school_health
-    title: 学校保健統計調査
+    title:
+      ja: 学校保健統計調査
+      en: School Health Survey
   - name: business_outlook
-    title: 法人企業景気予測調査
+    title:
+      ja: 法人企業景気予測調査
+      en: Business Outlook Survey
     documents:
       - docs/business_outlook/index.md
   - name: building_starts
-    title: 建築着工統計調査
+    title:
+      ja: 建築着工統計調査
+      en: Building Starts
   - name: commerce
-    title: 商業動態統計調査
+    title:
+      ja: 商業動態統計調査
+      en: Current Survey of Commerce
   - name: service_industry
-    title: サービス産業動態統計調査
+    title:
+      ja: サービス産業動態統計調査
+      en: Monthly Survey on Service Industries
   - name: job_placement
-    title: 一般職業紹介状況（職業安定業務統計）
+    title:
+      ja: 一般職業紹介状況（職業安定業務統計）
+      en: Report on Employment Service (Employment Security Bureau statistics)
     documents:
       - docs/job_placement/index.md
   - name: construction
-    title: 建設総合統計・建設工事受注動態統計調査
+    title:
+      ja: 建設総合統計・建設工事受注動態統計調査
+      en: Integrated Statistics on Construction Works and Current Survey on Orders Received for Construction
     documents:
       - docs/construction/index.md
   - name: rail_transport
-    title: 鉄道輸送統計調査
+    title:
+      ja: 鉄道輸送統計調査
+      en: Survey on Railway Transport
   - name: traffic_accident
-    title: 交通事故統計月報
+    title:
+      ja: 交通事故統計月報
+      en: Monthly Traffic Accident Statistics
     documents:
       - docs/traffic_accident/index.md
   - name: accommodation
-    title: 宿泊旅行統計調査
+    title:
+      ja: 宿泊旅行統計調査
+      en: Overnight Travel Statistics Survey
     documents:
       - docs/accommodation/index.md
   - name: port
-    title: 港湾調査
+    title:
+      ja: 港湾調査
+      en: Survey on Port and Harbour
   - name: patient_survey
-    title: 患者調査
+    title:
+      ja: 患者調査
+      en: Patient Survey
   - name: population_estimates
-    title: 人口推計
+    title:
+      ja: 人口推計
+      en: Population Estimates
   - name: private_salary
-    title: 民間給与実態統計調査
+    title:
+      ja: 民間給与実態統計調査
+      en: Statistical Survey of Actual Status for Salary in the Private Sector
   - name: housing_survey
-    title: 住宅・土地統計調査
+    title:
+      ja: 住宅・土地統計調査
+      en: Housing and Land Survey
   - name: crop
-    title: 作物統計調査
+    title:
+      ja: 作物統計調査
+      en: Statistics on Crop
   - name: household_structure
-    title: 全国家計構造調査
+    title:
+      ja: 全国家計構造調査
+      en: National Survey of Family Income, Consumption and Wealth
   - name: livelihood_survey
-    title: 国民生活基礎調査
+    title:
+      ja: 国民生活基礎調査
+      en: Comprehensive Survey of Living Conditions
   - name: vital_statistics
-    title: 人口動態調査
+    title:
+      ja: 人口動態調査
+      en: Vital Statistics
 
     documents:
       - docs/vital_statistics/index.md

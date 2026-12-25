@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 産業中分類別の事業所数・従業者数（令和3年経済センサス）
-description: |-
-  令和3年経済センサス‐活動調査の、全国・都道府県・市区町村ごとの民営事業所数と従業者数を、産業中分類別に持つテーブルです。宿泊業・飲食店・持ち帰り・配達飲食サービス業のように、大分類より細かい区分で地域を比べられます。
+title:
+  ja: 市区町村別 産業中分類別の事業所数・従業者数（令和3年経済センサス）
+  en: Establishments and employees by industry (middle group) and municipality (2021 Economic Census)
+description:
+  ja: |-
+    令和3年経済センサス‐活動調査の、全国・都道府県・市区町村ごとの民営事業所数と従業者数を、産業中分類別に持つテーブルです。宿泊業・飲食店・持ち帰り・配達飲食サービス業のように、大分類より細かい区分で地域を比べられます。
 
-  - 事業所に関する集計の民営事業所数で、全国・全産業は 5,156,063 です
-  - 産業・地域の総数と内訳が同じ列に並ぶので、絞ってから合計してください
+    - 事業所に関する集計の民営事業所数で、全国・全産業は 5,156,063 です
+    - 産業・地域の総数と内訳が同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The number of private establishments and employees of the nation, prefectures, and municipalities in the 2021 Economic Census for Business Activity, by industry (middle group). You can compare areas at a finer level than the major group, such as accommodations, eating places, and food take out and delivery services.
+
+    - The figures are the number of private establishments in the tabulation on establishments. The national total for all industries is 5,156,063.
+    - Totals and breakdowns of industry and area are in the same column, so filter before you sum.
 topics:
   - e-stat
   - 経済センサス
