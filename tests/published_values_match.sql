@@ -93,6 +93,30 @@ published (label, source_url, expected, actual) AS (
         119736483,
         (SELECT population_total FROM resident_registry
          WHERE reference_date = DATE '2026-01-01' AND resident_kind = 'japanese')
+    ),
+    (
+        '在留外国人統計 2024年6月末 在留外国人数',
+        'https://www.moj.go.jp/isa/policies/statistics/toukei_ichiran_touroku.html',
+        3588956,
+        (SELECT sum(resident_count)
+         FROM {{ ref('foreign_residents_residents_by_prefecture_and_status_semiannual') }}
+         WHERE as_of_date = DATE '2024-06-30')
+    ),
+    (
+        '在留外国人統計 2024年12月末 在留外国人数',
+        'https://www.moj.go.jp/isa/policies/statistics/toukei_ichiran_touroku.html',
+        3768977,
+        (SELECT sum(resident_count)
+         FROM {{ ref('foreign_residents_residents_by_prefecture_and_status_semiannual') }}
+         WHERE as_of_date = DATE '2024-12-31')
+    ),
+    (
+        '貿易統計 2024年 輸出総額（千円、確定値）',
+        'https://www.customs.go.jp/toukei/info/',
+        107087511087,
+        (SELECT sum(value_thousand_yen)
+         FROM {{ ref('trade_exports_imports_by_commodity_and_country_monthly') }}
+         WHERE flow = 'export' AND year = 2024)
     )
 )
 
