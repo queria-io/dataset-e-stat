@@ -10,3 +10,8 @@ sources:
       - name: vital_statistics_births_mother_age
       - name: vital_statistics_deaths_age
       - name: vital_statistics_deaths_cause
+      # ここから下は tables.yml にあり、毎日の更新で取り込む
+      - name: vital_statistics_deaths_icd10_a_e
+      - name: vital_statistics_deaths_icd10_f_n
+      - name: vital_statistics_deaths_icd10_o_t
+      - name: vital_statistics_deaths_icd10_v_y_u

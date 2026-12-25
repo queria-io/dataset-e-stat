@@ -6,8 +6,9 @@
 - `e_stat.vital_statistics.births_by_mother_age_and_city_annual`: 母の年齢（5歳階級）別の出生数（194,280行）
 - `e_stat.vital_statistics.deaths_by_age_and_city_annual`: 年齢（5歳階級）別の死亡数（428,076行）
 - `e_stat.vital_statistics.deaths_by_cause_and_city_annual`: 死因（選択死因分類）別の死亡数（719,946行）
+- `e_stat.vital_statistics.deaths_by_icd10_code_annual`: 全国の ICD-10 のコード別の死亡数（2014〜2024年、152,286行）
 
-収録は2015〜2024年です。日本にいる日本人の出生・死亡などを、住所のある地域で数えます。
+市区町村別の4表の収録は2015〜2024年です。日本にいる日本人の出生・死亡などを、住所のある地域で数えます。
 
 出典: [厚生労働省 人口動態調査](https://www.e-stat.go.jp/statistics/00450011)
 
@@ -60,6 +61,23 @@ LIMIT 5
 ```
 
 悪性新生物と高血圧性疾患は2017年から分類が変わりました。2016年までは `Se02`・`Se15`、2017年からは `Se022017`・`Se152017` の行です。年で続けて見るときは2つのコードをつなぎます。
+
+## ICD-10 のコード別の死亡数
+
+`deaths_by_icd10_code_annual` は、全国の死亡数を死因基本分類の4桁までのコードで持ちます。`level` で階層を絞ります。
+
+```sql
+SELECT icd10_code, cause_name, deaths
+FROM e_stat.vital_statistics.deaths_by_icd10_code_annual
+WHERE year = 2024 AND level = 'category' AND chapter_code <> 'XIX'
+ORDER BY deaths DESC
+LIMIT 5
+```
+
+老衰（R54）が206,887人、心不全（I50）が98,814人、肺がん（C34）が75,536人です。章の XIX（傷害）は、外因の章
+（XX）と同じ死亡を別の見方で数えたものなので除きます。除いて合計すると、その年の総数に一致します。
+
+患者数は `patient_survey.patients_by_icd10_code` と、`icd10_code` か `category_code` で結合できます。
 
 ## 0 と NULL
 

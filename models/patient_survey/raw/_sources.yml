@@ -6,3 +6,5 @@ sources:
     schema: _source
     tables:
       - name: patient_survey_rate_by_disease_annual
+      - name: patient_survey_patients_by_icd10
+      - name: patient_survey_total_patients_by_icd10

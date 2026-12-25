@@ -1,0 +1,58 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: ICD-10 のコード別の死亡数（人口動態統計、全国）
+  en: Deaths by ICD-10 code (Vital Statistics, nation)
+description:
+  ja: |-
+    人口動態統計の全国の死亡数を、死因基本分類（ICD-10 のコード）別・男女別に2014年から年で持つテーブルです。1行が年 × 階層 × コードです。
+
+    - 総数・章・中間分類・3桁分類・4桁分類が同じ列に並びます。合計する前に level で1つの階層に絞ってください
+    - 章が XIX（傷害、S・T のコード）の行は、XX（外因、V〜Y のコード）と同じ死亡を別の見方で数えたものです。死因を合計するときは XIX を除きます
+    - 2017年に ICD-10 の新しいバージョンに変わり、名称や範囲の変わったコードがあります（F01 など）。長期の比較では注意してください
+  en: |-
+    The number of deaths in Japan in the Vital Statistics by basic cause-of-death classification (ICD-10 codes) and sex, for each year since 2014. Each row is a year, a level, and a code.
+
+    - The total, chapters, blocks, 3-character categories, and 4-character categories are in the same column. Filter to one level before you sum.
+    - Rows in chapter XIX (injuries, codes S and T) count the same deaths as chapter XX (external causes, codes V to Y) in another way. Exclude XIX when you sum the causes.
+    - A newer edition of ICD-10 has been used since 2017, and the name or scope of some codes changed (such as F01). Take care in long-term comparisons.
+topics:
+  - e-stat
+  - 人口動態調査
+  - 人口動態統計
+  - 死亡数
+  - 死因
+  - ICD-10
+  - 病気
+  - がん
+primary_key: [year, level, icd10_code]
+sources: [statistics-00450011]
+columns:
+  - name: year
+    title: 年
+    description: 死亡した年（1月〜12月）
+  - name: level
+    title: 階層
+    description: total=総数、chapter=章、block=中間分類（E10-E14 など）、category=3桁分類、subcategory=4桁分類、detail=それより細かい分類
+    dimension: categorical
+  - name: icd10_code
+    title: ICD-10 のコード
+    description: 死因基本分類のコード。章はローマ数字、総数は total。code.icd10_categories とは、その code から † と * を除いて結合する。A41.0A のような細分は独自の分類
+  - name: category_code
+    title: 3桁分類のコード
+    description: その行が属する3桁分類のコード（E11 など）。総数・章・中間分類では NULL
+  - name: chapter_code
+    title: 章のコード
+    description: その行が属する章のローマ数字。総数では NULL
+    dimension: categorical
+  - name: cause_name
+    title: 死因
+    description: 死因の名称。その年に使われていた名称が入る。外因の4桁分類は「家（庭）」のような発生場所だけなので、3桁分類の名称と合わせて読む
+  - name: deaths
+    title: 死亡数
+    description: 日本にいる日本人の死亡数（人）。男女の和
+  - name: deaths_male
+    title: 男の死亡数
+    description: 男の死亡数（人）
+  - name: deaths_female
+    title: 女の死亡数
+    description: 女の死亡数（人）
