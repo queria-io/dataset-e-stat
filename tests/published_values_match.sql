@@ -14,6 +14,16 @@ population_estimates AS (
     WHERE area_level = 'national' AND sex_code = '000'
 ),
 
+cpi AS (
+    SELECT * FROM {{ ref('cpi_price_indexes_by_item') }}
+    WHERE tab = '1' AND item_code = '0001' AND area_name = '全国'
+),
+
+resident_registry AS (
+    SELECT * FROM {{ ref('resident_registry_population_by_city_annual') }}
+    WHERE area_level = 'national'
+),
+
 published (label, source_url, expected, actual) AS (
     VALUES
     (
@@ -63,6 +73,26 @@ published (label, source_url, expected, actual) AS (
         'https://www.stat.go.jp/data/jinsui/2024np/index.html',
         120296,
         (SELECT population FROM population_estimates WHERE year = 2024 AND population_type_code = '002')
+    ),
+    (
+        '消費者物価指数 2025年平均 総合（2020年=100）',
+        'https://www.stat.go.jp/data/cpi/sokuhou/nen/index-z.html',
+        111.9,
+        (SELECT value FROM cpi WHERE time_name = '2025年')
+    ),
+    (
+        '住民基本台帳人口 令和8年1月1日現在 総計',
+        'https://www.soumu.go.jp/main_content/000892926.pdf',
+        123767642,
+        (SELECT population_total FROM resident_registry
+         WHERE reference_date = DATE '2026-01-01' AND resident_kind = 'total')
+    ),
+    (
+        '住民基本台帳人口 令和8年1月1日現在 日本人住民',
+        'https://www.soumu.go.jp/main_content/000892926.pdf',
+        119736483,
+        (SELECT population_total FROM resident_registry
+         WHERE reference_date = DATE '2026-01-01' AND resident_kind = 'japanese')
     )
 )
 
