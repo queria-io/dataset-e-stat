@@ -65,6 +65,7 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `fishery` | 漁業・養殖業生産統計 | [説明](models/fishery/mart/fishery_production_by_prefecture_annual.md) |
 | `forestry` | 木材統計調査・特用林産物生産統計調査 | [丸太](models/forestry/mart/forestry_roundwood_production_by_prefecture_annual.md)、[きのこ](models/forestry/mart/forestry_mushroom_production_by_prefecture_annual.md)、[山菜・わさび・竹・うるし・木炭など](models/forestry/mart/forestry_special_product_production_by_prefecture_annual.md) |
 | `household_structure` | 全国家計構造調査 | [年収階級別の消費支出](models/household_structure/mart/household_structure_expenditure_by_income_class.md)、[貯蓄現在高階級別の世帯](models/household_structure/mart/household_structure_households_by_savings_class_and_prefecture.md)、[住居の所有関係別の資産・負債](models/household_structure/mart/household_structure_assets_by_type_and_tenure.md) |
+| `time_use` | 社会生活基本調査 | [説明](models/time_use/mart/time_use_average_time_by_activity_and_prefecture.md) |
 | `livelihood_survey` | 国民生活基礎調査 | [説明](models/livelihood_survey/mart/livelihood_survey_average_income.md) |
 | `vital_statistics` | 人口動態調査 | [説明](docs/vital_statistics/index.md) |
 | `energy_consumption` | エネルギー消費統計調査 | [説明](docs/energy_consumption/index.md) |

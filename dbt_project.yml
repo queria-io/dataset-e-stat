@@ -207,6 +207,13 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    time_use:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     livelihood_survey:
       raw:
         +materialized: ephemeral

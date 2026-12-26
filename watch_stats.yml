@@ -11,6 +11,8 @@ stats:
     search_kinds: [1, 2]
   - stats_code: "00200532"
     title: 就業構造基本調査
+  - stats_code: "00200533"
+    title: 社会生活基本調査
   - stats_code: "00200552"
     title: 経済センサス‐基礎調査
     search_kinds: [1, 2]

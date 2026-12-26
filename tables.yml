@@ -459,6 +459,91 @@ tables:
       cdCat02: "0"
       cdCat03: "0"
 
+  # 社会生活基本調査 調査票Ａ 曜日，男女，行動の種類別の生活時間（10歳以上、全国・都道府県）
+  # 5年ごとの調査で、調査年ごとに統計表が別になり、軸の持ち方も違う（stg でそろえる）。
+  # 2006年は3つの指標が表章項目に、2011年は指標と行動の種類が1つの軸に入り、2016年と2021年は
+  # 指標ごとに表が分かれる。標本数と推定人口は、2006年は別の表、2011年と2016年は行動の種類の軸、
+  # 2021年は総平均時間の表の1つ前の表（68-1-1）にある。
+  # 地域は全国と都道府県の全域だけに絞る（人口集中地区・大都市圏・都市階級は取らない）。
+  # 次の調査（2026年）の表は statsDataId を足して取る。
+  - name: time_use_2006
+    description: 社会生活基本調査 行動の種類別総平均時間・行動者平均時間・行動者率（2006年）
+    statsDataId: "0003003341"
+    merge_keys: [tab, cat01, cat02, cat03, area, time]
+    incremental: true
+    api_params:
+      cdArea: "00000,01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000"
+  - name: time_use_sample_2006
+    description: 社会生活基本調査 標本数（2006年）
+    statsDataId: "0003003333"
+    merge_keys: [tab, cat01, cat02, area, time]
+    incremental: true
+    api_params:
+      cdArea: "00000,01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000"
+  - name: time_use_population_2006
+    description: 社会生活基本調査 推定人口（2006年）
+    statsDataId: "0003003340"
+    merge_keys: [tab, cat01, cat02, area, time]
+    incremental: true
+    api_params:
+      cdArea: "00000,01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000"
+  - name: time_use_2011
+    description: 社会生活基本調査 行動の種類別総平均時間・行動者平均時間・行動者率（2011年）
+    statsDataId: "0003066915"
+    merge_keys: [cat01, cat02, cat03, area, time]
+    incremental: true
+    api_params:
+      cdArea: "00000,01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000"
+  - name: time_use_average_2016
+    description: 社会生活基本調査 行動の種類別総平均時間（2016年）
+    statsDataId: "0003198750"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, cat05, time]
+    incremental: true
+    api_params:
+      cdCat03: "0"
+  - name: time_use_participant_average_2016
+    description: 社会生活基本調査 行動の種類別行動者平均時間（2016年）
+    statsDataId: "0003198751"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, cat05, time]
+    incremental: true
+    api_params:
+      cdCat03: "0"
+  - name: time_use_participation_rate_2016
+    description: 社会生活基本調査 行動の種類別行動者率（2016年）
+    statsDataId: "0003198752"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, cat05, time]
+    incremental: true
+    api_params:
+      cdCat03: "0"
+  - name: time_use_population_2021
+    description: 社会生活基本調査 推定人口・サンプルサイズ（2021年）
+    statsDataId: "0003457336"
+    merge_keys: [tab, cat01, cat02, cat03, area, time]
+    incremental: true
+    api_params:
+      cdCat02: "99000"
+  - name: time_use_average_2021
+    description: 社会生活基本調査 行動の種類別総平均時間（2021年）
+    statsDataId: "0003457337"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
+    incremental: true
+    api_params:
+      cdCat02: "99000"
+  - name: time_use_participant_average_2021
+    description: 社会生活基本調査 行動の種類別行動者平均時間（2021年）
+    statsDataId: "0003457339"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
+    incremental: true
+    api_params:
+      cdCat02: "99000"
+  - name: time_use_participation_rate_2021
+    description: 社会生活基本調査 行動の種類別行動者率（2021年）
+    statsDataId: "0003457341"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
+    incremental: true
+    api_params:
+      cdCat02: "99000"
+
   # 法人企業統計調査 時系列データ（財務省）
   # 四半期別調査（原数値・季節調整値）と年次別調査の表を、対象業種の範囲ごとに取る。
   # どの表も cat01=調査項目・cat02=業種・cat03=資本金規模の3軸で、地域の軸と表章項目を
