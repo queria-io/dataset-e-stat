@@ -1,6 +1,6 @@
 """年ごとの統計表ファイル (Excel) の所在と、都道府県 × 品目の表の読み取り。
 
-水産業 (pipelines/fishery.py) と林業 (pipelines/forestry.py) が使う。
+水産業 (pipelines/fishery.py)・林業 (pipelines/forestry.py) と、ファイルの所在と取得だけは全国がん登録 (pipelines/cancer_registry.py) が使う。
 
 ■ ファイルの所在
 
@@ -74,7 +74,7 @@ def _page(params: str, page: int) -> str:
     return fetch(f"{LIST_URL}?{params}&layout=dataset&page={page}", user_agent=source_file.USER_AGENT).decode()
 
 
-def _class_files(params: str) -> list[tuple[int, str, str]]:
+def class_files(params: str) -> list[tuple[int, str, str]]:
     """1 年分の一覧の (調査年, 表題, 統計表 ID)。"""
     found, page, last = [], 1, 1
     while page <= last:
@@ -108,7 +108,7 @@ def newer_files(
         raise RuntimeError(f"e-Stat のファイル一覧に {stats_code} の確報が無い")
     out: dict[str, dict[int, str]] = {name: {} for name in titles}
     for class2 in classes:
-        files = _class_files(f"toukei={stats_code}&tstat={tstat}&cycle=7&tclass1={report_class}&tclass2={class2}&tclass3val=0")
+        files = class_files(f"toukei={stats_code}&tstat={tstat}&cycle=7&tclass1={report_class}&tclass2={class2}&tclass3val=0")
         if not files or max(year for year, *_ in files) <= after:
             break
         for name, pattern in titles.items():

@@ -254,6 +254,9 @@ sources:
   - id: files-00500217
     title: 木材統計調査（農林水産省）
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00500217
+  - id: files-00450173
+    title: 全国がん登録（厚生労働省）
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00450173
   - id: files-00501004
     title: 特用林産物生産統計調査（林野庁）
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00501004
@@ -556,6 +559,10 @@ schemas:
     title:
       ja: 患者調査
       en: Patient Survey
+  - name: cancer_registry
+    title:
+      ja: 全国がん登録
+      en: National Cancer Registry
   - name: population_estimates
     title:
       ja: 人口推計

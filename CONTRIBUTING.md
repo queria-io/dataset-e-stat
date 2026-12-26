@@ -28,6 +28,9 @@ Check updates を実行し、`days` で探す日数を、`dry_run` で issue を
 2024年（きのこは2025年）までの統計表 ID は `fishery_forestry_files.yml` に載せ、それより新しい年は e-Stat のファイル一覧から
 毎回探します。知らない見出しや、年の抜けがあると止まります（`pipelines/estat_files.py`）。
 
+全国がん登録の年齢階級別罹患数（22-A）は、毎日 e-Stat のファイル一覧からすべての年の Excel を探して取得します。
+26 部位がそろわない年や、年齢階級の和が総数と合わない行があると止まります（`pipelines/cancer_registry.py`）。
+
 宿泊旅行統計調査の第2表は、日次 Apply が観光庁の公表ページから年確定と第2次速報の Excel を取得します。
 年確定が公表された年は全12か月を置き換えます。[宿泊旅行統計調査](docs/accommodation/index.md)に収録範囲と検査条件を記載しています。
 
