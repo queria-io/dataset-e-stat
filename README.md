@@ -61,6 +61,8 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `housing_survey` | 住宅・土地統計調査 | [年収階級別の主世帯数](models/housing_survey/mart/housing_survey_households_by_income_class_and_tenure_and_city.md)、[空き家数](models/housing_survey/mart/housing_survey_vacant_homes_by_city.md)、[最寄りの医療機関までの距離別の主世帯数](models/housing_survey/mart/housing_survey_households_by_household_type_and_medical_distance.md) |
 | `trade` | 普通貿易統計（品別国別表） | [説明](models/trade/mart/trade_exports_imports_by_commodity_and_country_monthly.md) |
 | `crop` | 作物統計調査（野菜） | [説明](models/crop/mart/crop_vegetable_production_by_prefecture_annual.md) |
+| `fishery` | 漁業・養殖業生産統計 | [説明](models/fishery/mart/fishery_production_by_prefecture_annual.md) |
+| `forestry` | 木材統計調査・特用林産物生産統計調査 | [丸太](models/forestry/mart/forestry_roundwood_production_by_prefecture_annual.md)、[きのこ](models/forestry/mart/forestry_mushroom_production_by_prefecture_annual.md) |
 | `household_structure` | 全国家計構造調査 | [説明](models/household_structure/mart/household_structure_expenditure_by_income_class.md) |
 | `livelihood_survey` | 国民生活基礎調査 | [説明](models/livelihood_survey/mart/livelihood_survey_average_income.md) |
 | `vital_statistics` | 人口動態調査 | [説明](docs/vital_statistics/index.md) |
