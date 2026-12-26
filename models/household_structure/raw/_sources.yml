@@ -7,3 +7,4 @@ sources:
     tables:
       - name: household_structure_income_class
       - name: household_structure_savings_class
+      - name: household_structure_assets_tenure
