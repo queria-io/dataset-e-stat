@@ -1,0 +1,138 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村別 産業大分類別の事業所数・従業者数（令和6年経済センサス‐基礎調査 参考表）
+  en: Establishments and employees by industry (major group) and municipality (2024 Economic Census for Business Frame, reference table)
+description:
+  ja: |-
+    令和6年経済センサス‐基礎調査（2024年6月1日現在）の甲調査 参考表 第3表です。全国・都道府県・市区町村ごとの民営事業所数・従業者数・売上（収入）金額を、産業大分類別・経営組織別に持ちます。
+
+    - 令和6年の調査は、雇用者のいない個人経営の事業所を調べていません。この表は、その分に令和3年経済センサス‐活動調査の値を足した参考値です
+    - 経営組織の総数（organization_code = 0）は、外国の会社（S1）と法人でない団体（S2）を含みません。令和3年経済センサスの民営事業所数と比べるときは、S1 と S2 を足してください
+    - 産業・経営組織・地域の総数と内訳が同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    Reference table 3 of the Survey A of the 2024 Economic Census for Business Frame (as of June 1, 2024). It has the number of private establishments, employees, and sales (revenue) of the nation, prefectures, and municipalities, by industry (major group) and form of management.
+
+    - The 2024 survey did not cover establishments run by individuals without employees. This table adds the values of the 2021 Economic Census for Business Activity for them, so the figures are for reference
+    - The total for form of management (organization_code = 0) does not include foreign companies (S1) and organizations without corporate status (S2). Add S1 and S2 when you compare it with the number of private establishments in the 2021 Economic Census
+    - Totals and breakdowns of industry, form of management, and area are in the same column, so filter before you sum
+topics:
+  - e-stat
+  - 経済センサス
+  - 事業所
+  - 従業者数
+  - 売上高
+  - 産業分類
+  - 市区町村
+  - 都道府県
+temporal_coverage: {start: "2024", end: "2024"}
+sources:
+  - id: economic-census-2024-reference-3
+    title: 令和6年経済センサス‐基礎調査 甲調査 参考表 第3表（総務省・経済産業省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000040389374
+columns:
+  - name: area_code
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。2024年6月1日時点のコード（浜松市の区は再編後の3区）
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. Codes are as of June 1, 2024 (the wards of Hamamatsu City are the 3 wards after reorganization)
+    entity: city
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+      en: Name of the area ("全国" (nationwide) / "東京都" (Tokyo) / "特別区部" (special ward area) / "千代田区" (Chiyoda City) / "札幌市" (Sapporo City) / "札幌市中央区" (Chuo Ward, Sapporo), etc.)
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、municipality=市・町村・特別区部（1,719）、ward=政令指定都市の行政区・特別区・境界未定地域（195）。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、どちらも合計が全国の値に一致する。ward は municipality の内訳で、足すと二重に数える'
+      en: Granularity of area_code. national=whole country (1), prefecture=prefecture (47), municipality=city, town, village and the special ward area (1,719), ward=ward of a designated city (administrative ward), special ward and boundary-undetermined area (195). Only prefecture, or only municipality, covers all of Japan exactly once; in either case the total matches the national value. ward is a breakdown of municipality, and adding it counts twice
+  - name: parent_area
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。都道府県の親は全国、市・町村・特別区部の親は都道府県、行政区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+      en: area_code of the level one up. The parent of a prefecture is nationwide, of a city, town, village or the ward area the prefecture, of an administrative ward its city, of a special ward the ward area (13100). NULL for nationwide
+  - name: industry_code
+    title:
+      ja: 産業大分類コード
+      en: Industry division code
+    description:
+      ja: 産業のコード。AR=全産業（公務を除く）、AB=農林漁業、CR=非農林漁業（公務を除く）、C〜R=日本標準産業分類（第14回改定）の大分類、G1・G2・O1・O2・Q1・Q2・R1・R2=大分類の内訳
+      en: Industry code. AR=all industries (excluding public service), AB=agriculture, forestry and fisheries, CR=non-agricultural industries (excluding public service), C to R=major groups of the Japan Standard Industrial Classification (14th revision), G1, G2, O1, O2, Q1, Q2, R1, R2=breakdowns of major groups
+  - name: industry_name
+    title:
+      ja: 産業大分類
+      en: Industry division
+    description:
+      ja: industry_code に対応する産業の名称
+      en: Name of the industry corresponding to industry_code
+  - name: industry_level
+    title:
+      ja: 産業分類の階層
+      en: Industry classification level
+    description:
+      ja: 産業分類の階層の深さ。1=全産業（AR）・農林漁業（AB）・非農林漁業（CR）、2=大分類16区分、3=大分類の内訳8区分。重複なく全産業を覆うのは AB と industry_level = 2 の16区分を合わせた17区分で、その和が AR に一致する
+      en: Depth of the industry classification hierarchy. 1=all industries (AR), agriculture, forestry and fisheries (AB) and non-agricultural industries (CR), 2=16 major group divisions, 3=8 breakdown divisions of major groups. All industries are covered without overlap by 17 divisions, AB plus the 16 divisions with industry_level = 2, and their sum matches AR
+  - name: parent_industry
+    title:
+      ja: 上位産業のコード
+      en: Parent industry code
+    description:
+      ja: 1つ上の階層の industry_code。大分類の親は CR、内訳の親はその大分類。AR・AB・CR は NULL
+      en: industry_code of the level one up. The parent of a major division is CR, and of a breakdown its major division. NULL for AR, AB and CR
+  - name: organization_code
+    title:
+      ja: 経営組織コード
+      en: Business organization code
+    description:
+      ja: 経営組織のコード。0=総数、1=個人、2=会社、3=会社以外の法人、S1=（別掲）外国の会社、S2=（別掲）法人でない団体。総数 = 個人 + 会社 + 会社以外の法人。S1 と S2 は総数に入らない
+      en: Code of the legal organization type. 0=total, 1=individual, 2=company, 3=corporation other than a company, S1=(listed separately) foreign company, S2=(listed separately) organization without corporate status. total = individual + company + corporation other than a company. S1 and S2 are not included in the total
+  - name: organization
+    title:
+      ja: 経営組織
+      en: Business organization
+    description:
+      ja: organization_code に対応する経営組織の名称
+      en: Name of the management organization corresponding to organization_code
+  - name: is_reprint
+    title:
+      ja: 別掲かどうか
+      en: Whether it is listed separately
+    description:
+      ja: 別掲（S1 外国の会社・S2 法人でない団体）なら真。総数に入っていないので、民営の全体を数えるときは総数に足す
+      en: True for separately listed rows (S1 foreign companies, S2 organizations without corporate status). They are not included in the total, so add them to the total to count all private establishments
+  - name: establishments
+    title:
+      ja: 民営事業所数
+      en: Number of private establishments
+    description:
+      ja: 民営事業所数（事業所）。該当する事業所が無い（原典が「-」）ときは 0。農林漁業（AB）の個人経営は調査していないので NULL
+      en: Number of private establishments (establishments). 0 when there is no applicable establishment (original source shows "-"). NULL for agriculture, forestry and fisheries (AB) run by individuals, which are not surveyed
+  - name: employees
+    title:
+      ja: 従業者数
+      en: Number of persons employed
+    description:
+      ja: 従業者数（人）。原典が「-」のときは 0。農林漁業（AB）の個人経営は調査していないので NULL
+      en: Number of persons employed (persons). 0 when the source data shows "-". NULL for agriculture, forestry and fisheries (AB) run by individuals, which are not surveyed
+  - name: sales_million_yen
+    title:
+      ja: 売上（収入）金額
+      en: Sales (revenue) amount
+    description:
+      ja: 2023年の売上（収入）金額（百万円）。原典が「...」（集計していない）か「X」（秘匿）のときは NULL、「-」のときは 0
+      en: Sales (revenue) amount in 2023 (million yen). NULL when the source shows "..." (not tabulated) or "X" (suppressed), 0 when it shows "-"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を読んだ Excel ファイルの URL
+      en: URL of the Excel file from which this row was read

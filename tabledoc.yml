@@ -388,8 +388,8 @@ schemas:
       en: Population and households based on the Basic Resident Register
   - name: economic_census
     title:
-      ja: 経済センサス‐活動調査
-      en: Economic Census for Business Activity
+      ja: 経済センサス
+      en: Economic Census
     documents:
       - docs/economic_census/index.md
   - name: economic_structure

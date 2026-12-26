@@ -290,6 +290,22 @@ groups:
       - name: business_register_establishment
         updated_date: "2026-02-16"
         primary_key: [year, area, industry_code, organization]
+  economic_census_2024:
+    title: 令和6年経済センサス‐基礎調査 参考表 第3表 市区町村別・産業大分類別・経営組織別の民営事業所数と従業者数
+    # 統計表データベースに無く、e-Stat のファイル（Excel）で配られる。取得とパースは
+    # pipelines/economic_census_2024.py の fetch_local。1 回だけの調査なので Check updates では見張らず、
+    # sha256 が違うファイルが返ったら fetch が止まる。日付は e-Stat の公開日
+    fetcher: economic_census_2024
+    requires_api_key: false
+    catalog_modified_date: "2025-12-24"
+    dbt_select: "+economic_census_establishments_by_industry_and_city_2024"
+    tables:
+      - name: economic_census_2024_industry
+        stat_inf_id: "000040389374"
+        sha256: 93f1793df5ac38b96cb34a7256ee85e5c6e84a3d8b6aad38d7803102c3c10df8
+        updated_date: "2025-12-24"
+        watch: false
+        primary_key: [area, industry, organization]
   municipality_history:
     title: 市区町村コードと名前の履歴（1970年4月1日以降、e-Stat「市区町村を探す」）
     # 統計表データベースに無く、e-Stat の「市区町村を探す」の画面からダウンロードする。

@@ -3,6 +3,7 @@
 | テーブル | 内容 | 主なカラム |
 |---------|------|-----------|
 | establishments_by_industry_and_city | 全国・都道府県・市区町村別、産業大分類別・経営組織別の民営事業所数・従業者数・売上（収入）金額 | area_code / industry_code / organization_code / establishments / employees / sales_million_yen |
+| establishments_by_industry_and_city_2024 | 全国・都道府県・市区町村別、産業大分類別・経営組織別の民営事業所数・従業者数・売上（収入）金額（令和6年経済センサス‐基礎調査の参考表） | area_code / industry_code / organization_code / establishments / employees / sales_million_yen |
 | establishments_by_industry_middle_and_city | 全国・都道府県・市区町村別、産業中分類別の民営事業所数・従業者数 | area_code / industry_code / industry_level / establishments / employees |
 | establishments_by_industry_and_mesh_1km | 1kmメッシュ別、産業大分類別の事業所数・従業者数（平成28年経済センサス・縦持ち） | mesh_code / mesh1_code / item_code / category / value |
 | retail_establishments_by_city | 全国・都道府県・市区町村別、小売業の産業中分類別の事業所数・従業者数・年間商品販売額・売場面積 | area_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
@@ -78,6 +79,27 @@ LIMIT 10;
 
 出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 事業所に関する集計
 産業横断的集計 売上（収入）金額等（第2-1表）。https://www.e-stat.go.jp/
+
+## 令和6年の表（establishments_by_industry_and_city_2024）
+
+令和6年経済センサス‐基礎調査（2024年6月1日現在）の甲調査 参考表 第3表です。令和6年の調査は、雇用者のいない
+個人経営の事業所を調べていません。参考表は、その分に令和3年経済センサス‐活動調査の値を足しています。
+
+全国・全産業の民営事業所数は 4,758,114、従業者数は 56,518,536 です。経営組織の総数は、外国の会社（S1、
+1,333 事業所）と法人でない団体（S2、22,690 事業所）を含みません。2つを足すと 4,782,137 事業所です。
+産業分類は日本標準産業分類の第14回改定で、令和3年の表（第13回改定）と区分が少し違います。
+
+```sql
+-- 市区町村別 産業大分類別の民営の従業者数（重複なく数える17区分）
+SELECT area_code, area_name, industry_name, SUM(employees) AS employees
+FROM e_stat.economic_census.establishments_by_industry_and_city_2024
+WHERE area_level = 'municipality' AND organization_code IN ('0', 'S1', 'S2')
+  AND (industry_code = 'AB' OR industry_level = 2)
+GROUP BY ALL;
+```
+
+出典: 総務省・経済産業省 令和6年経済センサス‐基礎調査 甲調査 参考表 第3表。
+https://www.e-stat.go.jp/stat-search/files?stat_infid=000040389374
 
 ## 産業中分類別の表（establishments_by_industry_middle_and_city）
 

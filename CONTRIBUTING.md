@@ -99,6 +99,10 @@ Check updates はこれと比べます。
 公表ページから読みます。`catalog_modified_date` には Excel の Last-Modified（日本時間の日付）の最も新しいものを書き、
 Check updates はこれと比べます。新しい年次フレームの公表ページが増えたときも、この日付が進みます。
 
+令和6年経済センサス‐基礎調査の参考表（economic_census_2024 グループ、`economic_census.establishments_by_industry_and_city_2024`）は、
+e-Stat のファイル（Excel）で配られる 1 回だけの調査です。Check updates では見張りません。`local_tables.yml` の
+`sha256` と違うファイルが返ると fetch が止まります。
+
 ### 在留外国人統計
 
 `foreign_residents` の週次監視と取得は、[e-Statの配布一覧](https://www.e-stat.go.jp/stat-search/files?toukei=00250012&layout=dataset)
