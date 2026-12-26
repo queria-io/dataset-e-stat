@@ -1,8 +1,9 @@
-"""丸太の生産量 (木材統計調査) ときのこの生産量 (特用林産物生産統計調査) の都道府県別の表 (統計表 Excel)。
+"""丸太の生産量 (木材統計調査) と、きのこ・山菜・木炭などの生産量 (特用林産物生産統計調査) の都道府県別の表 (統計表 Excel)。
 
 - 木材統計調査の「主要部門別、樹種別素材生産量」。素材は、製材・合板・木材チップの原料にする丸太。
   合計・製材用・合板等用・木材チップ用が別のファイルで、これを 1 行の列にそろえる。2003 年から
 - 特用林産基礎資料の「きのこ類の生産量」。2005 年から
+- 特用林産基礎資料の、たけのこ・わさび・山菜・薬草・竹・桐・うるし・木炭。読み方は special_forest_products.py
 
 素材生産量の 2003 年の表だけは、広葉樹を なら・ぶな・その他 に分ける。ほかの年は広葉樹の計だけなので、
 2003 年も計だけを取る。
@@ -19,7 +20,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from pipelines import estat_files
+from pipelines import estat_files, special_forest_products
 from pipelines.estat_files import Tree
 
 logger = logging.getLogger("pipelines")
@@ -86,7 +87,15 @@ MUSHROOM_SCHEMA = pa.schema(
      ("area", pa.string()), ("area_name", pa.string()), ("production_t", pa.float64()),
      ("dry_weight_t", pa.float64()), ("symbol", pa.string()), ("source_sha256", pa.string())]
 )  # fmt: skip
+FOREST_PRODUCT_TITLES = {"mushroom": MUSHROOM_TITLE} | {
+    name: title for name, (_, title) in special_forest_products.TABLES.items()
+}
 PAGE_URL = "https://www.e-stat.go.jp/stat-search/files?toukei={}"
+SPECIAL_SCHEMA = pa.schema(
+    [("year", pa.int32()), ("category", pa.string()), ("item", pa.string()), ("parent_item", pa.string()),
+     ("is_subtotal", pa.bool_()), ("subset", pa.string()), ("area", pa.string()), ("area_name", pa.string()),
+     ("production", pa.float64()), ("unit", pa.string()), ("symbol", pa.string()), ("source_sha256", pa.string())]
+)  # fmt: skip
 # 木材統計調査の確報は調査年の翌年末、特用林産物は翌年の 8〜9 月に出る
 ROUNDWOOD_LAG_YEARS = 3
 MUSHROOM_LAG_YEARS = 2
@@ -185,16 +194,24 @@ def build_forestry(dest_dir: str | Path) -> None:
         ROUNDWOOD, ROUNDWOOD_CODE, "000001014476", "000001014477",
         {name: title for name, (_, title) in ROUNDWOOD.items()}, ROUNDWOOD_LAG_YEARS,
     ) | estat_files.yearly_files(
-        ["mushroom"], MUSHROOM_CODE, "000001021191", "000001021192", {"mushroom": MUSHROOM_TITLE}, MUSHROOM_LAG_YEARS
+        FOREST_PRODUCT_TITLES, MUSHROOM_CODE, "000001021191", "000001021192", FOREST_PRODUCT_TITLES, MUSHROOM_LAG_YEARS
     )  # fmt: skip
-    pages = {id_: PAGE_URL.format(MUSHROOM_CODE if name == "mushroom" else ROUNDWOOD_CODE)
+    pages = {id_: PAGE_URL.format(ROUNDWOOD_CODE if name in ROUNDWOOD else MUSHROOM_CODE)
              for name, ids in years.items() for id_ in ids.values()}  # fmt: skip
     bodies = estat_files.download(pages, dest, "forestry")
     roundwood = roundwood_rows(years, bodies)
     mushroom = [row for year, id_ in years["mushroom"].items() for row in mushroom_rows(year, *bodies[id_])]
+    special = [
+        row
+        for name in special_forest_products.TABLES
+        for year, id_ in years[name].items()
+        for row in special_forest_products.parse(name, year, *bodies[id_])
+    ]
     pq.write_table(pa.Table.from_pylist(roundwood, schema=ROUNDWOOD_SCHEMA), dest / "roundwood.parquet")
     pq.write_table(pa.Table.from_pylist(mushroom, schema=MUSHROOM_SCHEMA), dest / "mushroom.parquet")
+    pq.write_table(pa.Table.from_pylist(special, schema=SPECIAL_SCHEMA), dest / "special_product.parquet")
     logger.info(
         f"  forestry: 丸太 {len(roundwood)} 行 (最新 {max(years['roundwood_total'])} 年)、"
-        f"きのこ {len(mushroom)} 行 (最新 {max(years['mushroom'])} 年)"
+        f"きのこ {len(mushroom)} 行 (最新 {max(years['mushroom'])} 年)、"
+        f"ほかの特用林産物 {len(special)} 行"
     )

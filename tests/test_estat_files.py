@@ -2,6 +2,7 @@ import unittest
 
 from pipelines.estat_files import Tree, fill_labels, value
 from pipelines.forestry import mushroom_items
+from pipelines.special_forest_products import column_of, paths, unit_of
 
 TREE = Tree(
     {
@@ -45,7 +46,8 @@ class CellTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "見出しが無い"):
             fill_labels(["さんま", "", "あさり類"], ["1", "2", "3"], {})
         self.assertEqual(
-            fill_labels(["さんま", "", "あさり類"], ["1", "2", "3"], {"さんま": ["その他"]}), ["さんま", "その他", "あさり類"]
+            fill_labels(["さんま", "", "あさり類"], ["1", "2", "3"], {"さんま": ["その他"]}),
+            ["さんま", "その他", "あさり類"],
         )
 
 
@@ -61,6 +63,37 @@ class MushroomTest(unittest.TestCase):
             mushroom_items(["きのこ類合計", "計", "小計", *dried, "なめこ", "小計", *wood_ear, "その他計"]),
             ["合計", None, "しいたけ", *dried, "なめこ", "きくらげ類", *wood_ear, "その他のきのこ"],
         )
+
+
+class SpecialForestProductTest(unittest.TestCase):
+    def test_merged_headers_are_filled_within_their_group(self):
+        header = [
+            ["都道府県", "水わさび", None, None, "畑わさび", None],
+            [None, "根茎", "葉柄", "計", "根茎", "栽培面積"],
+        ]
+        self.assertEqual(
+            [column_of("wasabi", path) for path in paths(header)],
+            [
+                None,
+                ("水わさび", "根茎"),
+                ("水わさび", "葉柄"),
+                ("水わさび", None),
+                ("畑わさび", "根茎"),
+                None,
+            ],
+        )
+
+    def test_total_and_other_columns_get_item_names(self):
+        self.assertEqual(column_of("bamboo", ("合計", "生産量")), ("竹", None))
+        self.assertEqual(column_of("wild_plants", ("その他", "天然")), ("その他の山菜", "天然"))
+        self.assertEqual(column_of("charcoal_white", ("その他",)), ("白炭", "その他"))
+
+    def test_unknown_header_stops(self):
+        with self.assertRaises(RuntimeError):
+            column_of("wild_plants", ("新しい山菜", "計"))
+
+    def test_unit_changes_with_the_year(self):
+        self.assertEqual([unit_of("lacquer", "さかき", y) for y in (2009, 2010)], ["千本", "t"])
 
 
 if __name__ == "__main__":
