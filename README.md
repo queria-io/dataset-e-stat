@@ -57,6 +57,7 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `accommodation` | 宿泊旅行統計調査（都道府県別・月別の延べ宿泊者数） | [説明](docs/accommodation/index.md) |
 | `port` | 港湾調査 | [説明](models/port/mart/port_cargo_tonnage_by_port_annual.md) |
 | `patient_survey` | 患者調査（令和5年・傷病分類別の受療率、ICD-10 のコード別の患者数） | [受療率](models/patient_survey/mart/patient_survey_patient_rates_by_disease_and_prefecture.md)・[患者数](models/patient_survey/mart/patient_survey_patients_by_icd10_code.md) |
+| `cancer_registry` | 全国がん登録（都道府県別・年齢階級別のがん罹患数） | [説明](models/cancer_registry/mart/cancer_registry_incidence_by_age_and_prefecture_annual.md) |
 | `population_estimates` | 人口推計 | [説明](models/population_estimates/mart/population_estimates_population_by_prefecture_annual.md) |
 | `housing_survey` | 住宅・土地統計調査 | [年収階級別の主世帯数](models/housing_survey/mart/housing_survey_households_by_income_class_and_tenure_and_city.md)、[空き家数](models/housing_survey/mart/housing_survey_vacant_homes_by_city.md)、[最寄りの医療機関までの距離別の主世帯数](models/housing_survey/mart/housing_survey_households_by_household_type_and_medical_distance.md) |
 | `trade` | 普通貿易統計（品別国別表） | [説明](models/trade/mart/trade_exports_imports_by_commodity_and_country_monthly.md) |
