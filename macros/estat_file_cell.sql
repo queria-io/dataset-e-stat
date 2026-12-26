@@ -3,7 +3,7 @@
 {% macro cell_name(column) %}substr({{ column }}, strpos({{ column }}, '_') + 1){% endmacro %}
 
 {# 統計表ファイルの値を数にする。- は該当数字なしなので 0、X (秘匿) と ... (集計していない) は NULL。 #}
-{% macro cell_number(column) %}CASE {{ column }} WHEN '-' THEN 0 ELSE TRY_CAST({{ column }} AS BIGINT) END{% endmacro %}
+{% macro cell_number(column, type='BIGINT') %}CASE {{ column }} WHEN '-' THEN 0 ELSE TRY_CAST({{ column }} AS {{ type }}) END{% endmacro %}
 
 {# 令和2年国勢調査の統計表ファイルの地域。地域識別コードは a=全国・都道府県、1=政令指定都市・特別区部、
    2=市、3=町村、0=区。区の親は、同じ都道府県でコードが区以下の政令指定都市・特別区部のうち最も近いもの。 #}

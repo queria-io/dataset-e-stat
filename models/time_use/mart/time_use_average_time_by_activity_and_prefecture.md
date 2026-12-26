@@ -39,4 +39,12 @@ ORDER BY year, sex;
 
 ## 収録していないもの
 
-15歳以上だけの表、人口集中地区・大都市圏・都市階級別、年齢・就業状態・ライフステージ別の生活時間、趣味やスポーツなどの生活行動（1年間の行動者率）はありません。
+15歳以上だけの表、人口集中地区・大都市圏・都市階級別、年齢・就業状態・ライフステージ別の生活時間はありません。
+
+## 趣味やスポーツなどの行動者率
+
+学習・スポーツ・趣味・ボランティア活動・旅行の種類ごとに、過去1年間にした人の割合（2021年）を次の3テーブルに持ちます。
+
+- `e_stat.time_use.leisure_participation_by_age_and_area`: 男女・年齢・地域別（都道府県、14地域、大都市圏、都市階級）
+- `e_stat.time_use.leisure_participation_by_employment_status_and_prefecture`: 男女・就業状態・年齢・都道府県別
+- `e_stat.time_use.leisure_participation_by_occupation_and_prefecture`: 男女・職業・都道府県別

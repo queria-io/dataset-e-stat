@@ -8,6 +8,7 @@ Excel（統計表ファイル）:
     first_row    値の最初の行番号
     keys         {列名: 列番号（1 始まり）}
     items        取る項目の正規表現（省略すると全部）
+    rows         {列名: 正規表現}。すべてに合う行だけを取る（省略すると全部）
     skip_dash    true なら「-」（該当数字なし）のセルを行にしない
 
 統計GIS の小地域の CSV:
@@ -25,6 +26,7 @@ import logging
 import re
 import zipfile
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from pathlib import Path
 
 import openpyxl
 import pyarrow as pa
@@ -70,6 +72,8 @@ def parse_excel(body: bytes, table: dict, label: str | None, url: str) -> pa.Tab
         if all(v is None for v in row):
             continue
         key = {name: None if row[i] is None else str(row[i]) for name, i in keys.items()}
+        if not all(re.search(pattern, key[name] or "") for name, pattern in table.get("rows", {}).items()):
+            continue
         for i, item in items.items():
             value = _cell(row[i], f"{url} {number} 行目")
             if table.get("skip_dash") and value == "-":
@@ -104,12 +108,35 @@ def _table(columns: dict[str, list], label: str | None, url: str) -> pa.Table:
     return pa.table({**columns, "source_url": [url] * n}, schema=pa.schema([(c, pa.string()) for c in (*columns, "source_url")]))
 
 
-def _excel(table: dict, file: dict) -> pa.Table:
+def _download(file: dict, folder: Path) -> bytes:
+    """ファイルを取る。取れたものは folder に残し、途中で止まっても次の回は残りだけを取る。"""
+    path = folder / f"{file['id']}.xlsx"
+    if path.exists() and hashlib.sha256(body := path.read_bytes()).hexdigest() == file["sha256"]:
+        return body
     url = EXCEL_URL.format(file["id"])
     body = fetch(url, user_agent=USER_AGENT)
     if (found := hashlib.sha256(body).hexdigest()) != file["sha256"]:
         raise RuntimeError(f"{url}: SHA-256 {found} が local_tables.yml と違う。差し替えの内容を確かめてから yml を直す")
-    return parse_excel(body, table, file.get("label"), url)
+    folder.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(body)
+    return body
+
+
+def _excel(table: dict, folder: Path) -> list[pa.Table]:
+    # 取得はスレッド、パースはプロセスで並べる。取得の例外 (HTTPError) はプロセスをまたいで渡せない
+    files = table["files"]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        bodies = list(pool.map(_download, files, itertools.repeat(folder)))
+    with ProcessPoolExecutor(WORKERS) as pool:
+        return list(
+            pool.map(
+                parse_excel,
+                bodies,
+                itertools.repeat(table),
+                [f.get("label") for f in files],
+                [EXCEL_URL.format(f["id"]) for f in files],
+            )
+        )
 
 
 def _gis(stats_id: str, prefecture: int) -> pa.Table:
@@ -129,8 +156,7 @@ def fetch_local(app_id: str | None, spec: dict, cache_path) -> None:
             with ThreadPoolExecutor(WORKERS) as pool:
                 parts = list(pool.map(lambda p: _gis(table["gis_stats_id"], p), range(1, 48)))
         else:
-            with ProcessPoolExecutor(WORKERS) as pool:
-                parts = list(pool.map(_excel, itertools.repeat(table), table["files"]))
+            parts = _excel(table, out.parent)
         rows = pa.concat_tables(parts)
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_suffix(".parquet.tmp")

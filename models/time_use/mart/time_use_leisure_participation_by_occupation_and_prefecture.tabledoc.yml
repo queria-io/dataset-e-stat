@@ -1,0 +1,140 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 趣味・スポーツなどの種類別の行動者率（職業・都道府県別、令和3年社会生活基本調査）
+  en: Participation rate in hobbies, sports, and other activities by occupation and prefecture (2021 Survey on Time Use and Leisure Activities)
+description:
+  ja: |-
+    令和3年社会生活基本調査（2021年10月20日現在）の生活行動の結果です。学習・スポーツ・趣味・ボランティア活動・旅行の91種類について、過去1年間にした人の割合（行動者率）を、男女・職業・都道府県別に持ちます。
+
+    - 対象は15歳以上の有業者です
+    - 男女・職業・行動の種類には総数の行があるので、絞ってから使ってください
+    - 都道府県まで分けると標本が少なく、集計していない職業があります（NULL）
+  en: |-
+    Results on leisure activities from the 2021 Survey on Time Use and Leisure Activities (Questionnaire A, as of October 20, 2021). It has the percentage of people who did each of 91 activities in learning, sports, hobbies, volunteering, and travel during the past year, by sex, occupation, and prefecture.
+
+    - It covers employed persons aged 15 and over
+    - Sex, occupation, and activity include total rows, so filter them first
+    - By prefecture, some occupations have too few samples to be tabulated (NULL)
+topics:
+  - e-stat
+  - 社会生活基本調査
+  - 行動者率
+  - 趣味
+  - スポーツ
+  - 学習
+  - ボランティア
+  - 旅行
+  - 職業
+  - 都道府県
+temporal_coverage:
+  start: '2021'
+  end: '2021'
+sources:
+  - id: time-use-2021-000032223297
+    title: 令和3年社会生活基本調査 生活行動編 学習・自己啓発・訓練（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032223297
+  - id: time-use-2021-000032223375
+    title: 令和3年社会生活基本調査 生活行動編 スポーツ（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032223375
+  - id: time-use-2021-000032223457
+    title: 令和3年社会生活基本調査 生活行動編 趣味・娯楽（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032223457
+  - id: time-use-2021-000032223539
+    title: 令和3年社会生活基本調査 生活行動編 ボランティア活動（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032223539
+  - id: time-use-2021-000032223615
+    title: 令和3年社会生活基本調査 生活行動編 旅行・行楽（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032223615
+columns:
+  - name: area_code
+    title:
+      ja: 標準地域コード
+      en: Standard area code
+    description:
+      ja: "全国は 00000、都道府県は 13000 の形の5桁。ほかの地域には標準地域コードが無いので NULL"
+      en: "Five digits: 00000 for the whole country and codes like 13000 for prefectures. NULL for other areas, which have no standard area code"
+    entity: city
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "地域の名称（全国／東京都／大都市 など）"
+      en: "Name of the area in Japanese"
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: "national=全国、prefecture=都道府県（47）、did=全国の人口集中地区とそれ以外"
+      en: "national=whole country, prefecture (47), did=inside or outside densely inhabited districts nationwide"
+  - name: sex_code
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: "0=総数、1=男、2=女"
+      en: "0=total, 1=male, 2=female"
+  - name: sex
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: "sex_code に対応する区分名"
+      en: "Category name corresponding to sex_code in Japanese"
+  - name: occupation_code
+    title:
+      ja: 職業コード
+      en: Occupation code
+    description:
+      ja: "0=総数、1=農林漁業従事者、2=農林漁業従事者以外の者（内訳は 201〜210）"
+      en: "0=total, 1=agriculture, forestry, and fishery workers, 2=other workers (201-210 are its breakdown)"
+  - name: occupation
+    title:
+      ja: 職業
+      en: Occupation
+    description:
+      ja: "occupation_code に対応する区分名"
+      en: "Category name corresponding to occupation_code in Japanese"
+  - name: activity_group
+    title:
+      ja: 生活行動の分野
+      en: Activity group
+    description:
+      ja: "学習・自己啓発・訓練、スポーツ、趣味・娯楽、ボランティア活動、旅行・行楽"
+      en: "One of five groups in Japanese: learning, sports, hobbies, volunteering, and travel"
+  - name: activity_code
+    title:
+      ja: 行動の種類コード
+      en: Activity code
+    description:
+      ja: "分野ごとの符号。分野が違うと同じ符号が別の種類を指すので、activity_group と一緒に使う。0 と 00 は総数"
+      en: "Code within the group. The same code means a different activity in another group, so use it with activity_group. 0 and 00 are totals"
+  - name: activity
+    title:
+      ja: 行動の種類
+      en: Activity
+    description:
+      ja: "activity_code に対応する種類の名称（英語、ウォーキング・軽い体操 など）"
+      en: "Name of the activity in Japanese"
+  - name: participation_rate
+    title:
+      ja: 行動者率
+      en: Participation rate
+    description:
+      ja: "2020年10月20日から2021年10月19日までの1年間にその行動をした人の割合（％）。原典が「...」（標本が少なく集計していない）のとき、または当てはまる人がいないときは NULL"
+      en: "Percentage of people who did the activity during the year from October 20, 2020 to October 19, 2021. NULL when the source shows \"...\" (too few samples) or when nobody is in the category"
+  - name: population_thousands
+    title:
+      ja: 推定人口
+      en: Estimated population
+    description:
+      ja: "この区分の推定人口（千人）。どの行動の行にも同じ値が入る。原典が「...」のときは NULL"
+      en: "Estimated population of the category in thousands. The same value is in every activity row. NULL when the source shows \"...\""
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "この行を読んだファイルの URL"
+      en: "URL of the file from which this row was read"

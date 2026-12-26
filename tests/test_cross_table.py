@@ -43,6 +43,12 @@ class ExcelTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             cross_table.parse_excel(workbook(["01101_札幌市", "0_総数", "?", 1, 1, 1]), TABLE, None, "url")
 
+    def test_keeps_only_matching_rows(self):
+        table = {**TABLE, "rows": {"organization": "^0_"}}
+        body = workbook(["01101_札幌市", "0_総数", 3, 12, 1, 1], ["01101_札幌市", "1_個人", 2, 5, 1, 1])
+        rows = cross_table.parse_excel(body, table, None, "url").to_pylist()
+        self.assertEqual({r["organization"] for r in rows}, {"0_総数"})
+
 
 class GisTest(unittest.TestCase):
     def test_reads_small_area_csv(self):

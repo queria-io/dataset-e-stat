@@ -16,3 +16,7 @@ sources:
       - name: time_use_average_2021
       - name: time_use_participant_average_2021
       - name: time_use_participation_rate_2021
+      # 生活行動編の行動者率。手元でだけ取り込む (load_local.py time_use_participation)。CI の main.py はロードしない
+      - name: time_use_participation_age
+      - name: time_use_participation_employment
+      - name: time_use_participation_occupation
