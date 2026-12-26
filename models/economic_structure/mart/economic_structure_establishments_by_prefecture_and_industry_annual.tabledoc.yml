@@ -45,6 +45,7 @@ columns:
     description:
       ja: 地域コード（5桁）。00000=全国、01000〜47000=都道府県
       en: Area code (5 digits). 00000=nationwide, 01000~47000=prefectures
+    entity: jp.prefecture
   - name: area_name
     title:
       ja: 地域名

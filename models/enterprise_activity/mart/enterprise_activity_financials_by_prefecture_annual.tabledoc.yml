@@ -68,6 +68,7 @@ columns:
     description:
       ja: 都道府県のコード（5桁）。00000=全国、01000〜47000=都道府県。企業を本社のある都道府県に数えた値で、都道府県の企業数の和が全国に一致する
       en: Prefecture code (5 digits). 00000=nationwide, 01000-47000=prefectures. Values count enterprises in the prefecture where the head office is, and the sum of prefectural enterprise counts matches the nationwide figure
+    entity: jp.prefecture
   - name: prefecture
     title:
       ja: 都道府県名
