@@ -138,6 +138,15 @@ topics:
   - 作物統計調査
   - 野菜生産出荷統計
   - 野菜
+  - 漁業・養殖業生産統計
+  - 水産業
+  - 漁獲量
+  - 養殖
+  - 木材統計調査
+  - 林業
+  - 丸太
+  - 特用林産物生産統計調査
+  - きのこ
   - 農業
   - 収穫量
   - 出荷量
@@ -239,6 +248,15 @@ sources:
   - id: statistics-00500215
     title: 作物統計調査 作況調査（野菜）（農林水産省）
     url: https://www.e-stat.go.jp/statistics/00500215
+  - id: files-00500216
+    title: 漁業・養殖業生産統計（海面漁業生産統計調査・内水面漁業生産統計調査、農林水産省）
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00500216
+  - id: files-00500217
+    title: 木材統計調査（農林水産省）
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00500217
+  - id: files-00501004
+    title: 特用林産物生産統計調査（林野庁）
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00501004
   - id: zenkokukakei-2019
     title: 全国家計構造調査（総務省統計局）
     url: https://www.stat.go.jp/data/zenkokukakei/2019/index.html
@@ -554,6 +572,14 @@ schemas:
     title:
       ja: 作物統計調査
       en: Statistics on Crop
+  - name: fishery
+    title:
+      ja: 漁業・養殖業生産統計
+      en: Fishery and Aquaculture Production Statistics
+  - name: forestry
+    title:
+      ja: 木材統計調査・特用林産物生産統計調査
+      en: Lumber Statistics and Statistics on Production of Special Forest Products
   - name: household_structure
     title:
       ja: 全国家計構造調査

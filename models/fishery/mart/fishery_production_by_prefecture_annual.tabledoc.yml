@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県別・魚種別の漁獲量と養殖の収獲量（漁業・養殖業生産統計）
+  en: Fishery catch and aquaculture harvest by prefecture and species (Fishery and Aquaculture Production Statistics)
+description:
+  ja: |-
+    農林水産省の漁業・養殖業生産統計から、魚・貝・海藻などの漁獲量と養殖の収獲量を、都道府県別・年別に持つテーブルです。海面漁業は1956年から、養殖と内水面漁業は2003年からです。魚種の分け方が変わった年は、ガイドに記載しています。
+
+    - 漁獲と養殖は sector で分かれています。sector を絞ってから使ってください
+    - 合計とまとまり（魚類、まぐろ類 など）の行が魚種の行と並びます。足し合わせるときは is_subtotal = false に絞ってください
+    - 秘匿や調査していない値は NULL で、理由は symbol にあります。このため、都道府県を足しても全国にならない魚種があります
+  en: |-
+    Fishery catch and aquaculture harvest of fish, shellfish, seaweed, and other species from the Fishery and Aquaculture Production Statistics of the Ministry of Agriculture, Forestry and Fisheries, by prefecture and year. Marine fisheries start in 1956. Marine aquaculture, inland water fisheries, and inland water aquaculture start in 2003. The species classification changes over the years, and the guide lists when it changed.
+
+    - Catch and aquaculture are separated by sector, so filter by sector before you use the table.
+    - Rows for totals and groups (such as fish and tunas) are in the same column as individual species. Filter by is_subtotal = false before you add up values.
+    - Suppressed values and values not surveyed are NULL, with the reason in symbol. For some species, the prefectures therefore do not add up to the national value.
+topics:
+  - e-stat
+  - 漁業・養殖業生産統計
+  - 海面漁業生産統計調査
+  - 内水面漁業生産統計調査
+  - 農林水産省
+  - 水産業
+  - 漁業
+  - 養殖
+  - 漁獲量
+  - 収獲量
+  - 魚種
+  - 水産物
+  - 都道府県
+sources: [files-00500216]
+columns:
+  - name: sector
+    title: 部門
+    description: 海面漁業・海面養殖業・内水面漁業・内水面養殖業 のどれか。内水面は川と湖沼
+  - name: year
+    title: 年
+    description: 年（西暦4桁）
+  - name: species
+    title: 魚種
+    description: 魚種（さんま、まだい、ほたてがい など）。合計・魚類・まぐろ類 などのまとまりの行もある。原典の「計」「その他」は、「まぐろ類」「その他のまぐろ類」のようにまとまりの名前を付けた
+  - name: parent_species
+    title: 属するまとまり
+    description: この魚種が属する、その年の表にある一番近いまとまり（species の値）。合計は NULL
+  - name: is_subtotal
+    title: まとまりの行
+    description: true は、内訳の魚種を持つまとまりの行（合計、魚類、まぐろ類 など）。その年の表に内訳があるかで決まる
+  - name: area_code
+    title: 地域コード
+    description: 地域コード（5桁）。00000=全国、XX000=都道府県
+  - name: area_name
+    title: 地域名
+    description: 地域名（全国、北海道、青森県 など）
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 都道府県コード（2桁）。01=北海道〜47=沖縄県。全国は NULL
+    entity: prefecture
+  - name: production_t
+    title: 生産量
+    description: 漁獲量または養殖の収獲量（t）。真珠と淡水真珠は kg の公表値を t に換算した。値が無いときは NULL
+  - name: symbol
+    title: 値が無い理由
+    description: 値が無い理由。-=事実のないもの、x=秘匿（調査対象が少なく公表しない）、…=調べていない・不明。値がある行は NULL
+  - name: source_sha256
+    title: 元のファイル
+    description: この行を作った Excel ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる
