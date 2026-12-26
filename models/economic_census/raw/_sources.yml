@@ -11,3 +11,5 @@ sources:
       - name: economic_census_retail_city
       - name: economic_census_retail_town
       - name: economic_census_shopping_district
+      # 令和6年経済センサス‐基礎調査。手元でだけ取り込む (load_local.py economic_census_2024)。CI の main.py はロードしない
+      - name: economic_census_2024_industry

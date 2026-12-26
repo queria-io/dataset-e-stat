@@ -25,7 +25,7 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `boundary` | 町丁・字等（飛び地・島を含む）と1km・250mメッシュの境界 | [説明](docs/boundary/index.md) |
 | `code` | 標準地域コードと統計分類（産業・職業・商品・ICD-10 など） | [説明](docs/code/index.md) |
 | `resident_registry` | 住民基本台帳の人口・世帯数・人口動態・年齢階級別人口 | [説明](models/resident_registry/mart/resident_registry_population_by_city_annual.md) |
-| `economic_census` | 経済センサス‐活動調査 | [説明](docs/economic_census/index.md) |
+| `economic_census` | 経済センサス‐活動調査・基礎調査 | [説明](docs/economic_census/index.md) |
 | `economic_structure` | 経済構造実態調査 | [説明](docs/economic_structure/index.md) |
 | `business_register` | 中間年経済構造統計（試算値）。事業所母集団データベースの年次フレームから集計した市区町村別の事業所数・従業者数 | [説明](docs/business_register/index.md) |
 | `enterprise_activity` | 経済産業省企業活動基本調査 | [説明](docs/enterprise_activity/index.md) |
