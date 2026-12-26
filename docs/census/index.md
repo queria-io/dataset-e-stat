@@ -8,6 +8,7 @@
 | population_by_age_and_small_area_2015 | 男女・年齢別人口（平成27年国勢調査） | 男女・年齢区分 | 人口 |
 | households_by_family_type_and_small_area | 世帯の家族類型別一般世帯数 | 家族類型 | 一般世帯数 |
 | employed_persons_by_industry_and_small_area | 産業大分類別就業者数 | 産業大分類 | 就業者数 |
+| employed_persons_by_occupation_and_small_area | 職業大分類別就業者数 | 職業大分類（occupation_code） | 就業者数（employed_persons） |
 | households_by_tenure_and_small_area | 住宅の所有関係別一般世帯数 | 住宅の種類・所有の関係 | 一般世帯数 |
 | households_by_size_and_small_area | 世帯人員別一般世帯数 | 世帯人員 | 一般世帯数・一般世帯人員・1世帯当たり人員 |
 | households_by_building_type_and_small_area | 住宅の建て方別世帯数 | 住宅の建て方 | 主世帯数 |
@@ -213,3 +214,22 @@ area_code には市区町村(5桁)と小地域(9桁/11桁)の各階層が含ま�
 
 area_code には市区町村(5桁)と小地域(9桁/11桁)の各階層が含まれる。
 分類は item_code=産業大分類(総数・農業林業・製造業・卸売小売業 など)、cat02=秘匿・合算区分(無し/合算/秘匿)。
+
+## 働く場所・昼間人口と職業の市区町村別の表
+
+年齢（5歳階級）まで分けた表が3つあります。どれも男女・年齢・区分の総数と内訳が同じ列に並ぶので、絞ってから合計します。
+
+| テーブル | 地域 | 内容 |
+|---------|------|------|
+| daytime_population_by_age_and_city | 夜間人口は常住地、昼間人口は従業地・通学地 | 人口・就業者数・通学者数 |
+| employed_persons_by_industry_and_workplace_city | 従業地 | 産業大分類別の就業者数 |
+| employed_persons_by_occupation_and_city | 常住地 | 職業大分類別の就業者数 |
+
+```sql
+-- 市区町村別 20〜64歳の昼間人口
+SELECT area_code, area_name, SUM(population) AS population
+FROM e_stat.census.daytime_population_by_age_and_city
+WHERE location_code = '1' AND sex_code = '0' AND age_class_code BETWEEN '03' AND '11'
+  AND area_level IN ('city', 'town_village')
+GROUP BY ALL;
+```

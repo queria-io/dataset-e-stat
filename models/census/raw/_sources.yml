@@ -53,3 +53,8 @@ sources:
       - name: mesh_establishment
       # 手元でだけ取り込む (load_local_mesh.py)。CI の main.py はロードしない
       - name: mesh_population_250m
+      # 令和2年国勢調査の従業地・職業の表。手元でだけ取り込む (load_local.py census_workplace)。CI の main.py はロードしない
+      - name: census_daytime_age
+      - name: census_workplace_industry
+      - name: census_occupation_age
+      - name: census_small_area_occupation

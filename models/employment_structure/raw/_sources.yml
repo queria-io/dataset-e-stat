@@ -7,3 +7,6 @@ sources:
     tables:
       - name: employment_structure_status_2017
       - name: employment_structure_status_2022
+      # 令和4年就業構造基本調査の所得の表。手元でだけ取り込む (load_local.py employment_structure_income)。CI の main.py はロードしない
+      - name: employment_structure_income_age
+      - name: employment_structure_income_occupation

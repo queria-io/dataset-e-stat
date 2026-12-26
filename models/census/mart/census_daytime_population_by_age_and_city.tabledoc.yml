@@ -1,0 +1,134 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村別 年齢階級別の昼夜間人口・就業者数・通学者数（令和2年国勢調査）
+  en: Nighttime and daytime population, workers, and students by age class and municipality (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の、夜間人口と昼間人口を男女別・年齢（5歳階級）別に持つテーブルです。人口のうち就業者と通学者の数も並べています。
+
+    - 昼間人口は location_code = '1'、夜間人口は '0' です。区分の内訳が同じ列に並ぶので、絞ってから合計してください
+    - 昼間人口は、従業地・通学地が不詳の人を住んでいる市区町村に数えます
+    - 年齢の総数だけなら daytime_population_by_city に、区分の階層の列があります
+  en: |-
+    The nighttime and daytime population in the 2020 Population Census by sex and age (5-year class), with the number of workers and students among them.
+
+    - Daytime population is location_code = '1' and nighttime population is '0'. Breakdowns are in the same column, so filter before you sum
+    - Persons whose place of work or school is unknown are counted in the municipality where they live
+    - For all ages only, daytime_population_by_city has columns for the hierarchy of the categories
+topics:
+  - e-stat
+  - 国勢調査
+  - 市区町村
+  - 都道府県
+  - 昼間人口
+  - 夜間人口
+  - 年齢
+  - 通勤
+  - 通学
+temporal_coverage:
+  start: '2020'
+  end: '2020'
+sources:
+  - id: census-2020-daytime-age
+    title: 令和2年国勢調査 従業地・通学地による人口・就業状態等集計 第1-1表〜第1-3表（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032214141
+columns:
+  - name: area_code
+    title:
+      ja: 標準地域コード
+      en: Standard area code
+    description:
+      ja: 標準地域コード5桁。全国は 00000、都道府県は 13000 のように市区町村部が 000
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. 5 digits
+    entity: city
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+      en: Name of the area (nationwide, prefecture, the special ward area, ward, city, town, or village)
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: national=全国、prefecture=都道府県、city=市・特別区部、ward=政令指定都市の区と特別区、town_village=町村。ward は city の内訳
+      en: national=whole country (1), prefecture (47), city=city and the special ward area (793), ward=ward of a designated city and special ward (198), town_village=town and village (926). ward is a breakdown of city
+  - name: parent_area
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。区の親はその市（特別区は 13100）。全国は NULL
+      en: area_code of the level one up. The parent of a ward is its city (13100 for special wards). NULL for nationwide
+  - name: sex_code
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: 0=総数、1=男、2=女。総数と内訳が同じ列に並ぶので、絞ってから合計する
+      en: 0=total, 1=male, 2=female. The total and its breakdown are in the same column, so filter before you sum
+  - name: sex
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: sex_code に対応する区分名（総数／男／女）
+      en: Category name corresponding to sex_code (total / male / female)
+  - name: age_class_code
+    title:
+      ja: 年齢階級コード
+      en: Age class code
+    description:
+      ja: 00=総数、01=15歳未満、02=15〜19歳から5歳ごと、18=95歳以上、19=年齢不詳、R1〜R5=再掲。総数と内訳と再掲が並ぶので、絞ってから合計する
+      en: 00=total, 01=under 15, 02=ages 15 to 19 and then every 5 years, 18=95 and over, 19=unknown, R1 to R5=repeated listings. Totals, breakdowns, and repeated listings are in the same column, so filter before you sum
+  - name: age_class
+    title:
+      ja: 年齢階級
+      en: Age class
+    description:
+      ja: age_class_code に対応する年齢階級
+      en: Age class corresponding to age_class_code
+  - name: location_code
+    title:
+      ja: 従業地・通学地の区分コード
+      en: Code of place of usual residence or place of work or school
+    description:
+      ja: 0=夜間人口、1=昼間人口。3桁以上はその内訳で、daytime_population_by_city の location_code と同じ
+      en: 0=nighttime population, 001=neither working nor attending school, 002=working or attending school in own municipality, 003=in another municipality, 004=unknown, 1=daytime population, 101=of which usual residents of another municipality, and so on. Same as location_code in daytime_population_by_city
+  - name: location
+    title:
+      ja: 常住地又は従業地・通学地
+      en: Place of usual residence or place of work or school
+    description:
+      ja: location_code に対応する区分名
+      en: Category name corresponding to location_code
+  - name: population
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 人口（人）。2020年10月1日現在
+      en: Population (persons). As of October 1, 2020
+  - name: employed_persons
+    title:
+      ja: 就業者数
+      en: Employed persons
+    description:
+      ja: 人口のうち就業者の数（人）。15歳未満の就業者（全国で173人）を含む。昼間人口の行では、その市区町村で働く人
+      en: Number of employed persons in the population, including those under 15 (173 nationwide). In the daytime population rows, persons who work in the municipality
+  - name: students
+    title:
+      ja: 通学者数
+      en: Students
+    description:
+      ja: 人口のうち通学者の数（人）。昼間人口の行では、その市区町村に通学する人。15歳未満の通学者を含む
+      en: Number of persons attending school in the population. In the daytime population rows, persons who attend school in the municipality. Students under 15 are included
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を読んだファイルの URL
+      en: URL of the file from which this row was read

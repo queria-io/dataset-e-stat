@@ -1,0 +1,117 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 働く市区町村別 産業大分類別・年齢階級別の就業者数（令和2年国勢調査）
+  en: Employed persons by industry (major group) and age class for the municipality of work (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の、働いている市区町村（従業地）ごとの就業者数を、男女別・年齢（5歳階級）別・産業（大分類）別に持つテーブルです。
+
+    - 地域は住んでいる場所ではなく働く場所です。従業地が不詳の人は住んでいる市区町村に数えます
+    - 産業・年齢・男女・地域の総数と内訳が同じ列に並ぶので、絞ってから合計してください
+  en: |-
+    The number of employed persons by municipality of work in the 2020 Population Census, by sex, age (5-year class), and industry (major group).
+
+    - The area is where persons work, not where they live. Persons whose place of work is unknown are counted in the municipality where they live
+    - Totals and breakdowns of industry, age, sex, and area are in the same column, so filter before you sum
+topics:
+  - e-stat
+  - 国勢調査
+  - 市区町村
+  - 都道府県
+  - 就業者
+  - 従業地
+  - 産業
+  - 年齢
+temporal_coverage:
+  start: '2020'
+  end: '2020'
+sources:
+  - id: census-2020-workplace-industry
+    title: 令和2年国勢調査 従業地・通学地による人口・就業状態等集計 第11-1表（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032214589
+columns:
+  - name: area_code
+    title:
+      ja: 標準地域コード
+      en: Standard area code
+    description:
+      ja: 標準地域コード5桁。全国は 00000、都道府県は 13000 のように市区町村部が 000
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. 5 digits
+    entity: city
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+      en: Name of the area (nationwide, prefecture, the special ward area, ward, city, town, or village)
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: national=全国、prefecture=都道府県、city=市・特別区部、ward=政令指定都市の区と特別区、town_village=町村。ward は city の内訳
+      en: national=whole country (1), prefecture (47), city=city and the special ward area (793), ward=ward of a designated city and special ward (198), town_village=town and village (926). ward is a breakdown of city
+  - name: parent_area
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。区の親はその市（特別区は 13100）。全国は NULL
+      en: area_code of the level one up. The parent of a ward is its city (13100 for special wards). NULL for nationwide
+  - name: sex_code
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: 0=総数、1=男、2=女。総数と内訳が同じ列に並ぶので、絞ってから合計する
+      en: 0=total, 1=male, 2=female. The total and its breakdown are in the same column, so filter before you sum
+  - name: sex
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: sex_code に対応する区分名（総数／男／女）
+      en: Category name corresponding to sex_code (total / male / female)
+  - name: age_class_code
+    title:
+      ja: 年齢階級コード
+      en: Age class code
+    description:
+      ja: 00=総数、01=15〜19歳から5歳ごと、17=95歳以上、R1〜R5=再掲。総数と内訳と再掲が並ぶので、絞ってから合計する
+      en: 00=total, 01=ages 15 to 19 and then every 5 years, 17=95 and over, R1 to R5=repeated listings. Totals, breakdowns, and repeated listings are in the same column, so filter before you sum
+  - name: age_class
+    title:
+      ja: 年齢階級
+      en: Age class
+    description:
+      ja: age_class_code に対応する年齢階級
+      en: Age class corresponding to age_class_code
+  - name: industry_code
+    title:
+      ja: 産業大分類コード
+      en: Industry major group code
+    description:
+      ja: 0=総数、A〜T=日本標準産業分類の大分類、01=うち農業（A の内数）、R1〜R3=第1次〜第3次産業の再掲
+      en: 0=total, A to T=major groups of the Japan Standard Industrial Classification (T is industries unable to classify), 01=of which agriculture (part of A), R1 to R3=repeated listings of primary to tertiary industry. The sum of A to T equals the total
+  - name: industry
+    title:
+      ja: 産業大分類
+      en: Industry major group
+    description:
+      ja: industry_code に対応する産業の名称
+      en: Name of the industry corresponding to industry_code
+  - name: employed_persons
+    title:
+      ja: 就業者数
+      en: Employed persons
+    description:
+      ja: 15歳以上の就業者数（人）
+      en: Number of employed persons aged 15 and over
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を読んだファイルの URL
+      en: URL of the file from which this row was read
