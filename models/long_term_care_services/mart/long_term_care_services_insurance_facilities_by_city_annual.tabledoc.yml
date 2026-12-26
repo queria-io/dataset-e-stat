@@ -29,34 +29,74 @@ topics:
 sources: [files-00450042]
 columns:
   - name: survey_year
-    title: 調査年
-    description: "調査年。毎年10月1日現在の調査で、2001〜2024で欠けは無い"
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: "調査年。毎年10月1日現在の調査で、2001〜2024で欠けは無い"
+      en: Survey year. Survey as of October 1 each year, with no gaps in 2001-2024
   - name: area_code
-    title: 地域コード
-    description: "統計に用いる標準地域コード（5桁）。調査時点のコードなので、その後の合併で消えたコードが混ざる（実測: 2001〜2024年調査に出る3,785コードのうち、現行の soumu.code.municipalities に残るのは1,960）"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "統計に用いる標準地域コード（5桁）。調査時点のコードなので、その後の合併で消えたコードが混ざる（実測: 2001〜2024年調査に出る3,785コードのうち、現行の soumu.code.municipalities に残るのは1,960）"
+      en: 'Standard area code used in statistics (5 digits). Because it is the code as of the survey, codes that disappeared in later mergers are mixed in (measured: of the 3,785 codes appearing in the 2001-2024 surveys, 1,960 remain in the current soumu.code.municipalities)'
     entity: city
   - name: area_name
-    title: 地域名
-    description: "地域の名称。原典の行見出しからコードを切り出した残り"
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "地域の名称。原典の行見出しからコードを切り出した残り"
+      en: Name of the area. The remainder after cutting the code out of the row heading in the source data
   - name: area_kind
-    title: 集計の段
-    description: "集計の段。nationwide=全国、prefecture=都道府県、designated_city=政令指定都市、municipality=市区町村（東京23区を含む）、ward=政令指定都市の行政区、district=東京23区をまとめた集計行（area_code 13100・area_name「特別区」。2004年〜2010年調査にだけある）。足し合わせて全国になるのは municipality と designated_city だけ"
+    title:
+      ja: 集計の段
+      en: Aggregation level
+    description:
+      ja: "集計の段。nationwide=全国、prefecture=都道府県、designated_city=政令指定都市、municipality=市区町村（東京23区を含む）、ward=政令指定都市の行政区、district=東京23区をまとめた集計行（area_code 13100・area_name「特別区」。2004年〜2010年調査にだけある）。足し合わせて全国になるのは municipality と designated_city だけ"
+      en: Aggregation level. nationwide=nationwide, prefecture=prefectures, designated_city=designated cities, municipality=municipalities (including the 23 wards of Tokyo), ward=administrative wards of designated cities, district=total row combining the 23 wards of Tokyo (area_code 13100, area_name "特別区" (special wards); only in the 2004-2010 surveys). Only municipality and designated_city add up to the nationwide figure
   - name: prefecture_code
-    title: 都道府県コード
-    description: "都道府県コード（2桁）。全国の行は NULL"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "都道府県コード（2桁）。全国の行は NULL"
+      en: Prefecture code (2 digits). NULL for nationwide rows
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: "都道府県名。soumu.code.municipalities の prefecture。全国の行は NULL"
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: "都道府県名。soumu.code.municipalities の prefecture。全国の行は NULL"
+      en: Prefecture name. prefecture in soumu.code.municipalities. NULL for nationwide rows
   - name: facility_type
-    title: 施設の種類
-    description: "施設の種類。介護老人福祉施設（特別養護老人ホーム）・介護老人保健施設・介護医療院・介護療養型医療施設。介護医療院は2018年調査から、介護療養型医療施設は2023年調査まで"
+    title:
+      ja: 施設の種類
+      en: Type of facility
+    description:
+      ja: "施設の種類。介護老人福祉施設（特別養護老人ホーム）・介護老人保健施設・介護医療院・介護療養型医療施設。介護医療院は2018年調査から、介護療養型医療施設は2023年調査まで"
+      en: 'Facility type: long-term care welfare facility for the elderly (special nursing home for the elderly), long-term care health facility for the elderly, integrated facility for medical and long-term care, and sanatorium-type long-term care facility. Integrated facilities for medical and long-term care are from the 2018 survey; sanatorium-type long-term care facilities are up to the 2023 survey'
   - name: survey_form
-    title: 調査票
-    description: "調査票。基本票は全施設、詳細票は回収率の変動を受ける。両方そろうのは2012〜2017年調査で、2018年調査からは基本票だけ。2011年調査までは票が1種類しか無いので NULL"
+    title:
+      ja: 調査票
+      en: Questionnaire
+    description:
+      ja: "調査票。基本票は全施設、詳細票は回収率の変動を受ける。両方そろうのは2012〜2017年調査で、2018年調査からは基本票だけ。2011年調査までは票が1種類しか無いので NULL"
+      en: Questionnaire. The basic form covers all facilities, and the detailed form is affected by fluctuations in the response rate. Both are available for the 2012-2017 surveys; from the 2018 survey there is only the basic form. NULL through the 2011 survey, which had only one type of form
   - name: measure
-    title: 指標
-    description: "指標。facility_count=施設数、capacity=定員（介護療養型医療施設は病床数）、fte_workers=常勤換算従事者数（2017年調査まで）"
+    title:
+      ja: 指標
+      en: Indicator
+    description:
+      ja: "指標。facility_count=施設数、capacity=定員（介護療養型医療施設は病床数）、fte_workers=常勤換算従事者数（2017年調査まで）"
+      en: Indicator. facility_count=number of facilities, capacity=capacity (number of beds for sanatorium-type medical care facilities for the elderly requiring care), fte_workers=number of full-time equivalent workers (up to the 2017 survey)
   - name: value
-    title: 値
-    description: "指標の値。その年その市区町村にその種類の施設が無い行は NULL。常勤換算従事者数は原典が1の位で丸めた値なので、足し上げても上位の行と一致しない（実測: 全国との最大差は市区町村の合計で118人、都道府県の合計で7人）"
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: "指標の値。その年その市区町村にその種類の施設が無い行は NULL。常勤換算従事者数は原典が1の位で丸めた値なので、足し上げても上位の行と一致しない（実測: 全国との最大差は市区町村の合計で118人、都道府県の合計で7人）"
+      en: 'Value of the indicator. NULL for rows where the municipality has no facility of that type that year. The number of full-time equivalent workers is rounded to whole numbers in the source, so adding up does not match higher-level rows (measured: maximum difference from nationwide is 118 persons for the sum of municipalities and 7 persons for the sum of prefectures)'

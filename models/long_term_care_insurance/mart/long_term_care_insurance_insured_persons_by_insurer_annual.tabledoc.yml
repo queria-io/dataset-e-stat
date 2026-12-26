@@ -29,28 +29,60 @@ temporal_coverage: {start: "2001", end: "2024"}
 sources: [files-00450351]
 columns:
   - name: fiscal_year
-    title: 年度
-    description: "年度。値は年度末（翌年3月末）現在。2001〜2024で欠けは無い"
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: "年度。値は年度末（翌年3月末）現在。2001〜2024で欠けは無い"
+      en: Fiscal year. Values are as of the end of the fiscal year (end of March of the following year). No gaps in 2001~2024
   - name: prefecture_code
-    title: 都道府県コード
-    description: "都道府県コード（2桁）。全国の行は NULL"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "都道府県コード（2桁）。全国の行は NULL"
+      en: Prefecture code (2 digits). NULL for nationwide rows
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: "都道府県名。全国の行は「全国」"
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: "都道府県名。全国の行は「全国」"
+      en: Prefecture name. "全国" (nationwide) for nationwide rows
   - name: insurer_name
-    title: 保険者名
-    description: "保険者名。原典の表記のまま。全国の行は NULL"
+    title:
+      ja: 保険者名
+      en: Insurer name
+    description:
+      ja: "保険者名。原典の表記のまま。全国の行は NULL"
+      en: Insurer name. As written in the source. NULL for nationwide rows
   - name: insurer_kind
-    title: 保険者の種類
-    description: "nationwide=全国の行、municipality=市区町村（東京23区・政令指定都市は1保険者）、union=広域連合・一部事務組合。足し合わせて全国になるのは municipality と union"
+    title:
+      ja: 保険者の種類
+      en: Insurer type
+    description:
+      ja: "nationwide=全国の行、municipality=市区町村（東京23区・政令指定都市は1保険者）、union=広域連合・一部事務組合。足し合わせて全国になるのは municipality と union"
+      en: nationwide=national row, municipality=municipality (the Tokyo 23 wards and designated cities are each 1 insurer), union=wide-area union or partial-affairs association. municipality and union add up to the national total
   - name: area_code
-    title: 地域コード
-    description: "市区町村が単独で保険者の行の、統計に用いる標準地域コード（5桁）。現行の soumu.code.municipalities に名前で当てたもの。広域連合・全国の行と、合併で無くなった市町村は NULL"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "市区町村が単独で保険者の行の、統計に用いる標準地域コード（5桁）。現行の soumu.code.municipalities に名前で当てたもの。広域連合・全国の行と、合併で無くなった市町村は NULL"
+      en: Standard area code (5 digits) used in statistics, for rows where a municipality alone is the insurer. Matched by name to the current soumu.code.municipalities. NULL for wide-area union and nationwide rows and municipalities that disappeared through mergers
     entity: city
   - name: category
-    title: 区分
-    description: "計・年齢の区分（2017年度まで 65歳以上75歳未満／75歳以上、2018年度から 65歳以上75歳未満／75歳以上85歳未満／85歳以上）・外国人被保険者(再掲)・住所地特例被保険者(再掲)。再掲は計の内数"
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: "計・年齢の区分（2017年度まで 65歳以上75歳未満／75歳以上、2018年度から 65歳以上75歳未満／75歳以上85歳未満／85歳以上）・外国人被保険者(再掲)・住所地特例被保険者(再掲)。再掲は計の内数"
+      en: 'Total, age categories (through fiscal 2017: 65 to under 75 / 75 and over; from fiscal 2018: 65 to under 75 / 75 to under 85 / 85 and over), foreign insured persons (relisted), insured persons under the address exception (relisted). Relisted figures are included in the total'
   - name: value
-    title: 人数
-    description: "第1号被保険者数（人）。原典の「-」は0"
+    title:
+      ja: 人数
+      en: Number of persons
+    description:
+      ja: "第1号被保険者数（人）。原典の「-」は0"
+      en: Number of Category 1 insured persons (persons). "-" in the original is 0

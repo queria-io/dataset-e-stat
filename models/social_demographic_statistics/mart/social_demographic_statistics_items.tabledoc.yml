@@ -15,35 +15,79 @@ sources:
     url: https://www.stat.go.jp/data/ssds/2.html
 columns:
   - name: table_title
-    title: 統計表題名
-    description: 当該項目が掲載されている統計表の題名。同じ item_code が複数の統計表に載るため、この列の分だけ行が重複する（5,377 項目に対し 7,093 行）。項目を一意に引くときは item_lookups を使う
+    title:
+      ja: 統計表題名
+      en: Statistical table title
+    description:
+      ja: 当該項目が掲載されている統計表の題名。同じ item_code が複数の統計表に載るため、この列の分だけ行が重複する（5,377 項目に対し 7,093 行）。項目を一意に引くときは item_lookups を使う
+      en: Title of the statistical table in which the item appears. The same item_code appears in multiple statistical tables, so rows are duplicated by this column (7,093 rows for 5,377 items). Use item_lookups to look up items uniquely
   - name: stats_data_id
-    title: 統計表ID
-    description: 統計表ID（e-Stat の statsDataId）。catalog.statistics_tables の stats_data_id と同じキー
+    title:
+      ja: 統計表ID
+      en: Statistical table ID
+    description:
+      ja: 統計表ID（e-Stat の statsDataId）。catalog.statistics_tables の stats_data_id と同じキー
+      en: Statistical table ID (statsDataId of e-Stat). Same key as stats_data_id in catalog.statistics_tables
   - name: class_id
-    title: 分類軸ID
-    description: 分類軸ID。表章事項 tab・地域 area・時間軸 time を除外しているため、SSDS では常に cat01
+    title:
+      ja: 分類軸ID
+      en: Classification axis ID
+    description:
+      ja: 分類軸ID。表章事項 tab・地域 area・時間軸 time を除外しているため、SSDS では常に cat01
+      en: Classification axis ID. Because the tabulation item tab, area and time axis time are excluded, it is always cat01 in SSDS
   - name: class_name
-    title: 分類軸名
-    description: 分類軸の名称。SSDS では「Ｊ　福祉・社会保障」のような統計表のカテゴリ名が入る
+    title:
+      ja: 分類軸名
+      en: Classification axis name
+    description:
+      ja: 分類軸の名称。SSDS では「Ｊ　福祉・社会保障」のような統計表のカテゴリ名が入る
+      en: Name of the classification axis. In SSDS, a statistical table category name such as "Ｊ　福祉・社会保障" (J Welfare and social security)
   - name: class_description
-    title: 分類軸の解説
-    description: 分類軸につけられた解説文。SSDS では設定されておらず常に空
+    title:
+      ja: 分類軸の解説
+      en: Classification axis explanation
+    description:
+      ja: 分類軸につけられた解説文。SSDS では設定されておらず常に空
+      en: Explanatory text attached to the classification axis. Not set in SSDS and always empty
   - name: item_code
-    title: 項目コード
-    description: 分類項目のコード。各 mart テーブルの item_code と突き合わせる結合キー。桁の長いコードほど上位項目の内訳を表し、階層はコードの前方一致で辿る
+    title:
+      ja: 項目コード
+      en: Item code
+    description:
+      ja: 分類項目のコード。各 mart テーブルの item_code と突き合わせる結合キー。桁の長いコードほど上位項目の内訳を表し、階層はコードの前方一致で辿る
+      en: Code of the classification item. Join key to match item_code in each mart table. Codes with more digits represent breakdowns of higher-level items, and the hierarchy is followed by prefix matching of codes
   - name: item_name
-    title: 項目名
-    description: 分類項目名。「J110203_現に保護を受けた生活保護被保護実世帯数（高齢者世帯）」のようにコードが前置される
+    title:
+      ja: 項目名
+      en: Item name
+    description:
+      ja: 分類項目名。「J110203_現に保護を受けた生活保護被保護実世帯数（高齢者世帯）」のようにコードが前置される
+      en: Classification item name. Prefixed with a code, as in "J110203_現に保護を受けた生活保護被保護実世帯数（高齢者世帯）" (number of households actually receiving public assistance (elderly households))
   - name: level
-    title: 階層レベル
-    description: 階層レベル。SSDS では常に 1 で、階層の判別には使えない。上位・下位は item_code の桁数で見る
+    title:
+      ja: 階層レベル
+      en: Level number
+    description:
+      ja: 階層レベル。SSDS では常に 1 で、階層の判別には使えない。上位・下位は item_code の桁数で見る
+      en: Hierarchy level. Always 1 in SSDS and cannot be used to determine the hierarchy. Determine upper and lower levels by the number of digits of item_code
   - name: unit
-    title: 単位
-    description: 当該項目の単位（人、世帯、千円、％ など）。mart テーブルの unit はこの値を引いている
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 当該項目の単位（人、世帯、千円、％ など）。mart テーブルの unit はこの値を引いている
+      en: Unit of the item (persons, households, thousand yen, %, etc.). unit in the mart tables is taken from this value
   - name: parent_code
-    title: 親コード
-    description: 上位項目のコード。SSDS では設定されておらず常に空。階層は item_code の前方一致で辿る
+    title:
+      ja: 親コード
+      en: Parent code
+    description:
+      ja: 上位項目のコード。SSDS では設定されておらず常に空。階層は item_code の前方一致で辿る
+      en: Code of the parent item. Not set in SSDS and always empty. Traverse the hierarchy by prefix match of item_code
   - name: add_inf
-    title: 追加情報
-    description: e-Stat の追加情報欄。SSDS では常に空
+    title:
+      ja: 追加情報
+      en: Additional information
+    description:
+      ja: e-Stat の追加情報欄。SSDS では常に空
+      en: Additional information field of e-Stat. Always empty in SSDS

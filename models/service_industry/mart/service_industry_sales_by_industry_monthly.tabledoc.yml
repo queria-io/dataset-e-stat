@@ -29,30 +29,62 @@ sources:
 primary_key: [month, industry_code]
 columns:
   - name: industry_code
-    title: 産業区分コード
-    description: この統計表の5桁の分類コード。00000は合計、01000はサービス産業計、20000は調査対象の企業等によるサービス産業以外の事業活動など。日本標準産業分類のコードとは別体系
+    title:
+      ja: 産業区分コード
+      en: Industry category code
+    description:
+      ja: この統計表の5桁の分類コード。00000は合計、01000はサービス産業計、20000は調査対象の企業等によるサービス産業以外の事業活動など。日本標準産業分類のコードとは別体系
+      en: 5-digit classification code of this statistical table. 00000 is the total, 01000 is the service industry total, 20000 is business activities other than service industries by the surveyed enterprises, etc. A system separate from the Japan Standard Industrial Classification codes
     dimension: categorical
   - name: industry_name
-    title: 産業区分名
-    description: e-Stat の区分名。集約された中分類や調査対象に関する注記を含む
+    title:
+      ja: 産業区分名
+      en: Industry category name
+    description:
+      ja: e-Stat の区分名。集約された中分類や調査対象に関する注記を含む
+      en: e-Stat category name. Includes notes on aggregated medium categories and survey targets
     dimension: categorical
   - name: industry_level
-    title: 産業区分の階層
-    description: 1は合計、2はサービス産業計とその他、3は大分類、4は中分類相当、5は08010の一部
+    title:
+      ja: 産業区分の階層
+      en: Industry category level
+    description:
+      ja: 1は合計、2はサービス産業計とその他、3は大分類、4は中分類相当、5は08010の一部
+      en: 1 is total, 2 is service industry total and other, 3 is major division, 4 is equivalent to major group, 5 is part of 08010
     dimension: categorical
   - name: parent_industry_code
-    title: 上位の産業区分コード
-    description: 原典で指定された直上の区分のコード。合計は NULL
+    title:
+      ja: 上位の産業区分コード
+      en: Parent industry classification code
+    description:
+      ja: 原典で指定された直上の区分のコード。合計は NULL
+      en: Code of the immediately higher category specified in the source. NULL for totals
   - name: time
-    title: e-Stat の時間軸コード
-    description: 速報の YYYY90MMMM は確報で YYYY00MMMM に変わる。月単位で結合する場合は month を使う
+    title:
+      ja: e-Stat の時間軸コード
+      en: e-Stat time axis code
+    description:
+      ja: 速報の YYYY90MMMM は確報で YYYY00MMMM に変わる。月単位で結合する場合は month を使う
+      en: YYYY90MMMM of preliminary figures changes to YYYY00MMMM in the final figures. Use month when joining by month
   - name: month
-    title: 調査月
-    description: 暦月の初日。industry_code と合わせて行を特定する
+    title:
+      ja: 調査月
+      en: Survey month
+    description:
+      ja: 暦月の初日。industry_code と合わせて行を特定する
+      en: First day of the calendar month. Identifies a row together with industry_code
     dimension: time
   - name: is_preliminary
-    title: 速報値
-    description: e-Stat の時間軸で速報（p）とされた月は true、確報は false
+    title:
+      ja: 速報値
+      en: Preliminary figure
+    description:
+      ja: e-Stat の時間軸で速報（p）とされた月は true、確報は false
+      en: true for months marked preliminary (p) on the e-Stat time axis, false for final figures
   - name: sales_million_yen
-    title: 売上（収入）金額
-    description: 消費税込みの売上（収入）金額（百万円）。2025年1月以降の公表値
+    title:
+      ja: 売上（収入）金額
+      en: Sales (revenue) amount
+    description:
+      ja: 消費税込みの売上（収入）金額（百万円）。2025年1月以降の公表値
+      en: Sales (revenue) amount including consumption tax (million yen). Published values from January 2025

@@ -123,6 +123,27 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    cancer_registry:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    fishery:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    forestry:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     business_register:
       raw:
         +materialized: ephemeral

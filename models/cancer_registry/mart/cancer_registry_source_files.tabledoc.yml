@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 全国がん登録の取得ファイル
+  en: Source files of the National Cancer Registry
+description:
+  ja: |-
+    e-Stat から取得した全国がん登録の年齢階級別罹患数の Excel の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
+
+    - incidence_by_age_and_prefecture_annual の source_sha256 列とこのテーブルの sha256 列で、各行をどのファイルから作ったかを確認できます
+    - 同じファイルを取得し直して中身が変わったときは、sha256 ごとに行が分かれます
+    - ファイル本体は保存していません。source_url から取得し直せます
+  en: |-
+    A list of the Excel files of cancer incidence by age group from the National Cancer Registry fetched from e-Stat. One row is one file, with the URL it was fetched from, the page that lists it, the retrieval time, and the sha256 of the file.
+
+    - Match the source_sha256 column of incidence_by_age_and_prefecture_annual with the sha256 column of this table to see which file each row was built from.
+    - When a file is fetched again and its content has changed, the rows are separated by sha256.
+    - The files themselves are not stored. You can fetch them again from source_url.
+topics:
+  - e-stat
+  - 全国がん登録
+  - 取得ファイル
+sources: [files-00450173]
+columns:
+  - name: source_url
+    title:
+      ja: ファイルの URL
+      en: File URL
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: Page URL
+    description:
+      ja: e-Stat でファイルが掲載されていたページの URL
+      en: URL of the e-Stat page that lists the file
+  - name: sha256
+    title:
+      ja: sha256
+      en: sha256
+    description:
+      ja: ファイルの sha256
+      en: sha256 of the file
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+    description:
+      ja: 取得したときの応答の Content-Type
+      en: Content-Type of the response
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieved at
+    description:
+      ja: ファイルを取得した日時（UTC）
+      en: Date and time the file was fetched (UTC)
+  - name: etag
+    title:
+      ja: ETag
+      en: ETag
+    description:
+      ja: 取得したときの応答の ETag ヘッダー。無ければ NULL
+      en: ETag header of the response. NULL if absent
+  - name: last_modified
+    title:
+      ja: Last-Modified
+      en: Last-Modified
+    description:
+      ja: 取得したときの応答の Last-Modified ヘッダー。無ければ NULL
+      en: Last-Modified header of the response. NULL if absent

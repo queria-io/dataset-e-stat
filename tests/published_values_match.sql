@@ -117,6 +117,54 @@ published (label, source_url, expected, actual) AS (
         (SELECT sum(value_thousand_yen)
          FROM {{ ref('trade_exports_imports_by_commodity_and_country_monthly') }}
          WHERE flow = 'export' AND year = 2024)
+    ),
+    (
+        '全国がん登録 2021年 罹患数 全部位',
+        'https://www.mhlw.go.jp/content/10900000/001476689.pdf',
+        988900,
+        (SELECT sum(new_cases)
+         FROM {{ ref('cancer_registry_incidence_by_age_and_prefecture_annual') }}
+         WHERE year = 2021 AND area_code = '00000' AND site = '全部位' AND sex = 'total')
+    ),
+    (
+        '全国がん登録 2021年 罹患数 全部位（男）',
+        'https://www.mhlw.go.jp/content/10900000/001476689.pdf',
+        555918,
+        (SELECT sum(new_cases)
+         FROM {{ ref('cancer_registry_incidence_by_age_and_prefecture_annual') }}
+         WHERE year = 2021 AND area_code = '00000' AND site = '全部位' AND sex = 'male')
+    ),
+    (
+        '全国がん登録 2021年 罹患数 全部位（女）',
+        'https://www.mhlw.go.jp/content/10900000/001476689.pdf',
+        432982,
+        (SELECT sum(new_cases)
+         FROM {{ ref('cancer_registry_incidence_by_age_and_prefecture_annual') }}
+         WHERE year = 2021 AND area_code = '00000' AND site = '全部位' AND sex = 'female')
+    ),
+    (
+        '全国がん登録 2021年 罹患数 胃',
+        'https://www.mhlw.go.jp/content/10900000/001476689.pdf',
+        112881,
+        (SELECT sum(new_cases)
+         FROM {{ ref('cancer_registry_incidence_by_age_and_prefecture_annual') }}
+         WHERE year = 2021 AND area_code = '00000' AND site = '胃' AND sex = 'total')
+    ),
+    (
+        '全国がん登録 2021年 罹患数 大腸',
+        'https://www.mhlw.go.jp/content/10900000/001476689.pdf',
+        154585,
+        (SELECT sum(new_cases)
+         FROM {{ ref('cancer_registry_incidence_by_age_and_prefecture_annual') }}
+         WHERE year = 2021 AND area_code = '00000' AND site = '大腸' AND sex = 'total')
+    ),
+    (
+        '全国がん登録 2021年 罹患数 肺',
+        'https://www.mhlw.go.jp/content/10900000/001476689.pdf',
+        124531,
+        (SELECT sum(new_cases)
+         FROM {{ ref('cancer_registry_incidence_by_age_and_prefecture_annual') }}
+         WHERE year = 2021 AND area_code = '00000' AND site = '肺' AND sex = 'total')
     )
 )
 

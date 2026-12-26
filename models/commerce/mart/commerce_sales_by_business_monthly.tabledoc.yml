@@ -24,35 +24,79 @@ topics:
 sources: [files-00550030]
 columns:
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード（YYYY00MMMM。2026000808 = 2026年8月）
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード（YYYY00MMMM。2026000808 = 2026年8月）
+      en: Time axis code (YYYY00MMMM. 2026000808 = August 2026)
   - name: year
-    title: 年
-    description: 暦年（西暦4桁）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 暦年（西暦4桁）
+      en: Calendar year (4-digit Western year)
   - name: month
-    title: 月
-    description: 月（1〜12）
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 月（1〜12）
+      en: Month (1 to 12)
   - name: business_order
-    title: 業種の並び
-    description: 原典の列の並び（0 から）。段（business_level）はこの並びで決めている
+    title:
+      ja: 業種の並び
+      en: Industry order
+    description:
+      ja: 原典の列の並び（0 から）。段（business_level）はこの並びで決めている
+      en: Order of columns in the source (from 0). The level (business_level) is determined by this order
   - name: business
-    title: 業種
-    description: 業種名（商業計、卸売業計、各種商品卸売業 など31区分）
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: 業種名（商業計、卸売業計、各種商品卸売業 など31区分）
+      en: Industry name (31 categories such as total commerce, total wholesale trade and general merchandise wholesale)
   - name: business_en
-    title: 業種（英語）
-    description: 原典の英語の業種名
+    title:
+      ja: 業種（英語）
+      en: Industry (English)
+    description:
+      ja: 原典の英語の業種名
+      en: English industry name in the source
   - name: business_level
-    title: 業種の段
-    description: total=商業計、sector=卸売業計・小売業計、business=各業種、sub_business=機械器具卸売業の内訳（産業機械器具・自動車・電気機械器具・その他）、reference=小売業の一部をまとめた参考の計。段の違う行が同じ列に並ぶので、段で絞ってから合計する
+    title:
+      ja: 業種の段
+      en: Industry level
+    description:
+      ja: total=商業計、sector=卸売業計・小売業計、business=各業種、sub_business=機械器具卸売業の内訳（産業機械器具・自動車・電気機械器具・その他）、reference=小売業の一部をまとめた参考の計。段の違う行が同じ列に並ぶので、段で絞ってから合計する
+      en: total=commerce total, sector=wholesale trade total / retail trade total, business=each industry, sub_business=breakdown of machinery and equipment wholesale (industrial machinery and equipment, motor vehicles, electrical machinery and equipment, other), reference=reference total combining part of retail trade. Rows of different levels sit in the same column, so filter by level before summing
   - name: sector
-    title: 卸売・小売
-    description: 卸売業 または 小売業。商業計・卸売業計・小売業計の行は NULL
+    title:
+      ja: 卸売・小売
+      en: Wholesale and retail
+    description:
+      ja: 卸売業 または 小売業。商業計・卸売業計・小売業計の行は NULL
+      en: '"卸売業" (wholesale) or "小売業" (retail). NULL for the rows "商業計" (commerce total), "卸売業計" (wholesale total) and "小売業計" (retail total)'
   - name: sales_billion_yen
-    title: 販売額
-    description: 販売額（10億円）。原典の「***」（集計に必要なデータが無い）と「X」（秘匿）は NULL
+    title:
+      ja: 販売額
+      en: Sales value
+    description:
+      ja: 販売額（10億円）。原典の「***」（集計に必要なデータが無い）と「X」（秘匿）は NULL
+      en: Sales (billion yen). "***" (data needed for aggregation is unavailable) and "X" (suppressed) in the original are NULL
   - name: year_over_year_index
-    title: 前年同月比
-    description: 販売額の前年同月比。前年同月を100とした値（101.1 = 1.1%増）
+    title:
+      ja: 前年同月比
+      en: Year-on-year change for the same month
+    description:
+      ja: 販売額の前年同月比。前年同月を100とした値（101.1 = 1.1%増）
+      en: Year-on-year ratio of sales against the same month of the previous year. Value with the same month of the previous year as 100 (101.1 = 1.1% increase)
   - name: source_sha256
-    title: 元のファイル
-    description: この行を作った Excel ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: この行を作った Excel ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる
+      en: sha256 of the Excel file that produced this row. Joining with sha256 in source_files gives the URL and date and time of retrieval

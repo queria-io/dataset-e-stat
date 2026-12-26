@@ -3,6 +3,7 @@
 どんな統計表・指標が収録されているかを調べるためのメタデータです。
 
 - `e_stat.catalog.statistics_tables`: 統計表のカタログ（政府統計名・分野・集計地域区分などで横断検索）
+- `e_stat.catalog.release_schedule`: 各府省の統計の公表予定（公表日・時刻・府省）
 - `e_stat.social_demographic_statistics.items`: 社会・人口統計体系の指標定義（`item_code` が各カテゴリテーブルの `item_code`）
 - `e_stat.social_demographic_statistics.series_coverages`: 指標ごとの収録年（`item_code` 単位の `min_year` / `max_year`）
 
@@ -16,6 +17,28 @@ LIMIT 20
 ```
 
 主なカラム: `stats_data_id`（統計表ID）, `stat_name`（政府統計名）, `gov_org_name`（作成機関）, `table_title`（統計表題名）, `main_category` / `sub_category`（統計分野）, `collect_area`（集計地域区分）, `cycle`（周期）。
+
+## 次の公表日を調べる: release_schedule
+
+e-Stat の[公表予定一覧](https://www.e-stat.go.jp/release-calendar)を毎日取得した表です。
+
+```sql
+SELECT release_date, release_time, stat_name, release_title, source_url
+FROM e_stat.catalog.release_schedule
+WHERE stat_code = '00200573' AND release_date >= current_date
+ORDER BY release_date, release_time;
+```
+
+「2027年1月下旬」のように日が決まっていない予定は、`release_date` が NULL です。`release_from` と `release_to` の範囲で絞ると、日が決まっていない予定も含めて探せます。
+
+```sql
+SELECT release_date_text, organization_name, stat_name, release_title
+FROM e_stat.catalog.release_schedule
+WHERE release_from <= DATE '2027-01-31' AND release_to >= DATE '2027-01-01'
+ORDER BY release_from, release_time;
+```
+
+日程が変わった予定は、新しい日の行に置き換わります。
 
 ## 指標コードを探す: items
 

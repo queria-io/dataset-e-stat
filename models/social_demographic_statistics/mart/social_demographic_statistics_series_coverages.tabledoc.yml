@@ -19,22 +19,46 @@ topics:
 sources: [statistics-00200502]
 columns:
   - name: table_name
-    title: テーブル名
-    description: social_demographic_statistics スキーマの表名（population_and_households_by_prefecture_annual など）。この表と同じスキーマにある22表のいずれか
+    title:
+      ja: テーブル名
+      en: Table name
+    description:
+      ja: social_demographic_statistics スキーマの表名（population_and_households_by_prefecture_annual など）。この表と同じスキーマにある22表のいずれか
+      en: Table name in the social_demographic_statistics schema (population_and_households_by_prefecture_annual, etc.). One of the 22 tables in the same schema as this table
   - name: item_code
-    title: 分類事項コード
-    description: 統計指標の項目符号。各 mart テーブルの item_code と同じ値。符号の定義は https://www.stat.go.jp/data/ssds/2.html
+    title:
+      ja: 分類事項コード
+      en: Classification item code
+    description:
+      ja: 統計指標の項目符号。各 mart テーブルの item_code と同じ値。符号の定義は https://www.stat.go.jp/data/ssds/2.html
+      en: Item code of the statistical indicator. Same value as item_code in each mart table. For code definitions see https://www.stat.go.jp/data/ssds/2.html
     dimension: categorical
   - name: item_name
-    title: 分類事項名
-    description: item_code に対応する指標名。参照元テーブルの item_name と同じ値
+    title:
+      ja: 分類事項名
+      en: Classification item name
+    description:
+      ja: item_code に対応する指標名。参照元テーブルの item_name と同じ値
+      en: Indicator name corresponding to item_code. Same value as item_name in the referenced table
     dimension: categorical
   - name: min_year
-    title: 収録開始年
-    description: いずれかの地域に値が入っている最も古い年。地域をまたいだ和なので、地域を1つに絞ると始まりがこれより後になることがある。value が NULL の行（元データが「-」「X」）は数えない
+    title:
+      ja: 収録開始年
+      en: First year covered
+    description:
+      ja: いずれかの地域に値が入っている最も古い年。地域をまたいだ和なので、地域を1つに絞ると始まりがこれより後になることがある。value が NULL の行（元データが「-」「X」）は数えない
+      en: Oldest year with a value in any area. Because this is a union across areas, narrowing to 1 area may give a later start. Rows where value is NULL ("-" or "X" in the source data) are not counted
   - name: max_year
-    title: 収録終了年
-    description: いずれかの地域に値が入っている最も新しい年。地域をまたいだ和なので、地域を1つに絞るとこの年の行が無いことがある（economic_base_by_city_annual では199指標中114指標で最新年が地域ごとに違う）。value が NULL の行（元データが「-」「X」）は数えない
+    title:
+      ja: 収録終了年
+      en: Last year covered
+    description:
+      ja: いずれかの地域に値が入っている最も新しい年。地域をまたいだ和なので、地域を1つに絞るとこの年の行が無いことがある（economic_base_by_city_annual では199指標中114指標で最新年が地域ごとに違う）。value が NULL の行（元データが「-」「X」）は数えない
+      en: Newest year with a value in any area. Because this is a union across areas, narrowing to one area may give no row for this year (in economic_base_by_city_annual, the latest year differs by area for 114 of 199 indicators). Rows where value is NULL ("-" or "X" in the source data) are not counted
   - name: year_count
-    title: 収録年数
-    description: いずれかの地域に値が入っている年の数。max_year - min_year + 1 と一致しない場合は年が飛んでいる（5年ごとの国勢調査ベースの系列など）
+    title:
+      ja: 収録年数
+      en: Number of years covered
+    description:
+      ja: いずれかの地域に値が入っている年の数。max_year - min_year + 1 と一致しない場合は年が飛んでいる（5年ごとの国勢調査ベースの系列など）
+      en: Number of years with a value in any area. If it does not match max_year - min_year + 1, years are skipped (such as series based on the 5-yearly Population Census)

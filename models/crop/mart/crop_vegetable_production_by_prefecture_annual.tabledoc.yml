@@ -30,37 +30,81 @@ sources:
     url: https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/sakkyou_yasai/
 columns:
   - name: year
-    title: 年産
-    description: 年産（西暦4桁）。2003〜2024。その年に収穫されたもの（作型によって前年の秋に植えたものを含む）
+    title:
+      ja: 年産
+      en: Crop year
+    description:
+      ja: 年産（西暦4桁）。2003〜2024。その年に収穫されたもの（作型によって前年の秋に植えたものを含む）
+      en: Crop year (4-digit Western year). 2003~2024. Produce harvested in that year (including crops planted the previous autumn, depending on the cropping type)
   - name: crop
-    title: 品目
-    description: 品目名（キャベツ、だいこん、トマト、ばれいしょ など41品目）。原典の表記のまま。ばれいしょは年によって「ばれいしょ（じゃがいも）」と書かれるのを「ばれいしょ」にそろえている
+    title:
+      ja: 品目
+      en: Item
+    description:
+      ja: 品目名（キャベツ、だいこん、トマト、ばれいしょ など41品目）。原典の表記のまま。ばれいしょは年によって「ばれいしょ（じゃがいも）」と書かれるのを「ばれいしょ」にそろえている
+      en: Item name (41 items such as "キャベツ" (cabbage), "だいこん" (daikon radish), "トマト" (tomato), and "ばれいしょ" (potato)). As written in the source data. "ばれいしょ（じゃがいも）" (potato), used in some years, is unified to "ばれいしょ"
   - name: season
-    title: 作型
-    description: 作型。計=年間の合計、ほかは春・夏・秋・冬・春夏・夏秋・秋冬・冬春・春植え・秋植え・その他・温室。品目によって分け方が違い、作型の無い品目は計だけ。作型を足すと計になるので、計と一緒に合計しない
+    title:
+      ja: 作型
+      en: Cropping type
+    description:
+      ja: 作型。計=年間の合計、ほかは春・夏・秋・冬・春夏・夏秋・秋冬・冬春・春植え・秋植え・その他・温室。品目によって分け方が違い、作型の無い品目は計だけ。作型を足すと計になるので、計と一緒に合計しない
+      en: Cropping type. "計"=annual total; the others are spring, summer, autumn, winter, spring-summer, summer-autumn, autumn-winter, winter-spring, spring planting, autumn planting, other, and greenhouse. The classification differs by item, and items without cropping types have only "計". The cropping types add up to "計", so do not sum them together with "計"
   - name: subset
-    title: うち内訳
-    description: 「うち」の内訳（ミニトマト、加工用トマト、ししとう、サラダ菜、ながいも）。同じ品目・作型の subset IS NULL の行の内数。品目全体の行は NULL
+    title:
+      ja: うち内訳
+      en: Of which, breakdown
+    description:
+      ja: 「うち」の内訳（ミニトマト、加工用トマト、ししとう、サラダ菜、ながいも）。同じ品目・作型の subset IS NULL の行の内数。品目全体の行は NULL
+      en: Breakdown marked "うち" (of which) (cherry tomatoes, processing tomatoes, shishito peppers, salad greens, Chinese yams). Included in the subset IS NULL row of the same item and cropping type. NULL for rows of the whole item
   - name: area_code
-    title: 地域コード
-    description: 標準地域コード（5桁）。00000=全国、XX000=都道府県
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 標準地域コード（5桁）。00000=全国、XX000=都道府県
+      en: Standard area code (5 digits). 00000=nationwide, XX000=prefecture
     entity: prefecture
   - name: area_name
-    title: 地域名
-    description: 地域名（全国、北海道、茨城県、群馬県 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域名（全国、北海道、茨城県、群馬県 など）
+      en: Area name ("全国" (nationwide), "北海道" (Hokkaido), "茨城県" (Ibaraki Prefecture), "群馬県" (Gunma Prefecture), etc.)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 都道府県コード（2桁）。全国は NULL
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 都道府県コード（2桁）。全国は NULL
+      en: Prefecture code (2 digits). NULL for nationwide
     entity: prefecture
   - name: planted_area_ha
-    title: 作付面積
-    description: 作付面積（ha）。調べていない県・事実のないものは NULL
+    title:
+      ja: 作付面積
+      en: Planted area
+    description:
+      ja: 作付面積（ha）。調べていない県・事実のないものは NULL
+      en: Planted area (ha). NULL for prefectures not surveyed and where there is no occurrence
   - name: yield_kg_per_10a
-    title: 10a当たり収量
-    description: 10a当たり収量（kg）
+    title:
+      ja: 10a当たり収量
+      en: Yield per 10 a
+    description:
+      ja: 10a当たり収量（kg）
+      en: Yield per 10a (kg)
   - name: harvest_t
-    title: 収穫量
-    description: 収穫量（t）。調べていない県・事実のないものは NULL
+    title:
+      ja: 収穫量
+      en: Harvest quantity
+    description:
+      ja: 収穫量（t）。調べていない県・事実のないものは NULL
+      en: Harvest quantity (t). NULL for prefectures not surveyed and where there is no occurrence
   - name: shipment_t
-    title: 出荷量
-    description: 出荷量（t）。収穫量のうち市場などに出したもので、自家消費などを除く
+    title:
+      ja: 出荷量
+      en: Shipment volume
+    description:
+      ja: 出荷量（t）。収穫量のうち市場などに出したもので、自家消費などを除く
+      en: Shipment quantity (t). The part of the harvest sent to markets etc., excluding home consumption and the like

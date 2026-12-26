@@ -25,34 +25,70 @@ temporal_coverage: {start: "2023", end: "2023"}
 sources: [e-stat]
 columns:
   - name: area_code
-    title: 地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように末尾 000
+    title:
+      ja: 地域コード（5桁）
+      en: Area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように末尾 000
+      en: Standard area code. 00000 for the whole country; prefectures end in 000, like 13000
     entity: city
   - name: area_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: area_level
-    title: 地域の粒度
-    description: national=全国、prefecture=都道府県、municipality=市町村（政令指定都市は市全体、東京の23区は特別区部 13100 の1行）、ward=政令指定都市の区と東京の特別区（13101〜13123）
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: national=全国、prefecture=都道府県、municipality=市町村（政令指定都市は市全体、東京の23区は特別区部 13100 の1行）、ward=政令指定都市の区と東京の特別区（13101〜13123）
+      en: national=whole country, prefecture=prefecture, municipality=cities, towns and villages (a designated city is the whole city; the 23 wards of Tokyo are one row for the special ward area, 13100), ward=wards of designated cities and Tokyo special wards (13101-13123)
   - name: parent_area
-    title: 1つ上の地域コード
+    title:
+      ja: 1つ上の地域コード
+      en: Parent area code
   - name: tenure_code
-    title: 住宅の所有の関係コード
-    description: 0 総数、1 持ち家、2 借家、21 公営の借家、22 都市再生機構（UR）・公社の借家、23 民営借家、24 給与住宅。借家（2）は 21〜24 の合計
+    title:
+      ja: 住宅の所有の関係コード
+      en: Tenure of dwelling code
+    description:
+      ja: 0 総数、1 持ち家、2 借家、21 公営の借家、22 都市再生機構（UR）・公社の借家、23 民営借家、24 給与住宅。借家（2）は 21〜24 の合計
+      en: 0 total, 1 owned houses, 2 rented houses, 21 publicly owned rented houses, 22 rented houses of the Urban Renaissance Agency (UR) and public corporations, 23 privately owned rented houses, 24 issued houses. Rented houses (2) is the total of 21-24
   - name: tenure
-    title: 住宅の所有の関係
+    title:
+      ja: 住宅の所有の関係
+      en: Tenure of dwelling
   - name: income_class_code
-    title: 世帯の年間収入階級コード
-    description: 00 総数、01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。「不詳」は無いので、10区分の合計は総数より小さい
+    title:
+      ja: 世帯の年間収入階級コード
+      en: Annual household income class code
+    description:
+      ja: 00 総数、01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。「不詳」は無いので、10区分の合計は総数より小さい
+      en: 00 total, 01 under 1 million yen to 11 15 million yen or more in 10 classes (04 is a missing number). There is no 'unknown', so the sum of the 10 classes is smaller than the total
   - name: income_class
-    title: 世帯の年間収入階級
+    title:
+      ja: 世帯の年間収入階級
+      en: Annual household income class
   - name: income_lower
-    title: 年収階級の下限（万円）
-    description: この金額以上。総数の行は NULL
+    title:
+      ja: 年収階級の下限（万円）
+      en: Lower limit of annual income class (ten thousand yen)
+    description:
+      ja: この金額以上。総数の行は NULL
+      en: This amount or more. NULL for total rows
   - name: income_upper
-    title: 年収階級の上限（万円）
-    description: この金額未満。1500万円以上と総数の行は NULL
+    title:
+      ja: 年収階級の上限（万円）
+      en: Upper limit of annual income class (ten thousand yen)
+    description:
+      ja: この金額未満。1500万円以上と総数の行は NULL
+      en: Less than this amount. NULL for the "1500万円以上" (15 million yen or more) and total rows
   - name: households
-    title: 主世帯数
-    description: 主世帯数（世帯）。標本調査の推定値で、10世帯単位に丸めてある。原典の「-」は NULL
+    title:
+      ja: 主世帯数
+      en: Number of principal households
+    description:
+      ja: 主世帯数（世帯）。標本調査の推定値で、10世帯単位に丸めてある。原典の「-」は NULL
+      en: Number of principal households (households). Estimate from a sample survey, rounded to units of 10 households. "-" in the original source is NULL
 metrics:
   - {name: households, agg: sum, expr: households}

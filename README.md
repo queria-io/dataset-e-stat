@@ -20,12 +20,12 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `social_demographic_statistics` | 社会・人口統計体系。都道府県・市区町村別の11分野の指標 | [説明](docs/ssds/index.md) |
 | `cpi` | 消費者物価指数 | [説明](models/cpi/mart/cpi_price_indexes_by_item.md) |
 | `corporate_finance` | 法人企業統計調査 | [説明](docs/corporate_finance/index.md) |
-| `catalog` | 統計表カタログ | [説明](docs/catalog.md) |
+| `catalog` | 統計表カタログ、政府統計の公表予定 | [説明](docs/catalog.md) |
 | `census` | 国勢調査（小地域・市区町村・昼夜間人口・通勤通学・メッシュ） | [説明](docs/census/index.md) |
 | `boundary` | 町丁・字等（飛び地・島を含む）と1km・250mメッシュの境界 | [説明](docs/boundary/index.md) |
 | `code` | 標準地域コードと統計分類（産業・職業・商品・ICD-10 など） | [説明](docs/code/index.md) |
 | `resident_registry` | 住民基本台帳の人口・世帯数・人口動態・年齢階級別人口 | [説明](models/resident_registry/mart/resident_registry_population_by_city_annual.md) |
-| `economic_census` | 経済センサス‐活動調査 | [説明](docs/economic_census/index.md) |
+| `economic_census` | 経済センサス‐活動調査・基礎調査 | [説明](docs/economic_census/index.md) |
 | `economic_structure` | 経済構造実態調査 | [説明](docs/economic_structure/index.md) |
 | `business_register` | 中間年経済構造統計（試算値）。事業所母集団データベースの年次フレームから集計した市区町村別の事業所数・従業者数 | [説明](docs/business_register/index.md) |
 | `enterprise_activity` | 経済産業省企業活動基本調査 | [説明](docs/enterprise_activity/index.md) |
@@ -56,12 +56,15 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `traffic_accident` | 交通事故統計月報（都道府県別の月中の発生件数・死者数・負傷者数） | [説明](docs/traffic_accident/index.md) |
 | `accommodation` | 宿泊旅行統計調査（都道府県別・月別の延べ宿泊者数） | [説明](docs/accommodation/index.md) |
 | `port` | 港湾調査 | [説明](models/port/mart/port_cargo_tonnage_by_port_annual.md) |
-| `patient_survey` | 患者調査（令和5年・傷病分類別の受療率） | [説明](models/patient_survey/mart/patient_survey_patient_rates_by_disease_and_prefecture.md) |
+| `patient_survey` | 患者調査（令和5年・傷病分類別の受療率、ICD-10 のコード別の患者数） | [受療率](models/patient_survey/mart/patient_survey_patient_rates_by_disease_and_prefecture.md)・[患者数](models/patient_survey/mart/patient_survey_patients_by_icd10_code.md) |
+| `cancer_registry` | 全国がん登録（都道府県別・年齢階級別のがん罹患数） | [説明](models/cancer_registry/mart/cancer_registry_incidence_by_age_and_prefecture_annual.md) |
 | `population_estimates` | 人口推計 | [説明](models/population_estimates/mart/population_estimates_population_by_prefecture_annual.md) |
 | `housing_survey` | 住宅・土地統計調査 | [年収階級別の主世帯数](models/housing_survey/mart/housing_survey_households_by_income_class_and_tenure_and_city.md)、[空き家数](models/housing_survey/mart/housing_survey_vacant_homes_by_city.md)、[最寄りの医療機関までの距離別の主世帯数](models/housing_survey/mart/housing_survey_households_by_household_type_and_medical_distance.md) |
 | `trade` | 普通貿易統計（品別国別表） | [説明](models/trade/mart/trade_exports_imports_by_commodity_and_country_monthly.md) |
 | `crop` | 作物統計調査（野菜） | [説明](models/crop/mart/crop_vegetable_production_by_prefecture_annual.md) |
-| `household_structure` | 全国家計構造調査 | [説明](models/household_structure/mart/household_structure_expenditure_by_income_class.md) |
+| `fishery` | 漁業・養殖業生産統計 | [説明](models/fishery/mart/fishery_production_by_prefecture_annual.md) |
+| `forestry` | 木材統計調査・特用林産物生産統計調査 | [丸太](models/forestry/mart/forestry_roundwood_production_by_prefecture_annual.md)、[きのこ](models/forestry/mart/forestry_mushroom_production_by_prefecture_annual.md)、[山菜・わさび・竹・うるし・木炭など](models/forestry/mart/forestry_special_product_production_by_prefecture_annual.md) |
+| `household_structure` | 全国家計構造調査 | [年収階級別の消費支出](models/household_structure/mart/household_structure_expenditure_by_income_class.md)、[貯蓄現在高階級別の世帯](models/household_structure/mart/household_structure_households_by_savings_class_and_prefecture.md)、[住居の所有関係別の資産・負債](models/household_structure/mart/household_structure_assets_by_type_and_tenure.md) |
 | `time_use` | 社会生活基本調査 | [説明](models/time_use/mart/time_use_average_time_by_activity_and_prefecture.md) |
 | `livelihood_survey` | 国民生活基礎調査 | [説明](models/livelihood_survey/mart/livelihood_survey_average_income.md) |
 | `vital_statistics` | 人口動態調査 | [説明](docs/vital_statistics/index.md) |

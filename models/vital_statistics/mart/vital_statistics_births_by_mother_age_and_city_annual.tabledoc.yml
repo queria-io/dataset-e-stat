@@ -25,40 +25,88 @@ temporal_coverage: {start: "2015", end: "2024"}
 sources: [statistics-00450011]
 columns:
   - name: year
-    title: 年
-    description: 事象の起きた年（1月〜12月）。2015〜2024年
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 事象の起きた年（1月〜12月）。2015〜2024年
+      en: Year in which the event occurred (January to December). 2015 to 2024
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。都道府県は 13000 のように市区町村部が 000。soumu.code.municipalities の area_code と同じ体系で、各年のコードのまま入る。全国地方公共団体コード（6桁）とは別体系
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。都道府県は 13000 のように市区町村部が 000。soumu.code.municipalities の area_code と同じ体系で、各年のコードのまま入る。全国地方公共団体コード（6桁）とは別体系
+      en: Standard area code. Prefectures have 000 in the municipality part, like 13000. Same system as area_code in soumu.code.municipalities; the code of each year is used as is. A different system from the local government code (6 digits)
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称（東京都／新宿区／札幌市中央区 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（東京都／新宿区／札幌市中央区 など）
+      en: Name of the area ("東京都" (Tokyo) / "新宿区" (Shinjuku City) / "札幌市中央区" (Chuo Ward, Sapporo), etc.)
   - name: area_kind
-    title: 地域の粒度
-    description: 'prefecture=都道府県、municipality=政令指定都市以外の市町村と東京都の特別区、ward=政令指定都市の区。政令指定都市そのものの行は無い。日本全域をちょうど1回覆うのは prefecture だけ、または municipality と ward の組だけ'
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'prefecture=都道府県、municipality=政令指定都市以外の市町村と東京都の特別区、ward=政令指定都市の区。政令指定都市そのものの行は無い。日本全域をちょうど1回覆うのは prefecture だけ、または municipality と ward の組だけ'
+      en: prefecture=prefecture, municipality=cities, towns and villages other than designated cities, and Tokyo special wards, ward=ward of a designated city. There are no rows for designated cities themselves. Only prefecture, or only the combination of municipality and ward, covers all of Japan exactly once
   - name: prefecture_code
-    title: 都道府県コード
-    description: area_code の上2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: area_code の上2桁
+      en: Upper 2 digits of area_code
     entity: prefecture
   - name: mother_age_code
-    title: 母の年齢区分のコード
-    description: 原典の母の年齢区分のコード。00190=14歳以下 … 00310=50歳以上、00450=不詳
+    title:
+      ja: 母の年齢区分のコード
+      en: Mother's age category code
+    description:
+      ja: 原典の母の年齢区分のコード。00190=14歳以下 … 00310=50歳以上、00450=不詳
+      en: Mother's age group code in the source. 00190=14 years and under ... 00310=50 years and over, 00450=unknown
   - name: mother_age_class
-    title: 母の年齢区分
-    description: mother_age_code に対応する区分名（14歳以下／15～19歳／50歳以上／不詳）
+    title:
+      ja: 母の年齢区分
+      en: Mother's age category
+    description:
+      ja: mother_age_code に対応する区分名（14歳以下／15～19歳／50歳以上／不詳）
+      en: Category name corresponding to mother_age_code ("14歳以下" (14 and under) / "15～19歳" (15-19) / "50歳以上" (50 and over) / "不詳" (unknown))
   - name: mother_age_from
-    title: 母の年齢の下限
-    description: 区分の下限の年齢（歳）。14歳以下と不詳は NULL
+    title:
+      ja: 母の年齢の下限
+      en: Lower limit of mother's age
+    description:
+      ja: 区分の下限の年齢（歳）。14歳以下と不詳は NULL
+      en: Lower age limit of the category (years). NULL for 14 years and under and unknown
   - name: mother_age_to
-    title: 母の年齢の上限
-    description: 区分の上限の年齢（歳）。50歳以上と不詳は NULL
+    title:
+      ja: 母の年齢の上限
+      en: Upper limit of mother's age
+    description:
+      ja: 区分の上限の年齢（歳）。50歳以上と不詳は NULL
+      en: Upper age limit of the category (years). NULL for 50 years and over and unknown
   - name: births
-    title: 出生数
-    description: 出生数（人）。births_male と births_female の和
+    title:
+      ja: 出生数
+      en: Number of births
+    description:
+      ja: 出生数（人）。births_male と births_female の和
+      en: Number of births (persons). Sum of births_male and births_female
   - name: births_male
-    title: 出生数（男）
-    description: 男の子の出生数（人）
+    title:
+      ja: 出生数（男）
+      en: Number of births (male)
+    description:
+      ja: 男の子の出生数（人）
+      en: Number of male births (persons)
   - name: births_female
-    title: 出生数（女）
-    description: 女の子の出生数（人）
+    title:
+      ja: 出生数（女）
+      en: Number of births (female)
+    description:
+      ja: 女の子の出生数（人）
+      en: Number of female births (persons)

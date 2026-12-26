@@ -15,45 +15,95 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00250012
 columns:
   - name: as_of_date
-    title: 調査時点
-    description: 6月30日または12月31日
+    title:
+      ja: 調査時点
+      en: Time of survey
+    description:
+      ja: 6月30日または12月31日
+      en: June 30 or December 31
   - name: area_code
-    title: 標準地域コード
-    description: 5桁の都道府県コード。「未定・不詳」はNULLです。
+    title:
+      ja: 標準地域コード
+      en: Standard area code
+    description:
+      ja: 5桁の都道府県コード。「未定・不詳」はNULLです。
+      en: 5-digit prefecture code. "未定・不詳" (undecided/unknown) is NULL.
     entity: prefecture
   - name: prefecture_code
-    title: 都道府県コード
-    description: 01～47の2桁表記。「未定・不詳」はNULLです。
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 01～47の2桁表記。「未定・不詳」はNULLです。
+      en: 2-digit notation from 01 to 47. "未定・不詳" (undecided/unknown) is NULL.
     entity: prefecture
   - name: source_prefecture_code
-    title: 原表の都道府県コード
-    description: 01～47の2桁表記。48は「未定・不詳」です。
+    title:
+      ja: 原表の都道府県コード
+      en: Prefecture code in the source table
+    description:
+      ja: 01～47の2桁表記。48は「未定・不詳」です。
+      en: 2-digit notation from 01 to 47. 48 is "未定・不詳" (undecided/unknown).
   - name: prefecture
-    title: 原表の都道府県名
+    title:
+      ja: 原表の都道府県名
+      en: Prefecture name in the source table
   - name: region_code
-    title: 州コード
-    description: 国籍・地域コードの先頭2桁です。01はアジア、02はヨーロッパ、03はアフリカ、04は北アメリカ、05は南アメリカ、06はオセアニア、07は無国籍です。
+    title:
+      ja: 州コード
+      en: State code
+    description:
+      ja: 国籍・地域コードの先頭2桁です。01はアジア、02はヨーロッパ、03はアフリカ、04は北アメリカ、05は南アメリカ、06はオセアニア、07は無国籍です。
+      en: The first 2 digits of the nationality/region code. 01 is Asia, 02 Europe, 03 Africa, 04 North America, 05 South America, 06 Oceania, and 07 stateless.
   - name: nationality_code
-    title: 原表の国籍・地域コード
-    description: 州コード2桁と国籍・地域番号3桁をアンダースコアでつないだ値です。
+    title:
+      ja: 原表の国籍・地域コード
+      en: Nationality/region code in the source table
+    description:
+      ja: 州コード2桁と国籍・地域番号3桁をアンダースコアでつないだ値です。
+      en: A value joining a 2-digit region code and a 3-digit nationality/region number with an underscore.
   - name: nationality_name
-    title: 原表の国籍・地域名
+    title:
+      ja: 原表の国籍・地域名
+      en: Nationality/region name in the source table
   - name: residence_status_code
-    title: 原表の在留資格コード
+    title:
+      ja: 原表の在留資格コード
+      en: Status of residence code in the source table
   - name: residence_status_name
-    title: 原表の在留資格名
+    title:
+      ja: 原表の在留資格名
+      en: Status of residence name in the source table
   - name: sex_code
-    title: 原表の性別コード
+    title:
+      ja: 原表の性別コード
+      en: Sex code in the source table
   - name: sex
-    title: 原表の性別
+    title:
+      ja: 原表の性別
+      en: Sex in the source table
   - name: age
-    title: 年齢
-    description: 0～79は各歳、80は「80歳以上」です。
+    title:
+      ja: 年齢
+      en: Age
+    description:
+      ja: 0～79は各歳、80は「80歳以上」です。
+      en: 0-79 are single years of age, 80 is "80歳以上" (80 and over).
   - name: age_group
-    title: 年齢の5歳階級
-    description: 各歳の値から全期間で同じ表記にそろえています。80歳以上は一つの区分です。
+    title:
+      ja: 年齢の5歳階級
+      en: 5-year age group
+    description:
+      ja: 各歳の値から全期間で同じ表記にそろえています。80歳以上は一つの区分です。
+      en: Made consistent from single-year-of-age values to the same notation over the whole period. 80 years and over is one category.
   - name: resident_count
-    title: 在留外国人数（人）
+    title:
+      ja: 在留外国人数（人）
+      en: Number of foreign residents (persons)
   - name: source_sha256
-    title: 取得ファイルのSHA-256
-    description: source_files の sha256 と照合できます。
+    title:
+      ja: 取得ファイルのSHA-256
+      en: SHA-256 of the retrieved file
+    description:
+      ja: source_files の sha256 と照合できます。
+      en: Can be checked against sha256 in source_files.

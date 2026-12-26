@@ -27,37 +27,81 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0003423105
 columns:
   - name: operator_type_code
-    title: 業態コード
-    description: "業態のコード。160=計、100=ＪＲ旅客会社、110=新幹線、120=民鉄（ＪＲ以外）、130=大手、140=中小、150=公営"
+    title:
+      ja: 業態コード
+      en: Business type code
+    description:
+      ja: "業態のコード。160=計、100=ＪＲ旅客会社、110=新幹線、120=民鉄（ＪＲ以外）、130=大手、140=中小、150=公営"
+      en: Business category code. 160=total, 100=JR passenger companies, 110=Shinkansen, 120=private railways (non-JR), 130=major, 140=small and medium, 150=public
   - name: operator_type_name
-    title: 業態
-    description: "operator_type_code に対応する業態名"
+    title:
+      ja: 業態
+      en: Business type
+    description:
+      ja: "operator_type_code に対応する業態名"
+      en: Business type name corresponding to operator_type_code
   - name: operator_type_level
-    title: 業態の段
-    description: "業態の段。1=計、2=ＪＲ旅客会社・民鉄、3=新幹線・大手・中小・公営。業態をまたいで足すときは1つの段に絞る。段3の新幹線はＪＲ旅客会社の一部だけなので、段3を足してもＪＲ旅客会社にはならない"
+    title:
+      ja: 業態の段
+      en: Business type level
+    description:
+      ja: "業態の段。1=計、2=ＪＲ旅客会社・民鉄、3=新幹線・大手・中小・公営。業態をまたいで足すときは1つの段に絞る。段3の新幹線はＪＲ旅客会社の一部だけなので、段3を足してもＪＲ旅客会社にはならない"
+      en: Level of business category. 1=total, 2=JR passenger companies and private railways, 3=Shinkansen, major, small and medium, and public. When adding across categories, filter to one level. Shinkansen in level 3 is only part of the JR passenger companies, so adding level 3 does not give the JR passenger companies
   - name: operator_type_parent_code
-    title: 親の業態コード
-    description: "1つ上の業態のコード。計は NULL、ＪＲ旅客会社・民鉄は NULL、新幹線は 100、大手・中小・公営は 120"
+    title:
+      ja: 親の業態コード
+      en: Parent business type code
+    description:
+      ja: "1つ上の業態のコード。計は NULL、ＪＲ旅客会社・民鉄は NULL、新幹線は 100、大手・中小・公営は 120"
+      en: Code of the business format one level up. NULL for total, NULL for JR passenger companies and private railways, 100 for Shinkansen, 120 for major, small and medium, and public operators
   - name: ticket_type_code
-    title: 定期・定期外コード
-    description: "定期・定期外のコード。100=計、110=定期、120=定期外"
+    title:
+      ja: 定期・定期外コード
+      en: Commuter pass/non-pass code
+    description:
+      ja: "定期・定期外のコード。100=計、110=定期、120=定期外"
+      en: Regular pass / non-regular code. 100=total, 110=regular pass, 120=non-regular
   - name: ticket_type_name
-    title: 定期・定期外
-    description: "ticket_type_code に対応する名称"
+    title:
+      ja: 定期・定期外
+      en: Commuter pass/non-pass
+    description:
+      ja: "ticket_type_code に対応する名称"
+      en: Name corresponding to ticket_type_code
   - name: time
-    title: 時間軸コード
-    description: "e-Stat の時間軸コード。2024000404 が2024年4月"
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: "e-Stat の時間軸コード。2024000404 が2024年4月"
+      en: e-Stat time axis code. 2024000404 is April 2024
   - name: time_name
-    title: 時間軸名
-    description: "時間軸の名称（2024年4月 など）"
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: "時間軸の名称（2024年4月 など）"
+      en: Name of the time axis (e.g. 2024"年"4"月" (April 2024))
   - name: year
-    title: 年
-    description: "time から切り出した西暦4桁。年度ではなく暦年"
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: "time から切り出した西暦4桁。年度ではなく暦年"
+      en: 4-digit Western year extracted from time. Calendar year, not fiscal year
   - name: month
-    title: 月
-    description: "time から切り出した月（1〜12）。年度で集計するときは4月〜翌年3月を同じ年度に数える"
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: "time から切り出した月（1〜12）。年度で集計するときは4月〜翌年3月を同じ年度に数える"
+      en: Month (1-12) extracted from time. When aggregating by fiscal year, count April through the following March as the same fiscal year
   - name: passengers
-    title: 旅客数量
-    description: "その月の旅客数量（千人）。千人未満を丸めた値で、定期と定期外を足すと計と最大9千人ずれる"
+    title:
+      ja: 旅客数量
+      en: Passenger volume
+    description:
+      ja: "その月の旅客数量（千人）。千人未満を丸めた値で、定期と定期外を足すと計と最大9千人ずれる"
+      en: Passenger volume in the month (thousands of persons). Values rounded to the nearest thousand persons, so the sum of commuter pass and non-pass differs from the total by up to 9 thousand persons
 metrics:
   - {name: passengers, agg: sum, expr: passengers}

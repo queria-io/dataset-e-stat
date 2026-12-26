@@ -33,46 +33,102 @@ topics:
 sources: [files-00450041]
 columns:
   - name: survey_year
-    title: 調査年
-    description: "調査年。毎年10月1日現在の調査で、2011〜2024で欠けは無い"
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: "調査年。毎年10月1日現在の調査で、2011〜2024で欠けは無い"
+      en: Survey year. Survey as of October 1 each year, with no gaps in 2011-2024
   - name: area_kind
-    title: 地域の種別
-    description: "地域の種別。nationwide=全国、state=国（国が設置する施設）、prefecture=都道府県、designated_city=指定都市、core_city=中核市。指定都市と中核市の行があるのは2011年〜2017年調査だけ"
+    title:
+      ja: 地域の種別
+      en: Area type
+    description:
+      ja: "地域の種別。nationwide=全国、state=国（国が設置する施設）、prefecture=都道府県、designated_city=指定都市、core_city=中核市。指定都市と中核市の行があるのは2011年〜2017年調査だけ"
+      en: Type of area. nationwide=nationwide, state=national government (facilities established by the state), prefecture=prefecture, designated_city=designated city, core_city=core city. Rows for designated cities and core cities exist only for the 2011~2017 surveys
   - name: area_code
-    title: 地域コード
-    description: "統計に用いる標準地域コード（5桁）。soumu.code.municipalities の area_code と直接つながる。全国と国の行は NULL"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "統計に用いる標準地域コード（5桁）。soumu.code.municipalities の area_code と直接つながる。全国と国の行は NULL"
+      en: Standard area code used in statistics (5 digits). Joins directly to area_code in soumu.code.municipalities. NULL for nationwide and national rows
     entity: city
   - name: area_name
-    title: 地域名
-    description: "地域の名称。都道府県は原典の表記に接尾辞を補ってある（原典は2022年調査まで「青森」、2023年調査から「青森県」）"
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "地域の名称。都道府県は原典の表記に接尾辞を補ってある（原典は2022年調査まで「青森」、2023年調査から「青森県」）"
+      en: Name of the area. For prefectures, suffixes have been added to the source notation (the source has "青森" (Aomori) through the 2022 survey and "青森県" (Aomori Prefecture) from the 2023 survey)
   - name: prefecture_code
-    title: 都道府県コード
-    description: "都道府県コード（2桁）。指定都市・中核市の行にはその市が属する都道府県が入る。2017年調査までの都道府県の行は市の分を含まないので、都道府県の通年の系列はこの列で束ねて足し合わせる。全国と国の行は NULL"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "都道府県コード（2桁）。指定都市・中核市の行にはその市が属する都道府県が入る。2017年調査までの都道府県の行は市の分を含まないので、都道府県の通年の系列はこの列で束ねて足し合わせる。全国と国の行は NULL"
+      en: Prefecture code (2 digits). Rows for designated cities and core cities contain the prefecture to which the city belongs. Prefecture rows in surveys through 2017 do not include the cities' share, so for all-year series by prefecture, group by this column and add up. NULL for nationwide and national rows
     entity: prefecture
   - name: facility_code
-    title: 施設の種類の符号
-    description: "施設の種類の符号（4桁）。原典が施設の種類の名称に前置している番号。大分類の小計・内訳・再掲には付かない。2024年調査の女性自立支援施設のように、足し合わせる段にいながら符号を持たない種類もあるので、段の判定には facility_level を使う"
+    title:
+      ja: 施設の種類の符号
+      en: Code of facility type
+    description:
+      ja: "施設の種類の符号（4桁）。原典が施設の種類の名称に前置している番号。大分類の小計・内訳・再掲には付かない。2024年調査の女性自立支援施設のように、足し合わせる段にいながら符号を持たない種類もあるので、段の判定には facility_level を使う"
+      en: Facility type code (4 digits). Number that the source prefixes to the facility type name. Not attached to major category subtotals, breakdowns or also-counted rows. Some types, such as self-reliance support facilities for women in the 2024 survey, are at the summing level but have no code, so use facility_level to determine the level
   - name: facility_type
-    title: 施設の種類
-    description: "施設の種類の名称。符号は facility_code に切り出してあるので名称だけが入る。名称は年で変わる（婦人保護施設は2024年調査から女性自立支援施設、情緒障害児短期治療施設は2017年調査から児童心理治療施設）"
+    title:
+      ja: 施設の種類
+      en: Type of facility
+    description:
+      ja: "施設の種類の名称。符号は facility_code に切り出してあるので名称だけが入る。名称は年で変わる（婦人保護施設は2024年調査から女性自立支援施設、情緒障害児短期治療施設は2017年調査から児童心理治療施設）"
+      en: Name of the facility type. The code is split out into facility_code, so only the name is included. Names change by year (women's protection facilities are self-reliance support facilities for women from the 2024 survey; short-term treatment facilities for emotionally disturbed children are child psychological treatment facilities from the 2017 survey)
   - name: facility_parent
-    title: 上位の施設の種類
-    description: "原典の見出しで facility_type の 1 つ上に立つ施設の種類。保育所は保育所等の内訳、小規模保育事業所Ａ型は地域型保育事業所の内訳。一番上の段にいる種類は NULL。2014年調査までの定員・在所者数の表は見出しが1段しかなく上の段を印字しないので、符号から同じ年の別の表の大分類を当てて補ってある"
+    title:
+      ja: 上位の施設の種類
+      en: Parent facility type
+    description:
+      ja: "原典の見出しで facility_type の 1 つ上に立つ施設の種類。保育所は保育所等の内訳、小規模保育事業所Ａ型は地域型保育事業所の内訳。一番上の段にいる種類は NULL。2014年調査までの定員・在所者数の表は見出しが1段しかなく上の段を印字しないので、符号から同じ年の別の表の大分類を当てて補ってある"
+      en: Type of facility that stands one level above facility_type in the source headings. "保育所" (nursery center) is a breakdown of "保育所等" (nursery centers etc.), and "小規模保育事業所Ａ型" (small-scale childcare establishment type A) is a breakdown of "地域型保育事業所" (community-based childcare establishments). NULL for types at the top level. The capacity and enrollment tables up to the 2014 survey have only one heading level and do not print the upper level, so it is supplemented from the codes using the major categories of another table of the same year
   - name: facility_group
-    title: 施設の大分類
-    description: "施設の大分類。保護施設・老人福祉施設・障害者支援施設等・児童福祉施設等など。大分類そのものの行と、大分類に属さない種類（婦人保護施設・女性自立支援施設）は NULL。2014年調査までの定員・在所者数の表は大分類を印字しないので、符号から同じ年の別の表の大分類を当てて補ってある"
+    title:
+      ja: 施設の大分類
+      en: Major category of facility
+    description:
+      ja: "施設の大分類。保護施設・老人福祉施設・障害者支援施設等・児童福祉施設等など。大分類そのものの行と、大分類に属さない種類（婦人保護施設・女性自立支援施設）は NULL。2014年調査までの定員・在所者数の表は大分類を印字しないので、符号から同じ年の別の表の大分類を当てて補ってある"
+      en: Major category of facility, such as public assistance facilities, welfare facilities for the elderly, support facilities for persons with disabilities, etc. and child welfare facilities. NULL for the major category rows themselves and for types that belong to no major category (women's protection facilities, self-reliance support facilities for women). Capacity and resident tables up to the 2014 survey do not print the major category, so it was filled in by matching the code to the major category in another table of the same year
   - name: facility_level
-    title: 集計の段
-    description: "原典の集計表での段。type=足し合わせると全体になる段、group=大分類の小計、detail=保育所等・地域型保育事業所を割った内訳、reprint=再掲、total=全体の総数。type 以外を混ぜて足すと二重に数える"
+    title:
+      ja: 集計の段
+      en: Aggregation level
+    description:
+      ja: "原典の集計表での段。type=足し合わせると全体になる段、group=大分類の小計、detail=保育所等・地域型保育事業所を割った内訳、reprint=再掲、total=全体の総数。type 以外を混ぜて足すと二重に数える"
+      en: Level in the source tabulation table. type=level that adds up to the whole, group=subtotal of a major category, detail=breakdown of "保育所等" (nursery centers etc.) and community-based childcare establishments, reprint=relisted, total=overall total. Adding rows other than type together counts twice
   - name: operator
-    title: 経営主体
-    description: "経営主体。総数・公営・私営の3値で、公営 + 私営 = 総数"
+    title:
+      ja: 経営主体
+      en: Management body
+    description:
+      ja: "経営主体。総数・公営・私営の3値で、公営 + 私営 = 総数"
+      en: 'Management entity. Three values: total, public and private, where public + private = total'
   - name: survey_form
-    title: 調査票
-    description: "調査票。基本票は全施設、詳細票は一部が標本。定員は両方の票にあり母集団が違う。2011年調査は票が1種類しか無いので NULL"
+    title:
+      ja: 調査票
+      en: Questionnaire
+    description:
+      ja: "調査票。基本票は全施設、詳細票は一部が標本。定員は両方の票にあり母集団が違う。2011年調査は票が1種類しか無いので NULL"
+      en: Questionnaire. The basic form covers all facilities, and the detailed form is partly a sample. Capacity is in both forms, with different populations. NULL for the 2011 survey, which had only one type of form
   - name: measure
-    title: 指標
-    description: "指標。facility_count=施設数（施設・事業所）、capacity=定員（人）、occupants=在所者数（人）、fte_workers=常勤換算従事者数（人）。母子生活支援施設の定員は世帯数、在所者数は世帯人員数、有料老人ホーム（サービス付き高齢者向け住宅であるもの）の定員は戸数、助産施設の定員は認可病床数で、単位が人ではない"
+    title:
+      ja: 指標
+      en: Indicator
+    description:
+      ja: "指標。facility_count=施設数（施設・事業所）、capacity=定員（人）、occupants=在所者数（人）、fte_workers=常勤換算従事者数（人）。母子生活支援施設の定員は世帯数、在所者数は世帯人員数、有料老人ホーム（サービス付き高齢者向け住宅であるもの）の定員は戸数、助産施設の定員は認可病床数で、単位が人ではない"
+      en: 'Indicator. facility_count=number of facilities (facilities and business sites), capacity=capacity (persons), occupants=number of residents (persons), fte_workers=number of full-time equivalent workers (persons). The unit is not persons for: capacity of maternal and child living support facilities (number of households), their number of residents (number of household members), capacity of fee-charging homes for the elderly that are serviced housing for the elderly (number of dwelling units), and capacity of midwifery facilities (number of licensed beds)'
   - name: value
-    title: 値
-    description: "指標の値。その年その地域にその種類の施設が無いか、原典が値を伏せた行は NULL。負の値は無い。総数には原典が外している施設がある（定員・在所者数の総数は母子生活支援施設を含まず、2011年調査の定員はさらに助産施設を含まない）"
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: "指標の値。その年その地域にその種類の施設が無いか、原典が値を伏せた行は NULL。負の値は無い。総数には原典が外している施設がある（定員・在所者数の総数は母子生活支援施設を含まず、2011年調査の定員はさらに助産施設を含まない）"
+      en: Value of the indicator. NULL for rows where there is no facility of that type in that area that year or the source suppresses the value. There are no negative values. The total excludes some facilities in the source (total capacity and number of residents do not include maternal and child living support facilities, and capacity in the 2011 survey also excludes midwifery facilities)

@@ -27,17 +27,37 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/30
 columns:
   - name: revision
-    title: 改定年（1990）
-    description: 日本標準商品分類の改定年。1990=平成2年6月改定（第5回改定）で、e-Stat で公開されているのはこの改定だけ
+    title:
+      ja: 改定年（1990）
+      en: Revision year (1990)
+    description:
+      ja: 日本標準商品分類の改定年。1990=平成2年6月改定（第5回改定）で、e-Stat で公開されているのはこの改定だけ
+      en: Revision year of the Japan Standard Commodity Classification. 1990=revised June Heisei 2 (5th revision); this is the only revision published on e-Stat
   - name: level
-    title: 階層（コードの桁数 1〜10）
-    description: コードの桁数。1=大分類、2=中分類、3=小分類、4=細分類、5 以上はさらに細かい分類。件数を数えるときはこの列で1つの階層に絞る
+    title:
+      ja: 階層（コードの桁数 1〜10）
+      en: Level (number of code digits, 1-10)
+    description:
+      ja: コードの桁数。1=大分類、2=中分類、3=小分類、4=細分類、5 以上はさらに細かい分類。件数を数えるときはこの列で1つの階層に絞る
+      en: Number of digits of the code. 1=major group, 2=middle group, 3=minor group, 4=detailed group, 5 or more are finer classifications. When counting, narrow to one level with this column
   - name: code
-    title: 分類コード
-    description: 分類コード。1〜10桁の数字の文字列で、先頭のゼロを保つ
+    title:
+      ja: 分類コード
+      en: Classification code
+    description:
+      ja: 分類コード。1〜10桁の数字の文字列で、先頭のゼロを保つ
+      en: Classification code. A numeric string of 1 to 10 digits that keeps leading zeros
   - name: name
-    title: 項目名
-    description: 分類項目の名称
+    title:
+      ja: 項目名
+      en: Item name
+    description:
+      ja: 分類項目の名称
+      en: Name of the classification item
   - name: parent_code
-    title: 親の分類コード（大分類は NULL）
-    description: 1つ上の分類コード。中分類は直前の大分類、3桁以上はコードの先頭が一致する直近の上位の項目。大分類は NULL
+    title:
+      ja: 親の分類コード（大分類は NULL）
+      en: Parent classification code (NULL for major categories)
+    description:
+      ja: 1つ上の分類コード。中分類は直前の大分類、3桁以上はコードの先頭が一致する直近の上位の項目。大分類は NULL
+      en: Classification code one level up. For major groups, the preceding major division; for 3 or more digits, the nearest higher item whose code prefix matches. NULL for major divisions

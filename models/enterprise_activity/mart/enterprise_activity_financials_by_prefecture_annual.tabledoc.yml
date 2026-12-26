@@ -34,32 +34,72 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004062632
 columns:
   - name: fiscal_year
-    title: 年度
-    description: 実績の年度（4月始まり、西暦4桁）。調査年の前年度。2025年調査は2024年度実績
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 実績の年度（4月始まり、西暦4桁）。調査年の前年度。2025年調査は2024年度実績
+      en: Fiscal year of results (starting April, 4-digit Western year). The year before the survey year. The 2025 survey covers FY2024 results
   - name: survey_year
-    title: 調査年
-    description: 値を取った調査の年（西暦4桁）
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 値を取った調査の年（西暦4桁）
+      en: Year of the survey from which the value was taken (4-digit Western year)
   - name: industry_code
-    title: 産業コード
-    description: 産業コード。総合計=全体、000=合計（調査対象の産業）、C・E・F・G・I1・I2・J1・K1・L・M・N・O・R1=大分類（I1 卸売業・I2 小売業のように一部は大分類を分けた区分）、3桁=中分類・小分類、R2=サービス業（その他のサービス業）、Z=その他の産業。企業数では、合計（000）が大分類の和に、総合計が 000 + R2 + Z にちょうど一致する。総合計・合計・大分類・内訳が同じ列に並ぶので、絞らずに合計すると何重にも数える
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 産業コード。総合計=全体、000=合計（調査対象の産業）、C・E・F・G・I1・I2・J1・K1・L・M・N・O・R1=大分類（I1 卸売業・I2 小売業のように一部は大分類を分けた区分）、3桁=中分類・小分類、R2=サービス業（その他のサービス業）、Z=その他の産業。企業数では、合計（000）が大分類の和に、総合計が 000 + R2 + Z にちょうど一致する。総合計・合計・大分類・内訳が同じ列に並ぶので、絞らずに合計すると何重にも数える
+      en: Industry code. "総合計" (grand total)=whole, 000=total (surveyed industries), C, E, F, G, I1, I2, J1, K1, L, M, N, O, R1=major groups (some are divisions of a major group, such as I1 wholesale trade and I2 retail trade), 3 digits=intermediate and minor groups, R2=services (other services), Z=other industries. For number of enterprises, the total (000) exactly equals the sum of major groups, and the grand total exactly equals 000 + R2 + Z. Grand total, total, major groups and breakdowns are in the same column, so summing without filtering counts many times over
   - name: industry_name
-    title: 産業名
-    description: industry_code に対応する産業名
+    title:
+      ja: 産業名
+      en: Industry name
+    description:
+      ja: industry_code に対応する産業名
+      en: Industry name corresponding to industry_code
   - name: area_code
-    title: 地域コード
-    description: 都道府県のコード（5桁）。00000=全国、01000〜47000=都道府県。企業を本社のある都道府県に数えた値で、都道府県の企業数の和が全国に一致する
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 都道府県のコード（5桁）。00000=全国、01000〜47000=都道府県。企業を本社のある都道府県に数えた値で、都道府県の企業数の和が全国に一致する
+      en: Prefecture code (5 digits). 00000=nationwide, 01000-47000=prefectures. Values count enterprises in the prefecture where the head office is, and the sum of prefectural enterprise counts matches the nationwide figure
   - name: prefecture
-    title: 都道府県名
-    description: area_code に対応する名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: area_code に対応する名称
+      en: Name corresponding to area_code
   - name: measure_code
-    title: 測定項目コード
-    description: 測定項目のコード（2025年調査の表頭のコード）。表の種類ごとに振られている。2019年以前の調査の行は、表頭の並び順でこのコードに当てている
+    title:
+      ja: 測定項目コード
+      en: Measurement item code
+    description:
+      ja: 測定項目のコード（2025年調査の表頭のコード）。表の種類ごとに振られている。2019年以前の調査の行は、表頭の並び順でこのコードに当てている
+      en: Code of the measured item (column header code of the 2025 survey). Assigned per table type. Rows of surveys up to 2019 are matched to these codes by the order of the column headers
   - name: measure
-    title: 測定項目
-    description: 測定項目の名称。「資産_流動資産」のように上位の項目と「_」で連結してある。計と内訳（資産_計 と 資産_流動資産 など）が同じ列に並ぶ
+    title:
+      ja: 測定項目
+      en: Measurement item
+    description:
+      ja: 測定項目の名称。「資産_流動資産」のように上位の項目と「_」で連結してある。計と内訳（資産_計 と 資産_流動資産 など）が同じ列に並ぶ
+      en: Name of the measured item. Joined with higher-level items by "_", like "資産_流動資産" (assets_current assets). Totals and breakdowns ("資産_計" (assets_total) and "資産_流動資産", etc.) are in the same column
   - name: unit
-    title: 単位
-    description: 単位（社・事業所・人・百万円・％）
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位（社・事業所・人・百万円・％）
+      en: Unit (companies, establishments, persons, million yen, %)
   - name: value
-    title: 値
-    description: 値。原典の「-」（該当なし）と「x」（秘匿）はどちらも NULL
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 値。原典の「-」（該当なし）と「x」（秘匿）はどちらも NULL
+      en: Value. Both "-" (not applicable) and "x" (suppressed) in the source are NULL

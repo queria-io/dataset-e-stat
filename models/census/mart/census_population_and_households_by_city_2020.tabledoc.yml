@@ -26,69 +26,157 @@ temporal_coverage: {start: "2020", end: "2020"}
 sources: [statistics-00200521]
 columns:
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。census_small_area_* の市区町村行・boundary.small_area_boundaries の key_code の上位5桁・soumu.code.municipalities の area_code と同じ体系。全国地方公共団体コード（6桁）とは別体系
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。census_small_area_* の市区町村行・boundary.small_area_boundaries の key_code の上位5桁・soumu.code.municipalities の area_code と同じ体系。全国地方公共団体コード（6桁）とは別体系
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. Same system as the municipality rows of census_small_area_*, the first 5 digits of key_code in boundary.small_area_boundaries and area_code in soumu.code.municipalities. A different system from the local government code (6 digits)
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）。2000年市区町村の行は「（旧：戸井町）」のように括弧付きで入る
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）。2000年市区町村の行は「（旧：戸井町）」のように括弧付きで入る
+      en: Name of the area ("全国" (nationwide) / "東京都" (Tokyo) / "特別区部" (special ward area) / "千代田区" (Chiyoda City) / "札幌市" (Sapporo City) / "札幌市中央区" (Chuo Ward, Sapporo), etc.). Rows for year-2000 municipalities are given in parentheses, like "（旧：戸井町）" (former Toi Town)
   - name: area_level
-    title: 地域の粒度
-    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）、former_municipality=2000年（平成12年）の市区町村（2,121）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも人口の合計が全国の 126,146,099 に一致する。ward は city の内訳（例: 千代田区は特別区部の内訳）、former_municipality は現行市区町村を2000年の区域で組み替えた再掲で、いずれも足すと二重に数える'
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）、former_municipality=2000年（平成12年）の市区町村（2,121）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも人口の合計が全国の 126,146,099 に一致する。ward は city の内訳（例: 千代田区は特別区部の内訳）、former_municipality は現行市区町村を2000年の区域で組み替えた再掲で、いずれも足すと二重に数える'
+      en: Granularity of area_code. national=whole country (1), prefecture=prefecture (47), city=city and the special ward area (793), ward=ward of a designated city and special ward (198), town_village=town and village (926), former_municipality=municipality as of 2000 (Heisei 12) (2,121). Only prefecture, or only the combination of city and town_village, covers all of Japan exactly once; in either case the total of population matches the national 126,146,099. ward is a breakdown of city (e.g. Chiyoda Ward is a breakdown of the special ward area), and former_municipality is a restatement of current municipalities regrouped into the 2000 areas; adding either counts twice
   - name: parent_area
-    title: 上位地域の標準地域コード
-    description: 1つ上の階層の area_code。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL。2000年市区町村の親は都道府県で、現行の市区町村ではない
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL。2000年市区町村の親は都道府県で、現行の市区町村ではない
+      en: area_code of the level one up. The parent of a prefecture is nationwide, of a city, town or village the prefecture, of a designated city's ward that city, of a special ward the ward area (13100). NULL for nationwide. The parent of a year-2000 municipality is the prefecture, not a current municipality
   - name: population
-    title: 人口
-    description: 人口（人）。2020年10月1日現在。全国で 126,146,099
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 人口（人）。2020年10月1日現在。全国で 126,146,099
+      en: Population (persons). As of October 1, 2020. 126,146,099 nationwide
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。population_male + population_female = population が全行で成り立つ
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。population_male + population_female = population が全行で成り立つ
+      en: Male population (persons). population_male + population_female = population holds in all rows
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: households
-    title: 世帯数
-    description: 世帯数（世帯）。一般世帯と施設等の世帯の合計。全国で 55,830,154
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数（世帯）。一般世帯と施設等の世帯の合計。全国で 55,830,154
+      en: Number of households (households). Total of private households and institutional households. 55,830,154 nationwide
   - name: households_general
-    title: 一般世帯数
-    description: 一般世帯数（世帯）。全国で 55,704,949
+    title:
+      ja: 一般世帯数
+      en: Number of private households
+    description:
+      ja: 一般世帯数（世帯）。全国で 55,704,949
+      en: Number of private households (households). 55,704,949 nationwide
   - name: households_institutional
-    title: 施設等の世帯数
-    description: 施設等の世帯数（世帯）。寮・病院・施設・自衛隊営舎などに住む世帯
+    title:
+      ja: 施設等の世帯数
+      en: Number of households of institutions, etc.
+    description:
+      ja: 施設等の世帯数（世帯）。寮・病院・施設・自衛隊営舎などに住む世帯
+      en: Number of institutional households (households). Households living in dormitories, hospitals, institutions, Self-Defense Forces barracks, etc.
   - name: household_members
-    title: 世帯人員
-    description: 世帯人員（人）。全行で population と一致する（国勢調査は世帯を単位に人を数えるため）
+    title:
+      ja: 世帯人員
+      en: Household members
+    description:
+      ja: 世帯人員（人）。全行で population と一致する（国勢調査は世帯を単位に人を数えるため）
+      en: Household members (persons). Matches population in all rows (because the Population Census counts people by household)
   - name: household_members_general
-    title: 一般世帯人員
-    description: 一般世帯の世帯人員（人）。household_members_general ÷ households_general が1世帯当たり人員
+    title:
+      ja: 一般世帯人員
+      en: Private household members
+    description:
+      ja: 一般世帯の世帯人員（人）。household_members_general ÷ households_general が1世帯当たり人員
+      en: Household members of private households (persons). household_members_general ÷ households_general gives persons per household
   - name: household_members_institutional
-    title: 施設等の世帯人員
-    description: 施設等の世帯の世帯人員（人）
+    title:
+      ja: 施設等の世帯人員
+      en: Household members of institutions, etc.
+    description:
+      ja: 施設等の世帯の世帯人員（人）
+      en: Household members of institutional households (persons)
   - name: population_2015
-    title: 2015年（平成27年）の人口（組替）
-    description: 平成27年国勢調査の人口を2020年の市区町村の区域に組み替えた値（人）。東日本大震災で全町避難が続いた富岡町・大熊町・双葉町・浪江町の4町は原典が「-」で、NULL になる
+    title:
+      ja: 2015年（平成27年）の人口（組替）
+      en: Population in 2015 (Heisei 27) (reaggregated)
+    description:
+      ja: 平成27年国勢調査の人口を2020年の市区町村の区域に組み替えた値（人）。東日本大震災で全町避難が続いた富岡町・大熊町・双葉町・浪江町の4町は原典が「-」で、NULL になる
+      en: Population in the Heisei 27 Population Census reorganized to 2020 municipal areas (persons). The 4 towns of Tomioka, Okuma, Futaba, and Namie, where whole-town evacuation continued after the Great East Japan Earthquake, have "-" in the source data and are NULL
   - name: households_2015
-    title: 2015年（平成27年）の世帯数（組替）
-    description: 平成27年国勢調査の世帯数を2020年の市区町村の区域に組み替えた値（世帯）。population_2015 と同じ4町が NULL
+    title:
+      ja: 2015年（平成27年）の世帯数（組替）
+      en: Number of households in 2015 (Heisei 27) (reaggregated)
+    description:
+      ja: 平成27年国勢調査の世帯数を2020年の市区町村の区域に組み替えた値（世帯）。population_2015 と同じ4町が NULL
+      en: Number of households in the 2015 (Heisei 27) Population Census reorganized to 2020 municipal areas (households). NULL for the same 4 towns as population_2015
   - name: population_change_5y
-    title: 5年間の人口増減数
-    description: 2015年からの人口増減数（人）。population - population_2015 に等しい。ただし population_2015 が NULL の4町では原典が2015年を0として増減数を出しているため、実質的に2020年の人口そのもの（双葉町は0）で、増減として読めない
+    title:
+      ja: 5年間の人口増減数
+      en: 5-year population change
+    description:
+      ja: 2015年からの人口増減数（人）。population - population_2015 に等しい。ただし population_2015 が NULL の4町では原典が2015年を0として増減数を出しているため、実質的に2020年の人口そのもの（双葉町は0）で、増減として読めない
+      en: Change in population since 2015 (persons). Equal to population - population_2015. However, in the 4 towns where population_2015 is NULL, the original computes the change treating 2015 as 0, so it is effectively the 2020 population itself (0 for Futaba town) and cannot be read as a change
   - name: population_change_rate_5y
-    title: 5年間の人口増減率
-    description: 2015年からの人口増減率（％）。population_2015 が NULL の4町は原典も「-」で NULL
+    title:
+      ja: 5年間の人口増減率
+      en: 5-year population change rate
+    description:
+      ja: 2015年からの人口増減率（％）。population_2015 が NULL の4町は原典も「-」で NULL
+      en: Population change rate since 2015 (%). For the 4 towns where population_2015 is NULL, the original also shows "-" and it is NULL
   - name: household_change_5y
-    title: 5年間の世帯増減数
-    description: 2015年からの世帯増減数（世帯）。population_change_5y と同じく、4町では増減として読めない
+    title:
+      ja: 5年間の世帯増減数
+      en: 5-year change in number of households
+    description:
+      ja: 2015年からの世帯増減数（世帯）。population_change_5y と同じく、4町では増減として読めない
+      en: Change in households since 2015 (households). As with population_change_5y, cannot be read as a change in 4 towns
   - name: household_change_rate_5y
-    title: 5年間の世帯増減率
-    description: 2015年からの世帯増減率（％）。4町は NULL
+    title:
+      ja: 5年間の世帯増減率
+      en: 5-year household change rate
+    description:
+      ja: 2015年からの世帯増減率（％）。4町は NULL
+      en: Household change rate since 2015 (%). NULL for 4 towns
   - name: sex_ratio
-    title: 人口性比
-    description: 女100人に対する男の数。population_male ÷ population_female × 100。人口が非公表の双葉町のみ NULL
+    title:
+      ja: 人口性比
+      en: Sex ratio
+    description:
+      ja: 女100人に対する男の数。population_male ÷ population_female × 100。人口が非公表の双葉町のみ NULL
+      en: Number of males per 100 females. population_male ÷ population_female × 100. NULL only for Futaba Town, whose population is not disclosed
   - name: area_km2
-    title: 面積（参考）
-    description: 面積（km2）。北方領土と竹島を含む。全国で 377,976.41。population_density の分母はこれらを除いた面積なので、population ÷ area_km2 は population_density と一致しない（全国で約4,984km2、根室市で約95km2、隠岐の島町で約0.35km2の差）
+    title:
+      ja: 面積（参考）
+      en: Area (reference)
+    description:
+      ja: 面積（km2）。北方領土と竹島を含む。全国で 377,976.41。population_density の分母はこれらを除いた面積なので、population ÷ area_km2 は population_density と一致しない（全国で約4,984km2、根室市で約95km2、隠岐の島町で約0.35km2の差）
+      en: Area (km2). Includes the Northern Territories and Takeshima. 377,976.41 nationwide. The denominator of population_density is the area excluding these, so population ÷ area_km2 does not match population_density (difference of about 4,984km2 nationwide, about 95km2 in Nemuro City and about 0.35km2 in Okinoshima Town)
   - name: population_density
-    title: 人口密度
-    description: 1km2当たりの人口。原典の公表値で、分母は北方領土と竹島を除いた面積。人口が非公表の双葉町は 0.0 が入る（0人ではない）
+    title:
+      ja: 人口密度
+      en: Population density
+    description:
+      ja: 1km2当たりの人口。原典の公表値で、分母は北方領土と竹島を除いた面積。人口が非公表の双葉町は 0.0 が入る（0人ではない）
+      en: Population per 1km2. Published value of the original; the denominator is the area excluding the Northern Territories and Takeshima. Futaba town, whose population is undisclosed, has 0.0 (not 0 persons)

@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: ICD-10 のコード別の患者数（令和5年患者調査）
+  en: Patients by ICD-10 code (2023 Patient Survey)
+description:
+  ja: |-
+    患者調査（令和5年）の総患者数と1日あたりの推計患者数を、傷病基本分類（ICD-10 の4桁までのコード）別に全国で持つテーブルです。1行が1つのコードです。
+
+    - 3桁分類や中間分類の患者数は、category_code でまとめて合計します。小さな値は丸めで0になるので、合計は公表の総数より少し小さくなります
+    - 標本調査の推計値で、100人単位に丸められています。0 は50人未満、NULL は該当なしです
+    - 歯科の傷病・妊娠の管理・健診・予防接種などは、ICD-10 でなく患者調査の独自のコード（PA で始まる）に入ります
+  en: |-
+    The total number of patients and the estimated number of patients per day in the 2023 Patient Survey, for the nation, by basic disease classification (ICD-10 codes of up to 4 characters). Each row is one code.
+
+    - For 3-character categories and blocks, group by category_code and sum. Small values are rounded to 0, so the sums are slightly smaller than the published totals.
+    - The values are estimates from a sample survey, rounded to the nearest 100. 0 means fewer than 50 patients, and NULL means no cases.
+    - Dental diseases, pregnancy care, checkups, vaccinations, and similar are under the survey's own codes (starting with PA), not ICD-10 codes.
+topics:
+  - e-stat
+  - 患者調査
+  - 患者数
+  - 総患者数
+  - 傷病分類
+  - ICD-10
+  - 病気
+  - 入院
+  - 外来
+primary_key: [icd10_code]
+sources:
+  - id: dbview-0004025951
+    url: https://www.e-stat.go.jp/dbview?sid=0004025951
+  - id: dbview-0004026066
+    url: https://www.e-stat.go.jp/dbview?sid=0004026066
+columns:
+  - name: year
+    title: 調査年
+    description: 調査年（西暦）。令和5年の2023だけ
+  - name: icd10_code
+    title: ICD-10 のコード
+    description: 傷病基本分類のコード（E11.9 など、2013年版準拠）。code.icd10_categories とは、その code から † と * を除いて結合する。PA で始まるものは独自のコード
+  - name: category_code
+    title: 3桁分類のコード
+    description: ICD-10 の3桁分類のコード（E11 など）。PA で始まるコードでは NULL
+  - name: disease_name
+    title: 傷病名
+    description: 傷病基本分類の名称
+  - name: total_patients
+    title: 総患者数
+    description: 調査日に受診していない人も含めた、継続して医療を受けている患者数の推計（人）。入院患者数・初診外来患者数と、再来外来患者数に平均診療間隔と7分の6をかけた値の和
+  - name: patients_per_day
+    title: 推計患者数
+    description: 調査日の1日に入院か外来で医療施設を利用した患者数の推計（人）。入院と外来の和
+  - name: inpatients_per_day
+    title: 推計入院患者数
+    description: 調査日に入院していた患者数の推計（人）
+  - name: outpatients_per_day
+    title: 推計外来患者数
+    description: 調査日に外来で受診した患者数の推計（人）。初診と再来の和
+  - name: first_visit_outpatients_per_day
+    title: 推計初診外来患者数
+    description: 外来のうち初診の患者数の推計（人）
+  - name: return_visit_outpatients_per_day
+    title: 推計再来外来患者数
+    description: 外来のうち再来の患者数の推計（人）
+  - name: average_visit_interval_days
+    title: 平均診療間隔
+    description: 再来の患者の、前回の診療日から調査日までの平均日数（日）。間隔が99日以上の患者を除いて計算されている

@@ -309,6 +309,32 @@ tables:
     description: 患者調査 令和5年 都道府県編 受療率（人口10万対）傷病分類×入院－外来・施設の種類×都道府県
     statsDataId: "0004026105"
 
+  # 患者調査 令和5年 全国編 第58表 推計患者数・再来患者の平均診療間隔と、第160表 総患者数。
+  # どちらも傷病基本分類（ICD-10 のコード）別で、cat01=傷病基本分類（8,261区分）、第58表の cat02=入院－外来。
+  # 5万行と8千行で時間軸は無い。次の調査（令和8年）の扱いは上の受療率の表と同じ。
+  - name: patient_survey_patients_by_icd10
+    description: 患者調査 令和5年 全国編 第58表 推計患者数・再来患者の平均診療間隔 傷病基本分類×入院－外来
+    statsDataId: "0004025951"
+  - name: patient_survey_total_patients_by_icd10
+    description: 患者調査 令和5年 全国編 第160表 総患者数 傷病基本分類
+    statsDataId: "0004026066"
+
+  # 人口動態統計 確定数 死亡下巻 第1-2表 死亡数（死因基本分類・性別、2014年〜）。ICD-10 のコードの
+  # 範囲で4つの統計表に分かれる。cat01=性別（男・女だけで総数は無い）、cat02=死因基本分類。4表で36万行。
+  # 毎年9月ごろに同じ statsDataId へ年が足されるので、毎回全量を置き換える。
+  - name: vital_statistics_deaths_icd10_a_e
+    description: 人口動態統計 確定数 死亡数 死因基本分類・性別 ICD-10コード A～E
+    statsDataId: "0003411695"
+  - name: vital_statistics_deaths_icd10_f_n
+    description: 人口動態統計 確定数 死亡数 死因基本分類・性別 ICD-10コード F～N
+    statsDataId: "0003411696"
+  - name: vital_statistics_deaths_icd10_o_t
+    description: 人口動態統計 確定数 死亡数 死因基本分類・性別 ICD-10コード O～T
+    statsDataId: "0003411697"
+  - name: vital_statistics_deaths_icd10_v_y_u
+    description: 人口動態統計 確定数 死亡数 死因基本分類・性別 ICD-10コード V～Y、U
+    statsDataId: "0003411698"
+
   # 国民生活基礎調査 令和6年 所得 年次推移 第1表 平均所得金額・平均世帯人員・平均有業人員（全国）。
   # cat01=所得の年（1985〜2023年）、cat02=表章項目（9項目）。351セルなので毎回全量を置き換える。
   # 年次推移の表は調査年ごとに別の statsDataId で公開され、新しい表が過去の年も含むので、
@@ -406,6 +432,32 @@ tables:
       cdCat02: "0"
       cdCat03: "0"
       cdCat04: "0,1,2101,210101,210102,210103,210104,210105,210106,210107,210108,210109,210110"
+
+  # 2024年全国家計構造調査 所得資産集計 貯蓄現在高階級別の世帯数分布と1世帯当たりの年収・資産・貯蓄・負債（第6-105表）。
+  # tab=表章項目、cat01=世帯の種類（総世帯・二人以上・単身）、cat02=世帯区分、cat03=世帯主の性別、
+  # cat04=貯蓄現在高階級（平均・19区分）。世帯区分は全世帯、世帯主の性別は平均に絞る。
+  # 全セルを取ると29万セルあり、この絞りで約2.4万セルになる。
+  - name: household_structure_savings_class
+    description: 全国家計構造調査 貯蓄現在高階級別 世帯数分布と1世帯当たり年収・資産・貯蓄・負債（全国・地方・都道府県、2024年）
+    statsDataId: "0004068049"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
+    incremental: true
+    api_params:
+      cdCat02: "0"
+      cdCat03: "0"
+
+  # 2024年全国家計構造調査 所得資産集計 現住居の所有関係別の1世帯当たり資産・負債（第4-17表、全国だけの表）。
+  # tab=表章項目、cat01=世帯の種類（総世帯・二人以上・単身）、cat02=世帯区分、cat03=住宅ローン残高の有無、
+  # cat04=資産・負債の種類、cat05=現住居の所有関係。世帯区分は全世帯、住宅ローン残高の有無は平均に絞る。
+  - name: household_structure_assets_tenure
+    description: 全国家計構造調査 現住居の所有関係別 1世帯当たり資産・負債現在高（全国、2024年）
+    statsDataId: "0004056055"
+    merge_keys: [tab, cat01, cat02, cat03, cat04, cat05, area, time]
+    incremental: true
+    api_params:
+      cdTab: "04-2024,06-2024,07-2024"
+      cdCat02: "0"
+      cdCat03: "0"
 
   # 社会生活基本調査 調査票Ａ 曜日，男女，行動の種類別の生活時間（10歳以上、全国・都道府県）
   # 5年ごとの調査で、調査年ごとに統計表が別になり、軸の持ち方も違う（stg でそろえる）。

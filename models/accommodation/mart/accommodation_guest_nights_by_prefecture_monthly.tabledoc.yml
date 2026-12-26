@@ -21,24 +21,52 @@ sources:
     url: https://www.mlit.go.jp/kankocho/site-policy.html
 columns:
   - name: month
-    title: 調査月
-    description: 調査月の初日（DATE）
+    title:
+      ja: 調査月
+      en: Survey month
+    description:
+      ja: 調査月の初日（DATE）
+      en: First day of the survey month (DATE)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 宿泊施設所在地の都道府県コード（01～47の2桁表記）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 宿泊施設所在地の都道府県コード（01～47の2桁表記）
+      en: Prefecture code of the accommodation facility location (2-digit notation, 01~47)
     entity: prefecture
   - name: guest_nights
-    title: 延べ宿泊者数
-    description: 全体の延べ宿泊者数（人泊）。宿泊目的割合不詳を含みます。原表の「-」（該当数字なし）はNULLです
+    title:
+      ja: 延べ宿泊者数
+      en: Total guest nights
+    description:
+      ja: 全体の延べ宿泊者数（人泊）。宿泊目的割合不詳を含みます。原表の「-」（該当数字なし）はNULLです
+      en: Total number of overnight guests (guest-nights). Includes those whose breakdown by purpose of stay is unknown. "-" (no applicable figure) in the original table is NULL
   - name: foreign_guest_nights
-    title: 外国人延べ宿泊者数
-    description: 総数のうち国内に住所を有しない外国人宿泊者の延べ人数（人泊）。住所の有無で回答しにくい施設では国籍で回答しています。原表の「-」（該当数字なし）はNULLです
+    title:
+      ja: 外国人延べ宿泊者数
+      en: Total foreign guest nights
+    description:
+      ja: 総数のうち国内に住所を有しない外国人宿泊者の延べ人数（人泊）。住所の有無で回答しにくい施設では国籍で回答しています。原表の「-」（該当数字なし）はNULLです
+      en: Of the total, the total number of guest nights (person-nights) of foreign guests without an address in Japan. Facilities that have difficulty answering by presence of address answer by nationality. "-" (no applicable figure) in the original table is NULL
   - name: release_status
-    title: 公表区分
-    description: final は年確定ファイルに収録された当月値、second_preliminary は月次の第2次速報値
+    title:
+      ja: 公表区分
+      en: Publication category
+    description:
+      ja: final は年確定ファイルに収録された当月値、second_preliminary は月次の第2次速報値
+      en: final is the month's value recorded in the annual final file; second_preliminary is the second monthly preliminary figure
   - name: source_url
-    title: 取得ファイルのURL
-    description: 取得台帳 source_files の source_url と照合できます
+    title:
+      ja: 取得ファイルのURL
+      en: URL of the retrieved file
+    description:
+      ja: 取得台帳 source_files の source_url と照合できます
+      en: Can be checked against source_url in the retrieval ledger source_files
   - name: source_sha256
-    title: 取得ファイルのSHA-256
-    description: 同じURLの訂正を識別するため、source_files の sha256 と照合できます
+    title:
+      ja: 取得ファイルのSHA-256
+      en: SHA-256 of the retrieved file
+    description:
+      ja: 同じURLの訂正を識別するため、source_files の sha256 と照合できます
+      en: Can be checked against sha256 in source_files to identify corrections at the same URL

@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県別の山菜・たけのこ・わさび・竹・うるし・木炭などの生産量（特用林産物生産統計調査）
+  en: Production of wild plants, bamboo shoots, wasabi, bamboo, lacquer, charcoal, and more by prefecture
+description:
+  ja: |-
+    林野庁の特用林産物生産統計調査から、山菜・たけのこ・わさび・薬草・竹・桐・うるし・木炭などの生産量を、都道府県別・年別に2005年から持つテーブルです。
+
+    - 品目の量は subset IS NULL の行です。人工・天然や用途などの内訳の行が、同じ品目に並びます
+    - 単位は品目によって違います（t・kg・m3・千束 など）。unit を確かめ、単位の違う品目を足さないでください
+    - わさび・竹・桐・木炭には、種類の行と合計の行（is_subtotal = true）があります
+  en: |-
+    Production of edible wild plants, bamboo shoots, wasabi, medicinal plants, bamboo, paulownia, lacquer, charcoal, and more from the Statistics on Production of Special Forest Products of the Forestry Agency, by prefecture and year since 2005.
+
+    - Rows with subset IS NULL have the quantity of an item. Breakdown rows, such as cultivated or wild and use, are listed under the same item.
+    - Units differ by item (t, kg, m3, thousand bundles, and so on). Check unit, and do not add up items with different units.
+    - Wasabi, bamboo, paulownia, and charcoal have rows for each type and a row for the total (is_subtotal = true).
+topics:
+  - e-stat
+  - 特用林産物生産統計調査
+  - 特用林産基礎資料
+  - 林野庁
+  - 林業
+  - 山菜
+  - たけのこ
+  - わさび
+  - 竹
+  - うるし
+  - 木炭
+  - 都道府県
+sources: [files-00501004]
+columns:
+  - name: year
+    title: 年
+    description: 年（西暦4桁）
+  - name: category
+    title: 分類
+    description: たけのこ・山菜、わさび、薬草、竹、桐、うるし・木ろうなど、木炭 のどれか
+  - name: item
+    title: 品目
+    description: 品目（わらび、たけのこ、水わさび、もうそうちく、生うるし、白炭 など）。わさび・竹・桐・木炭は、種類を足した合計の行もある
+  - name: parent_item
+    title: 属する合計
+    description: この品目を足し込む合計の品目（水わさびなら わさび）。合計の無い品目と、合計の行は NULL
+  - name: is_subtotal
+    title: 合計の行
+    description: true は、種類を足した行（わさび、竹、桐、木炭）
+  - name: subset
+    title: うち内訳
+    description: 同じ品目の内訳。山菜と薬草は人工・天然、わさびは根茎・葉柄、木炭は用途（工業用・燃料用 など）。品目全体の行は NULL
+  - name: area_code
+    title: 地域コード
+    description: 地域コード（5桁）。00000=全国、XX000=都道府県
+  - name: area_name
+    title: 地域名
+    description: 地域名（全国、北海道、青森県 など）
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 都道府県コード（2桁）。01=北海道〜47=沖縄県。全国は NULL
+    entity: prefecture
+  - name: production
+    title: 生産量
+    description: 生産量。単位は unit の列。値が無いときは NULL
+  - name: unit
+    title: 単位
+    description: t、kg（生うるし）、kL（つばき油）、m3（桐）、千束（竹）、千本（2009年までのしきみ・さかき）
+  - name: symbol
+    title: 値が無い理由
+    description: -=事実のないもの、x=秘匿（調査対象が少なく公表しない）、…=調べていない・不明、空欄=原典のセルが空。値がある行は NULL
+  - name: source_sha256
+    title: 元のファイル
+    description: この行を作った Excel ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる

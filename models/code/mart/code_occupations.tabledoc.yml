@@ -27,29 +27,65 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/20
 columns:
   - name: revision
-    title: 改定年（2009 / 1997）
-    description: 日本標準職業分類の改定年。2009=平成21年12月統計基準設定、1997=平成9年12月改定。コードの意味は改定ごとに違うので、結合では必ずこの列を同じにする
+    title:
+      ja: 改定年（2009 / 1997）
+      en: Revision year (2009 / 1997)
+    description:
+      ja: 日本標準職業分類の改定年。2009=平成21年12月統計基準設定、1997=平成9年12月改定。コードの意味は改定ごとに違うので、結合では必ずこの列を同じにする
+      en: Revision year of the Japan Standard Occupational Classification. 2009=set as statistical standard in December Heisei 21, 1997=revised December Heisei 9. The meaning of codes differs by revision, so always match this column when joining
   - name: level
-    title: 階層（major / major_group / middle / minor）
-    description: 分類の階層。major=大分類、major_group=大分類の区分（平成9年改定の I-1〜I-3 だけ）、middle=中分類、minor=小分類。階層が同じ表に並ぶので、件数を数えるときはこの列で1つの階層に絞る
+    title:
+      ja: 階層（major / major_group / middle / minor）
+      en: Level (major / major_group / middle / minor)
+    description:
+      ja: 分類の階層。major=大分類、major_group=大分類の区分（平成9年改定の I-1〜I-3 だけ）、middle=中分類、minor=小分類。階層が同じ表に並ぶので、件数を数えるときはこの列で1つの階層に絞る
+      en: Classification level. major=major group, major_group=division of major groups (only I-1 to I-3 of the 1997 revision), middle=medium group, minor=minor group. Levels are mixed in the same table, so filter to one level with this column when counting
   - name: code
-    title: 分類コード
-    description: 分類コード。大分類は英字1文字、中分類は数字2桁、小分類は3桁の文字列で、先頭のゼロ（01、011 など）を保つ
+    title:
+      ja: 分類コード
+      en: Classification code
+    description:
+      ja: 分類コード。大分類は英字1文字、中分類は数字2桁、小分類は3桁の文字列で、先頭のゼロ（01、011 など）を保つ
+      en: Classification code. Strings of 1 letter for major groups, 2 digits for medium groups and 3 digits for minor groups, keeping leading zeros (01, 011, etc.)
   - name: name
-    title: 項目名
-    description: 分類項目の名称
+    title:
+      ja: 項目名
+      en: Item name
+    description:
+      ja: 分類項目の名称
+      en: Name of the classification item
   - name: parent_code
-    title: 1つ上の階層のコード（大分類は NULL）
-    description: 1つ上の階層の分類コード。中分類なら大分類の英字（平成9年改定の大分類 I の下では I-1〜I-3）、小分類なら中分類の2桁が入る。大分類は NULL
+    title:
+      ja: 1つ上の階層のコード（大分類は NULL）
+      en: Code one level up (NULL for major divisions)
+    description:
+      ja: 1つ上の階層の分類コード。中分類なら大分類の英字（平成9年改定の大分類 I の下では I-1〜I-3）、小分類なら中分類の2桁が入る。大分類は NULL
+      en: Classification code of the level one up. Holds the major division letter for major groups (I-1 to I-3 under major division I of the Heisei 9 revision) and the 2 digits of the major group for groups. NULL for major divisions
   - name: major_code
-    title: 大分類のコード
-    description: その行が属する大分類の英字。大分類の行では自分自身。大分類の文字は改定によって指す職業が違う
+    title:
+      ja: 大分類のコード
+      en: Major category code
+    description:
+      ja: その行が属する大分類の英字。大分類の行では自分自身。大分類の文字は改定によって指す職業が違う
+      en: Alphabetic letter of the major group to which the row belongs. In major group rows, the group itself. The occupations referred to by major group letters differ by revision
   - name: description
-    title: 項目の説明
-    description: 分類項目の説明の原文
+    title:
+      ja: 項目の説明
+      en: Item description
+    description:
+      ja: 分類項目の説明の原文
+      en: Original text of the description of the classification item
   - name: examples
-    title: 事例
-    description: この分類に含まれる職業の例の原文。「；」で区切られている
+    title:
+      ja: 事例
+      en: Case examples
+    description:
+      ja: この分類に含まれる職業の例の原文。「；」で区切られている
+      en: Original text of examples of occupations included in this classification. Separated by ";"
   - name: non_examples
-    title: 不適合事例
-    description: この分類に含まれない職業の例の原文。移る先の分類コードが添えられている
+    title:
+      ja: 不適合事例
+      en: Nonconformity cases
+    description:
+      ja: この分類に含まれない職業の例の原文。移る先の分類コードが添えられている
+      en: Original text of examples of occupations not included in this classification. The destination classification code is appended

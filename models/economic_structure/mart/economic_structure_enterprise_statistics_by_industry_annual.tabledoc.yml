@@ -45,32 +45,72 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004055461
 columns:
   - name: year
-    title: 調査年
-    description: 調査年（西暦4桁）。前年1年間の売上・費用を、調査年の6月1日現在の企業等について集計した値。2021年は経済センサス‐活動調査の年でこの調査が無い
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査年（西暦4桁）。前年1年間の売上・費用を、調査年の6月1日現在の企業等について集計した値。2021年は経済センサス‐活動調査の年でこの調査が無い
+      en: Survey year (4-digit Western year). Sales and expenses for the previous 1 year, aggregated for enterprises etc. as of June 1 of the survey year. There is no survey in 2021, the year of the Economic Census for Business Activity
   - name: industry_code
-    title: 産業コード
-    description: 日本標準産業分類のコード（AR=全産業、A〜R=大分類、2桁=中分類、3桁=小分類）。2024年までの表は表内の通し番号を振っていたので、名称の先頭のコードに置き換えている。2024年から産業分類の改定で小分類が増えた（562 総合スーパーマーケットなど）
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 日本標準産業分類のコード（AR=全産業、A〜R=大分類、2桁=中分類、3桁=小分類）。2024年までの表は表内の通し番号を振っていたので、名称の先頭のコードに置き換えている。2024年から産業分類の改定で小分類が増えた（562 総合スーパーマーケットなど）
+      en: Japan Standard Industrial Classification code (AR=all industries, A to R=major groups, 2 digits=intermediate groups, 3 digits=minor groups). Tables up to 2024 assigned sequential numbers within the table, so these are replaced with the code at the start of the name. From 2024, minor groups increased due to the revision of the industrial classification (562 "総合スーパーマーケット" (general merchandise supermarkets), etc.)
   - name: industry_name
-    title: 産業名
-    description: industry_code に対応する産業名。年によって読点が「，」と「、」で違う
+    title:
+      ja: 産業名
+      en: Industry name
+    description:
+      ja: industry_code に対応する産業名。年によって読点が「，」と「、」で違う
+      en: Industry name corresponding to industry_code. The comma differs by year between "，" (full-width comma) and "、" (Japanese comma)
   - name: industry_level
-    title: 産業の段
-    description: 産業の段。total=全産業（2019・2020年は E～R の産業計で、農林漁業・鉱業・建設業を含まない）、sector=農林漁業（AB）と非農林漁業（CR）、division=大分類、division_part=大分類の一部をまとめた区分（G1 など）、major_group=中分類、group=小分類、group_part=小分類の一部（32A など）。段の違う行が同じ列に並ぶので、段で絞ってから合計する
+    title:
+      ja: 産業の段
+      en: Industry level
+    description:
+      ja: 産業の段。total=全産業（2019・2020年は E～R の産業計で、農林漁業・鉱業・建設業を含まない）、sector=農林漁業（AB）と非農林漁業（CR）、division=大分類、division_part=大分類の一部をまとめた区分（G1 など）、major_group=中分類、group=小分類、group_part=小分類の一部（32A など）。段の違う行が同じ列に並ぶので、段で絞ってから合計する
+      en: Industry level. total=all industries (in 2019 and 2020, the industry total of E to R, excluding agriculture, forestry, fisheries, mining and construction), sector=agriculture, forestry and fisheries (AB) and non-agricultural industries (CR), division=major group, division_part=category combining part of a major group (G1, etc.), major_group=intermediate group, group=minor group, group_part=part of a minor group (32A, etc.). Rows of different levels are in the same column, so filter by level before summing
   - name: organization_code
-    title: 経営組織コード
-    description: 経営組織コード。0=総数、1=会社企業、2=会社以外の法人。1 の内訳が 11=株式会社・有限会社・相互会社、12=合名会社・合資会社、13=合同会社。総数と内訳が同じ列に並ぶ。個人経営は対象外
+    title:
+      ja: 経営組織コード
+      en: Business organization code
+    description:
+      ja: 経営組織コード。0=総数、1=会社企業、2=会社以外の法人。1 の内訳が 11=株式会社・有限会社・相互会社、12=合名会社・合資会社、13=合同会社。総数と内訳が同じ列に並ぶ。個人経営は対象外
+      en: Legal organization code. 0=total, 1=company enterprises, 2=corporations other than companies. The breakdown of 1 is 11=stock companies, limited companies and mutual companies, 12=general partnership companies and limited partnership companies, 13=limited liability companies (godo kaisha). Totals and breakdowns are in the same column. Sole proprietorships are not covered
   - name: organization
-    title: 経営組織
-    description: organization_code に対応する経営組織名
+    title:
+      ja: 経営組織
+      en: Business organization
+    description:
+      ja: organization_code に対応する経営組織名
+      en: Management organization name corresponding to organization_code
   - name: measure_code
-    title: 表章項目コード
-    description: 表章項目。enterprises=企業等数、sales=売上（収入）金額、merchandise_sales=年間商品販売額、wholesale_sales・retail_sales=そのうち卸売・小売販売額、total_expenses=費用総額、payroll=給与総額、taxes_and_dues=租税公課、interest_expenses=支払利息等（2020年まで）、cost_of_goods_sold=商品売上原価（2022年から）、value_added=付加価値額。原典の表章項目コードは年で振り直されているので、名前をそろえたこの列で絞る
+    title:
+      ja: 表章項目コード
+      en: Tabulated item code
+    description:
+      ja: 表章項目。enterprises=企業等数、sales=売上（収入）金額、merchandise_sales=年間商品販売額、wholesale_sales・retail_sales=そのうち卸売・小売販売額、total_expenses=費用総額、payroll=給与総額、taxes_and_dues=租税公課、interest_expenses=支払利息等（2020年まで）、cost_of_goods_sold=商品売上原価（2022年から）、value_added=付加価値額。原典の表章項目コードは年で振り直されているので、名前をそろえたこの列で絞る
+      en: Tabulated item. enterprises=number of enterprises, etc., sales=sales (revenue) amount, merchandise_sales=annual sales of goods, wholesale_sales and retail_sales=of which wholesale and retail sales, total_expenses=total expenses, payroll=total salaries, taxes_and_dues=taxes and public charges, interest_expenses=interest paid, etc. (through 2020), cost_of_goods_sold=cost of goods sold (from 2022), value_added=value added. The tabulated item codes in the original are reassigned by year, so filter by this column with unified names
   - name: measure
-    title: 表章項目名
-    description: 表章項目の名称
+    title:
+      ja: 表章項目名
+      en: Tabulated item name
+    description:
+      ja: 表章項目の名称
+      en: Name of the tabulated item
   - name: unit
-    title: 単位
-    description: 単位。企業等数は企業等、金額は百万円
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。企業等数は企業等、金額は百万円
+      en: Unit. "企業等" (enterprises etc.) for the number of enterprises etc.; million yen for amounts
   - name: value
-    title: 値
-    description: 値。原典の「-」（該当なし）と「x」（秘匿）はどちらも NULL
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 値。原典の「-」（該当なし）と「x」（秘匿）はどちらも NULL
+      en: Value. Both "-" (not applicable) and "x" (suppressed) in the source are NULL

@@ -34,34 +34,70 @@ sources:
 - census-2025-small-area
 columns:
 - name: area_code
-  title: 地域コード
-  description: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+    en: Area code. Municipalities (5 digits), town and block areas (9 digits), chome etc. (11 digits) are in the same column; 5 digits is the total of 9 digits, and 9 digits is the total of 11 digits. Same scheme as the 2020 (Reiwa 2) tables and key_code of boundary.small_area_boundaries, but these are codes for the Reiwa 7 areas, so areas whose boundaries or codes changed after 2020 do not match
   entity: small_area
 - name: area_name
-  title: 町丁・字等名称
-  description: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+  title:
+    ja: 町丁・字等名称
+    en: Town and block area name
+  description:
+    ja: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+    en: Name of the area. 5-digit rows are municipality names ("札幌市中央区" (Chuo Ward, Sapporo)); 9-digit and 11-digit rows are the municipality name followed by the town and block area name ("札幌市中央区円山" (Maruyama, Chuo Ward, Sapporo))
 - name: area_level
-  title: 地域の粒度
-  description: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+  title:
+    ja: 地域の粒度
+    en: Area granularity
+  description:
+    ja: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+    en: Granularity of area_code. municipality=municipality (5 digits), small_area=town and block area (9 digits), small_area_detail=subdivisions of town and block areas such as chome (11 digits). municipality and small_area each cover the whole area. small_area_detail exists only in areas divided into chome and the like, and does not cover the whole area
 - name: item_code
-  title: 住宅の建て方コード
-  description: 住宅の建て方のコード（4桁）。0010=主世帯数、0020=一戸建、0030=長屋建、0040=共同住宅、0050〜0080=共同住宅の階数別、0090=その他。令和7年にしか無い項目は NULL
+  title:
+    ja: 住宅の建て方コード
+    en: Type of building of dwelling code
+  description:
+    ja: 住宅の建て方のコード（4桁）。0010=主世帯数、0020=一戸建、0030=長屋建、0040=共同住宅、0050〜0080=共同住宅の階数別、0090=その他。令和7年にしか無い項目は NULL
+    en: Dwelling building type code (4 digits). 0010=number of principal households, 0020=detached house, 0030=tenement house, 0040=apartment building, 0050-0080=apartment buildings by number of stories, 0090=other. NULL for items that exist only in 2025 (Reiwa 7)
   dimension: categorical
 - name: building_type
-  title: 住宅の建て方名
-  description: 項目の名称。総数と内訳が同じ列に並ぶので、絞らずに合計すると二重に数える
+  title:
+    ja: 住宅の建て方名
+    en: Type of building of dwelling name
+  description:
+    ja: 項目の名称。総数と内訳が同じ列に並ぶので、絞らずに合計すると二重に数える
+    en: Name of the item. The total and breakdown are in the same column, so summing without filtering counts twice
   dimension: categorical
 - name: cat02
-  title: 秘匿・合算区分コード
-  description: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿
+  title:
+    ja: 秘匿・合算区分コード
+    en: Suppression/aggregation category code
+  description:
+    ja: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿
+    en: Suppression and aggregation category code. 1=none, 2=aggregation, 3=suppressed
   dimension: categorical
 - name: secrecy
-  title: 秘匿・合算区分名（無し/合算/秘匿）
-  description: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域
+  title:
+    ja: 秘匿・合算区分名（無し/合算/秘匿）
+    en: Suppression/aggregation category name (none/aggregated/suppressed)
+  description:
+    ja: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域
+    en: Category name corresponding to cat02. "合算" (combined) means an area whose value includes other areas; "秘匿" (suppressed) means an area whose value is not published and is included in the combined area
   dimension: categorical
 - name: unit
-  title: 単位
-  description: 単位。この表では常に「世帯」
+  title:
+    ja: 単位
+    en: Unit
+  description:
+    ja: 単位。この表では常に「世帯」
+    en: Unit. Always "世帯" (households) in this table
 - name: value
-  title: 主世帯数
-  description: 主世帯数（世帯）。秘匿の地域は NULL
+  title:
+    ja: 主世帯数
+    en: Number of principal households
+  description:
+    ja: 主世帯数（世帯）。秘匿の地域は NULL
+    en: Number of principal households (households). Suppressed areas are NULL

@@ -26,40 +26,88 @@ topics:
 sources: [files-00200251]
 columns:
   - name: fiscal_year
-    title: 決算年度（西暦）
-    description: 決算年度（西暦）。2014年度から収録する
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
+    description:
+      ja: 決算年度（西暦）。2014年度から収録する
+      en: Settlement fiscal year (Western year). Covered from FY2014
   - name: entity_category_code
-    title: 団体区分コード（原典）
-    description: 原典の団体区分コード。1=政令指定都市、2=特別区、8=中核市、9=施行時特例市、3・4=その他の市、5=町村
+    title:
+      ja: 団体区分コード（原典）
+      en: Organization category code (source)
+    description:
+      ja: 原典の団体区分コード。1=政令指定都市、2=特別区、8=中核市、9=施行時特例市、3・4=その他の市、5=町村
+      en: Organization category code in the source. 1=designated city, 2=special ward, 8=core city, 9=special case city at the time of enforcement, 3 and 4=other cities, 5=town or village
   - name: city_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系
+      en: Standard area code (5 digits). The first 5 digits of local_government_code; same system as census / boundary / soumu.code.municipalities
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード（6桁）
-    description: 全国地方公共団体コード（6桁・チェックデジット付き）
+    title:
+      ja: 全国地方公共団体コード（6桁）
+      en: Local government code (6 digits)
+    description:
+      ja: 全国地方公共団体コード（6桁・チェックデジット付き）
+      en: Local government code (6 digits, with check digit)
     entity: city
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県名
+      en: Prefecture name
   - name: entity_name
-    title: 市区町村名
-    description: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 市区町村名
+      en: Municipality name
   - name: fiscal_capacity_index
-    title: 財政力指数
-    description: "財政力指数。基準財政収入額を基準財政需要額で割った値の3か年平均で、小数第2位まで。原典は100倍した整数で持ち、ここで100で割っている（2024年度の実測: 飛島村1.99、武蔵野市1.57、千代田区0.85、夕張市0.19で、1を超えるのは1741市区町村のうち74）。3か年平均なので、普通交付税の交付・不交付を単年度で判定した結果とは一致しない。対象の3か年は年度ごとに1年ずつ動く"
+    title:
+      ja: 財政力指数
+      en: Financial capability index
+    description:
+      ja: "財政力指数。基準財政収入額を基準財政需要額で割った値の3か年平均で、小数第2位まで。原典は100倍した整数で持ち、ここで100で割っている（2024年度の実測: 飛島村1.99、武蔵野市1.57、千代田区0.85、夕張市0.19で、1を超えるのは1741市区町村のうち74）。3か年平均なので、普通交付税の交付・不交付を単年度で判定した結果とは一致しない。対象の3か年は年度ごとに1年ずつ動く"
+      en: 'Financial capability index. 3-year average of standard financial revenue divided by standard financial demand, to 2 decimal places. The original holds it as an integer multiplied by 100, and it is divided by 100 here (measured for fiscal 2024: Tobishima Village 1.99, Musashino City 1.57, Chiyoda Ward 0.85, Yubari City 0.19; 74 of 1741 municipalities exceed 1). Because it is a 3-year average, it does not match a single-year judgment of whether ordinary local allocation tax is granted. The 3 years covered shift by one year each fiscal year'
   - name: standard_fiscal_scale
-    title: 標準財政規模（千円）
-    description: 標準財政規模（千円）。通常の状態で入る一般財源の規模。実質収支比率や実質公債費比率の分母になる
+    title:
+      ja: 標準財政規模（千円）
+      en: Standard fiscal scale (thousand yen)
+    description:
+      ja: 標準財政規模（千円）。通常の状態で入る一般財源の規模。実質収支比率や実質公債費比率の分母になる
+      en: Standard financial scale (thousand yen). Scale of general revenue received in normal conditions. Denominator of the real balance ratio and the real debt service ratio
   - name: standard_tax_revenue
-    title: 標準税収入額等（千円）
-    description: 標準税収入額等（千円）。標準的な税率で見込まれる地方税収に地方譲与税などを加えた額
+    title:
+      ja: 標準税収入額等（千円）
+      en: Standard tax revenue, etc. (thousand yen)
+    description:
+      ja: 標準税収入額等（千円）。標準的な税率で見込まれる地方税収に地方譲与税などを加えた額
+      en: Standard tax revenue, etc. (thousand yen). Local tax revenue expected at standard tax rates plus local transfer taxes, etc.
   - name: standard_revenue
-    title: 基準財政収入額（千円）
-    description: 基準財政収入額（千円）。地方交付税の算定で収入として見込む額。標準税収入額等の75%が基本
+    title:
+      ja: 基準財政収入額（千円）
+      en: Standard financial revenue (thousand yen)
+    description:
+      ja: 基準財政収入額（千円）。地方交付税の算定で収入として見込む額。標準税収入額等の75%が基本
+      en: Standard financial revenue (thousand yen). Revenue expected in calculating the local allocation tax. Basically 75% of the standard tax revenue, etc.
   - name: standard_demand
-    title: 基準財政需要額（千円）
-    description: 基準財政需要額（千円）。地方交付税の算定で必要と見込む額。基準財政需要額が基準財政収入額を上回る分が普通交付税のもとになる
+    title:
+      ja: 基準財政需要額（千円）
+      en: Standard financial demand (thousand yen)
+    description:
+      ja: 基準財政需要額（千円）。地方交付税の算定で必要と見込む額。基準財政需要額が基準財政収入額を上回る分が普通交付税のもとになる
+      en: Standard financial need (thousand yen). Amount deemed necessary in calculating the local allocation tax. The excess of standard financial need over standard financial revenue is the basis of the ordinary allocation tax
   - name: extraordinary_bond_limit
-    title: 臨時財政対策債発行可能額（千円）
-    description: 臨時財政対策債発行可能額（千円）。普通交付税の不足分を地方債に振り替えた枠で、標準財政規模に含まれる
+    title:
+      ja: 臨時財政対策債発行可能額（千円）
+      en: Issuable amount of temporary financial countermeasure bonds (thousand yen)
+    description:
+      ja: 臨時財政対策債発行可能額（千円）。普通交付税の不足分を地方債に振り替えた枠で、標準財政規模に含まれる
+      en: Issuable amount of extraordinary financial measures bonds (thousand yen). Quota that shifts the shortfall in ordinary local allocation tax to local bonds; included in the standard financial scale

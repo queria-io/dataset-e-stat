@@ -24,6 +24,13 @@ Check updates を実行し、`days` で探す日数を、`dry_run` で issue を
 対象 CSV を取り直します。ファイル内容の変更は取得時の SHA-256 で記録します。
 範囲と検査条件は[交通事故統計月報](docs/traffic_accident/index.md)に記載しています。
 
+漁業・養殖業生産統計、木材統計調査、特用林産物生産統計調査は、統計表データベースに無い年があるので Excel を取得します。
+2024年（きのこは2025年）までの統計表 ID は `fishery_forestry_files.yml` に載せ、それより新しい年は e-Stat のファイル一覧から
+毎回探します。知らない見出しや、年の抜けがあると止まります（`pipelines/estat_files.py`）。
+
+全国がん登録の年齢階級別罹患数（22-A）は、毎日 e-Stat のファイル一覧からすべての年の Excel を探して取得します。
+26 部位がそろわない年や、年齢階級の和が総数と合わない行があると止まります（`pipelines/cancer_registry.py`）。
+
 宿泊旅行統計調査の第2表は、日次 Apply が観光庁の公表ページから年確定と第2次速報の Excel を取得します。
 年確定が公表された年は全12か月を置き換えます。[宿泊旅行統計調査](docs/accommodation/index.md)に収録範囲と検査条件を記載しています。
 
@@ -94,6 +101,10 @@ Check updates はこれと比べます。
 総務省統計局のページで Excel が配られます。年ごとの Excel の URL は `scripts/business_register_catalog.py` が
 公表ページから読みます。`catalog_modified_date` には Excel の Last-Modified（日本時間の日付）の最も新しいものを書き、
 Check updates はこれと比べます。新しい年次フレームの公表ページが増えたときも、この日付が進みます。
+
+令和6年経済センサス‐基礎調査の参考表（economic_census_2024 グループ、`economic_census.establishments_by_industry_and_city_2024`）は、
+e-Stat のファイル（Excel）で配られる 1 回だけの調査です。Check updates では見張りません。`local_tables.yml` の
+`sha256` と違うファイルが返ると fetch が止まります。
 
 ### 在留外国人統計
 

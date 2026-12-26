@@ -14,26 +14,54 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/files?layout=dataset&toukei=00130002&tstat=000001032727
 columns:
   - name: month
-    title: 調査月
-    description: 調査月の初日（DATE）
+    title:
+      ja: 調査月
+      en: Survey month
+    description:
+      ja: 調査月の初日（DATE）
+      en: First day of the survey month (DATE)
   - name: prefecture_code
     entity: prefecture
-    title: 都道府県コード
-    description: 01～47の2桁表記
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 01～47の2桁表記
+      en: 2-digit notation from 01 to 47
   - name: source_region_code
-    title: 原表の地域コード
-    description: 表4-1に記載されたコード。表記の桁数と、一部の岩手・宮城の県名と一致しない値も保存しています
+    title:
+      ja: 原表の地域コード
+      en: Area code in the source table
+    description:
+      ja: 表4-1に記載されたコード。表記の桁数と、一部の岩手・宮城の県名と一致しない値も保存しています
+      en: Code listed in Table 4-1. The number of digits as written, and values that do not match some Iwate and Miyagi prefecture names, are also preserved
   - name: source_prefecture_name
-    title: 原表の都道府県名
-    description: 警察庁の略称。北海道は「北海道 計」の行を北海道と表示します
+    title:
+      ja: 原表の都道府県名
+      en: Prefecture name in the source table
+    description:
+      ja: 警察庁の略称。北海道は「北海道 計」の行を北海道と表示します
+      en: National Police Agency abbreviation. For Hokkaido, the "北海道 計" (Hokkaido total) row is shown as Hokkaido
   - name: accident_count_provisional
-    title: 人身事故の発生件数（速報値）
+    title:
+      ja: 人身事故の発生件数（速報値）
+      en: Number of traffic accidents resulting in injury or death (preliminary)
   - name: fatality_count_final
-    title: 事故から24時間以内の死者数（表4-1の確定値）
+    title:
+      ja: 事故から24時間以内の死者数（表4-1の確定値）
+      en: Number of deaths within 24 hours of the accident (final figures of Table 4-1)
   - name: injured_count_provisional
-    title: 負傷者数（速報値）
+    title:
+      ja: 負傷者数（速報値）
+      en: Number of injured (preliminary)
   - name: stat_infid
-    title: e-Stat の統計表ファイル ID
+    title:
+      ja: e-Stat の統計表ファイル ID
+      en: e-Stat statistical table file ID
   - name: source_sha256
-    title: 取得ファイルの SHA-256
-    description: source_files の sha256 と照合できます
+    title:
+      ja: 取得ファイルの SHA-256
+      en: SHA-256 of the retrieved file
+    description:
+      ja: source_files の sha256 と照合できます
+      en: Can be checked against sha256 in source_files

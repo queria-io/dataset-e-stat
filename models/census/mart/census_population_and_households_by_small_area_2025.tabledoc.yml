@@ -34,69 +34,153 @@ sources:
 - census-2025-small-area
 columns:
 - name: area_code
-  title: 地域コード
-  description: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+    en: Area code. Municipalities (5 digits), town and block areas (9 digits), chome etc. (11 digits) are in the same column; 5 digits is the total of 9 digits, and 9 digits is the total of 11 digits. Same scheme as the 2020 (Reiwa 2) tables and key_code of boundary.small_area_boundaries, but these are codes for the Reiwa 7 areas, so areas whose boundaries or codes changed after 2020 do not match
   entity: small_area
 - name: area_name
-  title: 町丁・字等名称
-  description: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+  title:
+    ja: 町丁・字等名称
+    en: Town and block area name
+  description:
+    ja: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+    en: Name of the area. 5-digit rows are municipality names ("札幌市中央区" (Chuo Ward, Sapporo)); 9-digit and 11-digit rows are the municipality name followed by the town and block area name ("札幌市中央区円山" (Maruyama, Chuo Ward, Sapporo))
 - name: area_level
-  title: 地域の粒度
-  description: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+  title:
+    ja: 地域の粒度
+    en: Area granularity
+  description:
+    ja: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+    en: Granularity of area_code. municipality=municipality (5 digits), small_area=town and block area (9 digits), small_area_detail=subdivisions of town and block areas such as chome (11 digits). municipality and small_area each cover the whole area. small_area_detail exists only in areas divided into chome and the like, and does not cover the whole area
 - name: population
-  title: 人口
-  description: 人口（人）。2025年10月1日現在。秘匿は無い
+  title:
+    ja: 人口
+    en: Population
+  description:
+    ja: 人口（人）。2025年10月1日現在。秘匿は無い
+    en: Population (persons). As of October 1, 2025. No suppressed values
 - name: population_male
-  title: 人口（男）
-  description: 男の人口（人）。秘匿は無い
+  title:
+    ja: 人口（男）
+    en: Population (male)
+  description:
+    ja: 男の人口（人）。秘匿は無い
+    en: Male population (persons). Nothing is suppressed
 - name: population_female
-  title: 人口（女）
-  description: 女の人口（人）。秘匿は無い
+  title:
+    ja: 人口（女）
+    en: Population (female)
+  description:
+    ja: 女の人口（人）。秘匿は無い
+    en: Female population (persons). No suppression
 - name: households
-  title: 世帯数
-  description: 世帯数（世帯）。一般世帯と施設等の世帯の合計。秘匿は無い
+  title:
+    ja: 世帯数
+    en: Number of households
+  description:
+    ja: 世帯数（世帯）。一般世帯と施設等の世帯の合計。秘匿は無い
+    en: Number of households (households). Total of private households and institutional households. No suppression
 - name: cat02
-  title: 秘匿・合算区分コード
-  description: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿。population・population_male・population_female・households 以外の列に当てはまる
+  title:
+    ja: 秘匿・合算区分コード
+    en: Suppression/aggregation category code
+  description:
+    ja: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿。population・population_male・population_female・households 以外の列に当てはまる
+    en: Suppression and aggregation category code. 1=none, 2=aggregation, 3=suppressed. Applies to columns other than population, population_male, population_female and households
   dimension: categorical
 - name: secrecy
-  title: 秘匿・合算区分名（無し/合算/秘匿）
-  description: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域。population・population_male・population_female・households 以外の列に当てはまる
+  title:
+    ja: 秘匿・合算区分名（無し/合算/秘匿）
+    en: Suppression/aggregation category name (none/aggregated/suppressed)
+  description:
+    ja: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域。population・population_male・population_female・households 以外の列に当てはまる
+    en: Category name corresponding to cat02. "合算" (combined) means an area whose value includes other areas; "秘匿" (suppressed) means an area whose value is not published and is included in the combined area. Applies to columns other than population, population_male, population_female and households
   dimension: categorical
 - name: merged_into_area_code
-  title: 合算先の地域コード
-  description: 秘匿の地域の値を含む地域の area_code。町丁・字等の内訳がそれぞれ別の地域に合算されて合算先が1つに決まらない町丁・字等と、秘匿でない地域は NULL
+  title:
+    ja: 合算先の地域コード
+    en: Area code of the merge target
+  description:
+    ja: 秘匿の地域の値を含む地域の area_code。町丁・字等の内訳がそれぞれ別の地域に合算されて合算先が1つに決まらない町丁・字等と、秘匿でない地域は NULL
+    en: area_code of the area that includes the values of suppressed areas. NULL for town and block areas whose breakdowns are each aggregated into different areas so the aggregation target cannot be determined as one, and for areas that are not suppressed
   entity: small_area
 - name: population_japanese
-  title: 日本人人口
-  description: 日本人の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 日本人人口
+    en: Japanese population
+  description:
+    ja: 日本人の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Population of Japanese nationals (persons). NULL for suppressed areas; areas with aggregation include the amounts for suppressed areas
 - name: population_japanese_male
-  title: 日本人人口（男）
-  description: 日本人の男の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 日本人人口（男）
+    en: Japanese population (male)
+  description:
+    ja: 日本人の男の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Male population of Japanese nationals (persons). NULL for suppressed areas; areas with aggregation include the amounts for suppressed areas
 - name: population_japanese_female
-  title: 日本人人口（女）
-  description: 日本人の女の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 日本人人口（女）
+    en: Japanese population (female)
+  description:
+    ja: 日本人の女の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Female population of Japanese nationals (persons). NULL for suppressed areas; areas with aggregation include the amounts for suppressed areas
 - name: population_foreign
-  title: 外国人人口
-  description: 外国人の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 外国人人口
+    en: Foreign population
+  description:
+    ja: 外国人の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Foreign population (persons). NULL for suppressed areas; combined areas include the figures of suppressed areas
 - name: population_foreign_male
-  title: 外国人人口（男）
-  description: 外国人の男の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 外国人人口（男）
+    en: Foreign population (male)
+  description:
+    ja: 外国人の男の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Male foreign population (persons). NULL for suppressed areas; combined areas include the figures of suppressed areas
 - name: population_foreign_female
-  title: 外国人人口（女）
-  description: 外国人の女の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 外国人人口（女）
+    en: Foreign population (female)
+  description:
+    ja: 外国人の女の人口（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Female foreign population (persons). NULL for suppressed areas; combined areas include the figures of suppressed areas
 - name: average_age
-  title: 平均年齢
-  description: 平均年齢（歳）。年齢不詳を除いて算出した公表値。秘匿の地域と人のいない地域は NULL
+  title:
+    ja: 平均年齢
+    en: Average age
+  description:
+    ja: 平均年齢（歳）。年齢不詳を除いて算出した公表値。秘匿の地域と人のいない地域は NULL
+    en: Average age (years). Published value calculated excluding unknown ages. NULL for suppressed areas and areas with no people
 - name: households_general
-  title: 一般世帯数
-  description: 一般世帯数（世帯）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 一般世帯数
+    en: Number of private households
+  description:
+    ja: 一般世帯数（世帯）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Number of private households (households). Suppressed areas are NULL, and merged areas include the portion of the suppressed areas
 - name: households_institutional
-  title: 施設等の世帯数
-  description: 施設等の世帯数（世帯）。寮・病院・施設・自衛隊営舎などに住む世帯。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 施設等の世帯数
+    en: Number of households of institutions, etc.
+  description:
+    ja: 施設等の世帯数（世帯）。寮・病院・施設・自衛隊営舎などに住む世帯。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Number of institutional households (households). Households living in dormitories, hospitals, institutions, Self-Defense Forces barracks, etc. NULL for suppressed areas; areas with aggregation include the amounts for suppressed areas
 - name: household_members_general
-  title: 一般世帯人員
-  description: 一般世帯の世帯人員（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 一般世帯人員
+    en: Private household members
+  description:
+    ja: 一般世帯の世帯人員（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Household members of private households (persons). Suppressed areas are NULL, and merged areas include the portion of the suppressed areas
 - name: household_members_institutional
-  title: 施設等の世帯人員
-  description: 施設等の世帯の世帯人員（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+  title:
+    ja: 施設等の世帯人員
+    en: Household members of institutions, etc.
+  description:
+    ja: 施設等の世帯の世帯人員（人）。秘匿の地域は NULL で、合算の地域は秘匿の地域の分を含む
+    en: Household members of institutional households (persons). NULL for suppressed areas; areas with aggregation include the amounts for suppressed areas

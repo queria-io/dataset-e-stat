@@ -33,44 +33,100 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0003326163
 columns:
   - name: survey_time
-    title: 調査期コード
-    description: 調査期のコード（YYYY00MMMM。2026000709 = 2026年7〜9月期の調査）
+    title:
+      ja: 調査期コード
+      en: Survey period code
+    description:
+      ja: 調査期のコード（YYYY00MMMM。2026000709 = 2026年7〜9月期の調査）
+      en: Code of the survey period (YYYY00MMMM. 2026000709 = survey for July-September 2026)
   - name: survey_name
-    title: 調査期
-    description: 調査期の名称（2026年7〜9月期 など）
+    title:
+      ja: 調査期
+      en: Survey period
+    description:
+      ja: 調査期の名称（2026年7〜9月期 など）
+      en: Name of the survey period (July-September 2026, etc.)
   - name: survey_year
-    title: 調査年
-    description: 調査期の暦年
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査期の暦年
+      en: Calendar year of the survey period
   - name: survey_quarter
-    title: 調査四半期
-    description: 調査期の暦年の四半期（1=1〜3月期 … 4=10〜12月期）
+    title:
+      ja: 調査四半期
+      en: Survey quarter
+    description:
+      ja: 調査期の暦年の四半期（1=1〜3月期 … 4=10〜12月期）
+      en: Quarter of the calendar year of the survey period (1=January-March … 4=October-December)
   - name: outlook_table
-    title: 見通しの表
-    description: 当年度見通し または 翌年度見通し（1〜3月期の調査だけ）。1〜3月期の調査では同じ年度が両方の表にあるが、値は一致しない
+    title:
+      ja: 見通しの表
+      en: Outlook table
+    description:
+      ja: 当年度見通し または 翌年度見通し（1〜3月期の調査だけ）。1〜3月期の調査では同じ年度が両方の表にあるが、値は一致しない
+      en: Current fiscal year forecast or next fiscal year forecast (January-March survey only). In the January-March survey, the same fiscal year appears in both tables, but the values do not match
   - name: fiscal_year
-    title: 年度
-    description: 実際の年度（4月始まり）。原典の前年度・当年度・翌年度を、調査期から読み替えた
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 実際の年度（4月始まり）。原典の前年度・当年度・翌年度を、調査期から読み替えた
+      en: Actual fiscal year (starting April). The source's previous, current, and next fiscal years, converted based on the survey period
   - name: half
-    title: 期
-    description: 上期・下期・通期。上期・下期は2019年1〜3月期の調査まで。それより後は通期だけ
+    title:
+      ja: 期
+      en: Period
+    description:
+      ja: 上期・下期・通期。上期・下期は2019年1〜3月期の調査まで。それより後は通期だけ
+      en: '"上期" (first half), "下期" (second half), "通期" (full year). First half and second half are up to the January-March 2019 survey. After that, full year only'
   - name: industry_code
-    title: 業種コード
-    description: 業種コード。10=全産業、20=製造業、240=非製造業、それ以外は製造業・非製造業の内訳。全産業・製造業・非製造業と内訳が同じ列に並ぶ。「（2008年度まで）」「（2009年度から）」の付いた業種は、その期間の調査にだけ値がある。この期間は調査期の年度で、fiscal_year とは違う（2009年1〜3月期の調査の翌年度見通しでは、fiscal_year 2009 に「（2008年度まで）」の業種が出る）
+    title:
+      ja: 業種コード
+      en: Industry code
+    description:
+      ja: 業種コード。10=全産業、20=製造業、240=非製造業、それ以外は製造業・非製造業の内訳。全産業・製造業・非製造業と内訳が同じ列に並ぶ。「（2008年度まで）」「（2009年度から）」の付いた業種は、その期間の調査にだけ値がある。この期間は調査期の年度で、fiscal_year とは違う（2009年1〜3月期の調査の翌年度見通しでは、fiscal_year 2009 に「（2008年度まで）」の業種が出る）
+      en: Industry code. 10=all industries, 20=manufacturing, 240=non-manufacturing, others are breakdowns of manufacturing and non-manufacturing. All industries, manufacturing, non-manufacturing and breakdowns are in the same column. Industries marked "（2008年度まで）" (up to FY2008) or "（2009年度から）" (from FY2009) have values only in surveys of that period. This period refers to the fiscal year of the survey round, which differs from fiscal_year (in the next-fiscal-year outlook of the January-March 2009 survey, industries marked "（2008年度まで）" appear under fiscal_year 2009)
   - name: industry_name
-    title: 業種名
-    description: industry_code に対応する業種名
+    title:
+      ja: 業種名
+      en: Industry name
+    description:
+      ja: industry_code に対応する業種名
+      en: Industry name corresponding to industry_code
   - name: industry_level
-    title: 業種の段
-    description: 業種の段（1=全産業、2=製造業・非製造業、3=内訳）
+    title:
+      ja: 業種の段
+      en: Industry level
+    description:
+      ja: 業種の段（1=全産業、2=製造業・非製造業、3=内訳）
+      en: Industry level (1=all industries, 2=manufacturing and non-manufacturing, 3=breakdown)
   - name: item
-    title: 項目
-    description: 売上高・経常利益と、設備投資（ソフトウェアを含む、土地を除く など4種）
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 売上高・経常利益と、設備投資（ソフトウェアを含む、土地を除く など4種）
+      en: Net sales, ordinary profit, and capital investment (4 types such as including software and excluding land)
   - name: measure
-    title: 表章項目
-    description: 金額 または 前年同期比
+    title:
+      ja: 表章項目
+      en: Tabulated item
+    description:
+      ja: 金額 または 前年同期比
+      en: Amount or ratio to the same period of the previous year
   - name: unit
-    title: 単位
-    description: 金額は百万円、前年同期比は %
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 金額は百万円、前年同期比は %
+      en: Amounts are in million yen, and the ratio to the same period of the previous year is in %
   - name: value
-    title: 値
-    description: 値。原典の空欄は NULL
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 値。原典の空欄は NULL
+      en: Value. Blanks in the source are NULL

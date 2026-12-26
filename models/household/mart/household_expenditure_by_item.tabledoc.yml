@@ -27,51 +27,111 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0004023605
 columns:
   - name: item_code
-    title: 品目コード
-    description: 品目コード（9桁）。001100000=消費支出、010000000〜100000000 が10大費目、以下が費目・品目。総額・費目・品目が同じ列に混在するので、item_level か item_code を絞らずに集計すると重複する
+    title:
+      ja: 品目コード
+      en: Item code
+    description:
+      ja: 品目コード（9桁）。001100000=消費支出、010000000〜100000000 が10大費目、以下が費目・品目。総額・費目・品目が同じ列に混在するので、item_level か item_code を絞らずに集計すると重複する
+      en: Item code (9 digits). 001100000=consumption expenditure, 010000000~100000000 are the 10 major expense groups, and the rest are expense groups and items. Totals, expense groups, and items are mixed in one column, so aggregating without filtering item_level or item_code double-counts
     dimension: categorical
   - name: item_name
-    title: 品目名
-    description: item_code に対応する品目名。「1.1.1 米」のように分類番号が前置される
+    title:
+      ja: 品目名
+      en: Item name
+    description:
+      ja: item_code に対応する品目名。「1.1.1 米」のように分類番号が前置される
+      en: Item name corresponding to item_code. The classification number is prefixed, as in "1.1.1 米" (rice)
     dimension: categorical
   - name: item_level
-    title: 品目階層
-    description: 品目階層の深さ（1〜5）。level=1 は22項目あり、消費支出・10大費目・財・サービス支出計・世帯人員などが同居しているので、level=1 を足し上げても消費支出にはならない
+    title:
+      ja: 品目階層
+      en: Item level
+    description:
+      ja: 品目階層の深さ（1〜5）。level=1 は22項目あり、消費支出・10大費目・財・サービス支出計・世帯人員などが同居しているので、level=1 を足し上げても消費支出にはならない
+      en: Depth of the item hierarchy (1~5). level=1 has 22 entries, where consumption expenditure, the 10 major expense groups, total goods and services expenditure, number of household members, and others coexist, so summing level=1 does not give consumption expenditure
   - name: item_parent
-    title: 上位品目コード
-    description: 1つ上の階層の item_code。level=1 の22項目は NULL。階層は消費支出を根とする1本の木ではなく、財・サービス支出計や教養娯楽関係費のような別集計も根を持たない
+    title:
+      ja: 上位品目コード
+      en: Parent item code
+    description:
+      ja: 1つ上の階層の item_code。level=1 の22項目は NULL。階層は消費支出を根とする1本の木ではなく、財・サービス支出計や教養娯楽関係費のような別集計も根を持たない
+      en: item_code of the level one up. NULL for the 22 level=1 items. The hierarchy is not a single tree rooted at consumption expenditure; separate aggregations such as total expenditure on goods and services and culture and recreation related expenses also have no root
   - name: cat02
-    title: 世帯区分コード
-    description: 世帯区分コード。03=二人以上の世帯（2000年〜）、04=そのうち勤労者世帯、01=二人以上の世帯（農林漁家世帯を除く／1985〜2007年,2017年）、02=そのうち勤労者世帯。括弧内は e-Stat の区分名だが、実際は 01/02 が1985〜2017年、03/04 が2000年〜で、2000〜2017年は両方に行がある。絞らずに集計するとその18年を二重に数える。地域別の内訳を持つのは 03 だけで、勤労者世帯には全国の行しか無い
+    title:
+      ja: 世帯区分コード
+      en: Household category code
+    description:
+      ja: 世帯区分コード。03=二人以上の世帯（2000年〜）、04=そのうち勤労者世帯、01=二人以上の世帯（農林漁家世帯を除く／1985〜2007年,2017年）、02=そのうち勤労者世帯。括弧内は e-Stat の区分名だが、実際は 01/02 が1985〜2017年、03/04 が2000年〜で、2000〜2017年は両方に行がある。絞らずに集計するとその18年を二重に数える。地域別の内訳を持つのは 03 だけで、勤労者世帯には全国の行しか無い
+      en: Household category code. 03=two-or-more-person households (from 2000), 04=of which workers' households, 01=two-or-more-person households (excluding agriculture, forestry and fishery households / 1985-2007, 2017), 02=of which workers' households. The text in parentheses is the e-Stat category name, but in fact 01/02 are 1985-2017 and 03/04 are from 2000, with rows in both for 2000-2017. Aggregating without filtering double counts those 18 years. Only 03 has a breakdown by area; workers' households have only national rows
     dimension: categorical
   - name: household_type
-    title: 世帯区分名
-    description: cat02 に対応する世帯区分名
+    title:
+      ja: 世帯区分名
+      en: Household category name
+    description:
+      ja: cat02 に対応する世帯区分名
+      en: Household category name corresponding to cat02
     dimension: categorical
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。00000=全国、01003 のような形式が県庁所在市・政令市で、全国を除くと53地域中52市。都道府県別は無い。標準地域コードとは別体系で、市の標準地域コードは area_name の先頭に付いている。cpi.price_indexes_by_item とは市のコードが違う（札幌市は household が 01003、cpi が 01A01）ので、価格と突き合わせるときは area_code ではなく area_name で結合する
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。00000=全国、01003 のような形式が県庁所在市・政令市で、全国を除くと53地域中52市。都道府県別は無い。標準地域コードとは別体系で、市の標準地域コードは area_name の先頭に付いている。cpi.price_indexes_by_item とは市のコードが違う（札幌市は household が 01003、cpi が 01A01）ので、価格と突き合わせるときは area_code ではなく area_name で結合する
+      en: Area code (5 digits). 00000=nationwide, formats like 01003 are prefectural capitals and designated cities; excluding nationwide, 52 of the 53 areas are cities. There is no breakdown by prefecture. A scheme separate from the standard area code; the city's standard area code is prefixed to area_name. City codes differ from cpi.price_indexes_by_item (Sapporo is 01003 in household and 01A01 in cpi), so when matching with prices, join on area_name rather than area_code
   - name: area_name
-    title: 地域名
-    description: area_code に対応する地域名。全国は名称のみ、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: area_code に対応する地域名。全国は名称のみ、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
+      en: Area name corresponding to area_code. Nationwide is the name only; cities are prefixed with the 5-digit standard area code, as in "01100 札幌市" (Sapporo City). Tokyo is "13100 東京都区部" (Ku-area of Tokyo), one row combining the special wards
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード。月次は 2024000101（2024年1月）、年次は 2024000000 の形で衝突しない
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード。月次は 2024000101（2024年1月）、年次は 2024000000 の形で衝突しない
+      en: Time axis code. Monthly is in the form 2024000101 (January 2024) and annual is 2024000000, so they do not collide
   - name: time_name
-    title: 時間軸名
-    description: 時間軸の名称。「2024年」（年次）と「2024年1月」（月次）が混在する
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: 時間軸の名称。「2024年」（年次）と「2024年1月」（月次）が混在する
+      en: Name of the time axis. "2024年" (annual) and "2024年1月" (monthly) are mixed
   - name: frequency
-    title: 時間軸の粒度
-    description: 時間軸の粒度。月次 または 年次。月次と年次を足すと二重に数えるので、集計の前にどちらかで絞る
+    title:
+      ja: 時間軸の粒度
+      en: Time axis granularity
+    description:
+      ja: 時間軸の粒度。月次 または 年次。月次と年次を足すと二重に数えるので、集計の前にどちらかで絞る
+      en: Granularity of the time axis. "月次" (monthly) or "年次" (annual). Adding monthly and annual double counts, so filter to one of them before aggregating
   - name: year
-    title: 年
-    description: time から切り出した西暦4桁
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: time から切り出した西暦4桁
+      en: 4-digit Western year extracted from time
   - name: month
-    title: 月
-    description: time から切り出した月（1〜12）。年次の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: time から切り出した月（1〜12）。年次の行は NULL
+      en: Month (1-12) extracted from time. NULL in annual rows
   - name: unit
-    title: 単位
-    description: 単位。支出金額の品目は「円」。円でないのは世帯数分布の「一万分比」、集計世帯数・調整集計世帯数の「世帯」、世帯人員など人数の「人」、世帯主の年齢の「歳」、持家率などの「％」の5種で、これらは支出ではなく年次も合計ではない
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。支出金額の品目は「円」。円でないのは世帯数分布の「一万分比」、集計世帯数・調整集計世帯数の「世帯」、世帯人員など人数の「人」、世帯主の年齢の「歳」、持家率などの「％」の5種で、これらは支出ではなく年次も合計ではない
+      en: 'Unit. "円" (yen) for expenditure amount items. The non-yen units are 5 kinds: "一万分比" (ratio per 10,000) for the distribution of households, "世帯" (households) for the numbers of tabulated and adjusted tabulated households, "人" (persons) for numbers of people such as household members, "歳" (years of age) for the age of the household head, and "％" for home ownership rates etc.; these are not expenditures, and are not annual totals either'
   - name: value
-    title: 統計値
-    description: 統計値。元データが非数値だった場合は NULL
+    title:
+      ja: 統計値
+      en: Statistical value
+    description:
+      ja: 統計値。元データが非数値だった場合は NULL
+      en: Statistical value. NULL if the source data was non-numeric
