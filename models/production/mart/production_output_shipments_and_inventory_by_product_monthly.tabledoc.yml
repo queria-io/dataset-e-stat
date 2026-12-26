@@ -31,47 +31,107 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00550200
 columns:
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード（YYYY00MMMM。2026000808 = 2026年8月）
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード（YYYY00MMMM。2026000808 = 2026年8月）
+      en: Time axis code (YYYY00MMMM. 2026000808 = August 2026)
   - name: year
-    title: 年
-    description: 暦年（西暦4桁）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 暦年（西暦4桁）
+      en: Calendar year (4-digit Western year)
   - name: month
-    title: 月
-    description: 月（1〜12）
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 月（1〜12）
+      en: Month (1 to 12)
   - name: form_code
-    title: 調査票番号
-    description: 調査票の番号（4桁。1010 = 鉄鋼月報（その１） など）
+    title:
+      ja: 調査票番号
+      en: Questionnaire number
+    description:
+      ja: 調査票の番号（4桁。1010 = 鉄鋼月報（その１） など）
+      en: Number of the questionnaire (4 digits. 1010 = monthly report on iron and steel (part 1), etc.)
   - name: form_name
-    title: 調査票名
-    description: 調査票の名前（鉄鋼月報（その１）銑鉄・フェロアロイ・粗鋼… など）
+    title:
+      ja: 調査票名
+      en: Questionnaire name
+    description:
+      ja: 調査票の名前（鉄鋼月報（その１）銑鉄・フェロアロイ・粗鋼… など）
+      en: Name of the questionnaire ("鉄鋼月報（その１）銑鉄・フェロアロイ・粗鋼…" (monthly report on iron and steel (part 1), pig iron, ferroalloys, crude steel…), etc.)
   - name: category
-    title: 項目
-    description: 品目の項目（製品・原材料・労務・生産能力 など）
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 品目の項目（製品・原材料・労務・生産能力 など）
+      en: Entry of the product item (product, raw material, labor, production capacity, etc.)
   - name: product_code
-    title: 品目番号
-    description: 調査票の中の品目の番号（4桁）。調査票をまたいで同じ番号が出るので、form_code と組で使う。調査票の改正で年の切れ目に別の品目へ振り直されることがある（3010/0106 は2022年がポリエステル短繊維、2026年がポリエチレン長繊維）ので、年をまたいで系列にするときは品目名も確かめる
+    title:
+      ja: 品目番号
+      en: Item number
+    description:
+      ja: 調査票の中の品目の番号（4桁）。調査票をまたいで同じ番号が出るので、form_code と組で使う。調査票の改正で年の切れ目に別の品目へ振り直されることがある（3010/0106 は2022年がポリエステル短繊維、2026年がポリエチレン長繊維）ので、年をまたいで系列にするときは品目名も確かめる
+      en: Number of the commodity item in the questionnaire (4 digits). The same number appears across questionnaires, so use it in combination with form_code. Revisions of questionnaires may reassign it to a different item at a year boundary (3010/0106 is polyester staple fiber in 2022 and polyethylene filament in 2026), so also check the item name when building series across years
   - name: product_name
-    title: 品目名
-    description: 品目の名前。合計・中間計の品目も同じ列に並ぶ（原典の「参考資料(中間計項目一覧)」）
+    title:
+      ja: 品目名
+      en: Item name
+    description:
+      ja: 品目の名前。合計・中間計の品目も同じ列に並ぶ（原典の「参考資料(中間計項目一覧)」）
+      en: 'Product item name. Total and subtotal items are in the same column (see "参考資料(中間計項目一覧)" (reference material: list of subtotal items) in the source)'
   - name: item_symbol
-    title: アイテム記号
-    description: 品目の中のアイテムの記号（A・B…）
+    title:
+      ja: アイテム記号
+      en: Item symbol
+    description:
+      ja: 品目の中のアイテムの記号（A・B…）
+      en: Item letter within the product item (A, B...)
   - name: item_name
-    title: アイテム名
-    description: 生産数量・販売金額・月末在庫などの名前。調査票ごとに名前と並びが違う
+    title:
+      ja: アイテム名
+      en: Item name
+    description:
+      ja: 生産数量・販売金額・月末在庫などの名前。調査票ごとに名前と並びが違う
+      en: Names such as production quantity, sales value and end-of-month inventory. Names and order differ by survey form
   - name: unit
-    title: 単位
-    description: 単位（t・kl・台・千円・人 など）。アイテムごとに違うので、アイテムをまたいで足さない。同じ品目でも年によって単位が変わることがある（6121/0119 は2023年まで t、2024年から kg）
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位（t・kl・台・千円・人 など）。アイテムごとに違うので、アイテムをまたいで足さない。同じ品目でも年によって単位が変わることがある（6121/0119 は2023年まで t、2024年から kg）
+      en: Unit (t, kl, units, thousand yen, persons, etc.). It differs by item, so do not add across items. The unit may change by year even for the same item (6121/0119 is in t up to 2023 and kg from 2024)
   - name: value
-    title: 値
-    description: 値。原典の「X」（秘匿）は NULL。品種振替・投入（石油製品）は負の値がある
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 値。原典の「X」（秘匿）は NULL。品種振替・投入（石油製品）は負の値がある
+      en: Value. "X" (suppressed) in the source is NULL. Product transfers and inputs (petroleum products) have negative values
   - name: source_sha256
-    title: 元のファイル
-    description: この行を作った Excel ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: この行を作った Excel ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる
+      en: sha256 of the Excel file that produced this row. Joining with sha256 in source_files gives the URL and date and time of retrieval
   - name: source_sheet
-    title: 元のシート
-    description: この行を読んだシートの名前（実数表）
+    title:
+      ja: 元のシート
+      en: Source sheet
+    description:
+      ja: この行を読んだシートの名前（実数表）
+      en: Name of the sheet from which this row was read (actual numbers table)
   - name: source_row
-    title: 元の行番号
-    description: この行を読んだシートの行番号（1 から）
+    title:
+      ja: 元の行番号
+      en: Source row number
+    description:
+      ja: この行を読んだシートの行番号（1 から）
+      en: Row number of the sheet from which this row was read (starting from 1)

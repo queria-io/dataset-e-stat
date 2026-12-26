@@ -28,36 +28,80 @@ temporal_coverage: {start: "2020", end: "2020"}
 sources: [statistics-00200521]
 columns:
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code と同じ体系で、そちらの部分集合（2000年市区町村の再掲を除いた1,965地域）
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code と同じ体系で、そちらの部分集合（2000年市区町村の再掲を除いた1,965地域）
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. Same system as area_code in population_and_households_by_city_2020 and a subset of it (1,965 areas excluding the also-counted municipalities as of 2000)
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／東京都／特別区部／千代田区／札幌市／札幌市中央区 など）
+      en: Name of the area ("全国" (nationwide) / "東京都" (Tokyo) / "特別区部" (special ward area) / "千代田区" (Chiyoda City) / "札幌市" (Sapporo City) / "札幌市中央区" (Chuo Ward, Sapporo), etc.)
   - name: area_level
-    title: 地域の粒度
-    description: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも15歳以上人口の合計が全国の 108,258,569 に一致する。ward は city の内訳（例: 千代田区は特別区部の内訳）で、足すと二重に数える'
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'area_code の粒度。national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（793）、ward=政令指定都市の区と特別区（198）、town_village=町村（926）。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけで、どちらも15歳以上人口の合計が全国の 108,258,569 に一致する。ward は city の内訳（例: 千代田区は特別区部の内訳）で、足すと二重に数える'
+      en: Granularity of area_code. national=whole country (1), prefecture=prefecture (47), city=city and the special ward area (793), ward=ward of a designated city and special ward (198), town_village=town and village (926). Only prefecture, or only the combination of city and town_village, covers all of Japan exactly once; in either case the total of the population aged 15 and over matches the national 108,258,569. ward is a breakdown of city (e.g. Chiyoda Ward is a breakdown of the special ward area), and adding it counts twice
   - name: parent_area
-    title: 上位地域の標準地域コード
-    description: 1つ上の階層の area_code。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。都道府県の親は全国、市・町村の親は都道府県、政令指定都市の区の親はその市、特別区の親は特別区部（13100）。全国は NULL
+      en: area_code of the level one up. The parent of a prefecture is nationwide, of a city, town or village the prefecture, of a designated city's ward that city, of a special ward the ward area (13100). NULL for nationwide
   - name: sex_code
-    title: 男女コード
-    description: 男女のコード。0=総数、1=男、2=女。同じ地域・同じ労働力状態で 男 + 女 = 総数 が全行で成り立つため、絞らずに合計すると2倍になる
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: 男女のコード。0=総数、1=男、2=女。同じ地域・同じ労働力状態で 男 + 女 = 総数 が全行で成り立つため、絞らずに合計すると2倍になる
+      en: Sex code. 0=total, 1=male, 2=female. male + female = total holds in all rows for the same area and labor force status, so summing without filtering doubles the value
   - name: sex
-    title: 男女
-    description: sex_code に対応する区分名（総数／男／女）
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: sex_code に対応する区分名（総数／男／女）
+      en: Category name corresponding to sex_code (total / male / female)
   - name: labor_status_code
-    title: 労働力状態コード
-    description: "労働力状態のコード。0=総数、1=労働力人口、11=就業者、111/112/113/114=就業者の内訳（主に仕事／家事のほか仕事／通学のかたわら仕事／休業者）、12=完全失業者、2=非労働力人口、21/22/23=非労働力人口の内訳（家事／通学／その他）、3=労働力状態「不詳」。総数と大区分と内訳が同じ列に混在する"
+    title:
+      ja: 労働力状態コード
+      en: Labor force status code
+    description:
+      ja: "労働力状態のコード。0=総数、1=労働力人口、11=就業者、111/112/113/114=就業者の内訳（主に仕事／家事のほか仕事／通学のかたわら仕事／休業者）、12=完全失業者、2=非労働力人口、21/22/23=非労働力人口の内訳（家事／通学／その他）、3=労働力状態「不詳」。総数と大区分と内訳が同じ列に混在する"
+      en: Labour force status code. 0=total, 1=labor force, 11=employed persons, 111/112/113/114=breakdown of employed persons (mainly working / working besides housework / working besides attending school / temporarily absent from work), 12=totally unemployed persons, 2=not in the labor force, 21/22/23=breakdown of persons not in the labor force (housework / attending school / other), 3=labor force status "不詳" (unknown). Totals, major categories and breakdowns are mixed in the same column
   - name: labor_status
-    title: 労働力状態
-    description: labor_status_code に対応する区分名。内訳の名称は原典どおり括弧付き（「（就業者）休業者」など）
+    title:
+      ja: 労働力状態
+      en: Labor force status
+    description:
+      ja: labor_status_code に対応する区分名。内訳の名称は原典どおり括弧付き（「（就業者）休業者」など）
+      en: 'Category name corresponding to labor_status_code. Breakdown names are parenthesized as in the source ("（就業者）休業者" (employed: persons temporarily not at work), etc.)'
   - name: labor_status_level
-    title: 労働力状態の階層
-    description: "労働力状態の階層の深さ。1=総数と大区分（労働力人口・非労働力人口・労働力状態「不詳」）、2=その内訳（就業者・完全失業者・家事・通学・その他）、3=就業者の内訳。合計に使えるのは labor_status_level = 1 かつ labor_status_code <> '0' の3行で、その和が総数に一致する"
+    title:
+      ja: 労働力状態の階層
+      en: Labor force status level
+    description:
+      ja: "労働力状態の階層の深さ。1=総数と大区分（労働力人口・非労働力人口・労働力状態「不詳」）、2=その内訳（就業者・完全失業者・家事・通学・その他）、3=就業者の内訳。合計に使えるのは labor_status_level = 1 かつ labor_status_code <> '0' の3行で、その和が総数に一致する"
+      en: Depth of the labour force status hierarchy. 1=total and major categories (labor force, not in the labor force, labor force status "不詳" (unknown)), 2=their breakdown (employed persons, totally unemployed persons, housework, attending school, other), 3=breakdown of employed persons. Only the 3 rows with labor_status_level = 1 and labor_status_code <> '0' can be used for totals, and their sum matches the total
   - name: unit
-    title: 単位
-    description: 単位。この表では常に「人」
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。この表では常に「人」
+      en: Unit. Always "人" (persons) in this table
   - name: value
-    title: 人口
-    description: 15歳以上人口（人）。2020年10月1日現在。原典が「-」の区分は NULL。内訳の合計が総数と一致することから、「-」は該当者がいない（0人）ことを表す。全町避難が続いた双葉町だけは39行すべてが「-」で、全項目が NULL になる
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 15歳以上人口（人）。2020年10月1日現在。原典が「-」の区分は NULL。内訳の合計が総数と一致することから、「-」は該当者がいない（0人）ことを表す。全町避難が続いた双葉町だけは39行すべてが「-」で、全項目が NULL になる
+      en: Population aged 15 and over (persons). As of October 1, 2020. Categories shown as "-" in the original are NULL. Since the sum of the breakdown matches the total, "-" means there is no applicable person (0 persons). Only Futaba town, where the whole-town evacuation continued, has "-" in all 39 rows, and all items are NULL

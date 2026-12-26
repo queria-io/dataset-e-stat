@@ -25,34 +25,74 @@ topics:
 sources: [files-00450091]
 columns:
   - name: year
-    title: 調査年
-    description: 調査年（西暦4桁）。2020〜2025
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査年（西暦4桁）。2020〜2025
+      en: Survey year (4-digit Western year). 2020-2025
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。00000=全国、XX000=都道府県
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。00000=全国、XX000=都道府県
+      en: Area code (5 digits). 00000=nationwide, XX000=prefecture
     entity: prefecture
   - name: area_name
-    title: 地域名
-    description: 地域名（全国、北海道、青森県 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域名（全国、北海道、青森県 など）
+      en: Area name ("全国" (nationwide), "北海道" (Hokkaido), "青森県" (Aomori Prefecture), etc.)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 都道府県コード（2桁）。全国は NULL
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 都道府県コード（2桁）。全国は NULL
+      en: Prefecture code (2 digits). NULL for nationwide
     entity: prefecture
   - name: industry_code
-    title: 産業コード
-    description: 日本標準産業分類の大分類コード（C〜R の1文字）。原典の列は C〜R の16区分で、A 農業，林業・B 漁業・S 公務の列は無い
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 日本標準産業分類の大分類コード（C〜R の1文字）。原典の列は C〜R の16区分で、A 農業，林業・B 漁業・S 公務の列は無い
+      en: Japan Standard Industrial Classification major group code (one letter from C to R). The source columns are 16 divisions C to R; there are no columns for A agriculture and forestry, B fisheries or S government
   - name: industry
-    title: 産業
-    description: industry_code に対応する産業名
+    title:
+      ja: 産業
+      en: Industry
+    description:
+      ja: industry_code に対応する産業名
+      en: Industry name corresponding to industry_code
   - name: sex_code
-    title: 男女コード
-    description: 男女コード。0=男女計、1=男、2=女。男女計と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: 男女コード。0=男女計、1=男、2=女。男女計と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+      en: Sex code. 0=both sexes, 1=male, 2=female. Both-sexes totals and breakdowns are in the same column, so aggregating without filtering double counts
   - name: sex
-    title: 男女
-    description: sex_code に対応する名称
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: sex_code に対応する名称
+      en: Name corresponding to sex_code
   - name: scheduled_earnings
-    title: 所定内給与額
-    description: 所定内給与額（千円）。6月分の月額で、残業代などの超過労働給与額を含まない。原典で「-」のセルは NULL
+    title:
+      ja: 所定内給与額
+      en: Scheduled cash earnings
+    description:
+      ja: 所定内給与額（千円）。6月分の月額で、残業代などの超過労働給与額を含まない。原典で「-」のセルは NULL
+      en: Scheduled cash earnings (thousand yen). Monthly amount for June, not including overtime earnings such as overtime pay. Cells with "-" in the source data are NULL
   - name: annual_special_earnings
-    title: 年間賞与その他特別給与額
-    description: 年間賞与その他特別給与額（千円）。調査前年1年間の賞与・期末手当などの合計。原典で「-」のセルは NULL
+    title:
+      ja: 年間賞与その他特別給与額
+      en: Annual bonuses and other special salary payments
+    description:
+      ja: 年間賞与その他特別給与額（千円）。調査前年1年間の賞与・期末手当などの合計。原典で「-」のセルは NULL
+      en: Annual bonuses and other special salary payments (thousand yen). Total of bonuses, term-end allowances, etc. for the year before the survey. Cells with "-" in the source data are NULL

@@ -27,58 +27,130 @@ topics:
 sources: [files-00200251]
 columns:
   - name: fiscal_year
-    title: 決算年度（西暦）
-    description: 決算年度（西暦）。1989年度から収録する
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
+    description:
+      ja: 決算年度（西暦）。1989年度から収録する
+      en: Settlement fiscal year (Western year). Covered from FY1989
   - name: survey_scope
-    title: 調査表の区分（prefecture / municipality）
-    description: どちらの調査表から来た行か。prefecture=都道府県分、municipality=市町村分（一部事務組合を含む）。どちらの調査表にも「合計(全国)」の行が1本ずつ入る
+    title:
+      ja: 調査表の区分（prefecture / municipality）
+      en: Survey table category (prefecture / municipality)
+    description:
+      ja: どちらの調査表から来た行か。prefecture=都道府県分、municipality=市町村分（一部事務組合を含む）。どちらの調査表にも「合計(全国)」の行が1本ずつ入る
+      en: Which survey form the row came from. prefecture=prefectural portion, municipality=municipal portion (including partial-affairs associations). Each survey form contains 1 "合計(全国)" (total, nationwide) row
   - name: entity_kind
-    title: 団体の種別（prefecture / municipality / association / total）
-    description: 団体の種別。prefecture=都道府県、municipality=市区町村、association=一部事務組合・広域連合、total=その調査表の合計(全国)。市区町村と組合を絞らずに合計すると、市区町村が組合に出す負担金を二重に数える
+    title:
+      ja: 団体の種別（prefecture / municipality / association / total）
+      en: Organization type (prefecture / municipality / association / total)
+    description:
+      ja: 団体の種別。prefecture=都道府県、municipality=市区町村、association=一部事務組合・広域連合、total=その調査表の合計(全国)。市区町村と組合を絞らずに合計すると、市区町村が組合に出す負担金を二重に数える
+      en: Type of body. prefecture=prefecture, municipality=municipality, association=partial-affairs association or wide-area union, total=total of the survey table (nationwide). Summing without filtering out municipalities or associations double-counts the contributions municipalities pay to associations
   - name: entity_category_code
-    title: 団体区分コード（原典）
-    description: 原典の団体区分コード。1=政令指定都市、2=特別区、8=中核市、9=施行時特例市、3・4=その他の市、5=町村、6・7=一部事務組合・広域連合。都道府県分と、1990〜2000年度調査の組合の一部では空欄。空欄の年でも団体コードの3桁目が8・9なら組合にあたる
+    title:
+      ja: 団体区分コード（原典）
+      en: Organization category code (source)
+    description:
+      ja: 原典の団体区分コード。1=政令指定都市、2=特別区、8=中核市、9=施行時特例市、3・4=その他の市、5=町村、6・7=一部事務組合・広域連合。都道府県分と、1990〜2000年度調査の組合の一部では空欄。空欄の年でも団体コードの3桁目が8・9なら組合にあたる
+      en: Organization category code in the source. 1=designated city, 2=special ward, 8=core city, 9=special case city at the time of enforcement, 3 and 4=other cities, 5=town or village, 6 and 7=partial-affairs associations and wide-area unions. Blank for prefecture data and some associations in the FY1990 to FY2000 surveys. Even in blank years, it is an association if the 3rd digit of the organization code is 8 or 9
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系。合計(全国)の行では NULL。一部事務組合は市区町村ではないのでこのコードで soumu.code.municipalities を引いても当たらない
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系。合計(全国)の行では NULL。一部事務組合は市区町村ではないのでこのコードで soumu.code.municipalities を引いても当たらない
+      en: Standard area code (5 digits). The first 5 digits of local_government_code; same system as census / boundary / soumu.code.municipalities. NULL in total (nationwide) rows. Partial-affairs associations are not municipalities, so looking up soumu.code.municipalities with this code does not match
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード（6桁）
-    description: 全国地方公共団体コード（6桁・チェックデジット付き）。原典の団体コードを6桁に統一したもの。合計(全国)の行では NULL
+    title:
+      ja: 全国地方公共団体コード（6桁）
+      en: Local government code (6 digits)
+    description:
+      ja: 全国地方公共団体コード（6桁・チェックデジット付き）。原典の団体コードを6桁に統一したもの。合計(全国)の行では NULL
+      en: Local government code (6 digits, with check digit). The organization code in the source unified to 6 digits. NULL in total (nationwide) rows
     entity: city
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県名。合計(全国)の行では NULL
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県名。合計(全国)の行では NULL
+      en: Prefecture name. NULL for total (nationwide) rows
   - name: entity_name
-    title: 団体名
-    description: 団体名。1990〜2000年度調査の一部事務組合には名称が入らない行があり、その場合は NULL
+    title:
+      ja: 団体名
+      en: Organization name
+    description:
+      ja: 団体名。1990〜2000年度調査の一部事務組合には名称が入らない行があり、その場合は NULL
+      en: Body name. Some rows for partial-affairs associations in the FY1990~2000 surveys have no name, in which case NULL
   - name: revenue_total
-    title: 歳入総額（千円）
-    description: 歳入総額（千円）。普通会計の決算額
+    title:
+      ja: 歳入総額（千円）
+      en: Total revenue (thousand yen)
+    description:
+      ja: 歳入総額（千円）。普通会計の決算額
+      en: Total revenue (thousand yen). Settlement amount of the ordinary account
   - name: expenditure_total
-    title: 歳出総額（千円）
-    description: 歳出総額（千円）。普通会計の決算額
+    title:
+      ja: 歳出総額（千円）
+      en: Total expenditure (thousand yen)
+    description:
+      ja: 歳出総額（千円）。普通会計の決算額
+      en: Total expenditure (thousand yen). Settlement amount of the ordinary account
   - name: balance
-    title: 歳入歳出差引（千円）
-    description: 歳入歳出差引（千円）。歳入総額 - 歳出総額
+    title:
+      ja: 歳入歳出差引（千円）
+      en: Balance of revenue and expenditure (thousand yen)
+    description:
+      ja: 歳入歳出差引（千円）。歳入総額 - 歳出総額
+      en: Difference between revenue and expenditure (thousand yen). Total revenue - total expenditure
   - name: carryover_resources
-    title: 翌年度に繰り越すべき財源（千円）
-    description: 翌年度に繰り越すべき財源（千円）。翌年度へ繰り越した事業に充てる分で、当年度の収支からは差し引く
+    title:
+      ja: 翌年度に繰り越すべき財源（千円）
+      en: Financial resources to be carried over to the next fiscal year (thousand yen)
+    description:
+      ja: 翌年度に繰り越すべき財源（千円）。翌年度へ繰り越した事業に充てる分で、当年度の収支からは差し引く
+      en: Financial resources to be carried forward to the next fiscal year (thousand yen). Allocated to projects carried forward to the next fiscal year, and deducted from the current fiscal year balance
   - name: real_balance
-    title: 実質収支（千円）
-    description: 実質収支（千円）。歳入歳出差引 - 翌年度に繰り越すべき財源。負なら赤字決算
+    title:
+      ja: 実質収支（千円）
+      en: Real balance (thousand yen)
+    description:
+      ja: 実質収支（千円）。歳入歳出差引 - 翌年度に繰り越すべき財源。負なら赤字決算
+      en: Real balance (thousand yen). Revenue-expenditure balance - financial resources to be carried over to the next fiscal year. Negative means a deficit settlement
   - name: single_year_balance
-    title: 単年度収支（千円）
-    description: 単年度収支（千円）。当年度の実質収支 - 前年度の実質収支
+    title:
+      ja: 単年度収支（千円）
+      en: Single fiscal year balance (thousand yen)
+    description:
+      ja: 単年度収支（千円）。当年度の実質収支 - 前年度の実質収支
+      en: Single-year balance (thousand yen). Real balance of the current fiscal year - real balance of the previous fiscal year
   - name: reserve_fund
-    title: 積立金（千円）
-    description: 積立金（千円）。当年度に基金へ積み立てた額
+    title:
+      ja: 積立金（千円）
+      en: Reserve funds (thousand yen)
+    description:
+      ja: 積立金（千円）。当年度に基金へ積み立てた額
+      en: Reserves (thousand yen). Amount added to the fund in the current fiscal year
   - name: early_redemption
-    title: 繰上償還金（千円）
-    description: 繰上償還金（千円）。地方債を約定より前倒しで返した額
+    title:
+      ja: 繰上償還金（千円）
+      en: Early redemption amount (thousand yen)
+    description:
+      ja: 繰上償還金（千円）。地方債を約定より前倒しで返した額
+      en: Advance redemption payments (thousand yen). Amount of local bonds repaid ahead of the contracted schedule
   - name: reserve_fund_drawdown
-    title: 積立金取崩し額（千円）
-    description: 積立金取崩し額（千円）。当年度に基金から取り崩した額
+    title:
+      ja: 積立金取崩し額（千円）
+      en: Reserve fund withdrawals (thousand yen)
+    description:
+      ja: 積立金取崩し額（千円）。当年度に基金から取り崩した額
+      en: Reserve fund drawdown (thousand yen). Amount drawn from the fund in the current fiscal year
   - name: real_single_year_balance
-    title: 実質単年度収支（千円）
-    description: 実質単年度収支（千円）。単年度収支 + 積立金 + 繰上償還金 - 積立金取崩し額。積立と繰上償還を実質の黒字として戻し、取崩しを赤字の穴埋めとして差し引いた収支
+    title:
+      ja: 実質単年度収支（千円）
+      en: Real single fiscal year balance (thousand yen)
+    description:
+      ja: 実質単年度収支（千円）。単年度収支 + 積立金 + 繰上償還金 - 積立金取崩し額。積立と繰上償還を実質の黒字として戻し、取崩しを赤字の穴埋めとして差し引いた収支
+      en: Real single-year balance (thousand yen). Single-year balance + reserve fund contributions + advance redemption - reserve fund withdrawals. The balance with contributions and advance redemption added back as real surplus and withdrawals deducted as covering deficits

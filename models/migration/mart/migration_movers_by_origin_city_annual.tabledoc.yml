@@ -55,52 +55,116 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0004044293
 columns:
   - name: year
-    title: 年
-    description: 西暦の年。1月から12月までの移動を積んだ年次の値で、年度ではない
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 西暦の年。1月から12月までの移動を積んだ年次の値で、年度ではない
+      en: Western calendar year. Annual value accumulating moves from January to December, not by fiscal year
   - name: origin_code
-    title: 前住地の標準地域コード（5桁）
-    description: 移動前の住所地（前住地）の地域コード（5桁）。標準地域コード（6桁）とは桁が違う。soumu.code.municipalities の area_code・movers_by_city_annual の area と同じ体系。00005=総数、99000=その他の県、末尾999=その他の市町村、政令指定都市コード+99（01199 など）=その他の区。この表では前住地が相手の地域で、総数とその他の行を持つ
+    title:
+      ja: 前住地の標準地域コード（5桁）
+      en: Standard area code of previous residence (5 digits)
+    description:
+      ja: 移動前の住所地（前住地）の地域コード（5桁）。標準地域コード（6桁）とは桁が違う。soumu.code.municipalities の area_code・movers_by_city_annual の area と同じ体系。00005=総数、99000=その他の県、末尾999=その他の市町村、政令指定都市コード+99（01199 など）=その他の区。この表では前住地が相手の地域で、総数とその他の行を持つ
+      en: Area code (5 digits) of the address before moving (previous residence). The number of digits differs from the standard area code (6 digits). Same code system as area_code in soumu.code.municipalities and area in movers_by_city_annual. 00005=total, 99000=other prefectures, ending in 999=other municipalities, designated city code+99 (01199 etc.)=other wards. In this table the previous residence is the counterpart area, and there are total and other rows
     entity: city
   - name: origin_name
-    title: 前住地の地域名
-    description: 前住地の地域名。政令指定都市の区は2019年以前が「札幌市中央区」、2020年以降が「中央区」のように年で表記が違うので、区は origin_code で見分ける
+    title:
+      ja: 前住地の地域名
+      en: Area name of previous residence
+    description:
+      ja: 前住地の地域名。政令指定都市の区は2019年以前が「札幌市中央区」、2020年以降が「中央区」のように年で表記が違うので、区は origin_code で見分ける
+      en: Area name of the previous residence. The notation of wards of designated cities differs by year, such as "札幌市中央区" (Chuo-ku, Sapporo City) up to 2019 and "中央区" (Chuo-ku) from 2020, so identify wards by origin_code
   - name: origin_level
-    title: 前住地の粒度
-    description: national=総数、prefecture=都道府県、municipality=市・町村・政令指定都市・東京都特別区部、ward=政令指定都市の区・特別区、other_prefectures=その他の県、other_municipalities=その他の市町村、other_wards=その他の区。ward は municipality の内訳なので、粒度を絞らずに合計すると二重に数える
+    title:
+      ja: 前住地の粒度
+      en: Granularity of previous residence
+    description:
+      ja: national=総数、prefecture=都道府県、municipality=市・町村・政令指定都市・東京都特別区部、ward=政令指定都市の区・特別区、other_prefectures=その他の県、other_municipalities=その他の市町村、other_wards=その他の区。ward は municipality の内訳なので、粒度を絞らずに合計すると二重に数える
+      en: national=total, prefecture=prefecture, municipality=city, town, village, designated city and the Tokyo special ward area, ward=ward of a designated city and special ward, other_prefectures=other prefectures, other_municipalities=other municipalities, other_wards=other wards. ward is a breakdown of municipality, so summing without filtering by granularity counts twice
   - name: origin_parent
-    title: 前住地の上位地域コード
-    description: 1つ上の階層の地域コード。市区町村とその他の市町村の親は都道府県、区とその他の区の親は政令指定都市または東京都特別区部（13100）。総数・都道府県・その他の県は NULL
+    title:
+      ja: 前住地の上位地域コード
+      en: Higher-level area code of previous residence
+    description:
+      ja: 1つ上の階層の地域コード。市区町村とその他の市町村の親は都道府県、区とその他の区の親は政令指定都市または東京都特別区部（13100）。総数・都道府県・その他の県は NULL
+      en: Area code of the level one up. The parent of a municipality and of other cities, towns and villages is the prefecture, of a ward and other wards the designated city or the Tokyo special wards area (13100). NULL for total, prefectures and other prefectures
   - name: destination_code
-    title: 現住地の標準地域コード（5桁）
-    description: 移動後の住所地（現住地）の地域コード（5桁）。体系は origin_code と同じ。この表では現住地が表の主の地域で、総数とその他の行は持たない
+    title:
+      ja: 現住地の標準地域コード（5桁）
+      en: Standard area code of current residence (5 digits)
+    description:
+      ja: 移動後の住所地（現住地）の地域コード（5桁）。体系は origin_code と同じ。この表では現住地が表の主の地域で、総数とその他の行は持たない
+      en: Area code (5 digits) of the address after moving (current residence). Same code system as origin_code. In this table the current residence is the table's primary area, and there are no total or other rows
     entity: city
   - name: destination_name
-    title: 現住地の地域名
-    description: 現住地の地域名。区の表記は origin_name と同じく年で違う
+    title:
+      ja: 現住地の地域名
+      en: Area name of current residence
+    description:
+      ja: 現住地の地域名。区の表記は origin_name と同じく年で違う
+      en: Area name of the current residence. Ward notation differs by year, as with origin_name
   - name: destination_level
-    title: 現住地の粒度
-    description: origin_level と同じ区分
+    title:
+      ja: 現住地の粒度
+      en: Granularity of current residence
+    description:
+      ja: origin_level と同じ区分
+      en: Same categories as origin_level
   - name: destination_parent
-    title: 現住地の上位地域コード
-    description: origin_parent と同じ
+    title:
+      ja: 現住地の上位地域コード
+      en: Higher-level area code of current residence
+    description:
+      ja: origin_parent と同じ
+      en: Same as origin_parent
   - name: sex_code
-    title: 性別コード
-    description: 0=総数、1=男、2=女。総数と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+    title:
+      ja: 性別コード
+      en: Sex code
+    description:
+      ja: 0=総数、1=男、2=女。総数と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+      en: 0=total, 1=male, 2=female. The total and breakdowns are in the same column, so aggregating without filtering counts twice
   - name: sex
-    title: 性別
-    description: sex_code に対応する性別名（総数／男／女）
+    title:
+      ja: 性別
+      en: Sex
+    description:
+      ja: sex_code に対応する性別名（総数／男／女）
+      en: Sex name corresponding to sex_code (total / male / female)
   - name: age_code
-    title: 年齢階級コード
-    description: 000=総数、501=0～9歳 から 507=60歳以上まで10歳刻み、508=不詳/その他。総数と内訳が同じ列にある
+    title:
+      ja: 年齢階級コード
+      en: Age group code
+    description:
+      ja: 000=総数、501=0～9歳 から 507=60歳以上まで10歳刻み、508=不詳/その他。総数と内訳が同じ列にある
+      en: 000=total, 501=ages 0-9 to 507=60 and over in 10-year steps, 508=unknown/other. The total and breakdowns are in the same column
   - name: age
-    title: 年齢階級
-    description: age_code に対応する年齢階級名。移動した時点の年齢
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: age_code に対応する年齢階級名。移動した時点の年齢
+      en: Age class name corresponding to age_code. Age at the time of moving
   - name: nationality_code
-    title: 国籍コード
-    description: 61000=日本人移動者（2012〜2017年）、60000=移動者（日本人と外国人の合計、2018年以降）。原典の表が年で切り替わるため、年ごとにどちらか一方だけが入る
+    title:
+      ja: 国籍コード
+      en: Nationality code
+    description:
+      ja: 61000=日本人移動者（2012〜2017年）、60000=移動者（日本人と外国人の合計、2018年以降）。原典の表が年で切り替わるため、年ごとにどちらか一方だけが入る
+      en: 61000=Japanese migrants (2012-2017), 60000=migrants (total of Japanese and foreign nationals, 2018 onward). Since the original tables switch by year, only one of them is present for each year
   - name: nationality
-    title: 国籍区分
-    description: nationality_code に対応する国籍区分名
+    title:
+      ja: 国籍区分
+      en: Nationality category
+    description:
+      ja: nationality_code に対応する国籍区分名
+      en: Nationality category name corresponding to nationality_code
   - name: movers
-    title: 移動者数
-    description: 前住地から現住地へ移動した人数（人）
+    title:
+      ja: 移動者数
+      en: Number of movers
+    description:
+      ja: 前住地から現住地へ移動した人数（人）
+      en: Number of persons who moved from the previous residence to the current residence (persons)

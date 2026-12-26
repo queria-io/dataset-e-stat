@@ -30,53 +30,121 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00350300
 columns:
   - name: flow
-    title: 輸出入
-    description: export=輸出、import=輸入
+    title:
+      ja: 輸出入
+      en: Export/import
+    description:
+      ja: export=輸出、import=輸入
+      en: export=exports, import=imports
   - name: flow_name
-    title: 輸出入名
-    description: 輸出 または 輸入
+    title:
+      ja: 輸出入名
+      en: Export/import name
+    description:
+      ja: 輸出 または 輸入
+      en: Export or import
   - name: year
-    title: 年
-    description: 暦年（西暦4桁）。1988年から
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 暦年（西暦4桁）。1988年から
+      en: Calendar year (4-digit Western year). From 1988
   - name: month
-    title: 月
-    description: 月（1〜12）
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 月（1〜12）
+      en: Month (1 to 12)
   - name: hs_code
-    title: 統計品目番号
-    description: 輸出入統計品目表の統計品目番号（9桁）。先頭6桁が HS コード。輸出と輸入で品目表が別なので、同じ番号でも中身が違うことがある。年によって品目の新設・統合がある。「03XXXXXXA」のように X を含む番号は、原典が個別の品目を出さずにまとめた行
+    title:
+      ja: 統計品目番号
+      en: Statistical item number
+    description:
+      ja: 輸出入統計品目表の統計品目番号（9桁）。先頭6桁が HS コード。輸出と輸入で品目表が別なので、同じ番号でも中身が違うことがある。年によって品目の新設・統合がある。「03XXXXXXA」のように X を含む番号は、原典が個別の品目を出さずにまとめた行
+      en: Statistical commodity number (9 digits) of the statistical commodity classification for exports and imports. The first 6 digits are the HS code. Export and import have separate classifications, so the same number may have different contents. Commodity items are newly established or merged depending on the year. Numbers containing X, such as "03XXXXXXA", are rows where the original combined items without giving individual ones
   - name: hs2
-    title: 類
-    description: 統計品目番号の先頭2桁（類）
+    title:
+      ja: 類
+      en: Class
+    description:
+      ja: 統計品目番号の先頭2桁（類）
+      en: First 2 digits of the statistical commodity code (chapter)
   - name: hs4
-    title: 項
-    description: 統計品目番号の先頭4桁（項）
+    title:
+      ja: 項
+      en: Paragraph
+    description:
+      ja: 統計品目番号の先頭4桁（項）
+      en: First 4 digits of the statistical commodity code (heading)
   - name: hs6
-    title: 号
-    description: 統計品目番号の先頭6桁（HS の号）
+    title:
+      ja: 号
+      en: Item (go)
+    description:
+      ja: 統計品目番号の先頭6桁（HS の号）
+      en: First 6 digits of the statistical commodity code (HS subheading)
   - name: country_code
-    title: 国名コード
-    description: 貿易統計の国名コード（3桁）。103=大韓民国、105=中華人民共和国、304=アメリカ合衆国 など
+    title:
+      ja: 国名コード
+      en: Country name code
+    description:
+      ja: 貿易統計の国名コード（3桁）。103=大韓民国、105=中華人民共和国、304=アメリカ合衆国 など
+      en: Country name code in trade statistics (3 digits). 103=Republic of Korea, 105=People's Republic of China, 304=United States of America, etc.
   - name: country_name
-    title: 国名
-    description: country_code に対応する国名。データベースの品別国別表の地域軸から取った。同じコードの名前が年で変わったものは新しい名前
+    title:
+      ja: 国名
+      en: Country name
+    description:
+      ja: country_code に対応する国名。データベースの品別国別表の地域軸から取った。同じコードの名前が年で変わったものは新しい名前
+      en: Country name corresponding to country_code. Taken from the area axis of the database's commodity-by-country tables. Where the name for the same code changed over the years, the newer name is used
   - name: unit1
-    title: 第1数量の単位
-    description: 第1数量（quantity1）の単位（NO=個数、SM=平方メートル、DZ=ダース など）。第1数量の無い品目は NULL（2025〜2026年の行の約7割）
+    title:
+      ja: 第1数量の単位
+      en: Unit of quantity 1
+    description:
+      ja: 第1数量（quantity1）の単位（NO=個数、SM=平方メートル、DZ=ダース など）。第1数量の無い品目は NULL（2025〜2026年の行の約7割）
+      en: Unit of the first quantity (quantity1) (NO=number of items, SM=square meters, DZ=dozens, etc.). NULL for items without a first quantity (about 70% of 2025-2026 rows)
   - name: unit2
-    title: 第2数量の単位
-    description: 第2数量（quantity2）の単位（KG=キログラム、MT=メートルトン、NO=個数、L=リットル など）。ほとんどの品目は KG
+    title:
+      ja: 第2数量の単位
+      en: Unit of quantity 2
+    description:
+      ja: 第2数量（quantity2）の単位（KG=キログラム、MT=メートルトン、NO=個数、L=リットル など）。ほとんどの品目は KG
+      en: Unit of the second quantity (quantity2) (KG=kilograms, MT=metric tons, NO=number of items, L=liters, etc.). KG for most items
   - name: quantity1
-    title: 第1数量
-    description: 第1数量。単位は unit1。品目によって単位が違うので、品目をまたいで足さない
+    title:
+      ja: 第1数量
+      en: Quantity 1
+    description:
+      ja: 第1数量。単位は unit1。品目によって単位が違うので、品目をまたいで足さない
+      en: First quantity. The unit is unit1. Units differ by commodity item, so do not add across items
   - name: quantity2
-    title: 第2数量
-    description: 第2数量。単位は unit2
+    title:
+      ja: 第2数量
+      en: Quantity 2
+    description:
+      ja: 第2数量。単位は unit2
+      en: Second quantity. The unit is unit2
   - name: value_thousand_yen
-    title: 金額
-    description: 金額（千円）。輸出は FOB、輸入は CIF の価格
+    title:
+      ja: 金額
+      en: Amount
+    description:
+      ja: 金額（千円）。輸出は FOB、輸入は CIF の価格
+      en: Amount (thousand yen). Exports are FOB and imports are CIF prices
   - name: release
-    title: 公表の段階
-    description: その行を取ったファイルの公表の段階（確定・確々報・確報・輸入9桁速報 など）。新しい年の値は確報や速報で、後で直ることがある
+    title:
+      ja: 公表の段階
+      en: Stage of publication
+    description:
+      ja: その行を取ったファイルの公表の段階（確定・確々報・確報・輸入9桁速報 など）。新しい年の値は確報や速報で、後で直ることがある
+      en: Publication stage of the file from which the row was taken (final, revised-revised preliminary, revised preliminary, import 9-digit preliminary, etc.). Values of recent years are revised preliminary or preliminary and may be corrected later
   - name: source_sha256
-    title: 元のファイル
-    description: この行を作った CSV ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる。過去の年の行（2024年まで）は取得の記録が無いので NULL
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: この行を作った CSV ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる。過去の年の行（2024年まで）は取得の記録が無いので NULL
+      en: sha256 of the CSV file that produced this row. Joining with sha256 in source_files gives the URL and date and time of retrieval. Rows of past years (through 2024) are NULL because there is no retrieval record

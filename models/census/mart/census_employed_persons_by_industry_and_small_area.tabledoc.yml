@@ -24,33 +24,67 @@ temporal_coverage: {start: "2020", end: "2020"}
 sources: [gis]
 columns:
   - name: area_code
-    title: 地域コード（境界データ small_area の key_code と同一体系）
-    description: 地域コード。境界データ boundary.small_area_boundaries の key_code と同一体系で、key_code = area_code で結合できる（9桁/11桁のみ）。市区町村（5桁）・町丁・字等（9桁）・その内訳区画（11桁）の3階層が同じ列に混在し、5桁は9桁の合計、9桁は11桁の合計にあたる。桁数を統一せずに合計すると二重・三重の計上になる
+    title:
+      ja: 地域コード（境界データ small_area の key_code と同一体系）
+      en: Area code (same system as key_code of boundary data small_area)
+    description:
+      ja: 地域コード。境界データ boundary.small_area_boundaries の key_code と同一体系で、key_code = area_code で結合できる（9桁/11桁のみ）。市区町村（5桁）・町丁・字等（9桁）・その内訳区画（11桁）の3階層が同じ列に混在し、5桁は9桁の合計、9桁は11桁の合計にあたる。桁数を統一せずに合計すると二重・三重の計上になる
+      en: Area code. Same scheme as key_code of the boundary data boundary.small_area_boundaries, joinable with key_code = area_code (9/11 digits only). 3 levels, municipality (5 digits), town and block area (9 digits), and their subdivisions (11 digits), are mixed in one column; 5 digits is the total of 9 digits, and 9 digits is the total of 11 digits. Summing without unifying the number of digits double- or triple-counts
     entity: small_area
   - name: area_name
-    title: 町丁・字等名称
-    description: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁/11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+    title:
+      ja: 町丁・字等名称
+      en: Town and block area name
+    description:
+      ja: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁/11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+      en: Name of the area. 5-digit rows are municipality names ("札幌市中央区" (Chuo Ward, Sapporo)); 9-digit/11-digit rows are the municipality name followed by the town and block area name ("札幌市中央区円山" (Maruyama, Chuo Ward, Sapporo))
   - name: area_level
-    description: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆い、総人口の合計はどちらも 126,146,099 で一致する。small_area_detail は丁目に分かれている地域にしか無く全域を覆わない（総人口で 80,726,789、64%）ので、この粒度だけで合計すると足りない
+    description:
+      ja: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality と small_area はどちらも全域を覆い、総人口の合計はどちらも 126,146,099 で一致する。small_area_detail は丁目に分かれている地域にしか無く全域を覆わない（総人口で 80,726,789、64%）ので、この粒度だけで合計すると足りない
+      en: Granularity of area_code. municipality=municipality (5 digits), small_area=town and block area (9 digits), small_area_detail=subdivisions of town and block areas such as chome (11 digits). municipality and small_area each cover the whole area, and their total population agrees at 126,146,099. small_area_detail exists only in areas divided into chome and does not cover the whole area (80,726,789 in total population, 64%), so summing only this granularity falls short
   - name: item_code
-    title: 産業大分類コード
-    description: 産業大分類のコード（4桁）。0010=総数、0020 以降が日本標準産業分類の大分類（Ａ農業、林業／Ｂ漁業…）。総数と「うち農業」のような内訳が同じ列に混在するため、item_code を絞らずに value を合計すると二重計上になる
+    title:
+      ja: 産業大分類コード
+      en: Industry division code
+    description:
+      ja: 産業大分類のコード（4桁）。0010=総数、0020 以降が日本標準産業分類の大分類（Ａ農業、林業／Ｂ漁業…）。総数と「うち農業」のような内訳が同じ列に混在するため、item_code を絞らずに value を合計すると二重計上になる
+      en: Industry major group code (4 digits). 0010=total; 0020 onward are the Japan Standard Industrial Classification major groups (A agriculture and forestry / B fisheries ...). Totals and breakdowns such as "うち農業" (of which agriculture) are mixed in the same column, so summing value without filtering item_code double counts
     dimension: categorical
   - name: industry
-    title: 産業大分類名
-    description: item_code に対応する産業大分類名（総数、Ａ農業、林業 など）。「うち農業」で始まる行は直前の大分類の内訳
+    title:
+      ja: 産業大分類名
+      en: Industry division name
+    description:
+      ja: item_code に対応する産業大分類名（総数、Ａ農業、林業 など）。「うち農業」で始まる行は直前の大分類の内訳
+      en: Industry major category name corresponding to item_code ("総数" (total), "Ａ農業、林業" (A agriculture and forestry), etc.). Rows starting with "うち農業" (of which agriculture) are breakdowns of the preceding major category
     dimension: categorical
   - name: cat02
-    title: 秘匿・合算区分コード
-    description: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿
+    title:
+      ja: 秘匿・合算区分コード
+      en: Suppression/aggregation category code
+    description:
+      ja: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿
+      en: Suppression and aggregation category code. 1=none, 2=aggregation, 3=suppressed
     dimension: categorical
   - name: secrecy
-    title: 秘匿・合算区分名（無し/合算/秘匿）
-    description: cat02 に対応する区分名（無し／合算／秘匿）
+    title:
+      ja: 秘匿・合算区分名（無し/合算/秘匿）
+      en: Suppression/aggregation category name (none/aggregated/suppressed)
+    description:
+      ja: cat02 に対応する区分名（無し／合算／秘匿）
+      en: Category name corresponding to cat02 ("無し" (none) / "合算" (combined) / "秘匿" (suppressed))
     dimension: categorical
   - name: unit
-    title: 単位
-    description: 単位。この表では常に「人」
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。この表では常に「人」
+      en: Unit. Always "人" (persons) in this table
   - name: value
-    title: 就業者数
-    description: 就業者数（人）。cat02=3（秘匿）の行は 0 が入るが「0人」ではなく非公表で、実数は cat02=2（合算）の地域に含まれている。秘匿を 0 として合計すると実態より小さくなる
+    title:
+      ja: 就業者数
+      en: Number of employed persons
+    description:
+      ja: 就業者数（人）。cat02=3（秘匿）の行は 0 が入るが「0人」ではなく非公表で、実数は cat02=2（合算）の地域に含まれている。秘匿を 0 として合計すると実態より小さくなる
+      en: Number of employed persons (persons). Rows with cat02=3 (suppressed) contain 0, but this means not disclosed rather than "0人" (0 persons), and the actual number is included in the cat02=2 (combined) area. Summing suppressed values as 0 gives less than the actual figure

@@ -24,50 +24,106 @@ sources:
 columns:
   - name: key_code
     title: KEY_CODE
-    description: 図形と集計データのリンクコード（PREF + KEYCODE2）。町丁・字等が9桁、その内訳区画が11桁で、census スキーマ各表の area と同一体系。key_code = area で集計値と結合する（census 側にある5桁の市区町村行には対応する境界が無い）
+    description:
+      ja: 図形と集計データのリンクコード（PREF + KEYCODE2）。町丁・字等が9桁、その内訳区画が11桁で、census スキーマ各表の area と同一体系。key_code = area で集計値と結合する（census 側にある5桁の市区町村行には対応する境界が無い）
+      en: Link code between geometry and aggregated data (PREF + KEYCODE2). 9 digits for town and block areas, 11 digits for their subdivisions, same scheme as area in the census schema tables. Join to aggregated values with key_code = area (the 5-digit municipality rows on the census side have no corresponding boundary)
     entity: small_area
   - name: prefecture_code
-    title: 都道府県番号
-    description: 都道府県コード（2桁）。key_code の先頭2桁と同じ
+    title:
+      ja: 都道府県番号
+      en: Prefecture number
+    description:
+      ja: 都道府県コード（2桁）。key_code の先頭2桁と同じ
+      en: Prefecture code (2 digits). Same as the first 2 digits of key_code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_code
-    title: 市区町村番号
-    description: 市区町村番号（3桁）。単独では一意にならず、prefecture_code と連結した5桁が標準地域コードになる（01 + 101 = 01101 札幌市中央区）
+    title:
+      ja: 市区町村番号
+      en: Municipality number
+    description:
+      ja: 市区町村番号（3桁）。単独では一意にならず、prefecture_code と連結した5桁が標準地域コードになる（01 + 101 = 01101 札幌市中央区）
+      en: Municipality number (3 digits). Not unique on its own; the 5 digits joined with prefecture_code form the standard area code (01 + 101 = 01101 "札幌市中央区" (Chuo Ward, Sapporo))
   - name: city_and_county
-    title: 市区町村名
-    description: 市区町村名。政令指定都市は行政区名まで含む
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 市区町村名。政令指定都市は行政区名まで含む
+      en: Municipality name. For designated cities, includes the administrative ward name
   - name: area_name
-    title: 町丁・字等名称
-    description: 町丁・字等の名称。市区町村名は含まない
+    title:
+      ja: 町丁・字等名称
+      en: Town and block area name
+    description:
+      ja: 町丁・字等の名称。市区町村名は含まない
+      en: Name of the town and block area. Does not include the municipality name
   - name: duplicate_symbol
-    title: 特殊記号E
-    description: 町丁・字等の重複フラグ。同一市区町村内に同一の町丁・字等番号を持つ境界が複数存在する場合、境界ごとの基本単位区（調査区）人口が多い順にE1から付与。人口が同じ場合は面積の広い順。島と陸地がある場合は陸地を優先。本モデルではE2以降を除外済み
+    title:
+      ja: 特殊記号E
+      en: Special symbol E
+    description:
+      ja: 町丁・字等の重複フラグ。同一市区町村内に同一の町丁・字等番号を持つ境界が複数存在する場合、境界ごとの基本単位区（調査区）人口が多い順にE1から付与。人口が同じ場合は面積の広い順。島と陸地がある場合は陸地を優先。本モデルではE2以降を除外済み
+      en: Duplicate flag for town and block areas. When multiple boundaries with the same town and block area number exist in the same municipality, E1 onward are assigned in descending order of basic unit block (enumeration district) population per boundary. If populations are equal, in descending order of area. When there are islands and mainland, the mainland takes priority. This model has already excluded E2 and later
   - name: enclave_symbol
-    title: 特殊記号D
-    description: D=飛び地、D1=抜け地（飛び地）
+    title:
+      ja: 特殊記号D
+      en: Special symbol D
+    description:
+      ja: D=飛び地、D1=抜け地（飛び地）
+      en: D=exclave, D1=hole (enclave)
   - name: island_symbol
-    title: 特殊記号I
-    description: I=島
+    title:
+      ja: 特殊記号I
+      en: Special symbol I
+    description:
+      ja: I=島
+      en: I=island
   - name: population
-    title: 人口
-    description: 当該町丁・字等の人口。元データではKIGO_E=En(n≧2)の場合は0
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 当該町丁・字等の人口。元データではKIGO_E=En(n≧2)の場合は0
+      en: Population of the town and block area. 0 in the source data when KIGO_E=En(n≧2)
   - name: households
-    title: 世帯数
-    description: 当該町丁・字等の世帯数。元データではKIGO_E=En(n≧2)の場合は0
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 当該町丁・字等の世帯数。元データではKIGO_E=En(n≧2)の場合は0
+      en: Number of households in the town and block area. 0 in the source data when KIGO_E=En(n≧2)
   - name: centroid_longitude
-    title: 図形中心点X座標
-    description: 10進経度
+    title:
+      ja: 図形中心点X座標
+      en: X coordinate of figure center point
+    description:
+      ja: 10進経度
+      en: Longitude in decimal degrees
   - name: centroid_latitude
-    title: 図形中心点Y座標
-    description: 10進緯度
+    title:
+      ja: 図形中心点Y座標
+      en: Y coordinate of figure center point
+    description:
+      ja: 10進緯度
+      en: Latitude in decimal degrees
   - name: area_m2
-    title: 面積（㎡）
-    description: 図郭による算出値。公式面積とは一致しない
+    title:
+      ja: 面積（㎡）
+      en: Area (㎡)
+    description:
+      ja: 図郭による算出値。公式面積とは一致しない
+      en: Value calculated from the map sheet. Does not match the official area
   - name: geometry
-    title: 境界ポリゴン
+    title:
+      ja: 境界ポリゴン
+      en: Boundary polygon
     description: 'CRS: EPSG:4612 (JGD2011)'
 metrics:
   - {name: population, agg: sum, expr: population}

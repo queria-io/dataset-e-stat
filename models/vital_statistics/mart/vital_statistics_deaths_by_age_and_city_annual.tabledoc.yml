@@ -24,40 +24,88 @@ temporal_coverage: {start: "2015", end: "2024"}
 sources: [statistics-00450011]
 columns:
   - name: year
-    title: 年
-    description: 事象の起きた年（1月〜12月）。2015〜2024年
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 事象の起きた年（1月〜12月）。2015〜2024年
+      en: Year in which the event occurred (January to December). 2015 to 2024
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。全国は 00000、住所が外国は 51000、不詳は 52000、都道府県は 13000 のように市区町村部が 000。soumu.code.municipalities の area_code と同じ体系で、各年のコードのまま入る。全国地方公共団体コード（6桁）とは別体系
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、住所が外国は 51000、不詳は 52000、都道府県は 13000 のように市区町村部が 000。soumu.code.municipalities の area_code と同じ体系で、各年のコードのまま入る。全国地方公共団体コード（6桁）とは別体系
+      en: Standard area code. 00000 for the whole country, 51000 for a foreign address, 52000 for unknown; prefectures have 000 in the municipality part, like 13000. Same system as area_code in soumu.code.municipalities; the code of each year is used as is. A different system from the local government code (6 digits)
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称（全国／外国／不詳／東京都／新宿区／札幌市中央区 など）
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／外国／不詳／東京都／新宿区／札幌市中央区 など）
+      en: Name of the area ("全国" (nationwide) / "外国" (foreign) / "不詳" (unknown) / "東京都" (Tokyo) / "新宿区" (Shinjuku City) / "札幌市中央区" (Chuo Ward, Sapporo), etc.)
   - name: area_kind
-    title: 地域の粒度
-    description: 'nationwide=全国、foreign=住所が外国、unknown=住所が不詳、prefecture=都道府県、municipality=政令指定都市以外の市町村と東京都の特別区、ward=政令指定都市の区。政令指定都市そのものの行は無い。日本全域をちょうど1回覆うのは prefecture だけ、または municipality と ward の組だけ。nationwide は prefecture・foreign・unknown の和'
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'nationwide=全国、foreign=住所が外国、unknown=住所が不詳、prefecture=都道府県、municipality=政令指定都市以外の市町村と東京都の特別区、ward=政令指定都市の区。政令指定都市そのものの行は無い。日本全域をちょうど1回覆うのは prefecture だけ、または municipality と ward の組だけ。nationwide は prefecture・foreign・unknown の和'
+      en: nationwide=whole country, foreign=address abroad, unknown=address unknown, prefecture=prefecture, municipality=cities, towns and villages other than designated cities, and Tokyo special wards, ward=ward of a designated city. There are no rows for designated cities themselves. Only prefecture, or only the combination of municipality and ward, covers all of Japan exactly once. nationwide is the sum of prefecture, foreign and unknown
   - name: prefecture_code
-    title: 都道府県コード
-    description: area_code の上2桁。全国・外国・不詳は NULL
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: area_code の上2桁。全国・外国・不詳は NULL
+      en: Upper 2 digits of area_code. NULL for nationwide, foreign and unknown
     entity: prefecture
   - name: age_code
-    title: 年齢区分のコード
-    description: 原典の年齢区分のコード（5歳階級と不詳）
+    title:
+      ja: 年齢区分のコード
+      en: Age category code
+    description:
+      ja: 原典の年齢区分のコード（5歳階級と不詳）
+      en: Age group code in the source (5-year age groups and unknown)
   - name: age_class
-    title: 年齢区分
-    description: age_code に対応する区分名（0～4歳／100歳以上／不詳 など）
+    title:
+      ja: 年齢区分
+      en: Age category
+    description:
+      ja: age_code に対応する区分名（0～4歳／100歳以上／不詳 など）
+      en: Category name corresponding to age_code (0-4 years / 100 and over / unknown, etc.)
   - name: age_from
-    title: 年齢の下限
-    description: 区分の下限の年齢（歳）。不詳は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 区分の下限の年齢（歳）。不詳は NULL
+      en: Lower age limit of the category (years). NULL for unknown
   - name: age_to
-    title: 年齢の上限
-    description: 区分の上限の年齢（歳）。100歳以上と不詳は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 区分の上限の年齢（歳）。100歳以上と不詳は NULL
+      en: Upper age limit of the category (years). NULL for 100 years and over and unknown
   - name: deaths
-    title: 死亡数
-    description: 死亡数（人）。deaths_male と deaths_female の和
+    title:
+      ja: 死亡数
+      en: Number of deaths
+    description:
+      ja: 死亡数（人）。deaths_male と deaths_female の和
+      en: Number of deaths (persons). Sum of deaths_male and deaths_female
   - name: deaths_male
-    title: 死亡数（男）
-    description: 男の死亡数（人）
+    title:
+      ja: 死亡数（男）
+      en: Number of deaths (male)
+    description:
+      ja: 男の死亡数（人）
+      en: Number of male deaths (persons)
   - name: deaths_female
-    title: 死亡数（女）
-    description: 女の死亡数（人）
+    title:
+      ja: 死亡数（女）
+      en: Number of deaths (female)
+    description:
+      ja: 女の死亡数（人）
+      en: Number of female deaths (persons)

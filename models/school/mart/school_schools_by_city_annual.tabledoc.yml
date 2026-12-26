@@ -29,41 +29,89 @@ temporal_coverage: {start: "2021", end: "2025"}
 sources: [files-00400001]
 columns:
   - name: year
-    title: 調査年
-    description: 調査年（西暦4桁）。2021〜2025。毎年5月1日現在
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査年（西暦4桁）。2021〜2025。毎年5月1日現在
+      en: Survey year (4-digit Western year). 2021-2025. As of May 1 each year
   - name: school_type
-    title: 学校種コード
-    description: 学校種。elementary=小学校、junior_high=中学校
+    title:
+      ja: 学校種コード
+      en: School type code
+    description:
+      ja: 学校種。elementary=小学校、junior_high=中学校
+      en: School type. elementary=elementary school, junior_high=junior high school
   - name: school_type_name
-    title: 学校種
-    description: school_type に対応する名称（小学校・中学校）
+    title:
+      ja: 学校種
+      en: School type
+    description:
+      ja: school_type に対応する名称（小学校・中学校）
+      en: Name corresponding to school_type (elementary school, junior high school)
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。XX000=都道府県の計。東京都外・大阪市外の行は NULL
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。XX000=都道府県の計。東京都外・大阪市外の行は NULL
+      en: Area code (5 digits). XX000=prefecture total. NULL for rows outside Tokyo and outside Osaka City
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域名（原典の表記）。政令指定都市の区は区名だけ
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域名（原典の表記）。政令指定都市の区は区名だけ
+      en: Area name (as in the source data). Wards of designated cities have only the ward name
   - name: area_level
-    title: 地域の階層
-    description: prefecture=都道府県の計、municipality=市区町村、ward=政令指定都市の区、outside=原典の「東京都外」「大阪市外」の行
+    title:
+      ja: 地域の階層
+      en: Area level
+    description:
+      ja: prefecture=都道府県の計、municipality=市区町村、ward=政令指定都市の区、outside=原典の「東京都外」「大阪市外」の行
+      en: prefecture=prefecture totals, municipality=municipality, ward=ward of a designated city, outside=the "東京都外" (outside Tokyo) and "大阪市外" (outside Osaka City) rows of the source
   - name: prefecture_code
-    title: 都道府県コード
-    description: 都道府県コード（2桁）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 都道府県コード（2桁）
+      en: Prefecture code (2 digits)
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 市区町村コード（5桁）。政令指定都市の区は市のコード、ほかの市区町村は area_code と同じ。都道府県の計と outside の行は NULL
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 市区町村コード（5桁）。政令指定都市の区は市のコード、ほかの市区町村は area_code と同じ。都道府県の計と outside の行は NULL
+      en: Municipality code (5 digits). Wards of designated cities have the city's code; other municipalities are the same as area_code. NULL for prefecture totals and outside rows
     entity: city
   - name: founder
-    title: 設置者
-    description: 計・国立・公立・私立
+    title:
+      ja: 設置者
+      en: Installer
+    description:
+      ja: 計・国立・公立・私立
+      en: Total, national, public, private
   - name: founder_detail
-    title: 公立の内訳
-    description: 計・市(区)立・町立・村立・組合立（中学校は都道府県立も）。国立と私立の行は founder と同じ値
+    title:
+      ja: 公立の内訳
+      en: Breakdown of public
+    description:
+      ja: 計・市(区)立・町立・村立・組合立（中学校は都道府県立も）。国立と私立の行は founder と同じ値
+      en: Total, city (ward) established, town established, village established, established by a partial-affairs association (also prefectural for junior high schools). National and private rows have the same value as founder
   - name: campus
-    title: 本校・分校
-    description: 計・本校・分校
+    title:
+      ja: 本校・分校
+      en: Main school or branch school
+    description:
+      ja: 計・本校・分校
+      en: Total, main school, branch school
   - name: schools
-    title: 学校数
-    description: 学校数
+    title:
+      ja: 学校数
+      en: Number of schools
+    description:
+      ja: 学校数
+      en: Number of schools

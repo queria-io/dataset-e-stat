@@ -28,60 +28,136 @@ topics:
 sources: [statistics-00550010]
 columns:
   - name: survey_year
-    title: 調査年
-    description: 調査年。2008〜2010・2012〜2014・2017〜2020の10年。2011年・2015年・2016年は経済センサス‐活動調査の実施年で工業統計調査が行われていない。事業所数と従業者数はこの年の時点（2014年までは12月31日現在、2017年以降は6月1日現在）
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 調査年。2008〜2010・2012〜2014・2017〜2020の10年。2011年・2015年・2016年は経済センサス‐活動調査の実施年で工業統計調査が行われていない。事業所数と従業者数はこの年の時点（2014年までは12月31日現在、2017年以降は6月1日現在）
+      en: 'Survey year. 10 years: 2008-2010, 2012-2014 and 2017-2020. 2011, 2015 and 2016 were years of the Economic Census for Business Activity, and the Census of Manufactures was not conducted. The number of establishments and persons employed are as of this year (as of December 31 through 2014, and June 1 from 2017)'
   - name: amount_reference_year
-    title: 金額の実績年
-    description: 金額の項目が対象とする実績年。2014年までは survey_year と同じ、2017年以降は survey_year - 1。2017年調査から調査期日が翌年6月1日に変わり、経理事項は前年1〜12月の実績になった。金額を年で並べるときはこの列を使う
+    title:
+      ja: 金額の実績年
+      en: Actual year of amount
+    description:
+      ja: 金額の項目が対象とする実績年。2014年までは survey_year と同じ、2017年以降は survey_year - 1。2017年調査から調査期日が翌年6月1日に変わり、経理事項は前年1〜12月の実績になった。金額を年で並べるときはこの列を使う
+      en: Actual year covered by the amount items. Same as survey_year through 2014, and survey_year - 1 from 2017. From the 2017 survey the survey date changed to June 1 of the following year, and accounting items became actuals for January-December of the previous year. Use this column when arranging amounts by year
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code・soumu.code.municipalities の area_code と同じ体系。全国の行は無い
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。都道府県は 13000 のように市区町村部が 000。population_and_households_by_city_2020 の area_code・soumu.code.municipalities の area_code と同じ体系。全国の行は無い
+      en: Standard area code. Prefectures have 000 in the municipality part, like 13000. Same system as area_code in population_and_households_by_city_2020 and area_code in soumu.code.municipalities. There is no nationwide row
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称。2012年までは政令指定都市の区が市名を含まず（中央区）、2013年以降は含む（札幌市中央区）。年をまたぐ集計は名称でなく area_code で束ねる
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称。2012年までは政令指定都市の区が市名を含まず（中央区）、2013年以降は含む（札幌市中央区）。年をまたぐ集計は名称でなく area_code で束ねる
+      en: Name of the area. Up to 2012, wards of designated cities do not include the city name ("中央区" (Chuo Ward)); from 2013 they do ("札幌市中央区" (Chuo Ward, Sapporo)). For aggregation across years, group by area_code rather than name
   - name: area_level
-    title: 地域の粒度
-    description: area_code の粒度。prefecture=都道府県（47）、municipality=市・町村・東京特別区（13100）、ward=政令指定都市の行政区・特別区。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、ward は municipality の内訳
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: area_code の粒度。prefecture=都道府県（47）、municipality=市・町村・東京特別区（13100）、ward=政令指定都市の行政区・特別区。日本全域をちょうど1回覆うのは prefecture だけ、または municipality だけで、ward は municipality の内訳
+      en: Granularity of area_code. prefecture=prefecture (47), municipality=city, town, village and the Tokyo special ward area (13100), ward=ward of a designated city (administrative ward) and special ward. Only prefecture, or only municipality, covers all of Japan exactly once, and ward is a breakdown of municipality
   - name: parent_area
-    title: 上位地域の標準地域コード
-    description: 1つ上の階層の area_code。市区町村の親は都道府県、行政区の親はその市、特別区の親は東京特別区（13100）。都道府県は NULL
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。市区町村の親は都道府県、行政区の親はその市、特別区の親は東京特別区（13100）。都道府県は NULL
+      en: area_code of the level one up. The parent of a municipality is the prefecture, of an administrative ward its city, of a special ward Tokyo's special wards (13100). NULL for prefectures
   - name: industry_code
-    title: 産業中分類コード
-    description: 産業中分類のコード。00=製造業計、09〜32=中分類24区分。日本標準産業分類 第12回改定以降のコードで、収録している2008〜2020年は同じコードが同じ産業を指す
+    title:
+      ja: 産業中分類コード
+      en: Industry major group code
+    description:
+      ja: 産業中分類のコード。00=製造業計、09〜32=中分類24区分。日本標準産業分類 第12回改定以降のコードで、収録している2008〜2020年は同じコードが同じ産業を指す
+      en: Manufacturing industry intermediate group code. 00=manufacturing total, 09 to 32=24 intermediate group categories. Codes from the 12th revision of the Japan Standard Industrial Classification onward; in the included years 2008 to 2020, the same code refers to the same industry
   - name: industry_name
-    title: 産業中分類
-    description: industry_code に対応する産業の名称
+    title:
+      ja: 産業中分類
+      en: Industry major group
+    description:
+      ja: industry_code に対応する産業の名称
+      en: Name of the industry corresponding to industry_code
   - name: industry_level
-    title: 産業分類の階層
-    description: 産業分類の階層。1=製造業計、2=中分類。重複なく製造業を覆うのは industry_level = 2 の24区分で、その和が製造業計に一致するのは事業所数と従業者数だけ
+    title:
+      ja: 産業分類の階層
+      en: Industry classification level
+    description:
+      ja: 産業分類の階層。1=製造業計、2=中分類。重複なく製造業を覆うのは industry_level = 2 の24区分で、その和が製造業計に一致するのは事業所数と従業者数だけ
+      en: Industry classification level. 1=manufacturing total, 2=intermediate group. The 24 categories with industry_level = 2 cover manufacturing without overlap, and their sum matches the manufacturing total only for number of establishments and number of persons employed
   - name: establishments
-    title: 事業所数
-    description: 事業所数（従業者4人以上）。欠測が無く、中分類の和が製造業計に一致する
+    title:
+      ja: 事業所数
+      en: Number of establishments
+    description:
+      ja: 事業所数（従業者4人以上）。欠測が無く、中分類の和が製造業計に一致する
+      en: Number of establishments (4 or more persons employed). No missing values, and the sum of middle groups matches the manufacturing total
   - name: establishments_30_to_299
-    title: 事業所数（従業者30〜299人）
-    description: 事業所数のうち従業者30〜299人の事業所（事業所）。該当が無い行は NULL
+    title:
+      ja: 事業所数（従業者30〜299人）
+      en: Number of establishments (30-299 persons employed)
+    description:
+      ja: 事業所数のうち従業者30〜299人の事業所（事業所）。該当が無い行は NULL
+      en: Of the number of establishments, those with 30-299 persons employed (establishments). NULL for rows with none applicable
   - name: establishments_300_or_more
-    title: 事業所数（従業者300人以上）
-    description: 事業所数のうち従業者300人以上の事業所（事業所）。該当が無い行は NULL
+    title:
+      ja: 事業所数（従業者300人以上）
+      en: Number of establishments (300 or more persons employed)
+    description:
+      ja: 事業所数のうち従業者300人以上の事業所（事業所）。該当が無い行は NULL
+      en: Of the number of establishments, those with 300 or more persons employed (establishments). NULL for rows with none applicable
   - name: employees
-    title: 従業者数
-    description: 従業者数（人）。欠測が無く、中分類の和が製造業計に一致する
+    title:
+      ja: 従業者数
+      en: Number of persons employed
+    description:
+      ja: 従業者数（人）。欠測が無く、中分類の和が製造業計に一致する
+      en: Number of persons employed (persons). No missing values, and the sum of the major groups matches the manufacturing total
   - name: cash_earnings_10k_yen
-    title: 現金給与総額
-    description: 現金給与総額（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入るため、中分類の和は製造業計に届かない
+    title:
+      ja: 現金給与総額
+      en: Total cash earnings
+    description:
+      ja: 現金給与総額（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入るため、中分類の和は製造業計に届かない
+      en: Total cash earnings (10,000 yen, actual for January to December of amount_reference_year). Categories with few establishments are suppressed and NULL, so the sum of intermediate groups does not reach the manufacturing total
   - name: material_cost_10k_yen
-    title: 原材料使用額等
-    description: 原材料使用額等（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入る
+    title:
+      ja: 原材料使用額等
+      en: Value of raw materials used, etc.
+    description:
+      ja: 原材料使用額等（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入る
+      en: Value of raw materials used etc. (in units of 10,000 yen, actual results for January to December of amount_reference_year). Categories with few establishments are suppressed and contain NULL
   - name: shipment_value_10k_yen
-    title: 製造品出荷額等
-    description: 製造品出荷額等（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入るため、中分類の和は製造業計に届かない
+    title:
+      ja: 製造品出荷額等
+      en: Value of manufactured goods shipments etc.
+    description:
+      ja: 製造品出荷額等（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入るため、中分類の和は製造業計に届かない
+      en: Value of manufactured goods shipments, etc. (10,000 yen, actual for January-December of amount_reference_year). Suppressed and NULL for categories with few establishments, so the sum of the 2-digit industry groups does not reach the manufacturing total
   - name: other_income_10k_yen
-    title: その他収入額
-    description: 製造品出荷額等のうちその他収入額（万円）。2014年までの統計表にしかなく、2017年以降は NULL
+    title:
+      ja: その他収入額
+      en: Other income amount
+    description:
+      ja: 製造品出荷額等のうちその他収入額（万円）。2014年までの統計表にしかなく、2017年以降は NULL
+      en: Other revenue within the value of manufactured goods shipments, etc. (10,000 yen). Only in statistical tables through 2014; NULL from 2017
   - name: gross_value_added_10k_yen
-    title: 粗付加価値額
-    description: 粗付加価値額（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入る。負の値をとる行がある
+    title:
+      ja: 粗付加価値額
+      en: Gross value added
+    description:
+      ja: 粗付加価値額（万円、amount_reference_year の1〜12月実績）。事業所が少ない区分は秘匿され NULL が入る。負の値をとる行がある
+      en: Gross value added (10,000 yen, actual for January-December of amount_reference_year). Suppressed and NULL for categories with few establishments. Some rows have negative values
   - name: tangible_fixed_assets_10k_yen
-    title: 有形固定資産年末現在高
-    description: 有形固定資産年末現在高（従業者30人以上、万円）。2014年までの統計表にしかなく、2017年以降は NULL
+    title:
+      ja: 有形固定資産年末現在高
+      en: Year-end balance of property, plant and equipment
+    description:
+      ja: 有形固定資産年末現在高（従業者30人以上、万円）。2014年までの統計表にしかなく、2017年以降は NULL
+      en: Year-end value of tangible fixed assets (establishments with 30 or more persons employed, 10,000 yen). Only in statistical tables up to 2014; NULL from 2017

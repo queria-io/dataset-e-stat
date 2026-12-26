@@ -25,17 +25,37 @@ sources:
     url: https://www.e-stat.go.jp/classifications/terms/60
 columns:
   - name: revision
-    title: バージョン（2013 / 2003 / 1994）
-    description: 分類のバージョン。ICD-10 のバージョンに対応する。結合では必ずこの列を同じにする
+    title:
+      ja: バージョン（2013 / 2003 / 1994）
+      en: Version (2013 / 2003 / 1994)
+    description:
+      ja: 分類のバージョン。ICD-10 のバージョンに対応する。結合では必ずこの列を同じにする
+      en: Classification version. Corresponds to the ICD-10 version. Always match this column in joins
   - name: code
-    title: 分類コード
-    description: 5桁の分類コード。下3桁が 000 の行が章、下2桁が 00 の行が中間の項目
+    title:
+      ja: 分類コード
+      en: Classification code
+    description:
+      ja: 5桁の分類コード。下3桁が 000 の行が章、下2桁が 00 の行が中間の項目
+      en: 5-digit classification code. Rows whose last 3 digits are 000 are chapters, rows whose last 2 digits are 00 are intermediate items
   - name: name
-    title: 項目名
-    description: 分類項目の名称
+    title:
+      ja: 項目名
+      en: Item name
+    description:
+      ja: 分類項目の名称
+      en: Name of the classification item
   - name: parent_code
-    title: 1つ上の項目のコード（章は NULL）
-    description: 1つ上の項目のコード。内訳の項目は中間の項目（下2桁が 00）、中間の項目は章（下3桁が 000）。中間の項目が無い内訳は章が入る。章は NULL
+    title:
+      ja: 1つ上の項目のコード（章は NULL）
+      en: Code of the item one level up (NULL for chapters)
+    description:
+      ja: 1つ上の項目のコード。内訳の項目は中間の項目（下2桁が 00）、中間の項目は章（下3桁が 000）。中間の項目が無い内訳は章が入る。章は NULL
+      en: Code of the item one level up. A breakdown item has an intermediate item (last 2 digits 00), and an intermediate item has a chapter (last 3 digits 000). Breakdowns with no intermediate item hold the chapter. NULL for chapters
   - name: icd10_codes
-    title: 含む基本分類のコード
-    description: この項目に含まれる基本分類（code.icd10_categories）のコードの範囲の原文（A00-B99 など）。複数の範囲はカンマで区切って並び、「の残り」のような書き方もある
+    title:
+      ja: 含む基本分類のコード
+      en: Codes of included basic classifications
+    description:
+      ja: この項目に含まれる基本分類（code.icd10_categories）のコードの範囲の原文（A00-B99 など）。複数の範囲はカンマで区切って並び、「の残り」のような書き方もある
+      en: Original text of the code ranges of the basic classification (code.icd10_categories) included in this item (A00-B99, etc.). Multiple ranges are listed separated by commas, and there are also expressions such as "の残り" (remainder of)

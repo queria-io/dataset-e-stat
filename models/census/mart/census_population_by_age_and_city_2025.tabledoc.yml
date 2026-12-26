@@ -28,45 +28,101 @@ temporal_coverage: {start: "2025", end: "2025"}
 sources: [statistics-00200521]
 columns:
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード。population_and_households_by_city_2025 の area_code と同じ体系。全国地方公共団体コード（6桁）とは別体系
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード。population_and_households_by_city_2025 の area_code と同じ体系。全国地方公共団体コード（6桁）とは別体系
+      en: Standard area code. Same system as area_code in population_and_households_by_city_2025. A different system from the local government code (6 digits)
     entity: city
   - name: area_name
-    title: 地域名
-    description: 地域の名称。2000年市区町村の行は「（旧：戸井町）」のように括弧付きで入る
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称。2000年市区町村の行は「（旧：戸井町）」のように括弧付きで入る
+      en: Name of the area. Rows for year-2000 municipalities are given in parentheses, like "（旧：戸井町）" (former Toi Town)
   - name: area_level
-    title: 地域の粒度
-    description: 'area_code の粒度。population_and_households_by_city_2025 と同じで、national・prefecture・city・ward・town_village・former_municipality。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけ。ward と former_municipality は足すと二重に数える'
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: 'area_code の粒度。population_and_households_by_city_2025 と同じで、national・prefecture・city・ward・town_village・former_municipality。日本全域をちょうど1回覆うのは prefecture だけ、または city と town_village の組だけ。ward と former_municipality は足すと二重に数える'
+      en: 'Granularity of area_code. Same as population_and_households_by_city_2025: national, prefecture, city, ward, town_village, former_municipality. Only prefecture, or only the combination of city and town_village, covers all of Japan exactly once. Adding ward and former_municipality counts twice'
   - name: parent_area
-    title: 上位地域の標準地域コード
-    description: 1つ上の階層の area_code。全国は NULL
+    title:
+      ja: 上位地域の標準地域コード
+      en: Standard area code of the parent area
+    description:
+      ja: 1つ上の階層の area_code。全国は NULL
+      en: area_code of the level one up. NULL for nationwide
   - name: age_code
-    title: 年齢区分コード
-    description: 原典の年齢区分のコード。01=0〜4歳 … 20=95〜99歳、21=100歳以上、22=年齢不詳
+    title:
+      ja: 年齢区分コード
+      en: Age category code
+    description:
+      ja: 原典の年齢区分のコード。01=0〜4歳 … 20=95〜99歳、21=100歳以上、22=年齢不詳
+      en: Age group code in the source. 01=0-4 years ... 20=95-99 years, 21=100 years and over, 22=age unknown
   - name: age_class
-    title: 年齢区分名
-    description: age_code に対応する区分名（0～4歳／100歳以上／年齢「不詳」）
+    title:
+      ja: 年齢区分名
+      en: Age category name
+    description:
+      ja: age_code に対応する区分名（0～4歳／100歳以上／年齢「不詳」）
+      en: Category name corresponding to age_code (0-4 years / 100 and over / age "不詳" (unknown))
   - name: age_from
-    title: 年齢の下限
-    description: 区分の下限の年齢（歳）。年齢不詳は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 区分の下限の年齢（歳）。年齢不詳は NULL
+      en: Lower age limit of the category (years). NULL for age unknown
   - name: age_to
-    title: 年齢の上限
-    description: 区分の上限の年齢（歳、その歳を含む）。100歳以上と年齢不詳は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 区分の上限の年齢（歳、その歳を含む）。100歳以上と年齢不詳は NULL
+      en: Upper age limit of the category (years, inclusive). NULL for 100 years and over and age unknown
   - name: population
-    title: 人口
-    description: 人口（人）。国籍総数（日本人・外国人・国籍不詳の合計）
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 人口（人）。国籍総数（日本人・外国人・国籍不詳の合計）
+      en: Population (persons). Total for all nationalities (sum of Japanese, foreign nationals and nationality unknown)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）
+      en: Male population (persons)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: population_japanese
-    title: 日本人人口
-    description: うち日本人の人口（人）。population から引いた残りは外国人と国籍不詳の合計
+    title:
+      ja: 日本人人口
+      en: Japanese population
+    description:
+      ja: うち日本人の人口（人）。population から引いた残りは外国人と国籍不詳の合計
+      en: Of which, Japanese population (persons). The remainder after subtracting from population is the total of foreigners and persons of unknown nationality
   - name: population_japanese_male
-    title: 日本人人口（男）
-    description: うち日本人の男の人口（人）
+    title:
+      ja: 日本人人口（男）
+      en: Japanese population (male)
+    description:
+      ja: うち日本人の男の人口（人）
+      en: Of which, Japanese male population (persons)
   - name: population_japanese_female
-    title: 日本人人口（女）
-    description: うち日本人の女の人口（人）
+    title:
+      ja: 日本人人口（女）
+      en: Japanese population (female)
+    description:
+      ja: うち日本人の女の人口（人）
+      en: Of which, Japanese female population (persons)

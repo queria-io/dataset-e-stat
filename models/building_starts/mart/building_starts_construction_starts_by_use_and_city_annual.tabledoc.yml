@@ -30,33 +30,73 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0003114492
 columns:
   - name: area_code
-    title: 地域コード
-    description: "地域コード（5桁）。統計に用いる標準地域コードと同じ体系で、soumu.code.municipalities の area_code と結合できる。東京の特別区は 13101〜13123 の区ごとに入り、特別区部（13100）の合計行は無い。政令指定都市は市の行（01100 など）と区の行の両方がある"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "地域コード（5桁）。統計に用いる標準地域コードと同じ体系で、soumu.code.municipalities の area_code と結合できる。東京の特別区は 13101〜13123 の区ごとに入り、特別区部（13100）の合計行は無い。政令指定都市は市の行（01100 など）と区の行の両方がある"
+      en: Area code (5 digits). Same scheme as the standard area code used in statistics, joinable to area_code in soumu.code.municipalities. Tokyo's special wards are entered individually as 13101~13123, with no total row for the special ward area (13100). Designated cities have both city rows (01100, etc.) and ward rows
     entity: city
   - name: area_name
-    title: 地域名
-    description: "area_code に対応する地域名。都道府県名は付かない。浜松市の区は「中区（～R5.12 行政区再編前）」「中央区（R6.1～ 行政区再編後）」のように再編の前後が名称に入る"
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "area_code に対応する地域名。都道府県名は付かない。浜松市の区は「中区（～R5.12 行政区再編前）」「中央区（R6.1～ 行政区再編後）」のように再編の前後が名称に入る"
+      en: Area name corresponding to area_code. The prefecture name is not attached. Wards of Hamamatsu City include before/after the reorganization in the name, such as "中区（～R5.12 行政区再編前）" (Naka Ward, up to December 2023, before ward reorganization) and "中央区（R6.1～ 行政区再編後）" (Chuo Ward, from January 2024, after ward reorganization)
   - name: area_level
-    title: 地域の粒度
-    description: "municipality=市区町村（政令指定都市と特別区を含む）、ward=政令指定都市の区。日本全域をちょうど1回覆うのは municipality だけで、ward はその内訳"
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: "municipality=市区町村（政令指定都市と特別区を含む）、ward=政令指定都市の区。日本全域をちょうど1回覆うのは municipality だけで、ward はその内訳"
+      en: municipality=municipality (including designated cities and special wards), ward=ward of a designated city. Only municipality covers all of Japan exactly once, and ward is its breakdown
   - name: parent_area
-    title: 親の地域コード
-    description: "1つ上の地域コード。市区町村は都道府県（下3桁が000）、区は政令指定都市"
+    title:
+      ja: 親の地域コード
+      en: Parent area code
+    description:
+      ja: "1つ上の地域コード。市区町村は都道府県（下3桁が000）、区は政令指定都市"
+      en: Area code one level up. For municipalities, the prefecture (last 3 digits are 000); for wards, the designated city
   - name: year
-    title: 年
-    description: "西暦の年。1月から12月までに着工した分で、年度ではない。2011〜2024で欠けは無い"
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: "西暦の年。1月から12月までに着工した分で、年度ではない。2011〜2024で欠けは無い"
+      en: Western calendar year. Construction starts from January to December, not by fiscal year. No gaps in 2011-2024
   - name: use_code
-    title: 用途コード
-    description: "用途（大分類）のコード。11=計、12〜75=18の用途。計と内訳が同じ列に並ぶので、用途で合計するときは 11 を除く。計は18用途の合計に一致する（建築物の数・床面積で実測）"
+    title:
+      ja: 用途コード
+      en: Use code
+    description:
+      ja: "用途（大分類）のコード。11=計、12〜75=18の用途。計と内訳が同じ列に並ぶので、用途で合計するときは 11 を除く。計は18用途の合計に一致する（建築物の数・床面積で実測）"
+      en: Use (major category) code. 11=total, 12 to 75=18 uses. Totals and breakdowns are in the same column, so exclude 11 when summing over uses. The total matches the sum of the 18 uses (verified for number of buildings and floor area)
   - name: use_name
-    title: 用途
-    description: "use_code に対応する用途名。「計」のほかは「Ａ居住専用住宅」のように全角の分類記号が前に付く。Ａ居住専用住宅・Ｂ居住専用準住宅（寄宿舎など）・Ｃ居住産業併用建築物の3つが住宅系で、Ｄ以降は産業別"
+    title:
+      ja: 用途
+      en: Use
+    description:
+      ja: "use_code に対応する用途名。「計」のほかは「Ａ居住専用住宅」のように全角の分類記号が前に付く。Ａ居住専用住宅・Ｂ居住専用準住宅（寄宿舎など）・Ｃ居住産業併用建築物の3つが住宅系で、Ｄ以降は産業別"
+      en: 'Use name corresponding to use_code. Except for "計" (total), a full-width classification letter is prefixed, as in "Ａ居住専用住宅" (A: exclusively residential dwellings). "Ａ居住専用住宅" (A: exclusively residential dwellings), "Ｂ居住専用準住宅" (B: exclusively residential quasi-dwellings, such as dormitories), and "Ｃ居住産業併用建築物" (C: combined residential and industrial buildings) are the 3 residential types; D onward are by industry'
   - name: buildings
-    title: 建築物の数
-    description: "着工した建築物の数（棟）"
+    title:
+      ja: 建築物の数
+      en: Number of buildings
+    description:
+      ja: "着工した建築物の数（棟）"
+      en: Number of buildings started (buildings)
   - name: floor_area
-    title: 床面積の合計
-    description: "着工した建築物の床面積の合計（平方メートル）。2018年の新潟市北区 Ｎ教育，学習支援業用建築物の1セルだけ秘匿で NULL"
+    title:
+      ja: 床面積の合計
+      en: Total floor area
+    description:
+      ja: "着工した建築物の床面積の合計（平方メートル）。2018年の新潟市北区 Ｎ教育，学習支援業用建築物の1セルだけ秘匿で NULL"
+      en: Total floor area of buildings started (square meters). Only one cell, N education and learning support buildings in Kita Ward, Niigata City, in 2018, is suppressed and NULL
   - name: construction_cost
-    title: 工事費予定額
-    description: "工事費予定額（万円）。2019年まで。2020年以降は全行 NULL。2019年までも秘匿の値が NULL で、用途の内訳の23%、計の2%が NULL になる"
+    title:
+      ja: 工事費予定額
+      en: Planned construction cost
+    description:
+      ja: "工事費予定額（万円）。2019年まで。2020年以降は全行 NULL。2019年までも秘匿の値が NULL で、用途の内訳の23%、計の2%が NULL になる"
+      en: 'Estimated construction cost (10,000 yen). Up to 2019. All rows from 2020 onward are NULL. Even up to 2019, suppressed values are NULL: 23% of the breakdown by use and 2% of totals are NULL'

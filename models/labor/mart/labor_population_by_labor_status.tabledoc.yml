@@ -29,65 +29,149 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0003009572
 columns:
   - name: frequency
-    title: 時間軸の粒度
-    description: 時間軸の粒度。月次 または 四半期。月次は全国だけ、四半期は全国と地域ブロックで、同じ期間を両方が持つので足すと二重に数える
+    title:
+      ja: 時間軸の粒度
+      en: Time axis granularity
+    description:
+      ja: 時間軸の粒度。月次 または 四半期。月次は全国だけ、四半期は全国と地域ブロックで、同じ期間を両方が持つので足すと二重に数える
+      en: Granularity of the time axis. "月次" (monthly) or "四半期" (quarterly). Monthly is nationwide only; quarterly covers nationwide and regional blocks. Both have the same periods, so adding them double counts
   - name: industry_code
-    title: 産業コード
-    description: 産業コード。000=全産業、001=農業，林業、004=非農林業。就業者・従業者・休業者など就業者系の状態だけが内訳を持ち、それ以外の状態は 000 の行しか無い。四半期（地域別）の行は産業を分けない集計なので一律 000
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 産業コード。000=全産業、001=農業，林業、004=非農林業。就業者・従業者・休業者など就業者系の状態だけが内訳を持ち、それ以外の状態は 000 の行しか無い。四半期（地域別）の行は産業を分けない集計なので一律 000
+      en: Industry code. 000=all industries, 001=agriculture and forestry, 004=non-agriculture. Only worker-related statuses such as employed persons, persons at work and persons temporarily absent have breakdowns; other statuses have only 000 rows. Quarterly (regional) rows are aggregated without industry division, so they are all 000
   - name: industry_name
-    title: 産業名
-    description: industry_code に対応する産業名（全産業／農業，林業／非農林業）
+    title:
+      ja: 産業名
+      en: Industry name
+    description:
+      ja: industry_code に対応する産業名（全産業／農業，林業／非農林業）
+      en: Industry name corresponding to industry_code ("全産業" (all industries) / "農業，林業" (agriculture and forestry) / "非農林業" (non-agriculture and forestry))
   - name: sex_code
-    title: 性別コード
-    description: 性別コード。0=総数、1=男、2=女。総数と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+    title:
+      ja: 性別コード
+      en: Sex code
+    description:
+      ja: 性別コード。0=総数、1=男、2=女。総数と内訳が同じ列にあるので、絞らずに集計すると二重に数える
+      en: Sex code. 0=total, 1=male, 2=female. Totals and breakdowns are in the same column, so aggregating without filtering double-counts
   - name: sex
-    title: 性別名
-    description: sex_code に対応する性別名
+    title:
+      ja: 性別名
+      en: Sex name
+    description:
+      ja: sex_code に対応する性別名
+      en: Sex name corresponding to sex_code
   - name: labor_status_code
-    title: 就業状態コード
-    description: 就業状態コード。00=15歳以上人口、01=労働力人口、02=就業者、03=従業者、07=休業者、08=完全失業者、09=非労働力人口。04〜06・10〜12・16 はその内訳
+    title:
+      ja: 就業状態コード
+      en: Labor force status code
+    description:
+      ja: 就業状態コード。00=15歳以上人口、01=労働力人口、02=就業者、03=従業者、07=休業者、08=完全失業者、09=非労働力人口。04〜06・10〜12・16 はその内訳
+      en: Employment status code. 00=population aged 15 and over, 01=labor force, 02=employed, 03=persons at work, 07=absent from work, 08=totally unemployed, 09=not in labor force. 04~06, 10~12, and 16 are their breakdowns
   - name: labor_status
-    title: 就業状態名
-    description: labor_status_code に対応する就業状態名
+    title:
+      ja: 就業状態名
+      en: Labor force status name
+    description:
+      ja: labor_status_code に対応する就業状態名
+      en: Labor force status name corresponding to labor_status_code
   - name: labor_status_level
-    title: 就業状態の階層
-    description: 就業状態の階層の深さ（1〜2）。level=1 は総数と入れ子の小計が同居している（15歳以上人口 ⊃ 労働力人口 ⊃ 就業者 ⊃ 従業者）ので、足し上げても総数にはならない。労働力人口=就業者+完全失業者、就業者=従業者+休業者は成り立つが、15歳以上人口は労働力人口と非労働力人口の合計より数万人多い（実測で最大13万人）。差はこの表に区分の無い就業状態不詳の分で、この恒等式は成り立たない
+    title:
+      ja: 就業状態の階層
+      en: Labor force status hierarchy
+    description:
+      ja: 就業状態の階層の深さ（1〜2）。level=1 は総数と入れ子の小計が同居している（15歳以上人口 ⊃ 労働力人口 ⊃ 就業者 ⊃ 従業者）ので、足し上げても総数にはならない。労働力人口=就業者+完全失業者、就業者=従業者+休業者は成り立つが、15歳以上人口は労働力人口と非労働力人口の合計より数万人多い（実測で最大13万人）。差はこの表に区分の無い就業状態不詳の分で、この恒等式は成り立たない
+      en: Depth of the employment status hierarchy (1~2). level=1 mixes the total and nested subtotals (population aged 15 and over ⊃ labor force ⊃ employed ⊃ "従業者" (at work)), so summing does not give the total. labor force=employed+totally unemployed and employed=at work+absent from work hold, but the population aged 15 and over is tens of thousands larger than the sum of the labor force and the non-labor force (measured up to 130,000). The difference is those of unknown employment status, which have no category in this table, so this identity does not hold
   - name: age_class_code
-    title: 年齢階級コード
-    description: 年齢階級コード。00=15歳以上（総数）、27=15〜64歳、01〜20・28〜36 が各階級。月次（全国）は30区分、四半期（地域別）はその部分集合の18区分
+    title:
+      ja: 年齢階級コード
+      en: Age group code
+    description:
+      ja: 年齢階級コード。00=15歳以上（総数）、27=15〜64歳、01〜20・28〜36 が各階級。月次（全国）は30区分、四半期（地域別）はその部分集合の18区分
+      en: Age group code. 00=15 and over (total), 27=ages 15~64, 01~20 and 28~36 are the individual classes. Monthly (nationwide) has 30 categories, and quarterly (by region) a subset of 18 categories
   - name: age_class
-    title: 年齢階級名
-    description: age_class_code に対応する年齢階級名
+    title:
+      ja: 年齢階級名
+      en: Age group name
+    description:
+      ja: age_class_code に対応する年齢階級名
+      en: Age class name corresponding to age_class_code
   - name: age_class_level
-    title: 年齢階級の階層
-    description: 年齢階級の階層の深さ（1〜3）。level=1 には総数の15歳以上と再集計の15〜64歳が各階級と並んでいるので、level で絞っただけでは区分にならない
+    title:
+      ja: 年齢階級の階層
+      en: Age group hierarchy
+    description:
+      ja: 年齢階級の階層の深さ（1〜3）。level=1 には総数の15歳以上と再集計の15〜64歳が各階級と並んでいるので、level で絞っただけでは区分にならない
+      en: Depth of the age group hierarchy (1~3). level=1 lists the total (15 and over) and the regrouped ages 15~64 alongside each class, so filtering by level alone does not give a classification
   - name: age_class_parent
-    title: 上位年齢階級コード
-    description: 1つ上の階層の age_class_code。level=1 の階級と、70〜74歳・75歳以上のように上位が張られていない階級は NULL
+    title:
+      ja: 上位年齢階級コード
+      en: Parent age class code
+    description:
+      ja: 1つ上の階層の age_class_code。level=1 の階級と、70〜74歳・75歳以上のように上位が張られていない階級は NULL
+      en: age_class_code of the level one up. NULL for level=1 classes and classes with no upper level defined, such as ages 70-74 and 75 and over
   - name: area_code
-    title: 地域コード
-    description: 地域コード（5桁）。00000=全国、00042〜00059 が地域ブロック。全国が地域ブロックと同じ列に入っているので、地域を足し上げるときは除く。九州は2011年10〜12月期までが九州・沖縄地方（00055）、2012年1〜3月期以降が九州地方（00057）と沖縄地方（00059）に分かれていて、同じ時点に両方が並ぶことは無い
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード（5桁）。00000=全国、00042〜00059 が地域ブロック。全国が地域ブロックと同じ列に入っているので、地域を足し上げるときは除く。九州は2011年10〜12月期までが九州・沖縄地方（00055）、2012年1〜3月期以降が九州地方（00057）と沖縄地方（00059）に分かれていて、同じ時点に両方が並ぶことは無い
+      en: Area code (5 digits). 00000=nationwide, 00042~00059 are regional blocks. Nationwide is in the same column as the regional blocks, so exclude it when summing regions. Kyushu is the Kyushu and Okinawa region (00055) up to the October-December 2011 quarter, and split into the Kyushu region (00057) and Okinawa region (00059) from the January-March 2012 quarter; both never appear at the same point in time
   - name: area_name
-    title: 地域名
-    description: area_code に対応する地域名（全国、北海道地方、南関東地方 など）。都道府県はこの調査には無い
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: area_code に対応する地域名（全国、北海道地方、南関東地方 など）。都道府県はこの調査には無い
+      en: Area name corresponding to area_code ("全国" (nationwide), "北海道地方" (Hokkaido region), "南関東地方" (South Kanto region), etc.). This survey has no prefectures
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード。月次は 2024000404（2024年4月）、四半期は 2024000406（2024年4〜6月期）で、期末月の位置が違うだけで衝突しない
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード。月次は 2024000404（2024年4月）、四半期は 2024000406（2024年4〜6月期）で、期末月の位置が違うだけで衝突しない
+      en: Time axis code. Monthly is 2024000404 (April 2024) and quarterly is 2024000406 (April to June 2024); only the position of the period-end month differs, so they do not collide
   - name: time_name
-    title: 時間軸名
-    description: 時間軸の名称。「2024年4月」（月次）と「2024年4〜6月期」（四半期）が混在する
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: 時間軸の名称。「2024年4月」（月次）と「2024年4〜6月期」（四半期）が混在する
+      en: Name of the time axis. "2024年4月" (monthly) and "2024年4〜6月期" (quarterly) are mixed
   - name: year
-    title: 年
-    description: time から切り出した西暦4桁
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: time から切り出した西暦4桁
+      en: 4-digit Western year extracted from time
   - name: month
-    title: 月
-    description: time から切り出した月（1〜12）。四半期の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: time から切り出した月（1〜12）。四半期の行は NULL
+      en: Month (1-12) extracted from time. NULL in quarterly rows
   - name: quarter
-    title: 四半期
-    description: time から切り出した四半期（1〜4）。月次の行は NULL
+    title:
+      ja: 四半期
+      en: Quarter
+    description:
+      ja: time から切り出した四半期（1〜4）。月次の行は NULL
+      en: Quarter (1-4) extracted from time. NULL in monthly rows
   - name: unit
-    title: 単位
-    description: 単位。万人
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。万人
+      en: Unit. "万人" (10,000 persons)
   - name: value
-    title: 統計値
-    description: 統計値（万人）。元データが非数値だった場合は NULL
+    title:
+      ja: 統計値
+      en: Statistical value
+    description:
+      ja: 統計値（万人）。元データが非数値だった場合は NULL
+      en: Statistical value (10,000 persons). NULL if the source data was non-numeric

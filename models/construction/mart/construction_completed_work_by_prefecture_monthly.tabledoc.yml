@@ -26,35 +26,75 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0003458459
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: "都道府県コード（2桁）。01=北海道〜47=沖縄県"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "都道府県コード（2桁）。01=北海道〜47=沖縄県"
+      en: Prefecture code (2 digits). 01=Hokkaido to 47=Okinawa Prefecture
     entity: prefecture
   - name: area_code
-    title: 地域コード
-    description: "都道府県の地域コード（5桁、下3桁が000）。統計に用いる標準地域コードと同じ体系"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "都道府県の地域コード（5桁、下3桁が000）。統計に用いる標準地域コードと同じ体系"
+      en: Prefecture area code (5 digits, last 3 digits 000). Same code system as the standard area code used in statistics
   - name: area_name
-    title: 都道府県名
-    description: "area_code に対応する都道府県名"
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: "area_code に対応する都道府県名"
+      en: Prefecture name corresponding to area_code
   - name: region_code
-    title: 地方コード
-    description: "この統計の地方区分のコード。00042=北海道、00043=東北、00044=関東、00049=北陸、51000=中部、00051=近畿、00053=中国、00054=四国、00056=九州（沖縄県を含む）"
+    title:
+      ja: 地方コード
+      en: Region code
+    description:
+      ja: "この統計の地方区分のコード。00042=北海道、00043=東北、00044=関東、00049=北陸、51000=中部、00051=近畿、00053=中国、00054=四国、00056=九州（沖縄県を含む）"
+      en: Code of the region classification of this statistic. 00042=Hokkaido, 00043=Tohoku, 00044=Kanto, 00049=Hokuriku, 51000=Chubu, 00051=Kinki, 00053=Chugoku, 00054=Shikoku, 00056=Kyushu (including Okinawa Prefecture)
   - name: region_name
-    title: 地方名
-    description: "region_code に対応する地方名。区分はこの統計独自のもので、山梨県・長野県は関東地方、新潟県は北陸地方、中部地方は岐阜・静岡・愛知・三重の4県"
+    title:
+      ja: 地方名
+      en: Region name
+    description:
+      ja: "region_code に対応する地方名。区分はこの統計独自のもので、山梨県・長野県は関東地方、新潟県は北陸地方、中部地方は岐阜・静岡・愛知・三重の4県"
+      en: 'Region name corresponding to region_code. The division is specific to this statistic: Yamanashi and Nagano prefectures are in the Kanto region, Niigata Prefecture is in the Hokuriku region, and the Chubu region is the 4 prefectures of Gifu, Shizuoka, Aichi and Mie'
   - name: time
-    title: 時間軸コード
-    description: "e-Stat の時間軸コード。2024000404 が2024年4月"
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: "e-Stat の時間軸コード。2024000404 が2024年4月"
+      en: e-Stat time axis code. 2024000404 is April 2024
   - name: time_name
-    title: 時間軸名
-    description: "時間軸の名称（2024年4月 など）"
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: "時間軸の名称（2024年4月 など）"
+      en: Name of the time axis (e.g. 2024"年"4"月" (April 2024))
   - name: year
-    title: 年
-    description: "time から切り出した西暦4桁。年度ではなく暦年"
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: "time から切り出した西暦4桁。年度ではなく暦年"
+      en: 4-digit Western year extracted from time. Calendar year, not fiscal year
   - name: month
-    title: 月
-    description: "time から切り出した月（1〜12）。年度で集計するときは4月〜翌年3月を同じ年度に数える"
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: "time から切り出した月（1〜12）。年度で集計するときは4月〜翌年3月を同じ年度に数える"
+      en: Month (1-12) extracted from time. When aggregating by fiscal year, count April through the following March as the same fiscal year
   - name: output
-    title: 出来高
-    description: "その月の建設工事出来高（億円）。億円未満を丸めた値で、都道府県を足すと全国の値と丸めの分だけずれる。最小107、最大7,433"
+    title:
+      ja: 出来高
+      en: Trading volume
+    description:
+      ja: "その月の建設工事出来高（億円）。億円未満を丸めた値で、都道府県を足すと全国の値と丸めの分だけずれる。最小107、最大7,433"
+      en: Construction work completed in the month (100 million yen). Values rounded to the nearest 100 million yen, so the sum over prefectures differs from the national value by rounding. Minimum 107, maximum 7,433
 metrics:
   - {name: output, agg: sum, expr: output}

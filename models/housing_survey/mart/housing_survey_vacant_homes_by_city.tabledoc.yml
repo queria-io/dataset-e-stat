@@ -25,38 +25,78 @@ temporal_coverage: {start: "2023", end: "2023"}
 sources: [e-stat]
 columns:
   - name: area_code
-    title: 地域コード（5桁）
-    description: 標準地域コード。全国は 00000、都道府県は 13000 のように末尾 000
+    title:
+      ja: 地域コード（5桁）
+      en: Area code (5 digits)
+    description:
+      ja: 標準地域コード。全国は 00000、都道府県は 13000 のように末尾 000
+      en: Standard area code. 00000 for the whole country; prefectures end in 000, like 13000
     entity: city
   - name: area_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: area_level
-    title: 地域の粒度
-    description: national=全国、prefecture=都道府県、municipality=市町村（政令指定都市は市全体、東京の23区は特別区部 13100 の1行）、ward=政令指定都市の区と東京の特別区（13101〜13123）
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: national=全国、prefecture=都道府県、municipality=市町村（政令指定都市は市全体、東京の23区は特別区部 13100 の1行）、ward=政令指定都市の区と東京の特別区（13101〜13123）
+      en: national=whole country, prefecture=prefecture, municipality=cities, towns and villages (a designated city is the whole city; the 23 wards of Tokyo are one row for the special ward area, 13100), ward=wards of designated cities and Tokyo special wards (13101-13123)
   - name: parent_area
-    title: 1つ上の地域コード
+    title:
+      ja: 1つ上の地域コード
+      en: Parent area code
   - name: vacancy_type_code
-    title: 空き家の種類コード
-    description: 0 総数、1 賃貸・売却用及び二次的住宅を除く空き家、2 賃貸用の空き家、3 売却用の空き家、4 二次的住宅。総数は 1〜4 の合計
+    title:
+      ja: 空き家の種類コード
+      en: Vacant house type code
+    description:
+      ja: 0 総数、1 賃貸・売却用及び二次的住宅を除く空き家、2 賃貸用の空き家、3 売却用の空き家、4 二次的住宅。総数は 1〜4 の合計
+      en: 0 total, 1 vacant houses excluding those for rent or sale and secondary houses, 2 vacant houses for rent, 3 vacant houses for sale, 4 secondary houses. The total is the sum of 1-4
   - name: vacancy_type
-    title: 空き家の種類
+    title:
+      ja: 空き家の種類
+      en: Type of vacant house
   - name: decay_code
-    title: 腐朽・破損の有無コード
-    description: 0 総数、1 腐朽・破損あり、2 腐朽・破損なし
+    title:
+      ja: 腐朽・破損の有無コード
+      en: Presence of decay or damage code
+    description:
+      ja: 0 総数、1 腐朽・破損あり、2 腐朽・破損なし
+      en: 0 total, 1 decayed or damaged, 2 not decayed or damaged
   - name: decay
-    title: 腐朽・破損の有無
+    title:
+      ja: 腐朽・破損の有無
+      en: Presence of decay or damage
   - name: building_type_code
-    title: 住宅の建て方コード
-    description: 0 総数、2 一戸建、3 長屋建・共同住宅・その他
+    title:
+      ja: 住宅の建て方コード
+      en: Type of building of dwelling code
+    description:
+      ja: 0 総数、2 一戸建、3 長屋建・共同住宅・その他
+      en: 0 total, 2 detached house, 3 tenement house, apartment building, and others
   - name: building_type
-    title: 住宅の建て方
+    title:
+      ja: 住宅の建て方
+      en: Type of building of dwelling
   - name: structure_code
-    title: 建物の構造コード
-    description: 0 総数、1 木造、2 非木造
+    title:
+      ja: 建物の構造コード
+      en: Building structure code
+    description:
+      ja: 0 総数、1 木造、2 非木造
+      en: 0 total, 1 wooden, 2 non-wooden
   - name: structure
-    title: 建物の構造
+    title:
+      ja: 建物の構造
+      en: Building structure
   - name: vacant_homes
-    title: 空き家数
-    description: 空き家数（戸）。標本調査の推定値で、10戸単位に丸めてある（全国・都道府県・政令指定都市は100戸単位）。原典の「-」は NULL
+    title:
+      ja: 空き家数
+      en: Number of vacant houses
+    description:
+      ja: 空き家数（戸）。標本調査の推定値で、10戸単位に丸めてある（全国・都道府県・政令指定都市は100戸単位）。原典の「-」は NULL
+      en: Number of vacant dwellings (units). Sample survey estimate, rounded to units of 10 (units of 100 for the nation, prefectures and designated cities). "-" in the original is NULL
 metrics:
   - {name: vacant_homes, agg: sum, expr: vacant_homes}

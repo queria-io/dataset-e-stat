@@ -18,15 +18,29 @@ sources:
     url: https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=S&coordsys=1&format=gml
 columns:
   - name: mesh_code
-    title: メッシュコード
-    description: 3次メッシュコード（8桁）。地域メッシュ統計の集計単位コードと同一体系
+    title:
+      ja: メッシュコード
+      en: Mesh code
+    description:
+      ja: 3次メッシュコード（8桁）。地域メッシュ統計の集計単位コードと同一体系
+      en: Third-level mesh code (8 digits). Same system as the aggregation unit codes of the regional mesh statistics
     entity: mesh
   - name: mesh_80km_code
-    title: 1次メッシュコード（4桁）
-    description: mesh_code の上4桁。上位区画である1次メッシュ（約80km四方）のコードで、配布単位でもある
+    title:
+      ja: 1次メッシュコード（4桁）
+      en: 1st-level mesh code (4 digits)
+    description:
+      ja: mesh_code の上4桁。上位区画である1次メッシュ（約80km四方）のコードで、配布単位でもある
+      en: First 4 digits of mesh_code. Code of the parent primary mesh (about 80km square), which is also the distribution unit
   - name: mesh_10km_code
-    title: 2次メッシュコード（6桁）
-    description: mesh_code の上6桁。上位区画である2次メッシュ（約10km四方）のコード
+    title:
+      ja: 2次メッシュコード（6桁）
+      en: 2nd-level mesh code (6 digits)
+    description:
+      ja: mesh_code の上6桁。上位区画である2次メッシュ（約10km四方）のコード
+      en: First 6 digits of mesh_code. Code of the parent secondary mesh (about 10km square)
   - name: geometry
-    title: メッシュポリゴン
+    title:
+      ja: メッシュポリゴン
+      en: Mesh polygon
     description: 'CRS: EPSG:4612'

@@ -30,85 +30,193 @@ topics:
 sources: [jinkou_jinkoudoutai-setaisuu]
 columns:
   - name: reference_date
-    title: 調査期日（2014年以降は1月1日、2013年以前は3月31日）
-    description: 人口・世帯数の調査期日。2014年以降は1月1日、2013年以前は3月31日。人口動態はこの日の直前1年間の値
+    title:
+      ja: 調査期日（2014年以降は1月1日、2013年以前は3月31日）
+      en: 'Survey reference date (from 2014: January 1; up to 2013: March 31)'
+    description:
+      ja: 人口・世帯数の調査期日。2014年以降は1月1日、2013年以前は3月31日。人口動態はこの日の直前1年間の値
+      en: Reference date of the population and household count survey. January 1 from 2014 onward, March 31 for 2013 and earlier. Vital statistics are values for the one year immediately before this date
   - name: year
-    title: 年（reference_date の年）
-    description: reference_date の年。年次の時系列を並べるときの軸
+    title:
+      ja: 年（reference_date の年）
+      en: Year (year of reference_date)
+    description:
+      ja: reference_date の年。年次の時系列を並べるときの軸
+      en: Year of reference_date. Axis for ordering annual time series
   - name: resident_kind
-    title: 住民区分（total / japanese / foreign）
-    description: 住民区分。total=総計、japanese=日本人住民、foreign=外国人住民。3区分が同じ列に縦に積まれるので、絞らずに合計すると二重に数える。3区分に分かれるのは2013年以降で、2012年以前は住民基本台帳が日本人住民のみを対象としていたため japanese だけになる
+    title:
+      ja: 住民区分（total / japanese / foreign）
+      en: Resident category (total / japanese / foreign)
+    description:
+      ja: 住民区分。total=総計、japanese=日本人住民、foreign=外国人住民。3区分が同じ列に縦に積まれるので、絞らずに合計すると二重に数える。3区分に分かれるのは2013年以降で、2012年以前は住民基本台帳が日本人住民のみを対象としていたため japanese だけになる
+      en: Resident category. total=all residents, japanese=Japanese residents, foreign=foreign residents. The 3 categories are stacked in the same column, so summing without filtering counts twice. The split into 3 categories applies from 2013 onward; in 2012 and earlier, the Basic Resident Register covered only Japanese residents, so there is only japanese
   - name: area_level
-    title: 地域の粒度（national / prefecture / municipality）
-    description: 地域の粒度。national=全国計、prefecture=都道府県、municipality=市区町村。集計行と明細行が同じ表に同居するので、絞らずに合計すると重複する。municipality には郡・政令指定都市の合計・行政区も含まれる
+    title:
+      ja: 地域の粒度（national / prefecture / municipality）
+      en: Area granularity (national / prefecture / municipality)
+    description:
+      ja: 地域の粒度。national=全国計、prefecture=都道府県、municipality=市区町村。集計行と明細行が同じ表に同居するので、絞らずに合計すると重複する。municipality には郡・政令指定都市の合計・行政区も含まれる
+      en: Area granularity. national=national total, prefecture=prefecture, municipality=municipality. Total rows and detail rows coexist in the same table, so summing without filtering double-counts. municipality also includes districts (gun), designated city totals, and administrative wards
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系。政令市とその区、郡とその町村を数え分けるには、このコードで soumu.code.municipalities を引いて area_kind / is_municipality を見る。全国計の行と、コードを持たない行では NULL
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 標準地域コード（5桁）。local_government_code の先頭5桁で、census / boundary / soumu.code.municipalities と同じ体系。政令市とその区、郡とその町村を数え分けるには、このコードで soumu.code.municipalities を引いて area_kind / is_municipality を見る。全国計の行と、コードを持たない行では NULL
+      en: Standard area code (5 digits). The first 5 digits of local_government_code; same system as census / boundary / soumu.code.municipalities. To count designated cities and their wards, or districts and their towns and villages, separately, look up soumu.code.municipalities with this code and check area_kind / is_municipality. NULL in the nationwide total rows and rows without a code
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード（6桁）
-    description: 全国地方公共団体コード（6桁・チェックデジット付き）。元データの団体コードそのまま。全国計の行は NULL。東京都の島しょ集計行と2009年の北方領土6村もコードを持たず NULL になる
+    title:
+      ja: 全国地方公共団体コード（6桁）
+      en: Local government code (6 digits)
+    description:
+      ja: 全国地方公共団体コード（6桁・チェックデジット付き）。元データの団体コードそのまま。全国計の行は NULL。東京都の島しょ集計行と2009年の北方領土6村もコードを持たず NULL になる
+      en: Local government code (6 digits, with check digit). The organization code of the source data as is. NULL for nationwide total rows. The aggregate rows for the islands of Tokyo and the 6 villages of the Northern Territories in 2009 also have no code and are NULL
     entity: city
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県名。全国計の行では NULL
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県名。全国計の行では NULL
+      en: Prefecture name. NULL for national total rows
   - name: city_and_county
-    title: 市区町村名
-    description: 市区町村名。元データの表記そのままで、郡に属する町村は「宮古郡多良間村」、政令市の区は「札幌市中央区」のように上位の名称が前に付く。全国計・都道府県の行では NULL
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 市区町村名。元データの表記そのままで、郡に属する町村は「宮古郡多良間村」、政令市の区は「札幌市中央区」のように上位の名称が前に付く。全国計・都道府県の行では NULL
+      en: Municipality name. As written in the source data; towns and villages in districts (gun) and wards of designated cities are prefixed with the higher-level name, like "宮古郡多良間村" (Tarama Village, Miyako District) or "札幌市中央区" (Chuo Ward, Sapporo). NULL in national total and prefecture rows
   - name: population_total
-    title: 人口（人）
-    description: 人口（人）。2025年以降の外国人住民には在留カードの性別欄が空欄の住民が含まれ、その分だけ男女の合計より大きくなる（2026年で全国74人）
+    title:
+      ja: 人口（人）
+      en: Population (persons)
+    description:
+      ja: 人口（人）。2025年以降の外国人住民には在留カードの性別欄が空欄の住民が含まれ、その分だけ男女の合計より大きくなる（2026年で全国74人）
+      en: Population (persons). From 2025 onward, foreign residents include residents whose sex field on the residence card is blank, so the total is larger than the sum of male and female by that number (74 persons nationwide in 2026)
   - name: population_male
-    title: 男の人口（人）
-    description: 男の人口（人）
+    title:
+      ja: 男の人口（人）
+      en: Male population (persons)
+    description:
+      ja: 男の人口（人）
+      en: Male population (persons)
   - name: population_female
-    title: 女の人口（人）
-    description: 女の人口（人）
+    title:
+      ja: 女の人口（人）
+      en: Female population (persons)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: households
-    title: 世帯数（世帯）
-    description: 世帯数（世帯）。日本人住民の区分では日本人住民のみの世帯と複数国籍の世帯の合計
+    title:
+      ja: 世帯数（世帯）
+      en: Number of households (households)
+    description:
+      ja: 世帯数（世帯）。日本人住民の区分では日本人住民のみの世帯と複数国籍の世帯の合計
+      en: Number of households (households). In the Japanese resident category, the total of households of Japanese residents only and households with multiple nationalities
   - name: births
-    title: 出生者数（人）
-    description: 出生者数（人）。1980年より前の年は収録が無く NULL
+    title:
+      ja: 出生者数（人）
+      en: Number of persons born (persons)
+    description:
+      ja: 出生者数（人）。1980年より前の年は収録が無く NULL
+      en: Number of births (persons). Not recorded for years before 1980, so NULL
   - name: deaths
-    title: 死亡者数（人）
-    description: 死亡者数（人）。1980年より前の年は収録が無く NULL
+    title:
+      ja: 死亡者数（人）
+      en: Number of fatalities (persons)
+    description:
+      ja: 死亡者数（人）。1980年より前の年は収録が無く NULL
+      en: Number of fatalities (persons). Years before 1980 are not included and are NULL
   - name: natural_change
-    title: 自然増減数（人）
-    description: 自然増減数（人）。出生者数 - 死亡者数
+    title:
+      ja: 自然増減数（人）
+      en: Natural change (persons)
+    description:
+      ja: 自然増減数（人）。出生者数 - 死亡者数
+      en: Natural change (persons). Number of births - number of deaths
   - name: moved_in_total
-    title: 転入者数 計（人）
-    description: 転入者数の計（人）。1980年より前の年は収録が無く NULL
+    title:
+      ja: 転入者数 計（人）
+      en: In-migrants, total (persons)
+    description:
+      ja: 転入者数の計（人）。1980年より前の年は収録が無く NULL
+      en: Total number of in-migrants (persons). Years before 1980 are not included and are NULL
   - name: moved_in_domestic
-    title: 転入者数 国内（人・2013年以降）
-    description: 国内からの転入者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+    title:
+      ja: 転入者数 国内（人・2013年以降）
+      en: In-migrants from within Japan (persons, 2013 onward)
+    description:
+      ja: 国内からの転入者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+      en: Number of in-migrants from within Japan (persons). The domestic/overseas breakdown is available from 2013 onward; NULL before that
   - name: moved_in_overseas
-    title: 転入者数 国外（人・2013年以降）
-    description: 国外からの転入者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+    title:
+      ja: 転入者数 国外（人・2013年以降）
+      en: In-migrants from abroad (persons, 2013 onward)
+    description:
+      ja: 国外からの転入者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+      en: Number of in-migrants from overseas (persons). The domestic/overseas breakdown is available from 2013 onward; NULL before that
   - name: moved_out_total
-    title: 転出者数 計（人）
-    description: 転出者数の計（人）。1980年より前の年は収録が無く NULL
+    title:
+      ja: 転出者数 計（人）
+      en: Out-migrants, total (persons)
+    description:
+      ja: 転出者数の計（人）。1980年より前の年は収録が無く NULL
+      en: Total number of out-migrants (persons). Years before 1980 are not included and are NULL
   - name: moved_out_domestic
-    title: 転出者数 国内（人・2013年以降）
-    description: 国内への転出者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+    title:
+      ja: 転出者数 国内（人・2013年以降）
+      en: Out-migrants to within Japan (persons, 2013 onward)
+    description:
+      ja: 国内への転出者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+      en: Number of out-migrants to within Japan (persons). The domestic/overseas breakdown is available from 2013 onward; NULL before that
   - name: moved_out_overseas
-    title: 転出者数 国外（人・2013年以降）
-    description: 国外への転出者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+    title:
+      ja: 転出者数 国外（人・2013年以降）
+      en: Out-migrants to abroad (persons, 2013 onward)
+    description:
+      ja: 国外への転出者数（人）。国内・国外の内訳が付くのは2013年以降で、それ以前は NULL
+      en: Number of out-migrants to overseas (persons). The domestic/overseas breakdown is available from 2013 onward; NULL before that
   - name: social_change
-    title: 社会増減数（人）
-    description: 社会増減数（人）。増減数 - 自然増減数にあたり、転入転出だけでなく職権記載・職権消除・帰化・国籍喪失といったその他の増減も含む。転入者数 - 転出者数とは一致しない
+    title:
+      ja: 社会増減数（人）
+      en: Net migration (persons)
+    description:
+      ja: 社会増減数（人）。増減数 - 自然増減数にあたり、転入転出だけでなく職権記載・職権消除・帰化・国籍喪失といったその他の増減も含む。転入者数 - 転出者数とは一致しない
+      en: Net social change in population (persons). Equals change - natural change, and includes not only move-ins and move-outs but also other changes such as ex officio registration, ex officio deletion, naturalization and loss of nationality. Does not match move-ins - move-outs
   - name: other_added
-    title: 住民票記載数 その他（人）
-    description: 住民票記載数のうち、転入・出生以外の計（人）。職権記載、帰化、国籍喪失などを含む
+    title:
+      ja: 住民票記載数 その他（人）
+      en: 'Resident records entered: other (persons)'
+    description:
+      ja: 住民票記載数のうち、転入・出生以外の計（人）。職権記載、帰化、国籍喪失などを含む
+      en: Total of resident record entries other than in-migration and birth (persons). Includes ex officio entry, naturalization, loss of nationality, etc.
   - name: other_removed
-    title: 住民票消除数 その他（人）
-    description: 住民票消除数のうち、転出・死亡以外の計（人）。職権消除、帰化、国籍喪失などを含む
+    title:
+      ja: 住民票消除数 その他（人）
+      en: 'Resident records deleted: other (persons)'
+    description:
+      ja: 住民票消除数のうち、転出・死亡以外の計（人）。職権消除、帰化、国籍喪失などを含む
+      en: Total of resident record deletions other than out-migration and death (persons). Includes ex officio deletion, naturalization, loss of nationality, etc.
   - name: total_added
-    title: 住民票記載数 計（人）
-    description: 住民票記載数の計（人）。転入者数 + 出生者数 + その他
+    title:
+      ja: 住民票記載数 計（人）
+      en: 'Resident records entered: total (persons)'
+    description:
+      ja: 住民票記載数の計（人）。転入者数 + 出生者数 + その他
+      en: Total number of resident record entries (persons). In-migrants + births + other
   - name: total_removed
-    title: 住民票消除数 計（人）
-    description: 住民票消除数の計（人）。転出者数 + 死亡者数 + その他
+    title:
+      ja: 住民票消除数 計（人）
+      en: 'Resident records deleted: total (persons)'
+    description:
+      ja: 住民票消除数の計（人）。転出者数 + 死亡者数 + その他
+      en: Total number of resident record deletions (persons). Out-migrants + deaths + other
   - name: net_change
-    title: 増減数（人）
-    description: 増減数（人）。住民票記載数の計 - 住民票消除数の計
+    title:
+      ja: 増減数（人）
+      en: Change in number (persons)
+    description:
+      ja: 増減数（人）。住民票記載数の計 - 住民票消除数の計
+      en: Change in number (persons). Total entries in resident records - total deletions from resident records

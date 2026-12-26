@@ -28,59 +28,127 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0004023609
 columns:
   - name: item_code
-    title: 品目コード
-    description: 品目コード（9桁）。001100000=消費支出、010000000〜100000000 が10大費目、以下が費目・品目。総額・費目・品目が同じ列に混在するので、item_level か item_code を絞らずに集計すると重複する
+    title:
+      ja: 品目コード
+      en: Item code
+    description:
+      ja: 品目コード（9桁）。001100000=消費支出、010000000〜100000000 が10大費目、以下が費目・品目。総額・費目・品目が同じ列に混在するので、item_level か item_code を絞らずに集計すると重複する
+      en: Item code (9 digits). 001100000=consumption expenditure, 010000000~100000000 are the 10 major expense groups, and the rest are expense groups and items. Totals, expense groups, and items are mixed in one column, so aggregating without filtering item_level or item_code double-counts
     dimension: categorical
   - name: item_name
-    title: 品目名
-    description: item_code に対応する品目名。「1.1.1 米」のように分類番号が前置される
+    title:
+      ja: 品目名
+      en: Item name
+    description:
+      ja: item_code に対応する品目名。「1.1.1 米」のように分類番号が前置される
+      en: Item name corresponding to item_code. The classification number is prefixed, as in "1.1.1 米" (rice)
     dimension: categorical
   - name: item_level
-    title: 品目階層
-    description: 品目階層の深さ（1〜5）。level=1 は22項目あり、消費支出・10大費目・財・サービス支出計・世帯人員などが同居しているので、level=1 を足し上げても消費支出にはならない
+    title:
+      ja: 品目階層
+      en: Item level
+    description:
+      ja: 品目階層の深さ（1〜5）。level=1 は22項目あり、消費支出・10大費目・財・サービス支出計・世帯人員などが同居しているので、level=1 を足し上げても消費支出にはならない
+      en: Depth of the item hierarchy (1~5). level=1 has 22 entries, where consumption expenditure, the 10 major expense groups, total goods and services expenditure, number of household members, and others coexist, so summing level=1 does not give consumption expenditure
   - name: item_parent
-    title: 上位品目コード
-    description: 1つ上の階層の item_code。level=1 の22項目は NULL。階層は消費支出を根とする1本の木ではなく、財・サービス支出計や教養娯楽関係費のような別集計も根を持たない
+    title:
+      ja: 上位品目コード
+      en: Parent item code
+    description:
+      ja: 1つ上の階層の item_code。level=1 の22項目は NULL。階層は消費支出を根とする1本の木ではなく、財・サービス支出計や教養娯楽関係費のような別集計も根を持たない
+      en: item_code of the level one up. NULL for the 22 level=1 items. The hierarchy is not a single tree rooted at consumption expenditure; separate aggregations such as total expenditure on goods and services and culture and recreation related expenses also have no root
   - name: cat02
-    title: 世帯区分コード
-    description: 世帯区分コード。03=二人以上の世帯、04=そのうち勤労者世帯。どちらも2000年からで、絞らずに集計すると勤労者世帯を二重に数える
+    title:
+      ja: 世帯区分コード
+      en: Household category code
+    description:
+      ja: 世帯区分コード。03=二人以上の世帯、04=そのうち勤労者世帯。どちらも2000年からで、絞らずに集計すると勤労者世帯を二重に数える
+      en: Household category code. 03=two-or-more-person households, 04=of which workers' households. Both from 2000, so aggregating without filtering double counts workers' households
     dimension: categorical
   - name: household_type
-    title: 世帯区分名
-    description: cat02 に対応する世帯区分名
+    title:
+      ja: 世帯区分名
+      en: Household category name
+    description:
+      ja: cat02 に対応する世帯区分名
+      en: Household category name corresponding to cat02
     dimension: categorical
   - name: age_class_code
-    title: 年齢階級コード
-    description: 世帯主の年齢階級のコード。A00=平均、430=29歳以下、303〜306=30～39歳〜60～69歳、570=70歳以上、590〜620=25～34歳〜55～64歳、565=65歳以上。刻みの違う階級が重なるので、絞らずに集計すると二重に数える
+    title:
+      ja: 年齢階級コード
+      en: Age group code
+    description:
+      ja: 世帯主の年齢階級のコード。A00=平均、430=29歳以下、303〜306=30～39歳〜60～69歳、570=70歳以上、590〜620=25～34歳〜55～64歳、565=65歳以上。刻みの違う階級が重なるので、絞らずに集計すると二重に数える
+      en: Code of the age group of the household head. A00=average, 430=29 and under, 303-306=30-39 to 60-69, 570=70 and over, 590-620=25-34 to 55-64, 565=65 and over. Groups with different intervals overlap, so aggregating without filtering double counts
     dimension: categorical
   - name: age_class
-    title: 年齢階級名
-    description: age_class_code に対応する年齢階級名
+    title:
+      ja: 年齢階級名
+      en: Age group name
+    description:
+      ja: age_class_code に対応する年齢階級名
+      en: Age class name corresponding to age_class_code
     dimension: categorical
   - name: age_lower
-    title: 年齢の下限
-    description: 年齢階級の下限の年齢（含む）。29歳以下と平均は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢階級の下限の年齢（含む）。29歳以下と平均は NULL
+      en: Lower limit age of the age group (inclusive). NULL for 29 and under and the average
   - name: age_upper
-    title: 年齢の上限
-    description: 年齢階級の上限の年齢（含む）。70歳以上・65歳以上と平均は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢階級の上限の年齢（含む）。70歳以上・65歳以上と平均は NULL
+      en: Upper limit age of the age group (inclusive). NULL for 70 and over, 65 and over, and the average
   - name: area_code
-    title: 地域コード
-    description: 地域コード。全国（00000）だけ
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 地域コード。全国（00000）だけ
+      en: Area code. Nationwide (00000) only
   - name: area_name
-    title: 地域名
-    description: area_code に対応する地域名。全国は名称のみ、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: area_code に対応する地域名。全国は名称のみ、市は「01100 札幌市」のように5桁の標準地域コードが前置される。東京は「13100 東京都区部」で、特別区をまとめた1行
+      en: Area name corresponding to area_code. Nationwide is the name only; cities are prefixed with the 5-digit standard area code, as in "01100 札幌市" (Sapporo City). Tokyo is "13100 東京都区部" (Ku-area of Tokyo), one row combining the special wards
   - name: time
-    title: 時間軸コード
-    description: 時間軸コード。2024000000 の形の年次だけ
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: 時間軸コード。2024000000 の形の年次だけ
+      en: Time axis code. Annual only, in the form 2024000000
   - name: time_name
-    title: 時間軸名
-    description: 時間軸の名称（「2024年」）
+    title:
+      ja: 時間軸名
+      en: Time axis name
+    description:
+      ja: 時間軸の名称（「2024年」）
+      en: Name of the time axis ("2024年" (year 2024))
   - name: year
-    title: 年
-    description: time から切り出した西暦4桁
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: time から切り出した西暦4桁
+      en: 4-digit Western year extracted from time
   - name: unit
-    title: 単位
-    description: 単位。支出金額の品目は「円」。円でないのは世帯数分布の「一万分比」、集計世帯数・調整集計世帯数の「世帯」、世帯人員など人数の「人」、世帯主の年齢の「歳」、持家率などの「％」の5種で、これらは支出ではなく合計ではなく年平均
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 単位。支出金額の品目は「円」。円でないのは世帯数分布の「一万分比」、集計世帯数・調整集計世帯数の「世帯」、世帯人員など人数の「人」、世帯主の年齢の「歳」、持家率などの「％」の5種で、これらは支出ではなく合計ではなく年平均
+      en: 'Unit. "円" (yen) for expenditure amount items. The non-yen units are 5 kinds: "一万分比" (ratio per 10,000) for the distribution of households, "世帯" (households) for the numbers of tabulated and adjusted tabulated households, "人" (persons) for numbers of people such as household members, "歳" (years of age) for the age of the household head, and "％" for home ownership rates etc.; these are not expenditures, and are annual averages rather than totals'
   - name: value
-    title: 統計値
-    description: 1世帯当たりの年間の支出金額（12か月の合計）。単位が円でない項目は年平均。元データが非数値だった場合は NULL
+    title:
+      ja: 統計値
+      en: Statistical value
+    description:
+      ja: 1世帯当たりの年間の支出金額（12か月の合計）。単位が円でない項目は年平均。元データが非数値だった場合は NULL
+      en: Annual expenditure per household (total of 12 months). Items whose unit is not yen are annual averages. NULL when the source data was non-numeric

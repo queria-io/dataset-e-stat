@@ -27,54 +27,118 @@ sources:
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00600130
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: "都道府県コード（2桁）。01=北海道〜47=沖縄県。全国計の行は NULL"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "都道府県コード（2桁）。01=北海道〜47=沖縄県。全国計の行は NULL"
+      en: Prefecture code (2 digits). 01=Hokkaido to 47=Okinawa Prefecture. NULL for national total rows
     entity: prefecture
   - name: area_code
-    title: 地域コード
-    description: "地域コード（5桁）。都道府県は下3桁が000、全国計は 00000。統計に用いる標準地域コードと同じ体系"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "地域コード（5桁）。都道府県は下3桁が000、全国計は 00000。統計に用いる標準地域コードと同じ体系"
+      en: Area code (5 digits). Prefectures have last 3 digits 000, the national total is 00000. Same scheme as the standard area code used in statistics
   - name: area_name
-    title: 地域名
-    description: "都道府県名（北海道・東京都 など）。全国計の行は「全国」"
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "都道府県名（北海道・東京都 など）。全国計の行は「全国」"
+      en: Prefecture name ("北海道" (Hokkaido), "東京都" (Tokyo), etc.). "全国" (nationwide) for national total rows
   - name: year
-    title: 年
-    description: "調査月の西暦4桁。年度ではなく暦年"
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: "調査月の西暦4桁。年度ではなく暦年"
+      en: 4-digit Western year of the survey month. Calendar year, not fiscal year
   - name: month
-    title: 月
-    description: "調査月（1〜12）"
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: "調査月（1〜12）"
+      en: Survey month (1-12)
   - name: fiscal_year
-    title: 年度
-    description: "調査月の属する年度（4月〜翌年3月）"
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: "調査月の属する年度（4月〜翌年3月）"
+      en: Fiscal year (April to March of the following year) to which the survey month belongs
   - name: total
-    title: 合計
-    description: "公共機関から受注した工事の請負契約額の合計（百万円）。national_total と local_total の和"
+    title:
+      ja: 合計
+      en: Total
+    description:
+      ja: "公共機関から受注した工事の請負契約額の合計（百万円）。national_total と local_total の和"
+      en: Total contract amount of construction works ordered by public bodies (million yen). Sum of national_total and local_total
   - name: national_total
-    title: 国の機関
-    description: "国・独立行政法人・政府関連企業等の計（百万円）"
+    title:
+      ja: 国の機関
+      en: National government agency
+    description:
+      ja: "国・独立行政法人・政府関連企業等の計（百万円）"
+      en: Total for the national government, incorporated administrative agencies, government-related enterprises, etc. (million yen)
   - name: national_government
-    title: 国
-    description: "国が発注した工事の請負契約額（百万円）"
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: "国が発注した工事の請負契約額（百万円）"
+      en: Contract value of construction work ordered by the national government (million yen)
   - name: independent_agency
-    title: 独立行政法人
-    description: "独立行政法人が発注した工事の請負契約額（百万円）"
+    title:
+      ja: 独立行政法人
+      en: Incorporated administrative agency
+    description:
+      ja: "独立行政法人が発注した工事の請負契約額（百万円）"
+      en: Contract value of construction work ordered by incorporated administrative agencies (million yen)
   - name: government_affiliated
-    title: 政府関連企業等
-    description: "政府関連企業等が発注した工事の請負契約額（百万円）"
+    title:
+      ja: 政府関連企業等
+      en: Government-affiliated enterprises, etc.
+    description:
+      ja: "政府関連企業等が発注した工事の請負契約額（百万円）"
+      en: Contract value of construction work ordered by government-related enterprises, etc. (million yen)
   - name: local_total
-    title: 地方の機関
-    description: "都道府県・市区町村・地方公営企業・その他の計（百万円）"
+    title:
+      ja: 地方の機関
+      en: Local agency
+    description:
+      ja: "都道府県・市区町村・地方公営企業・その他の計（百万円）"
+      en: Total of prefectures, municipalities, local public enterprises and others (million yen)
   - name: prefectural_government
-    title: 都道府県
-    description: "都道府県が発注した工事の請負契約額（百万円）"
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: "都道府県が発注した工事の請負契約額（百万円）"
+      en: Contract amount (million yen) of construction works ordered by prefectures
   - name: municipal_government
-    title: 市区町村
-    description: "市区町村が発注した工事の請負契約額（百万円）"
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: "市区町村が発注した工事の請負契約額（百万円）"
+      en: Contract value of construction work ordered by municipalities (million yen)
   - name: local_public_enterprise
-    title: 地方公営企業
-    description: "地方公営企業が発注した工事の請負契約額（百万円）"
+    title:
+      ja: 地方公営企業
+      en: Local public enterprise
+    description:
+      ja: "地方公営企業が発注した工事の請負契約額（百万円）"
+      en: Contract value of construction work ordered by local public enterprises (million yen)
   - name: other
-    title: その他
-    description: "地方の機関のうち、都道府県・市区町村・地方公営企業以外が発注した工事の請負契約額（百万円）"
+    title:
+      ja: その他
+      en: Other
+    description:
+      ja: "地方の機関のうち、都道府県・市区町村・地方公営企業以外が発注した工事の請負契約額（百万円）"
+      en: Contract value of construction work ordered by local bodies other than prefectures, municipalities, and local public enterprises (million yen)
 metrics:
   - {name: total, agg: sum, expr: total}
   - {name: national_total, agg: sum, expr: national_total}

@@ -25,19 +25,39 @@ sources:
     url: https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=Q&coordsys=1&format=gml
 columns:
   - name: mesh_code
-    title: 250mメッシュコード（10桁）
-    description: 4分の1地域メッシュのコード（10桁）。上8桁が3次メッシュ（1km）、9桁目が2分の1地域メッシュ（500m）、10桁目が4分の1地域メッシュ（250m）の位置。census.population_by_mesh_250m の mesh_code と同じ体系
+    title:
+      ja: 250mメッシュコード（10桁）
+      en: 250m mesh code (10 digits)
+    description:
+      ja: 4分の1地域メッシュのコード（10桁）。上8桁が3次メッシュ（1km）、9桁目が2分の1地域メッシュ（500m）、10桁目が4分の1地域メッシュ（250m）の位置。census.population_by_mesh_250m の mesh_code と同じ体系
+      en: Code of the quarter regional mesh (10 digits). The upper 8 digits are the third-level mesh (1km), the 9th digit is the position of the half regional mesh (500m), and the 10th digit is the position of the quarter regional mesh (250m). Same system as mesh_code of census.population_by_mesh_250m
     entity: mesh
   - name: mesh_1km_code
-    title: 3次メッシュコード（8桁）
-    description: mesh_code の上8桁。mesh_1km の mesh_code と結合できる
+    title:
+      ja: 3次メッシュコード（8桁）
+      en: 3rd-level mesh code (8 digits)
+    description:
+      ja: mesh_code の上8桁。mesh_1km の mesh_code と結合できる
+      en: First 8 digits of mesh_code. Can be joined with mesh_code of mesh_1km
     entity: mesh
   - name: mesh_80km_code
-    title: 1次メッシュコード（4桁）
-    description: mesh_code の上4桁。上位区画である1次メッシュ（約80km四方）のコード
+    title:
+      ja: 1次メッシュコード（4桁）
+      en: 1st-level mesh code (4 digits)
+    description:
+      ja: mesh_code の上4桁。上位区画である1次メッシュ（約80km四方）のコード
+      en: First 4 digits of mesh_code. Code of the parent primary mesh (about 80km square)
   - name: mesh_500m_code
-    title: 2分の1地域メッシュコード（9桁）
-    description: mesh_code の上9桁。上8桁が3次メッシュ、9桁目が3次メッシュ内の500mメッシュの位置（1=南西、2=南東、3=北西、4=北東）
+    title:
+      ja: 2分の1地域メッシュコード（9桁）
+      en: 1/2 regional mesh code (9 digits)
+    description:
+      ja: mesh_code の上9桁。上8桁が3次メッシュ、9桁目が3次メッシュ内の500mメッシュの位置（1=南西、2=南東、3=北西、4=北東）
+      en: First 9 digits of mesh_code. The first 8 digits are the tertiary mesh, and the 9th digit is the position of the 500m mesh within the tertiary mesh (1=southwest, 2=southeast, 3=northwest, 4=northeast)
   - name: geometry
-    title: メッシュポリゴン
-    description: 'CRS: EPSG:4612。緯度方向7.5秒・経度方向11.25秒の長方形'
+    title:
+      ja: メッシュポリゴン
+      en: Mesh polygon
+    description:
+      ja: 'CRS: EPSG:4612。緯度方向7.5秒・経度方向11.25秒の長方形'
+      en: 'CRS: EPSG:4612. Rectangle of 7.5 seconds in latitude and 11.25 seconds in longitude'

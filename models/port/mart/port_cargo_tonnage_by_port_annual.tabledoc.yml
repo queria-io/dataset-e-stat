@@ -29,48 +29,104 @@ sources:
     url: https://www.e-stat.go.jp/dbview?sid=0003130803
 columns:
   - name: area_code
-    title: 地域コード
-    description: "港湾調査の港湾コード（5桁）。先頭2桁が都道府県コードで、末尾3桁が000の行は都道府県の計、それ以外は甲種港湾"
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: "港湾調査の港湾コード（5桁）。先頭2桁が都道府県コードで、末尾3桁が000の行は都道府県の計、それ以外は甲種港湾"
+      en: Port code of the Port Survey (5 digits). The first 2 digits are the prefecture code; rows with 000 in the last 3 digits are prefecture totals, others are Class A ports
   - name: area_level
-    title: 地域の段
-    description: "2=都道府県の計、3=甲種港湾。県の行はその県の港の和なので、足すときはどちらかに絞る"
+    title:
+      ja: 地域の段
+      en: Area tier
+    description:
+      ja: "2=都道府県の計、3=甲種港湾。県の行はその県の港の和なので、足すときはどちらかに絞る"
+      en: 2=prefecture total, 3=Class A port. A prefecture row is the sum of the ports of that prefecture, so filter to one of them when adding
   - name: prefecture_code
-    title: 都道府県コード
-    description: "area_code の先頭2桁（JIS の都道府県コード）"
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: "area_code の先頭2桁（JIS の都道府県コード）"
+      en: First 2 digits of area_code (JIS prefecture code)
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: "港が属する都道府県の名前"
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: "港が属する都道府県の名前"
+      en: Name of the prefecture to which the port belongs
   - name: port_name
-    title: 港名
-    description: "港の名前（名古屋、千葉 など）。都道府県の行は NULL"
+    title:
+      ja: 港名
+      en: Port name
+    description:
+      ja: "港の名前（名古屋、千葉 など）。都道府県の行は NULL"
+      en: Port name ("名古屋" (Nagoya), "千葉" (Chiba), etc.). NULL for prefecture rows
   - name: flow_code
-    title: 輸移出入コード
-    description: "輸移出入のコード。100=合計、110=輸出、120=輸入、130=移出、140=移入。合計は4つの内訳の和に一致する"
+    title:
+      ja: 輸移出入コード
+      en: Export, outbound shipment and import code
+    description:
+      ja: "輸移出入のコード。100=合計、110=輸出、120=輸入、130=移出、140=移入。合計は4つの内訳の和に一致する"
+      en: Code of exports, imports and interregional shipments. 100=total, 110=exports, 120=imports, 130=outgoing shipments, 140=incoming shipments. The total matches the sum of the 4 breakdowns
   - name: flow_name
-    title: 輸移出入
-    description: "flow_code に対応する名称"
+    title:
+      ja: 輸移出入
+      en: Export, outbound shipment and import
+    description:
+      ja: "flow_code に対応する名称"
+      en: Name corresponding to flow_code
   - name: time
-    title: 時間軸コード
-    description: "e-Stat の時間軸コード。2023000000 が2023年"
+    title:
+      ja: 時間軸コード
+      en: Time axis code
+    description:
+      ja: "e-Stat の時間軸コード。2023000000 が2023年"
+      en: e-Stat time axis code. 2023000000 is 2023
   - name: year
-    title: 年
-    description: "time から切り出した西暦4桁。暦年"
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: "time から切り出した西暦4桁。暦年"
+      en: 4-digit Western year extracted from time. Calendar year
   - name: cargo_tons
-    title: 海上出入貨物トン数
-    description: "その港・年・輸移出入の貨物の総トン数（トン）。原典に輸送形態の計の行があればその値、無ければ一般と自動車航送船の和。どちらも「-」（該当数字がない）なら NULL"
+    title:
+      ja: 海上出入貨物トン数
+      en: Tonnage of cargo moved in and out by sea
+    description:
+      ja: "その港・年・輸移出入の貨物の総トン数（トン）。原典に輸送形態の計の行があればその値、無ければ一般と自動車航送船の和。どちらも「-」（該当数字がない）なら NULL"
+      en: Total tonnage (tons) of cargo for the port, year, and export/import/coastal shipment category. If the original source has a total row for transport modes, that value; otherwise the sum of general cargo and car ferry cargo. NULL if both are "-" (no applicable figure)
   - name: is_cargo_tons_derived
-    title: 合計を補ったか
-    description: "true なら cargo_tons は原典の計ではなく、一般と自動車航送船の和で補った値"
+    title:
+      ja: 合計を補ったか
+      en: Whether the total was filled in
+    description:
+      ja: "true なら cargo_tons は原典の計ではなく、一般と自動車航送船の和で補った値"
+      en: If true, cargo_tons is not the total in the original source but a value supplemented by the sum of general cargo and car ferry cargo
   - name: general_tons
-    title: 一般貨物トン数
-    description: "自動車航送船以外の船で運んだ貨物のトン数（トン）。原典が「-」なら NULL"
+    title:
+      ja: 一般貨物トン数
+      en: General cargo tonnage
+    description:
+      ja: "自動車航送船以外の船で運んだ貨物のトン数（トン）。原典が「-」なら NULL"
+      en: Tonnage of cargo carried by ships other than car ferries (tons). NULL if "-" in the original
   - name: ferry_tons
-    title: 自動車航送船貨物トン数
-    description: "フェリーなど自動車航送船で運んだ貨物のトン数（トン）。原典が「-」なら NULL"
+    title:
+      ja: 自動車航送船貨物トン数
+      en: Tonnage of cargo carried by vehicle ferry
+    description:
+      ja: "フェリーなど自動車航送船で運んだ貨物のトン数（トン）。原典が「-」なら NULL"
+      en: Tonnage (tons) of cargo carried by car ferries, etc. NULL if the original source shows "-"
   - name: transshipment_tons
-    title: T/S貨物トン数
-    description: "一般貨物のうち、積み替え（T/S、トランシップ）の貨物のトン数（トン）。general_tons の内数。原典が「-」なら NULL"
+    title:
+      ja: T/S貨物トン数
+      en: T/S cargo tonnage
+    description:
+      ja: "一般貨物のうち、積み替え（T/S、トランシップ）の貨物のトン数（トン）。general_tons の内数。原典が「-」なら NULL"
+      en: Tonnage (tons) of transshipment (T/S) cargo within general cargo. Included in general_tons. NULL if the original source shows "-"
 metrics:
   - {name: cargo_tons, agg: sum, expr: cargo_tons}
   - {name: general_tons, agg: sum, expr: general_tons}
