@@ -1,0 +1,139 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県・主な市別 所得階級別・年齢別の有業者数（令和4年就業構造基本調査）
+  en: Employed persons by income class and age for prefectures and major cities (2022 Employment Status Survey)
+description:
+  ja: |-
+    令和4年就業構造基本調査（2022年10月1日現在）の地域編 第23表です。主な仕事からの年間の収入・収益（所得）の階級ごとの有業者数を、年齢別に持ちます。
+
+    - 地域は全国・都道府県と、政令指定都市・特別区部・県庁所在都市・人口30万以上の市（86）です。市は都道府県の一部だけなので、市を足しても都道府県にはなりません
+    - 標本調査の結果で、値は100人単位です。人数の少ない区分は標本の揺れが大きくなります
+    - 所得の総数は所得が分からない人などを含むので、階級の和より大きくなります
+  en: |-
+    Table 23 of the regional results of the 2022 Employment Status Survey (as of October 1, 2022). It has the number of employed persons by class of annual income from the main job and by age.
+
+    - Areas are the nation, prefectures, and 86 cities (designated cities, the special ward area, prefectural capitals, and cities with a population of 300,000 or more). The cities are only a part of each prefecture
+    - These are results of a sample survey in units of 100 persons. Small categories have a large sampling error
+    - The total of income classes includes persons whose income is unknown, so it is larger than the sum of the classes
+topics:
+  - e-stat
+  - 就業構造基本調査
+  - 所得
+  - 有業者
+  - 年齢
+  - 都道府県
+  - 市区町村
+temporal_coverage:
+  start: '2022'
+  end: '2022'
+sources:
+  - id: employment-structure-2022-region-23
+    title: 令和4年就業構造基本調査 地域編 第23表（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000040077603
+columns:
+  - name: area_code
+    title:
+      ja: 標準地域コード
+      en: Standard area code
+    description:
+      ja: 標準地域コード5桁。全国は 00000、都道府県は 13000 の形、特別区部は 13100
+      en: Standard area code. 00000 for the whole country; prefectures have 000 in the municipality part, like 13000. 13100 for the special ward area
+    entity: city
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 地域の名称（全国／北海道／札幌市 など）
+      en: Name of the area
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: national=全国（1）、prefecture=都道府県（47）、city=市・特別区部（86）
+      en: national=whole country (1), prefecture (47), city=city and the special ward area (86)
+  - name: sex_code
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: 0=総数、1=男、2=女。総数と内訳が同じ列に並ぶので、絞ってから合計する
+      en: 0=total, 1=male, 2=female. The total and its breakdown are in the same column, so filter before you sum
+  - name: sex
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: sex_code に対応する区分名（総数／男／女）
+      en: Category name corresponding to sex_code (total / male / female)
+  - name: marital_status_code
+    title:
+      ja: 配偶関係コード
+      en: Marital status code
+    description:
+      ja: 0=総数、1=うち未婚
+      en: 0=total, 1=of which never married
+  - name: marital_status
+    title:
+      ja: 配偶関係
+      en: Marital status
+    description:
+      ja: marital_status_code に対応する区分名
+      en: Category name corresponding to marital_status_code
+  - name: employment_status_code
+    title:
+      ja: 従業上の地位コード
+      en: Employment status code
+    description:
+      ja: 0=総数、1=自営業主、2=雇用者、22=正規、23=非正規 など。足しても総数にならない
+      en: 0=total, 1=self-employed, 2=employees, 22=regular staff, 23=non-regular staff, and so on. Only selected categories are listed, so they do not add up to the total
+  - name: employment_status
+    title:
+      ja: 従業上の地位・雇用形態
+      en: Employment status
+    description:
+      ja: employment_status_code に対応する区分名
+      en: Category name corresponding to employment_status_code
+  - name: income_class_code
+    title:
+      ja: 所得階級コード
+      en: Income class code
+    description:
+      ja: 00=総数、01=50万円未満 から 16=1500万円以上 まで
+      en: 00=total, 01=less than 500,000 yen to 16=15 million yen or more
+  - name: income_class
+    title:
+      ja: 所得階級
+      en: Income class
+    description:
+      ja: 主な仕事からの年間収入・収益の階級
+      en: Class of annual income from the main job
+  - name: age_class_code
+    title:
+      ja: 年齢階級コード
+      en: Age class code
+    description:
+      ja: 00=総数、01=15〜19歳から5歳ごと、13=75歳以上
+      en: 00=total, 01=ages 15 to 19 and then every 5 years, 13=75 and over
+  - name: age_class
+    title:
+      ja: 年齢階級
+      en: Age class
+    description:
+      ja: age_class_code に対応する年齢階級
+      en: Age class corresponding to age_class_code
+  - name: persons
+    title:
+      ja: 有業者数
+      en: Number of employed persons
+    description:
+      ja: 有業者数（人）。原典が「-」（該当数字なし）のときは 0
+      en: Number of employed persons. 0 when the source shows a dash (no applicable figure)
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を読んだファイルの URL
+      en: URL of the file from which this row was read

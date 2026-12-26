@@ -1,0 +1,133 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁・大字別 産業大分類別の事業所数・従業者数（令和3年経済センサス‐活動調査）
+  en: Establishments and employees by industry (major group) and town block (2021 Economic Census for Business Activity)
+description:
+  ja: |-
+    令和3年経済センサス‐活動調査（2021年6月1日現在）の事業所に関する集計 第31表です。市区町村と町丁・大字ごとの事業所数と従業者数を、産業大分類別に持ちます。
+
+    - 働く場所（従業地）で数えます。住民がどの産業で働くかは census.employed_persons_by_industry_and_small_area にあります
+    - 総数（organization_code = 0）は公務の事業所を含み、民営（1）は含みません
+    - 町丁・大字の区切りとコードは国勢調査の小地域と違います。つなぐときは市区町村コードと町丁・大字名を使ってください
+  en: |-
+    Table 31 of the establishment tabulation of the 2021 Economic Census for Business Activity (as of June 1, 2021). It has the number of establishments and employees by industry (major group) for municipalities and town blocks.
+
+    - Counted by place of work. The industry in which residents work is in census.employed_persons_by_industry_and_small_area
+    - The total (organization_code = 0) includes public service establishments, and private (1) does not
+    - The boundaries and codes of town blocks differ from the small areas of the Population Census. Join by municipality code and town block name
+topics:
+  - e-stat
+  - 経済センサス
+  - 事業所
+  - 従業者数
+  - 産業分類
+  - 町丁字
+  - 小地域
+  - 市区町村
+temporal_coverage:
+  start: '2021'
+  end: '2021'
+sources:
+  - id: economic-census-2021-small-area
+    title: 令和3年経済センサス‐活動調査 事業所に関する集計 事業所数、従業者数（町丁・大字別結果） 第31表（総務省・経済産業省）
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00200553&tstat=000001145590&tclass3=000001166446
+columns:
+  - name: area_code
+    title:
+      ja: 市区町村、町丁・大字のコード
+      en: Municipality or town block code
+    description:
+      ja: 市区町村は標準地域コード5桁、町丁・大字はそれに経済センサスのコード12桁をつないだ17桁
+      en: 5-digit standard area code for municipality rows, and 17 digits for town block rows (the 5 digits followed by the 12-digit town block code of the Economic Census). A different system from the small area codes of the Population Census
+  - name: city_code
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: その地域がある市区町村の標準地域コード。政令指定都市の町丁・大字は区のコード
+      en: Standard area code of the municipality of the area. Town blocks in designated cities have the ward code
+    entity: city
+  - name: city_name
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 市区町村の名称（横浜市西区 など）
+      en: Name of the municipality
+  - name: town_name
+    title:
+      ja: 町丁・大字名
+      en: Town block name
+    description:
+      ja: 町丁・大字の名称（旭ケ丘２丁目 など）。市区町村の行は NULL。所在地の町丁・大字が決まらない事業所は「その他」
+      en: Name of the town block. NULL for municipality rows. Establishments whose town block is not determined are in その他 (other)
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: municipality=市・町村・特別区部、ward=政令指定都市の区と特別区、small_area=町丁・大字。混ぜて合計すると二重に数える
+      en: municipality=city, town, village and the special ward area, ward=ward of a designated city and special ward, small_area=town block. ward is a breakdown of municipality, and small_area is a breakdown of a ward or of a municipality without wards. Summing them together counts twice
+  - name: industry_code
+    title:
+      ja: 産業大分類コード
+      en: Industry major group code
+    description:
+      ja: AS=全産業（公務を含む）、AB=農林漁業、C〜S=日本標準産業分類（第13回改定）の大分類。AS は AB と C〜S の和に一致する
+      en: AS=all industries (including public service), AB=agriculture, forestry and fisheries, C to S=major groups of the Japan Standard Industrial Classification (13th revision). AS equals the sum of AB and C to S
+  - name: industry_name
+    title:
+      ja: 産業大分類
+      en: Industry major group
+    description:
+      ja: industry_code に対応する産業の名称
+      en: Name of the industry corresponding to industry_code
+  - name: organization_code
+    title:
+      ja: 経営組織コード
+      en: Business organization code
+    description:
+      ja: 0=総数、1=民営。総数と内訳が同じ列に並ぶので、どちらかに絞る
+      en: 0=total, 1=private. The total and its part are in the same column, so filter to one of them
+  - name: organization
+    title:
+      ja: 経営組織
+      en: Business organization
+    description:
+      ja: organization_code に対応する名称（総数／民営）
+      en: Name corresponding to organization_code (total / private)
+  - name: establishments
+    title:
+      ja: 事業所数
+      en: Number of establishments
+    description:
+      ja: 事業所数（事業所）。該当の事業所が無い地域と産業の組は行が無い
+      en: Number of establishments
+  - name: employees
+    title:
+      ja: 従業者数
+      en: Number of persons employed
+    description:
+      ja: 従業者数（人）。男女の別が不詳の従業者を含むので、男女の和より大きいことがある
+      en: Number of persons employed. It includes persons whose sex is unknown, so it can be larger than the sum of male and female
+  - name: male_employees
+    title:
+      ja: 男性の従業者数
+      en: Male persons employed
+    description:
+      ja: 男性の従業者数（人）。原典が男女別を全産業（AS）にだけ載せているので、ほかの産業は NULL
+      en: Number of male persons employed. NULL except for all industries (AS), because the source has the breakdown by sex only for AS
+  - name: female_employees
+    title:
+      ja: 女性の従業者数
+      en: Female persons employed
+    description:
+      ja: 女性の従業者数（人）。全産業（AS）以外は NULL
+      en: Number of female persons employed. NULL except for all industries (AS)
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を読んだファイルの URL
+      en: URL of the file from which this row was read

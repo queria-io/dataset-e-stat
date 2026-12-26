@@ -1,0 +1,99 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 小地域別 職業大分類別就業者数（令和2年国勢調査）
+  en: Employed persons by occupation (major group) and small area (2020 Population Census)
+description:
+  ja: |-
+    令和2年国勢調査の小地域（町丁・字等）別の職業（大分類）別就業者数を持つテーブルです。
+
+    - area_code は boundary.small_area_boundaries の key_code と同じ体系で、市区町村（5桁）と小地域（9桁・11桁）の行があります
+    - 秘匿の地域の値は NULL で、その人数は merged_into_area_code の地域に含まれます
+  en: |-
+    The number of employed persons by occupation (major group) for each small area (town or similar) in the 2020 Population Census.
+
+    - area_code uses the same system as key_code in boundary.small_area_boundaries, and has rows for municipalities (5 digits) and small areas (9 and 11 digits)
+    - Values of suppressed areas are NULL, and their persons are included in the area of merged_into_area_code
+topics:
+  - e-stat
+  - 国勢調査
+  - 小地域
+  - 町丁字
+  - 就業者
+  - 職業
+temporal_coverage:
+  start: '2020'
+  end: '2020'
+sources:
+  - gis
+columns:
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 市区町村（5桁）、町丁・字等（9桁）、その内訳（11桁）が並ぶ。桁数をそろえてから合計する
+      en: Municipalities (5 digits), towns (9 digits), and their subdivisions (11 digits) are in the same column. 5 digits is the total of 9 digits, and 9 digits is the total of 11 digits, so use one number of digits when you sum
+    entity: small_area
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: 市区町村名に町丁・字等名を続けた名称
+      en: Municipality name followed by the town name
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目などの内訳（11桁）
+      en: municipality (5 digits), small_area=town (9 digits), small_area_detail=subdivisions such as chome (11 digits)
+  - name: occupation_code
+    title:
+      ja: 職業大分類コード
+      en: Occupation major group code
+    description:
+      ja: 0=総数、A〜L=日本標準職業分類の大分類（L は分類不能の職業）
+      en: 0=total, A to L=major groups of the Japan Standard Occupational Classification (L is inadequately described occupations)
+  - name: occupation
+    title:
+      ja: 職業大分類
+      en: Occupation major group
+    description:
+      ja: occupation_code に対応する職業の名称
+      en: Name of the occupation corresponding to occupation_code
+  - name: secrecy_code
+    title:
+      ja: 秘匿・合算区分コード
+      en: Suppression and aggregation code
+    description:
+      ja: 0=無し、1=合算（秘匿の地域の値を含む）、2=秘匿
+      en: 0=none, 1=aggregated (includes values of suppressed areas), 2=suppressed
+  - name: secrecy
+    title:
+      ja: 秘匿・合算区分
+      en: Suppression and aggregation
+    description:
+      ja: secrecy_code に対応する区分名（無し／合算／秘匿）
+      en: Category name corresponding to secrecy_code (none / aggregated / suppressed)
+  - name: merged_into_area_code
+    title:
+      ja: 合算先の地域コード
+      en: Area code merged into
+    description:
+      ja: 秘匿の地域の値を足した地域の area_code。秘匿でない地域は NULL
+      en: area_code of the area that includes the values of the suppressed area. NULL for areas that are not suppressed
+  - name: employed_persons
+    title:
+      ja: 就業者数
+      en: Employed persons
+    description:
+      ja: 15歳以上の就業者数（人）。秘匿の地域は NULL、該当者がいないときは 0
+      en: Number of employed persons aged 15 and over. NULL for suppressed areas, 0 when there is no applicable person
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を読んだファイルの URL
+      en: URL of the file from which this row was read

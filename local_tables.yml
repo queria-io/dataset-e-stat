@@ -306,6 +306,140 @@ groups:
         updated_date: "2025-12-24"
         watch: false
         primary_key: [area, industry, organization]
+  economic_census_small_area:
+    title: 令和3年経済センサス‐活動調査 事業所に関する集計 第31表 町丁・大字別・産業大分類別の事業所数と従業者数
+    # 統計表データベースに無く、都道府県ごとの統計表ファイル（Excel）で配られる。取得とパースは
+    # pipelines/cross_table.py の fetch_local。1 回だけの調査なので Check updates では見張らず、
+    # sha256 が違うファイルが返ったら fetch が止まる。日付は e-Stat の公開日
+    fetcher: cross_table
+    requires_api_key: false
+    catalog_modified_date: "2023-06-27"
+    dbt_select: "economic_census_establishments_by_industry_and_small_area"
+    tables:
+      - name: economic_census_small_area_industry
+        updated_date: "2023-06-27"
+        watch: false
+        header_rows: [6, 7]
+        first_row: 10
+        keys: {area: 1, city_code: 2, city_name: 4, town_name: 5, organization: 6}
+        # 産業は全産業（S 公務を含む）・農林漁業・大分類だけを取り、中分類は取らない
+        items: "^(AS|AB|[C-S])_"
+        skip_dash: true
+        files:
+          - {id: "000040068120", sha256: 83b87ac3249af3815c0f25dcd2f2fa6d74405f2b045497e2df2b11e7accf2fdd}
+          - {id: "000040068123", sha256: 788cb689dba05ff58bf7d295c04d673a9143a04830e43f5e0a093a716709a0ed}
+          - {id: "000040068126", sha256: 78f8a2c3fb08c758f9279f22cd9b3474c620b6dea8de9729946e6da1dd3f3eb7}
+          - {id: "000040068129", sha256: c130ec76bf485342a64ac56c7e117a8773d2171d913ad8724b38798c81fcb136}
+          - {id: "000040068132", sha256: 776fb9bc2d5300733effd441dc9c49c3a21120750c80e2c3f74fd0a5f35fd268}
+          - {id: "000040068135", sha256: c1aac96f4281eadb4a3128925f013642c455922d76ab4b1040c8e377257f84ef}
+          - {id: "000040068138", sha256: 72bea99890c6826ea585c874cbc1fca8592856c71fa89d46cf6beb9fe60716fd}
+          - {id: "000040068141", sha256: ab926dc27bf87146dc599a4d55c5e3380c6473cd28f231962e3c6ca939615587}
+          - {id: "000040068144", sha256: 1140ef3794f1124057f7e678a836cf2c1d8a25c8747c346138303c08111d2a2f}
+          - {id: "000040068147", sha256: 1c76a4bcb8ef95f2ab4576afbbb66bf65d17e82b8b3908f9df16f4f648b79663}
+          - {id: "000040068150", sha256: e789c4f112cb2bdd5889ac070f6e6c620c1118c105a780447ffe02f266283bde}
+          - {id: "000040068153", sha256: 72a2b92e4ec38bd96b1e69c596be2c7eacfd761801fed2e86fda7ae17e1e1e52}
+          - {id: "000040068156", sha256: 795542adcf4a208f6642f25cae079006c4b8359fe370fc72e96ca304ff86e6d0}
+          - {id: "000040068159", sha256: 703743d0e6d719be110657d682cf136d93896a8acfde903dcadcd5c400a880ba}
+          - {id: "000040068162", sha256: fadf2891ca739f715af334e4abdaaa7d94a9b07d4ec4f3980a7ab5c2b1600cc6}
+          - {id: "000040068165", sha256: d984aa2d96536e90c521789e87e1e6bba0c6591028062ac1cfa2d970c69a0cbb}
+          - {id: "000040068168", sha256: b04c7648da3d64ec91a7e64e29bcd186ee30695d93dac58eaf9f38d87cf95130}
+          - {id: "000040068171", sha256: a81b65f54bc57010523e9ccc186570ce760e8e0c1d3f49bc31cd7306db1aa68b}
+          - {id: "000040068174", sha256: bcfdf32cd02a63f6f1736a75bc19925ea3b65dc50180158bda42fa7bb3c92ec6}
+          - {id: "000040068177", sha256: f0ca23ad088e24bbd75740ab1fa52ae38c0ce7112507be61e89b13b9b0aa2744}
+          - {id: "000040068180", sha256: 4968a066a83f377f99ff7a69593181a58dda7f52d6b4cfc64e211e464c962ed0}
+          - {id: "000040068183", sha256: 1b2394e1f934431276aba3ee0ba465b2e271637fa642aaf2f35bdab13f60aa6a}
+          - {id: "000040068186", sha256: 93844c7b65cd981ba931c8cc8db082655d264740c0519cb577825a48aba4c0c2}
+          - {id: "000040068189", sha256: c0cc13b2198029d3a278df72c4d63d7c214976f68cbaad2078009360cf3dafa6}
+          - {id: "000040068192", sha256: 0457f994244ba5519eae5015726456be9156c922212a160e0611a8cbdfff3f71}
+          - {id: "000040068195", sha256: e99c64f8c3f5e33192ede72c67c9d83a345d58ec1a2b5418db79d872b67f9759}
+          - {id: "000040068198", sha256: 3b5a9d495fd457c53e54f5a44ebdbb922d435c4f8fe300b11aee7015ed38b927}
+          - {id: "000040068201", sha256: 75174b3d433f70d7825aa128f5f87897c8b47420fcde94de72ba8205ffa62050}
+          - {id: "000040068204", sha256: c42d54be8d5f935f350625d357d08fe8912ce48f144ddf9a9f4bbb88b8821268}
+          - {id: "000040068207", sha256: 7e426cadd5f81b3356d3b1904faec47ff2f44de574f48b8253b7d1f4dfdf8721}
+          - {id: "000040068210", sha256: 8b324d3cc4f660a38a0e5b6056a432a6924f40027b1f132c694188341eefe42c}
+          - {id: "000040068213", sha256: ba09938d7278c82885a0b00ded9ea03f1a52d6470001c3c94ebc5e3769d88d31}
+          - {id: "000040068216", sha256: ba8c1ba9f4833c60455a932c3a6cdee566f460b42aa57cf76ea8f6af2998ce93}
+          - {id: "000040068219", sha256: 650fdc8f26570e2ed7c4bdefaf53d607f3941d87ffa9225b7ab67cc5940533e3}
+          - {id: "000040068222", sha256: e2dc795747f33f0bca0274e9bd2f10fa8674ba9b4bd913539f5372a2a253e82a}
+          - {id: "000040068225", sha256: 66851159dc4e413567c0433090fa09045bf264cd843b323579786c87234a994a}
+          - {id: "000040068228", sha256: 3f776a1abc98f8a0084d7e06bf04f5a87c24e1707672063dcc9d2d1aa15dc9cc}
+          - {id: "000040068231", sha256: 49be393326b471bf3b6d042b1913814b46b9b2b1acc45097ec7060576ebd80ff}
+          - {id: "000040068234", sha256: 8b3f025d1d75e5dcfee4596b6ffb0f28a208f3743a5f595ec95504c825525a9e}
+          - {id: "000040068237", sha256: a59ab6dd9f510320d664ecda18c4dd63424d3be77e62741b57247ad218cd7140}
+          - {id: "000040068240", sha256: 2a68db7301a7592c189f2979e80403b3a7fc306b341d6203e85fc821009e5176}
+          - {id: "000040068243", sha256: 7b93ca9a3d6ebd22ab3c5d1886162d7a01defe372fa7b18ac71de6552f5d0375}
+          - {id: "000040068246", sha256: 378fe5204886e7da711479a765949a866cfb030253cc839640110b87dfe6c5a3}
+          - {id: "000040068249", sha256: 95fce004183d46d29ef948e446e121c6b46e9a0dcbe256b0bb0be5b40d5c0d67}
+          - {id: "000040068252", sha256: 455c189228c31facff6387bf7d6aff7b4a322ebffd8ba71cb7eb1ae513b45ea2}
+          - {id: "000040068255", sha256: 8d08158a8896297ac5fe5cdd32303e5bf6eaf01e9b4f386e59b703e61f44521a}
+          - {id: "000040068258", sha256: b9b3a091acac50bfc1eed49180fcf4cc1357231c5e72bb19cb28d38684f20d87}
+  employment_structure_income:
+    title: 令和4年就業構造基本調査 地域編 第23表・第25表 所得階級別の有業者数（年齢別・職業別）
+    # 取得とパースは pipelines/cross_table.py の fetch_local。見張り方は economic_census_small_area と同じ
+    fetcher: cross_table
+    requires_api_key: false
+    catalog_modified_date: "2023-07-21"
+    dbt_select: "employment_structure_employed_persons_by_income_and_age employment_structure_employed_persons_by_income_and_occupation"
+    tables:
+      - name: employment_structure_income_age
+        updated_date: "2023-07-21"
+        watch: false
+        header_rows: [7]
+        first_row: 10
+        keys: {area: 2, sex: 4, marital_status: 6, status: 8, income: 10}
+        files:
+          - {id: "000040077603", sha256: 5cbfde09101b1dc2937f3e4b4a70af2622004c67f6df122491e9bd5bea6c4800}
+      - name: employment_structure_income_occupation
+        updated_date: "2023-07-21"
+        watch: false
+        header_rows: [7]
+        first_row: 10
+        keys: {area: 2, sex: 4, status: 6, income: 8}
+        files:
+          - {id: "000040077605", sha256: 15eedf89098519ccbbbdf07512e3da36a52df44209d4f32f0d8c943ecba498de}
+  census_workplace:
+    title: 令和2年国勢調査 年齢別の昼間人口・従業地の産業別就業者数・職業別就業者数（市区町村、職業は小地域も）
+    # 取得とパースは pipelines/cross_table.py の fetch_local。見張り方は economic_census_small_area と同じ。
+    # 小地域の表は統計GIS の CSV
+    fetcher: cross_table
+    requires_api_key: false
+    catalog_modified_date: "2022-07-22"
+    dbt_select: "census_daytime_population_by_age_and_city census_employed_persons_by_industry_and_workplace_city census_employed_persons_by_occupation_and_city census_employed_persons_by_occupation_and_small_area"
+    tables:
+      # 従業地・通学地による人口・就業状態等集計 第1-1表（人口）・第1-2表（就業者）・第1-3表（通学者）
+      - name: census_daytime_age
+        updated_date: "2022-07-22"
+        watch: false
+        header_rows: [8]
+        first_row: 11
+        keys: {area_kind: 1, area: 3, sex: 4, age: 5}
+        files:
+          - {id: "000032214141", label: population, sha256: 8c1a3b731617c421ddae723439531985308332d8941849e8a9b6dfa6b72b37a5}
+          - {id: "000032214142", label: employed_persons, sha256: 3ec72325f7430126d1ed36912ca6ca0127d815e0292a12851187d1ec104423e7}
+          - {id: "000032214143", label: students, sha256: 04ddc83c5a9e5229c8b1f73f8dd742365c28d97b4c7c6c61f3c71c4b43abd0e3}
+      # 従業地・通学地による人口・就業状態等集計 第11-1表
+      - name: census_workplace_industry
+        updated_date: "2022-07-22"
+        watch: false
+        header_rows: [8]
+        first_row: 11
+        keys: {area_kind: 1, area: 3, sex: 4, age: 5}
+        files:
+          - {id: "000032214589", sha256: 36169f1a2d2d707647d8ba5c1ecc76ce80e7c6b9cb9f5286d4e70fe7471a4110}
+      # 就業状態等基本集計 第9-3表
+      - name: census_occupation_age
+        updated_date: "2022-07-22"
+        watch: false
+        header_rows: [8]
+        first_row: 11
+        keys: {area_kind: 1, area: 3, sex: 4, occupation: 5}
+        files:
+          - {id: "000032201205", sha256: 9e3492de2d2bc908138d868f53216446a422730ca67f5c62a8f31b8d1ac94254}
+      # 小地域集計 職業（大分類）別就業者数
+      - name: census_small_area_occupation
+        updated_date: "2022-07-22"
+        watch: false
+        gis_stats_id: T001104
   municipality_history:
     title: 市区町村コードと名前の履歴（1970年4月1日以降、e-Stat「市区町村を探す」）
     # 統計表データベースに無く、e-Stat の「市区町村を探す」の画面からダウンロードする。

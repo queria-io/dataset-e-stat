@@ -106,6 +106,11 @@ Check updates はこれと比べます。新しい年次フレームの公表ペ
 e-Stat のファイル（Excel）で配られる 1 回だけの調査です。Check updates では見張りません。`local_tables.yml` の
 `sha256` と違うファイルが返ると fetch が止まります。
 
+1 回だけの調査を統計表ファイル（Excel）か統計GIS の小地域の CSV から取るグループは、`fetcher: cross_table` を使います。
+読むファイルの統計表 ID・SHA-256・見出しの行・地域や男女の列を `local_tables.yml` の表ごとに書くと、`pipelines/cross_table.py` が
+「地域や男女などの見出し × 項目 × 値」の行にします。economic_census_small_area・employment_structure_income・census_workplace の
+3 グループが使っています。Check updates では見張りません。Excel の SHA-256 が違うと fetch が止まります。
+
 ### 在留外国人統計
 
 `foreign_residents` の週次監視と取得は、[e-Statの配布一覧](https://www.e-stat.go.jp/stat-search/files?toukei=00250012&layout=dataset)

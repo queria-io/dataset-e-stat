@@ -5,6 +5,7 @@
 | establishments_by_industry_and_city | 全国・都道府県・市区町村別、産業大分類別・経営組織別の民営事業所数・従業者数・売上（収入）金額 | area_code / industry_code / organization_code / establishments / employees / sales_million_yen |
 | establishments_by_industry_and_city_2024 | 全国・都道府県・市区町村別、産業大分類別・経営組織別の民営事業所数・従業者数・売上（収入）金額（令和6年経済センサス‐基礎調査の参考表） | area_code / industry_code / organization_code / establishments / employees / sales_million_yen |
 | establishments_by_industry_middle_and_city | 全国・都道府県・市区町村別、産業中分類別の民営事業所数・従業者数 | area_code / industry_code / industry_level / establishments / employees |
+| establishments_by_industry_and_small_area | 町丁・大字別、産業大分類別の事業所数・従業者数（公務を含む） | area_code / city_code / town_name / industry_code / organization_code / establishments / employees |
 | establishments_by_industry_and_mesh_1km | 1kmメッシュ別、産業大分類別の事業所数・従業者数（平成28年経済センサス・縦持ち） | mesh_code / mesh1_code / item_code / category / value |
 | retail_establishments_by_city | 全国・都道府県・市区町村別、小売業の産業中分類別の事業所数・従業者数・年間商品販売額・売場面積 | area_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
 | establishments_by_shopping_district | 商業集積地区（商店街）別、小売業・飲食サービス業・生活関連サービス業の事業所数・従業者数・売上（収入）金額・売場面積 | district_code / district_name / district_level / area_code / district_type_code / industry_code / establishments / employees / sales_million_yen / floor_area_m2 |
@@ -130,6 +131,30 @@ ORDER BY area_code, industry_code;
 
 出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 事業所に関する集計
 産業横断的集計 事業所数、従業者数（第6-1表）。https://www.e-stat.go.jp/statistics/00200553
+
+## 町丁・大字別の表（establishments_by_industry_and_small_area）
+
+事業所に関する集計 産業横断的集計「事業所数、従業者数（町丁・大字別結果）」第31表です。市区町村と町丁・大字ごとの
+事業所数と従業者数を、産業大分類別に持ちます。総数（organization_code = 0）は公務（S）の事業所を含みます。
+
+町丁・大字の合計は、事業所数 5,288,891・従業者数 62,427,908 です。民営（organization_code = 1）は 5,156,063 と
+57,949,915 で、産業中分類別の表の全国の値に一致します。市区町村の行の合計は 5,289,349 と 62,440,533 で、
+町丁・大字の行が無い地域の分だけ多くなります。該当の事業所が無い地域と産業の組は、行がありません。
+
+町丁・大字の区切りとコードは国勢調査の小地域と違います。つなぐときは市区町村コードと町丁・大字名を使います。
+
+```sql
+-- 千代田区で従業者の多い町丁・大字
+SELECT town_name, establishments, employees
+FROM e_stat.economic_census.establishments_by_industry_and_small_area
+WHERE city_code = '13101' AND area_level = 'small_area'
+  AND industry_code = 'AS' AND organization_code = '0'
+ORDER BY employees DESC
+LIMIT 10;
+```
+
+出典: 総務省・経済産業省 令和3年経済センサス‐活動調査 事業所に関する集計
+産業横断的集計 事業所数、従業者数（町丁・大字別結果）第31表。https://www.e-stat.go.jp/statistics/00200553
 
 ## 小売業の市区町村別の表（retail_establishments_by_city）
 
