@@ -440,6 +440,59 @@ groups:
         updated_date: "2022-07-22"
         watch: false
         gis_stats_id: T001104
+  time_use_participation:
+    title: 令和3年社会生活基本調査 生活行動編 学習・スポーツ・趣味・ボランティア・旅行の種類別の行動者率（年齢別・就業状態別・職業別）
+    # 取得とパースは pipelines/cross_table.py の fetch_local。見張り方は economic_census_small_area と同じ。
+    # 日付は e-Stat の公開日のうち最も新しいもの
+    fetcher: cross_table
+    requires_api_key: false
+    catalog_modified_date: "2022-12-07"
+    dbt_select: "time_use_leisure_participation_by_age_and_area time_use_leisure_participation_by_employment_status_and_prefecture time_use_leisure_participation_by_occupation_and_prefecture"
+    tables:
+      # 年齢別。前の 5 つが全国・都道府県、後の 5 つが 14 地域・大都市圏・都市階級
+      - name: time_use_participation_age
+        updated_date: "2022-12-07"
+        watch: false
+        header_rows: [7]
+        first_row: 10
+        keys: {sex: 1, area: 2, health: 3, age: 4, population: 5}
+        rows: {health: "^0_"}
+        files:
+          - {id: "000032223265", label: 学習・自己啓発・訓練, sha256: 7011c5b4c83f1165facb96bd93a544bd5332fb844cb47d9822a61c155c2a993e}
+          - {id: "000032260603", label: スポーツ, sha256: c80eafab6285275b8accaf871e3a567255da4774e52a3f4738d25203fe565f8d}
+          - {id: "000032260607", label: 趣味・娯楽, sha256: 0ca92a912b48a6f7aae875a9d62f88d018a78f0b2dcd0f9363ddcafc4158ae1a}
+          - {id: "000032260611", label: ボランティア活動, sha256: 86cb637d04336d66fa5962d3fa63eb1f220a6507138e47303cd04f7b70765f03}
+          - {id: "000032260615", label: 旅行・行楽, sha256: e764010dc43f2320337c5f5eaa9f53be14cc2f039597e2263a6dd5f500feb152}
+          - {id: "000032223269", label: 学習・自己啓発・訓練, sha256: 1e0645823eb1519a84852e2577b17f4e39b33f79e7d07cca9e79d081edef5393}
+          - {id: "000032260605", label: スポーツ, sha256: 31ef9e7fd3a6c01894c0a074ca13ee68cdaac6fbb0fd9b49995292d82f7e02e9}
+          - {id: "000032260609", label: 趣味・娯楽, sha256: 7a8e19cac76b3ee9f05b7284613b4f81e56017a2f8103d9b27fdc72fde0f70b9}
+          - {id: "000032260613", label: ボランティア活動, sha256: 0e53211be1e0a2da974473d7fd7954d1d980791aa43bfa2094e9ccb8fa5a3890}
+          - {id: "000032260617", label: 旅行・行楽, sha256: 4a6ff0f0fcda12b2e342e84b53a11bbf2752e835fc1d13ffc7feeed980eb6a0d}
+      - name: time_use_participation_employment
+        updated_date: "2022-12-07"
+        watch: false
+        header_rows: [7]
+        first_row: 10
+        keys: {sex: 1, area: 2, employment_status: 3, health: 4, age: 5, population: 6}
+        rows: {health: "^0_"}
+        files:
+          - {id: "000032223263", label: 学習・自己啓発・訓練, sha256: 6204df3df718534c3e277093f31ed2c36ae0a2ea9a39a6a8fb3b92e92c863738}
+          - {id: "000032223345", label: スポーツ, sha256: 44ca2277cce20c27792a22f720957695797f6c64f5a3372f5aaad2db322d2eb5}
+          - {id: "000032223427", label: 趣味・娯楽, sha256: 8248536cb146c51778b59205921bbd79183b7f77245aac08689802de77d7857a}
+          - {id: "000032223509", label: ボランティア活動, sha256: 717453dadd925c04e84c847829205427d75f77345f6f29ae38ac258a04df2895}
+          - {id: "000032223585", label: 旅行・行楽, sha256: 03394d15624c87f08e121a1b30b5235eb3d7e9027fda0a764b4991c2b3f9b941}
+      - name: time_use_participation_occupation
+        updated_date: "2022-12-07"
+        watch: false
+        header_rows: [7]
+        first_row: 10
+        keys: {sex: 1, area: 2, occupation: 3, population: 4}
+        files:
+          - {id: "000032223297", label: 学習・自己啓発・訓練, sha256: 68e9d471e5b1365c140f7f2e21447ba964aa9e8458812ce1b02fde512f2a790f}
+          - {id: "000032223375", label: スポーツ, sha256: 317f0d525428dacd9872756fd3189baaa4c4a8567a8b17d2e54dc251012da244}
+          - {id: "000032223457", label: 趣味・娯楽, sha256: b0e3b5d2bd64298e00f9e1ded7cf7238d8b7a80edc7b63852d67d7701d9e3dba}
+          - {id: "000032223539", label: ボランティア活動, sha256: 48ea46f6835f827a01cd9098ea36e29e8d725cc25aa78c89a27832b808d0d447}
+          - {id: "000032223615", label: 旅行・行楽, sha256: a849c9090ce44beefbe45dd781c54f28e4dcd41341809027fd1ee2e9b7933efd}
   municipality_history:
     title: 市区町村コードと名前の履歴（1970年4月1日以降、e-Stat「市区町村を探す」）
     # 統計表データベースに無く、e-Stat の「市区町村を探す」の画面からダウンロードする。
