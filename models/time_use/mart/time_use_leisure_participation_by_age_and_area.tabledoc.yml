@@ -1,0 +1,156 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 趣味・スポーツなどの種類別の行動者率（男女・年齢・地域別、令和3年社会生活基本調査）
+  en: Participation rate in hobbies, sports, and other activities by sex, age, and area (2021 Survey on Time Use and Leisure Activities)
+description:
+  ja: |-
+    令和3年社会生活基本調査（2021年10月20日現在）の生活行動の結果です。学習・スポーツ・趣味・ボランティア活動・旅行の91種類について、過去1年間にした人の割合（行動者率）を、男女・年齢・地域別に持ちます。
+
+    - 対象は10歳以上の人です。地域は都道府県のほか、14地域・大都市圏（11とそれ以外）・都市階級（大都市・中都市・小都市Ａ・小都市Ｂ・町村）があります
+    - 男女・年齢・行動の種類には総数の行があるので、絞ってから使ってください
+    - 標本調査の推定値なので、都道府県と年齢で分けた値は標本の揺れが大きくなります
+  en: |-
+    Results on leisure activities from the 2021 Survey on Time Use and Leisure Activities (Questionnaire A, as of October 20, 2021). It has the percentage of people who did each of 91 activities in learning, sports, hobbies, volunteering, and travel during the past year, by sex, age, and area.
+
+    - It covers people aged 10 and over. Besides prefectures, there are 14 regions, metropolitan areas, and city size classes
+    - Sex, age, and activity include total rows, so filter them first
+    - Values are estimates from a sample survey, so values by prefecture and age have a large sampling error
+topics:
+  - e-stat
+  - 社会生活基本調査
+  - 行動者率
+  - 趣味
+  - スポーツ
+  - 学習
+  - ボランティア
+  - 旅行
+  - 年齢
+  - 都市階級
+  - 都道府県
+temporal_coverage:
+  start: '2021'
+  end: '2021'
+sources:
+  - id: time-use-2021-000032223265
+    title: 令和3年社会生活基本調査 生活行動編 学習・自己啓発・訓練（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032223265
+  - id: time-use-2021-000032260603
+    title: 令和3年社会生活基本調査 生活行動編 スポーツ（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260603
+  - id: time-use-2021-000032260607
+    title: 令和3年社会生活基本調査 生活行動編 趣味・娯楽（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260607
+  - id: time-use-2021-000032260611
+    title: 令和3年社会生活基本調査 生活行動編 ボランティア活動（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260611
+  - id: time-use-2021-000032260615
+    title: 令和3年社会生活基本調査 生活行動編 旅行・行楽（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260615
+  - id: time-use-2021-000032223269
+    title: 令和3年社会生活基本調査 生活行動編 学習・自己啓発・訓練（14地域・大都市圏・都市階級）（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032223269
+  - id: time-use-2021-000032260605
+    title: 令和3年社会生活基本調査 生活行動編 スポーツ（14地域・大都市圏・都市階級）（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260605
+  - id: time-use-2021-000032260609
+    title: 令和3年社会生活基本調査 生活行動編 趣味・娯楽（14地域・大都市圏・都市階級）（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260609
+  - id: time-use-2021-000032260613
+    title: 令和3年社会生活基本調査 生活行動編 ボランティア活動（14地域・大都市圏・都市階級）（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260613
+  - id: time-use-2021-000032260617
+    title: 令和3年社会生活基本調査 生活行動編 旅行・行楽（14地域・大都市圏・都市階級）（総務省）
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000032260617
+columns:
+  - name: area_code
+    title:
+      ja: 標準地域コード
+      en: Standard area code
+    description:
+      ja: "全国は 00000、都道府県は 13000 の形の5桁。ほかの地域には標準地域コードが無いので NULL"
+      en: "Five digits: 00000 for the whole country and codes like 13000 for prefectures. NULL for other areas, which have no standard area code"
+    entity: city
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+    description:
+      ja: "地域の名称（全国／東京都／大都市 など）"
+      en: "Name of the area in Japanese"
+  - name: area_level
+    title:
+      ja: 地域の粒度
+      en: Area granularity
+    description:
+      ja: "national=全国、prefecture=都道府県、region=地方、metropolitan_area=大都市圏、city_size=都市階級、did=人口集中地区の内外"
+      en: "national, prefecture, region, metropolitan_area, city_size, or did (inside or outside urban districts)"
+  - name: sex_code
+    title:
+      ja: 男女コード
+      en: Sex code
+    description:
+      ja: "0=総数、1=男、2=女"
+      en: "0=total, 1=male, 2=female"
+  - name: sex
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: "sex_code に対応する区分名"
+      en: "Category name corresponding to sex_code in Japanese"
+  - name: age_class_code
+    title:
+      ja: 年齢階級コード
+      en: Age class code
+    description:
+      ja: "0=総数、1=10〜14歳、2=15〜24歳から10歳ごと、8=75歳以上、R1=65歳以上（再掲）"
+      en: "0=total, 1=ages 10 to 14, 2=ages 15 to 24 and then every 10 years, 8=75 and over, R1=65 and over (subtotal)"
+  - name: age_class
+    title:
+      ja: 年齢階級
+      en: Age class
+    description:
+      ja: "age_class_code に対応する年齢階級"
+      en: "Age class corresponding to age_class_code in Japanese"
+  - name: activity_group
+    title:
+      ja: 生活行動の分野
+      en: Activity group
+    description:
+      ja: "学習・自己啓発・訓練、スポーツ、趣味・娯楽、ボランティア活動、旅行・行楽"
+      en: "One of five groups in Japanese: learning, sports, hobbies, volunteering, and travel"
+  - name: activity_code
+    title:
+      ja: 行動の種類コード
+      en: Activity code
+    description:
+      ja: "分野ごとの符号。分野が違うと同じ符号が別の種類を指すので、activity_group と一緒に使う。0 と 00 は総数"
+      en: "Code within the group. The same code means a different activity in another group, so use it with activity_group. 0 and 00 are totals"
+  - name: activity
+    title:
+      ja: 行動の種類
+      en: Activity
+    description:
+      ja: "activity_code に対応する種類の名称（英語、ウォーキング・軽い体操 など）"
+      en: "Name of the activity in Japanese"
+  - name: participation_rate
+    title:
+      ja: 行動者率
+      en: Participation rate
+    description:
+      ja: "2020年10月20日から2021年10月19日までの1年間にその行動をした人の割合（％）。原典が「...」（標本が少なく集計していない）のとき、または当てはまる人がいないときは NULL"
+      en: "Percentage of people who did the activity during the year from October 20, 2020 to October 19, 2021. NULL when the source shows \"...\" (too few samples) or when nobody is in the category"
+  - name: population_thousands
+    title:
+      ja: 推定人口
+      en: Estimated population
+    description:
+      ja: "この区分の推定人口（千人）。どの行動の行にも同じ値が入る。原典が「...」のときは NULL"
+      en: "Estimated population of the category in thousands. The same value is in every activity row. NULL when the source shows \"...\""
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "この行を読んだファイルの URL"
+      en: "URL of the file from which this row was read"
