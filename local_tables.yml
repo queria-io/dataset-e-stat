@@ -493,6 +493,18 @@ groups:
           - {id: "000032223457", label: 趣味・娯楽, sha256: b0e3b5d2bd64298e00f9e1ded7cf7238d8b7a80edc7b63852d67d7701d9e3dba}
           - {id: "000032223539", label: ボランティア活動, sha256: 48ea46f6835f827a01cd9098ea36e29e8d725cc25aa78c89a27832b808d0d447}
           - {id: "000032223615", label: 旅行・行楽, sha256: a849c9090ce44beefbe45dd781c54f28e4dcd41341809027fd1ee2e9b7933efd}
+  census_boundary_2015:
+    title: 平成27年国勢調査 町丁・字等の境界（統計GIS）
+    # 取得とパースは pipelines/census_boundary_2015.py の fetch_local。もう変わらない境界なので見張らない。
+    # 日付は境界の時点
+    fetcher: census_boundary_2015
+    requires_api_key: false
+    catalog_modified_date: "2015-10-01"
+    dbt_select: "+boundary_small_area_boundary_parts_2015"
+    tables:
+      - name: census_boundary_2015
+        updated_date: "2015-10-01"
+        watch: false
   municipality_history:
     title: 市区町村コードと名前の履歴（1970年4月1日以降、e-Stat「市区町村を探す」）
     # 統計表データベースに無く、e-Stat の「市区町村を探す」の画面からダウンロードする。

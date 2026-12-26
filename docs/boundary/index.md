@@ -71,6 +71,21 @@ WHERE ST_Covers(geometry, ST_Point(141.56758835, 38.29123278))
 
 出典は e-Stat（政府統計の総合窓口）の[令和2年国勢調査 町丁・字等別境界データ](https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020&coordsys=1&format=gml&datum=2011)です。配布データから対象の図形・属性を抽出して作成しています。[定義書](https://www.e-stat.go.jp/help/data-definition-information/downloaddata/A002005212020.pdf)、[境界データの注意事項](https://www.e-stat.go.jp/sites/default/files/pdf/gis/notes/00200521.pdf)、[e-Stat利用規約](https://www.e-stat.go.jp/terms-of-use)を参照してください。
 
+# 2015年の町丁・字等の境界（small_area_boundary_parts_2015）
+
+`e_stat.boundary.small_area_boundary_parts_2015` は、平成27年国勢調査の町丁・字等の境界と人口・世帯数です。収録する図形の範囲と列は `small_area_boundary_parts` と同じで、`key_code` は2015年のコードです。同じコードでも、2020年までに境界や名前が変わった町丁・字等があります。2015年の小地域集計とは次のように結合します。
+
+```sql
+SELECT b.key_code, b.city_and_county, b.area_name, a.value AS population_total, b.geometry
+FROM e_stat.boundary.small_area_boundary_parts_2015 AS b
+INNER JOIN e_stat.census.population_by_age_and_small_area_2015 AS a
+    ON a.area_code = b.key_code AND a.item_code = '0010'
+WHERE b.city_code = '19202'
+  AND coalesce(b.duplicate_symbol, 'E1') = 'E1'
+```
+
+`population` と `households` は代表の図形（E1または記号なし）の行だけに入ります。出典は e-Stat の[平成27年国勢調査 町丁・字等別境界データ](https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2015&serveyId=A002005212015&coordsys=1&format=gml&datum=2011)です。
+
 # 1kmメッシュ境界（mesh_1km_boundaries）
 
 標準地域メッシュ（JIS X 0410）の3次メッシュ（1kmメッシュ）の区画です。テーブルは `e_stat.boundary.mesh_1km_boundaries`。統計値は持たず、メッシュ単位の統計を地図化するときの器として使います。
