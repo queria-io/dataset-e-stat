@@ -20,7 +20,7 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `social_demographic_statistics` | 社会・人口統計体系。都道府県・市区町村別の11分野の指標 | [説明](docs/ssds/index.md) |
 | `cpi` | 消費者物価指数 | [説明](models/cpi/mart/cpi_price_indexes_by_item.md) |
 | `corporate_finance` | 法人企業統計調査 | [説明](docs/corporate_finance/index.md) |
-| `catalog` | 統計表カタログ | [説明](docs/catalog.md) |
+| `catalog` | 統計表カタログ、政府統計の公表予定 | [説明](docs/catalog.md) |
 | `census` | 国勢調査（小地域・市区町村・昼夜間人口・通勤通学・メッシュ） | [説明](docs/census/index.md) |
 | `boundary` | 町丁・字等（飛び地・島を含む）と1km・250mメッシュの境界 | [説明](docs/boundary/index.md) |
 | `code` | 標準地域コードと統計分類（産業・職業・商品・ICD-10 など） | [説明](docs/code/index.md) |

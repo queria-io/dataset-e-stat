@@ -7,3 +7,4 @@ sources:
     tables:
       - name: stats_list
       - name: meta_info
+      - name: release_schedule

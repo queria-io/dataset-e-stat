@@ -1,0 +1,95 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 政府統計の公表予定
+  en: Release schedule of government statistics
+description:
+  ja: |-
+    各府省が e-Stat に載せた統計の公表予定です。1 行が 1 件の公表で、公表日・時刻・府省・統計の名前と、公表するもの（対象の月や集計の種類）の列があります。毎日更新します。
+
+    - 「2027年1月下旬」のように日が決まっていない予定は、release_date が NULL です。release_from と release_to に範囲が入ります
+    - 日程が変わった予定は、新しい日の行に置き換わります。変わる前の日程は残りません
+    - 公表が済んだ行は、2026年9月の分から残ります。取得を始めた2026年12月より前の月は、一部の公表が抜けています
+    - 日本銀行の統計は含みません
+  en: |-
+    The release schedule of statistics that Japanese ministries post on e-Stat. One row is one release, with the date, time, ministry, name of the statistics, and what is released (such as the reference month or type of tabulation). Updated daily.
+
+    - release_date is NULL when the day is not decided, as in "2027年1月下旬" (late January 2027). release_from and release_to hold the range
+    - When a release is rescheduled, its row is replaced by one with the new date. The earlier date is not kept
+    - Past releases are kept from September 2026. Some releases are missing for months before December 2026, when collection began
+    - Statistics of the Bank of Japan are not included
+topics:
+  - e-stat
+  - 公表予定
+  - カレンダー
+sources:
+  - id: release-calendar
+    url: https://www.e-stat.go.jp/release-calendar
+columns:
+  - name: stat_code
+    title:
+      ja: 政府統計コード
+      en: Government statistics code
+    description:
+      ja: 8 桁。statistics_tables の stat_code と同じ
+      en: 8 digits. The same as stat_code of statistics_tables
+  - name: stat_name
+    title:
+      ja: 政府統計名
+      en: Government statistics name
+  - name: release_title
+    title:
+      ja: 公表するもの
+      en: What is released
+    description:
+      ja: 対象の年月や集計の種類。「全国(2026年12月分,2026年平均)」など。統計の名前だけの予定は NULL
+      en: The reference period or type of tabulation, such as "全国(2026年12月分,2026年平均)" (Japan, December 2026 and 2026 average). NULL when only the name of the statistics is given
+  - name: organization_name
+    title:
+      ja: 府省
+      en: Ministry or agency
+  - name: release_date
+    title:
+      ja: 公表日
+      en: Release date
+    description:
+      ja: 日が決まっていない予定は NULL
+      en: NULL when the day is not decided
+  - name: release_time
+    title:
+      ja: 公表時刻
+      en: Release time
+    description:
+      ja: 日本時間の HH:MM。時刻が決まっていない予定は NULL
+      en: HH:MM in Japan time. NULL when the time is not decided
+  - name: date_precision
+    title:
+      ja: 公表日の精度
+      en: Precision of the release date
+    description:
+      ja: day（日まで決定）・ten_days（上旬・中旬・下旬）・month_end（月末）・month（月まで）
+      en: day (day decided), ten_days (early, middle or late in the month), month_end (end of the month), month (month only)
+  - name: release_from
+    title:
+      ja: 公表日の範囲の初日
+      en: First day of the release date range
+    description:
+      ja: 日が決まっている予定は公表日と同じ。月末の予定は 21 日
+      en: The same as the release date when the day is decided. The 21st for releases at the end of the month
+  - name: release_to
+    title:
+      ja: 公表日の範囲の末日
+      en: Last day of the release date range
+    description:
+      ja: 日が決まっている予定は公表日と同じ
+      en: The same as the release date when the day is decided
+  - name: release_date_text
+    title:
+      ja: 公表予定日の表記
+      en: Release date as written
+    description:
+      ja: e-Stat の表記のまま。「2027-01月下旬」など
+      en: As written on e-Stat, such as "2027-01月下旬" (late January 2027)
+  - name: source_url
+    title:
+      ja: 公表予定の詳細の URL
+      en: URL of the release details
