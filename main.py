@@ -30,7 +30,7 @@
 26. traffic_accident: 交通事故統計月報 都道府県別の月中の発生件数・死者数・負傷者数 (getDataCatalog + CSV DL)
 27. accommodation:    宿泊旅行統計調査 第2表の都道府県別延べ宿泊者数 (観光庁の Excel)
 28. fishery:           漁業・養殖業生産統計 魚種別の漁獲量・収獲量 (e-Stat のファイル一覧 + Excel DL)
-29. forestry:          木材統計調査の素材生産量と特用林産物生産統計調査のきのこの生産量 (同上)
+29. forestry:          木材統計調査の素材生産量と特用林産物生産統計調査のきのこ・山菜・木炭などの生産量 (同上)
 30. dbt:               dbt ビルド
 
 250mメッシュ統計はここでは取り込まない。量が多く CI のメモリに収まらないので、
@@ -286,8 +286,8 @@ def main():
     logger.info("28/30: fishery (漁業・養殖業生産統計)")
     build_fishery("data/fishery")
 
-    # 29. 木材統計調査の素材生産量、特用林産物生産統計調査のきのこの生産量
-    logger.info("29/30: forestry (丸太・きのこの生産量)")
+    # 29. 木材統計調査の素材生産量、特用林産物生産統計調査のきのこ・山菜・木炭などの生産量
+    logger.info("29/30: forestry (丸太・きのこ・山菜・木炭などの生産量)")
     build_forestry("data/forestry")
 
     # 30. dbt ビルド

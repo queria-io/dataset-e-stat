@@ -1,4 +1,4 @@
--- forestry の 2 テーブルが、原典の構造どおりに読めていることを検証する。結果が0行ならテスト成功。
+-- forestry の 3 テーブルが、原典の構造どおりに読めていることを検証する。結果が0行ならテスト成功。
 --
 -- 1. 丸太は2003年、きのこは2005年から最新の年まで抜けが無く、毎年、全国と47都道府県がそろう
 -- 2. 丸太は毎年9樹種。年・樹種（品目）・地域の行は 1 つだけ
@@ -7,6 +7,10 @@
 -- 4. きのこの合計は、秘匿 (x) の無い行で、品目の和に一致する。2009年までは原典の合計が内訳と最大で
 --    115t ずれるので、2010年から見る
 -- 5. 乾しいたけは乾燥した重さの7倍、乾きくらげ類は10倍で生に換算した値が入る。公表の丸めで 1t まで許す
+-- 6. きのこ以外の特用林産物は、分類ごとに2005年から最新の年まで抜けが無く、品目・内訳ごとに48地域がそろう
+-- 7. 種類の和は合計の行に、都道府県の和は全国に、秘匿 (x) の無いところで一致する。丸めの分として 3 まで許す。
+--    原典の値が合わない行 (2016年の木炭、2007年のぜんまい、2017年のねまがりたけ) と、
+--    県別が公表されない分を全国に含む2010年からのふきは除く
 
 WITH w AS (
     SELECT * FROM {{ ref('forestry_roundwood_production_by_prefecture_annual') }}
@@ -16,10 +20,32 @@ m AS (
     SELECT * FROM {{ ref('forestry_mushroom_production_by_prefecture_annual') }}
 ),
 
+s AS (
+    SELECT * FROM {{ ref('forestry_special_product_production_by_prefecture_annual') }}
+),
+
+s_types AS (
+    SELECT year, area_code, coalesce(parent_item, item) AS item, subset,
+        sum(production) FILTER (WHERE is_subtotal) AS total,
+        sum(production) FILTER (WHERE NOT is_subtotal) AS part_sum
+    FROM s WHERE is_subtotal OR parent_item IS NOT NULL
+    GROUP BY ALL
+    HAVING count(*) FILTER (WHERE is_subtotal) > 0 AND count(*) FILTER (WHERE symbol IN ('x', '…')) = 0
+),
+
+s_prefectures AS (
+    SELECT year, item, subset,
+        sum(production) FILTER (WHERE area_code = '00000') AS total,
+        sum(production) FILTER (WHERE area_code <> '00000') AS part_sum
+    FROM s GROUP BY ALL HAVING count(*) FILTER (WHERE symbol = 'x') = 0
+),
+
 rows_by_year AS (
     SELECT 'roundwood' AS name, year, area_code, species AS item FROM w
     UNION ALL
     SELECT 'mushroom', year, area_code, item FROM m
+    UNION ALL
+    SELECT category, year, area_code, concat_ws(' ', item, subset) FROM s
 ),
 
 span AS (
@@ -78,3 +104,20 @@ SELECT 'dry weight ' || year || ' ' || item || ' ' || area_code, production_t::V
 FROM m
 WHERE dry_weight_t IS NOT NULL
     AND abs(production_t - dry_weight_t * CASE item WHEN '乾しいたけ' THEN 7 ELSE 10 END) > 1
+
+UNION ALL
+SELECT 'special areas ' || year || ' ' || item || ' ' || coalesce(subset, ''), count(*)::VARCHAR, '48'
+FROM s GROUP BY year, item, subset HAVING count(*) <> 48
+
+UNION ALL
+SELECT 'special types ' || year || ' ' || item || ' ' || area_code || ' ' || coalesce(subset, ''), part_sum::VARCHAR, total::VARCHAR
+FROM s_types
+WHERE NOT (year = 2016 AND item = '木炭' AND area_code IN ('00000', '09000'))
+    AND abs(coalesce(part_sum, 0) - coalesce(total, 0)) > 3.01
+
+UNION ALL
+SELECT 'special prefectures ' || year || ' ' || item || ' ' || coalesce(subset, ''), part_sum::VARCHAR, total::VARCHAR
+FROM s_prefectures
+WHERE NOT (item = 'ふき' AND year >= 2010)
+    AND (year, item) NOT IN ((2007, 'ぜんまい'), (2017, 'ねまがりたけ'))
+    AND abs(coalesce(part_sum, 0) - coalesce(total, 0)) > 3.01

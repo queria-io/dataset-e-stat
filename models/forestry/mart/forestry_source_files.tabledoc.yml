@@ -4,15 +4,15 @@ title:
   en: Source files of the Lumber Statistics and the Statistics on Production of Special Forest Products
 description:
   ja: |-
-    e-Stat から取得した木材統計調査の素材生産量と特用林産物生産統計調査のきのこの生産量の Excel の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
+    e-Stat から取得した木材統計調査の素材生産量と特用林産物生産統計調査のきのこ・山菜・木炭などの生産量の Excel の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
 
-    - roundwood_production_by_prefecture_annual・mushroom_production_by_prefecture_annual の source_sha256 列とこのテーブルの sha256 列で、各行をどのファイルから作ったかを確認できます
+    - roundwood_production_by_prefecture_annual・mushroom_production_by_prefecture_annual・special_product_production_by_prefecture_annual の source_sha256 列とこのテーブルの sha256 列で、各行をどのファイルから作ったかを確認できます
     - 同じファイルを取得し直して中身が変わったときは、sha256 ごとに行が分かれます
     - ファイル本体は保存していません。source_url から取得し直せます
   en: |-
-    A list of the Excel files of roundwood production from the Lumber Statistics and mushroom production from the Statistics on Production of Special Forest Products fetched from e-Stat. One row is one file, with the URL it was fetched from, the page that lists it, the retrieval time, and the sha256 of the file.
+    A list of the Excel files of roundwood production from the Lumber Statistics and the production of mushrooms, wild plants, charcoal, and more from the Statistics on Production of Special Forest Products fetched from e-Stat. One row is one file, with the URL it was fetched from, the page that lists it, the retrieval time, and the sha256 of the file.
 
-    - Match the source_sha256 column of roundwood_production_by_prefecture_annual and mushroom_production_by_prefecture_annual with the sha256 column of this table to see which file each row was built from.
+    - Match the source_sha256 column of roundwood_production_by_prefecture_annual, mushroom_production_by_prefecture_annual, and special_product_production_by_prefecture_annual with the sha256 column of this table to see which file each row was built from.
     - When a file is fetched again and its content has changed, the rows are separated by sha256.
     - The files themselves are not stored. You can fetch them again from source_url.
 topics:
