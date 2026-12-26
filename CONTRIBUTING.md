@@ -111,6 +111,9 @@ e-Stat のファイル（Excel）で配られる 1 回だけの調査です。Ch
 「地域や男女などの見出し × 項目 × 値」の行にします。economic_census_small_area・employment_structure_income・census_workplace・
 time_use_participation の 4 グループが使っています。Check updates では見張りません。Excel の SHA-256 が違うと fetch が止まります。
 
+平成27年国勢調査の町丁・字等の境界（census_boundary_2015 グループ、`boundary.small_area_boundary_parts_2015`）は、統計GIS の
+GML を47都道府県分取ります。途中で止まっても、もう一度 fetch を実行すると残りだけを取ります。Check updates では見張りません。
+
 ### 在留外国人統計
 
 `foreign_residents` の週次監視と取得は、[e-Statの配布一覧](https://www.e-stat.go.jp/stat-search/files?toukei=00250012&layout=dataset)
