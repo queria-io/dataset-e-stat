@@ -14,159 +14,311 @@ description:
     Data from e-Stat uses the Government of Japan Standard Terms of Use 2.0. Queria processes the Japan Tourism Agency's Overnight Travel Statistics Survey workbooks for the accommodation schema, which uses the Public Data License 1.0. Queria processes the Statistics Bureau of Japan's workbooks of the trial statistics on the economic structure for years between Economic Censuses for the business_register schema, which also uses the Public Data License 1.0.
 image: cover.png
 topics:
-  - 法人企業景気予測調査
-  - BSI
-  - 景況判断
-  - 商業動態統計
-  - 商業販売額
-  - 生産動態統計
-  - 鉱工業生産
-  - 経済構造実態調査
-  - 付加価値額
-  - 企業活動基本調査
-  - 研究開発費
-  - 外資系企業
-  - 法人企業統計
-  - 経常利益
-  - 設備投資
-  - 貿易統計
-  - 輸出
-  - 輸入
-  - HS コード
-  - 統計
-  - 政府統計
-  - 在留外国人
-  - 在留資格
-  - e-Stat
-  - 社会・人口統計体系
-  - SSDS
-  - 国勢調査
-  - 小地域
-  - 市区町村
-  - 世帯
-  - 消費者物価指数
-  - 家計調査
-  - 家計
-  - 消費支出
-  - 労働力調査
-  - 労働
-  - 就業
-  - 完全失業率
-  - 就業構造基本調査
-  - 有業率
-  - 非正規雇用
-  - 賃金構造基本統計調査
-  - 賃金
-  - 所定内給与額
-  - 学校基本調査
-  - 小学校
-  - 中学校
-  - 児童数
-  - 学校数
-  - 教員数
-  - 生徒数
-  - 建築着工統計調査
-  - 建築着工
-  - 着工床面積
-  - 建築物
-  - 建設総合統計
-  - 建設投資
-  - 出来高
-  - 建設工事受注動態統計調査
-  - 公共工事
-  - 受注高
-  - 鉄道輸送統計調査
-  - 鉄道
-  - 旅客
-  - 輸送人員
-  - 港湾調査
-  - 港湾
-  - 貨物
-  - 人口推計
-  - 推計人口
-  - 住民基本台帳
-  - 人口動態
-  - 人口移動
-  - 転入
-  - 転出
-  - 転入超過
-  - 経済センサス
-  - 工業統計調査
-  - 製造業
-  - 製造品出荷額
-  - 事業所
-  - 人口
-  - 社会
-  - 地方財政状況調査
-  - 地方財政
-  - 決算
-  - 歳入
-  - 歳出
-  - 財政力指数
-  - 地方交付税
-  - 小売物価統計調査
-  - 小売価格
-  - 価格
-  - 物価
-  - 医療施設調査
-  - 病院
-  - 診療所
-  - 病床数
-  - 二次医療圏
-  - 社会福祉施設等調査
-  - 社会福祉施設
-  - 保育所
-  - 介護サービス施設・事業所調査
-  - 介護保険施設
-  - 介護保険事業状況報告
-  - 要介護認定
-  - 要支援
-  - 第1号被保険者
-  - 広域連合
-  - エネルギー消費統計調査
-  - エネルギー消費量
-  - 特別養護老人ホーム
-  - 介護
-  - 福祉
-  - 学校保健統計調査
-  - 身長
-  - 体重
-  - 発育
-  - 民間給与実態統計調査
-  - 平均給与
-  - 給与階級
-  - 作物統計調査
-  - 野菜生産出荷統計
-  - 野菜
-  - 漁業・養殖業生産統計
-  - 水産業
-  - 漁獲量
-  - 養殖
-  - 木材統計調査
-  - 林業
-  - 丸太
-  - 特用林産物生産統計調査
-  - きのこ
-  - 農業
-  - 収穫量
-  - 出荷量
-  - 作付面積
-  - 全国家計構造調査
-  - 年間収入階級
-  - 日本標準産業分類
-  - 産業分類
-  - 人口動態調査
-  - 人口動態統計
-  - 出生数
-  - 死亡数
-  - 死因
-  - 婚姻
-  - 離婚
-  - 小売業
-  - 年間商品販売額
-  - 売場面積
-  - 商業集積地区
-  - 商店街
+  ja:
+    - 法人企業景気予測調査
+    - BSI
+    - 景況判断
+    - 商業動態統計
+    - 商業販売額
+    - 生産動態統計
+    - 鉱工業生産
+    - 経済構造実態調査
+    - 付加価値額
+    - 企業活動基本調査
+    - 研究開発費
+    - 外資系企業
+    - 法人企業統計
+    - 経常利益
+    - 設備投資
+    - 貿易統計
+    - 輸出
+    - 輸入
+    - HS コード
+    - 統計
+    - 政府統計
+    - 在留外国人
+    - 在留資格
+    - e-Stat
+    - 社会・人口統計体系
+    - SSDS
+    - 国勢調査
+    - 小地域
+    - 市区町村
+    - 世帯
+    - 消費者物価指数
+    - 家計調査
+    - 家計
+    - 消費支出
+    - 労働力調査
+    - 労働
+    - 就業
+    - 完全失業率
+    - 就業構造基本調査
+    - 有業率
+    - 非正規雇用
+    - 賃金構造基本統計調査
+    - 賃金
+    - 所定内給与額
+    - 学校基本調査
+    - 小学校
+    - 中学校
+    - 児童数
+    - 学校数
+    - 教員数
+    - 生徒数
+    - 建築着工統計調査
+    - 建築着工
+    - 着工床面積
+    - 建築物
+    - 建設総合統計
+    - 建設投資
+    - 出来高
+    - 建設工事受注動態統計調査
+    - 公共工事
+    - 受注高
+    - 鉄道輸送統計調査
+    - 鉄道
+    - 旅客
+    - 輸送人員
+    - 港湾調査
+    - 港湾
+    - 貨物
+    - 人口推計
+    - 推計人口
+    - 住民基本台帳
+    - 人口動態
+    - 人口移動
+    - 転入
+    - 転出
+    - 転入超過
+    - 経済センサス
+    - 工業統計調査
+    - 製造業
+    - 製造品出荷額
+    - 事業所
+    - 人口
+    - 社会
+    - 地方財政状況調査
+    - 地方財政
+    - 決算
+    - 歳入
+    - 歳出
+    - 財政力指数
+    - 地方交付税
+    - 小売物価統計調査
+    - 小売価格
+    - 価格
+    - 物価
+    - 医療施設調査
+    - 病院
+    - 診療所
+    - 病床数
+    - 二次医療圏
+    - 社会福祉施設等調査
+    - 社会福祉施設
+    - 保育所
+    - 介護サービス施設・事業所調査
+    - 介護保険施設
+    - 介護保険事業状況報告
+    - 要介護認定
+    - 要支援
+    - 第1号被保険者
+    - 広域連合
+    - エネルギー消費統計調査
+    - エネルギー消費量
+    - 特別養護老人ホーム
+    - 介護
+    - 福祉
+    - 学校保健統計調査
+    - 身長
+    - 体重
+    - 発育
+    - 民間給与実態統計調査
+    - 平均給与
+    - 給与階級
+    - 作物統計調査
+    - 野菜生産出荷統計
+    - 野菜
+    - 漁業・養殖業生産統計
+    - 水産業
+    - 漁獲量
+    - 養殖
+    - 木材統計調査
+    - 林業
+    - 丸太
+    - 特用林産物生産統計調査
+    - きのこ
+    - 農業
+    - 収穫量
+    - 出荷量
+    - 作付面積
+    - 全国家計構造調査
+    - 年間収入階級
+    - 日本標準産業分類
+    - 産業分類
+    - 人口動態調査
+    - 人口動態統計
+    - 出生数
+    - 死亡数
+    - 死因
+    - 婚姻
+    - 離婚
+    - 小売業
+    - 年間商品販売額
+    - 売場面積
+    - 商業集積地区
+    - 商店街
+  en:
+    - Business Outlook Survey
+    - BSI
+    - business conditions
+    - Current Survey of Commerce
+    - commercial sales
+    - Current Survey of Production
+    - industrial production
+    - Economic Census and Structural Survey
+    - value added
+    - Basic Survey of Business Structure and Activities
+    - "R&D expenditure"
+    - foreign affiliates
+    - corporate statistics
+    - ordinary profit
+    - capital investment
+    - trade statistics
+    - exports
+    - imports
+    - HS codes
+    - statistics
+    - government statistics
+    - foreign residents
+    - residence status
+    - e-Stat
+    - System of Social and Demographic Statistics
+    - SSDS
+    - census
+    - small areas
+    - municipalities
+    - households
+    - consumer price index
+    - Family Income and Expenditure Survey
+    - household finances
+    - consumption expenditure
+    - Labour Force Survey
+    - labor
+    - employment
+    - unemployment rate
+    - Employment Status Survey
+    - employment rate
+    - non-regular employment
+    - Basic Survey on Wage Structure
+    - wages
+    - scheduled earnings
+    - School Basic Survey
+    - elementary schools
+    - junior high schools
+    - number of pupils
+    - number of schools
+    - number of teachers
+    - number of students
+    - building starts survey
+    - building starts
+    - floor area of building starts
+    - buildings
+    - integrated construction statistics
+    - construction investment
+    - value of work done
+    - construction orders survey
+    - public works
+    - orders received
+    - rail transport survey
+    - railways
+    - passengers
+    - passengers carried
+    - port survey
+    - ports
+    - freight
+    - population estimates
+    - Basic Resident Register
+    - vital statistics
+    - migration
+    - in-migration
+    - out-migration
+    - net migration
+    - Economic Census
+    - Census of Manufactures
+    - manufacturing
+    - value of manufactured goods shipments
+    - establishments
+    - population
+    - society
+    - local public finance survey
+    - local public finance
+    - settled accounts
+    - revenue
+    - expenditure
+    - financial capability index
+    - local allocation tax
+    - Retail Price Survey
+    - retail prices
+    - prices
+    - Survey of Medical Institutions
+    - hospitals
+    - clinics
+    - hospital beds
+    - secondary medical areas
+    - Survey of Social Welfare Institutions
+    - social welfare facilities
+    - childcare centers
+    - Survey of Institutions and Establishments for Long-term Care
+    - long-term care insurance facilities
+    - long-term care insurance report
+    - long-term care certification
+    - support need levels
+    - primary insured persons
+    - wide-area unions
+    - energy consumption survey
+    - energy consumption
+    - nursing homes
+    - long-term care
+    - welfare
+    - School Health Survey
+    - height
+    - weight
+    - physical growth
+    - private sector salary survey
+    - average salary
+    - salary brackets
+    - crop survey
+    - vegetable production and shipment statistics
+    - vegetables
+    - fishery and aquaculture production statistics
+    - fisheries
+    - fish catch
+    - aquaculture
+    - lumber survey
+    - forestry
+    - logs
+    - non-wood forest products survey
+    - mushrooms
+    - agriculture
+    - harvest
+    - shipments
+    - planted area
+    - National Survey of Family Income, Consumption and Wealth
+    - annual income brackets
+    - Japan Standard Industrial Classification
+    - industrial classification
+    - Vital Statistics
+    - births
+    - deaths
+    - causes of death
+    - marriages
+    - divorces
+    - retail trade
+    - annual sales of goods
+    - sales floor area
+    - commercial districts
+    - shopping streets
 language: ja
 licenses:
   - JP-GOV-STD-2.0
