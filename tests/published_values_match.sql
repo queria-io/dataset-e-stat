@@ -19,6 +19,11 @@ cpi AS (
     WHERE tab = '1' AND item_code = '0001' AND area_name = '全国'
 ),
 
+cpi_2025_base AS (
+    SELECT * FROM {{ ref('cpi_price_indexes_by_item_2025_base') }}
+    WHERE item_code = '0001' AND area_code = '00000' AND time_name = '2026年11月'
+),
+
 resident_registry AS (
     SELECT * FROM {{ ref('resident_registry_population_by_city_annual') }}
     WHERE area_level = 'national'
@@ -79,6 +84,18 @@ published (label, source_url, expected, actual) AS (
         'https://www.stat.go.jp/data/cpi/sokuhou/nen/index-z.html',
         111.9,
         (SELECT value FROM cpi WHERE time_name = '2025年')
+    ),
+    (
+        '消費者物価指数 2026年11月 総合（2025年=100）',
+        'https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html',
+        103.6,
+        (SELECT value FROM cpi_2025_base WHERE tab = '1')
+    ),
+    (
+        '消費者物価指数 2026年11月 総合 前年同月比（%、2025年基準）',
+        'https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html',
+        2.5,
+        (SELECT value FROM cpi_2025_base WHERE tab = '3')
     ),
     (
         '住民基本台帳人口 令和8年1月1日現在 総計',

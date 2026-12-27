@@ -4,6 +4,8 @@
 
 出典: [総務省統計局 消費者物価指数（2020年基準）](https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003427113)
 
+2025年を100とする指数は [`price_indexes_by_item_2025_base`](cpi_price_indexes_by_item_2025_base.md) にあります。
+
 ## 列の使い方
 
 年次データだけを取りたいときは `time_name LIKE '____年'`、月次は `time_name LIKE '%月'` で絞り込みます。
