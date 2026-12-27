@@ -103,3 +103,7 @@ ORDER BY value DESC;
 | `census.population_by_mesh_250m` | 1 次メッシュ（`mesh_80km_code`） |
 | `migration.movers_by_origin_city_annual` | 年（`year`） |
 | `migration.movers_by_destination_city_annual` | 年（`year`） |
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
