@@ -94,7 +94,7 @@ from pipelines.release_schedule import load_release_schedule
 from pipelines.resident_registry import build_resident_registry
 from pipelines.school import build_school
 from pipelines.school_health import build_school_health
-from pipelines.ssds import create_source
+from pipelines.ssds import load_tables
 from pipelines.stats_list import fetch_updated_ids, stats_list_resource
 from pipelines.trade import build_trade_recent
 from pipelines.traffic_accident import build_traffic_accident
@@ -162,8 +162,7 @@ def main():
 
     # 6. 社会・人口統計体系(SSDS) データ
     logger.info("6/32: ssds (社会・人口統計体系)")
-    info = pipeline.run(create_source(app_id, tables_config))
-    logger.info(f"  {info}")
+    load_tables(pipeline, app_id, tables_config)
 
     # 8〜9 は数年に 1 度しか変わらないので、e-Stat の更新日が前回の取り込みから
     # 変わった表だけを取得する。毎月 1 日は全表を取り直す (pipelines/loaded_tables.py)
