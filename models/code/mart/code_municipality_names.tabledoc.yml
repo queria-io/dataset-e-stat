@@ -108,6 +108,7 @@ columns:
     description:
       ja: その期間の標準地域コード（5桁）。合併で使われなくなったコードも含む。soumu.code.municipalities の area_code と同じ体系
       en: Standard area code (5 digits) for the period. Includes codes retired by mergers. Same system as area_code in soumu.code.municipalities
+    entity: jp.city
   - name: local_government_code
     title:
       ja: 全国地方公共団体コード（6桁）
@@ -115,6 +116,7 @@ columns:
     description:
       ja: area_code に検査数字を付けた全国地方公共団体コード（6桁）
       en: Local government code (6 digits) of area_code with a check digit added
+    entity: jp.city
   - name: area_kind
     title:
       ja: 区分（municipality / designated_city / ward / district）

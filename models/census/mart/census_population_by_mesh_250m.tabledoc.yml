@@ -48,6 +48,7 @@ columns:
     description:
       ja: mesh_code の上4桁。統計表の配布単位で、約80km四方
       en: First 4 digits of mesh_code. Distribution unit of the statistical tables, about 80km square
+    entity: jp.mesh
   - name: item_code
     title:
       ja: 区分コード

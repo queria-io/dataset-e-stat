@@ -32,6 +32,7 @@ columns:
     description:
       ja: mesh_code の上4桁。上位区画である1次メッシュ（約80km四方）のコードで、配布単位でもある
       en: First 4 digits of mesh_code. Code of the parent primary mesh (about 80km square), which is also the distribution unit
+    entity: jp.mesh
   - name: mesh_10km_code
     title:
       ja: 2次メッシュコード（6桁）
@@ -39,6 +40,7 @@ columns:
     description:
       ja: mesh_code の上6桁。上位区画である2次メッシュ（約10km四方）のコード
       en: First 6 digits of mesh_code. Code of the parent secondary mesh (about 10km square)
+    entity: jp.mesh
   - name: geometry
     title:
       ja: メッシュポリゴン
