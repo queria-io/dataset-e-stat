@@ -422,3 +422,24 @@ def test_shifted_page_with_same_date_and_total(sync, monkeypatch):
     assert [call[1] for call in sync.calls] == [1]
     sync.run()
     assert sync.read() == sync.rows
+
+
+@pytest.mark.parametrize("existing", [True, False])
+def test_shifted_page_inside_one_sync(sync, monkeypatch, existing):
+    if existing:
+        sync.run()
+    previous = sync.read() if existing else None
+    sync.date = "2026-02-01"
+    original = EstatApiClient.get_stats_data
+
+    def shifted(client, sid, **kwargs):
+        if kwargs["start_position"] == 3:
+            sync.rows = [("2022", "0", 9), ("2022", "A", 1), ("2022", "B", 20)]
+        return original(client, sid, **kwargs)
+
+    monkeypatch.setattr(EstatApiClient, "get_stats_data", shifted)
+    sync.run()
+    if existing:
+        assert sync.read() == previous
+        sync.run()
+    assert sync.read() == sync.rows

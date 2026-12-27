@@ -159,9 +159,9 @@ def _load_group(pipeline, client, group, budget):
             metadata = [c for c in first.column_names if c.endswith("_metadata")]
             rows = _pages(client, version, first, offset, stop, total)
             # DuckDB から読み戻すメタデータは JSON 文字列、API は Arrow struct。
-            # 両方を混ぜず、分割した表は最終ページも保存してから読み戻す。
+            # 両方を混ぜず、複数ページの表は最終ページも保存し、キーの重複を調べてから読み戻す。
             progress = None
-            if previous or stop < total or len(group) > 1:
+            if previous or total > PAGE_SIZE or len(group) > 1:
                 progress = {"offset": stop, "total": total, "metadata": metadata}
             resource = _resource(name, version, rows, progress, append=resume, metadata=metadata)
             try:
