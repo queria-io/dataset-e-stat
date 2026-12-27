@@ -34,7 +34,7 @@ logger = logging.getLogger(__name__)
 
 
 class _TotalChanged(Exception):
-    """取得中の統計表の総件数が変わり、保存済みの位置を使えない。"""
+    """総件数の変化やキーの重複により、保存済みの位置を使えない。"""
 
 
 def _page(client, version, start, total=None):
@@ -121,7 +121,7 @@ def _discard_pending(pipeline, client, name):
     @dlt.resource(name=f"pending_{name}", write_disposition="replace")
     def discard():
         dlt.current.source_state()["pending"].pop(name)
-        yield from ()
+        yield dlt.mark.materialize_table_schema()
 
     pipeline.run(estat_source(app_id=client.app_id, tables=[discard])).raise_on_failed_jobs()
 
@@ -168,12 +168,19 @@ def _load_group(pipeline, client, group, budget):
                 pipeline.run(
                     estat_source(app_id=client.app_id, tables=[resource])
                 ).raise_on_failed_jobs()
-            except PipelineStepFailed as error:
+                if progress and stop == total:
+                    with pipeline.sql_client() as sql:
+                        table = sql.make_qualified_table_name(f"pending_{name}")
+                        keys = ", ".join(sql.escape_column_name(k) for k in version["keys"])
+                        query = f"SELECT 1 FROM {table} GROUP BY {keys} HAVING count(*) > 1 LIMIT 1"
+                        if sql.execute_sql(query):
+                            raise _TotalChanged(f"{name}: 取得したキーが重複しています")
+            except (PipelineStepFailed, _TotalChanged) as error:
                 # dlt はジェネレーターの例外を ResourceExtractionError で包む。
-                cause = error.exception.__cause__
+                cause = error.exception.__cause__ if isinstance(error, PipelineStepFailed) else error
                 if not isinstance(cause, _TotalChanged):
                     raise
-                if resume:
+                if resume or isinstance(error, _TotalChanged):
                     _discard_pending(pipeline, client, name)
                 if budget is None:
                     raise _TotalChanged(str(cause)) from error

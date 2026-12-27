@@ -405,3 +405,20 @@ def test_new_table_retries_total_change_in_same_sync(sync, monkeypatch):
     sync.run()
     assert [call[1] for call in sync.calls] == [1, 3, 1, 3]
     assert sync.read() == sync.rows
+
+
+def test_shifted_page_with_same_date_and_total(sync, monkeypatch):
+    sync.run()
+    previous = sync.read()
+    sync.date = "2026-02-01"
+    monkeypatch.setattr(ssds, "MAX_REQUESTS", 1)
+    sync.run()
+    # 先頭に1行増え、末尾の1行が消えた。取得済みの B が次のページにも現れる。
+    sync.rows = [("2022", "0", 9), ("2022", "A", 1), ("2022", "B", 20)]
+    sync.run()
+    assert sync.read() == previous
+    assert sync.read("pending_city_administration") == []
+    sync.run(restart=True)
+    assert [call[1] for call in sync.calls] == [1]
+    sync.run()
+    assert sync.read() == sync.rows
