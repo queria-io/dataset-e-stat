@@ -463,3 +463,23 @@ def test_duplicate_key_keeps_previous_and_continues(sync):
         sync.run()
     assert sync.read() == previous
     assert sync.read("city_culture") == revised
+
+
+def test_duplicate_check_after_interrupted_sync(sync, monkeypatch):
+    sync.run()
+    previous = sync.read()
+    sync.date = "2026-02-01"
+    sync.rows = [("2022", "A", 10)] * 2
+
+    # 最終ページを保存した後、置き換える前に止まる。
+    def interrupted(*args):
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as patch:
+        patch.setattr(ssds, "_has_duplicates", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            sync.run()
+    sync.run(restart=True)
+    assert not sync.calls
+    assert sync.read() == previous
+    assert sync.read("pending_city_administration") == []

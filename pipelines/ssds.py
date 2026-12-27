@@ -74,6 +74,14 @@ def _page(client, version, start, total=None):
     return batch, count
 
 
+def _has_duplicates(pipeline, table, keys):
+    with pipeline.sql_client() as sql:
+        name = sql.make_qualified_table_name(table)
+        columns = ", ".join(sql.escape_column_name(k) for k in keys)
+        query = f"SELECT 1 FROM {name} GROUP BY {columns} HAVING count(*) > 1 LIMIT 1"
+        return bool(sql.execute_sql(query))
+
+
 def _pending_rows(pipeline, table, expected):
     with pipeline.sql_client() as sql:
         name = sql.make_qualified_table_name(table)
@@ -159,26 +167,19 @@ def _load_group(pipeline, client, group, budget):
             metadata = [c for c in first.column_names if c.endswith("_metadata")]
             rows = _pages(client, version, first, offset, stop, total)
             # DuckDB から読み戻すメタデータは JSON 文字列、API は Arrow struct。
-            # 両方を混ぜず、最終ページも保存し、キーの重複を調べてから読み戻す。
+            # 両方を混ぜないよう、最終ページも保存してから読み戻す。
             progress = {"offset": stop, "total": total, "metadata": metadata}
             resource = _resource(name, version, rows, progress, append=resume, metadata=metadata)
             try:
                 pipeline.run(
                     estat_source(app_id=client.app_id, tables=[resource])
                 ).raise_on_failed_jobs()
-                if stop == total:
-                    with pipeline.sql_client() as sql:
-                        table = sql.make_qualified_table_name(f"pending_{name}")
-                        keys = ", ".join(sql.escape_column_name(k) for k in version["keys"])
-                        query = f"SELECT 1 FROM {table} GROUP BY {keys} HAVING count(*) > 1 LIMIT 1"
-                        if sql.execute_sql(query):
-                            raise _TotalChanged(f"{name}: 取得したキーが重複しています")
-            except (PipelineStepFailed, _TotalChanged) as error:
+            except PipelineStepFailed as error:
                 # dlt はジェネレーターの例外を ResourceExtractionError で包む。
-                cause = error.exception.__cause__ if isinstance(error, PipelineStepFailed) else error
+                cause = error.exception.__cause__
                 if not isinstance(cause, _TotalChanged):
                     raise
-                if resume or isinstance(error, _TotalChanged):
+                if resume:
                     _discard_pending(pipeline, client, name)
                 if budget is None:
                     raise _TotalChanged(str(cause)) from error
@@ -188,6 +189,13 @@ def _load_group(pipeline, client, group, budget):
             if stop < total:
                 return budget
 
+        if _has_duplicates(pipeline, f"pending_{name}", version["keys"]):
+            _discard_pending(pipeline, client, name)
+            message = f"{name}: 取得したキーが重複しています"
+            if budget is None:
+                raise _TotalChanged(message)
+            logger.warning("%s。前回の表を残し、次回は先頭から取得します", message)
+            return budget
         rows = _pending_rows(pipeline, f"pending_{name}", total)
         ready.append(_resource(name, version, rows, metadata=metadata))
 
