@@ -443,3 +443,23 @@ def test_shifted_page_inside_one_sync(sync, monkeypatch, existing):
         assert sync.read() == previous
         sync.run()
     assert sync.read() == sync.rows
+
+
+def test_duplicate_key_keeps_previous_and_continues(sync):
+    other = sync.tables[0] | {"statsDataId": "0000020205", "name": "city_culture"}
+    sync.tables.append(other)
+    sync.run()
+    previous = sync.read()
+    original = EstatApiClient.get_stats_data
+    sync.date = "2026-02-01"
+    revised = [("2022", "A", 10)]
+
+    def duplicated(client, sid, **kwargs):
+        sync.rows = revised * 2 if sid == "0000020204" else revised
+        return original(client, sid, **kwargs)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(EstatApiClient, "get_stats_data", duplicated)
+        sync.run()
+    assert sync.read() == previous
+    assert sync.read("city_culture") == revised

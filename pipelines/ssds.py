@@ -159,16 +159,14 @@ def _load_group(pipeline, client, group, budget):
             metadata = [c for c in first.column_names if c.endswith("_metadata")]
             rows = _pages(client, version, first, offset, stop, total)
             # DuckDB から読み戻すメタデータは JSON 文字列、API は Arrow struct。
-            # 両方を混ぜず、複数ページの表は最終ページも保存し、キーの重複を調べてから読み戻す。
-            progress = None
-            if previous or total > PAGE_SIZE or len(group) > 1:
-                progress = {"offset": stop, "total": total, "metadata": metadata}
+            # 両方を混ぜず、最終ページも保存し、キーの重複を調べてから読み戻す。
+            progress = {"offset": stop, "total": total, "metadata": metadata}
             resource = _resource(name, version, rows, progress, append=resume, metadata=metadata)
             try:
                 pipeline.run(
                     estat_source(app_id=client.app_id, tables=[resource])
                 ).raise_on_failed_jobs()
-                if progress and stop == total:
+                if stop == total:
                     with pipeline.sql_client() as sql:
                         table = sql.make_qualified_table_name(f"pending_{name}")
                         keys = ", ".join(sql.escape_column_name(k) for k in version["keys"])
@@ -184,10 +182,10 @@ def _load_group(pipeline, client, group, budget):
                     _discard_pending(pipeline, client, name)
                 if budget is None:
                     raise _TotalChanged(str(cause)) from error
-                logger.info("%s。次回は先頭から取得します", cause)
-                return 0
+                logger.warning("%s。前回の表を残し、次回は先頭から取得します", cause)
+                return budget
             logger.info("%s: %d〜%d / %d 行", name, offset + 1, stop, total)
-            if not progress or stop < total:
+            if stop < total:
                 return budget
 
         rows = _pending_rows(pipeline, f"pending_{name}", total)
