@@ -1,4 +1,6 @@
 tables:
+  # incremental は統計表の更新日で判断する。公開時に相互に照合する表には同じ
+  # refresh_group を付け、変更のあった表を同じ Sync で置き換える。
   # 都道府県データ（基礎データ）
   - name: pref_population
     description: 都道府県 A 人口・世帯
@@ -125,11 +127,13 @@ tables:
   # 2020年）の表を併せて取る必要はない。月次表と年次表で時間軸コードが衝突しないため、
   # 同じスキーマに積んで frequency で分けている。
   - name: household_expenditure_monthly
+    refresh_group: household_expenditure
     description: 家計調査 品目別支出金額（月次・全国および都道府県庁所在市等53地域）
     statsDataId: "0004023601"
     merge_keys: [tab, cat01, cat02, area, time]
     incremental: true
   - name: household_expenditure_annual
+    refresh_group: household_expenditure
     description: 家計調査 品目別支出金額（年次・全国および都道府県庁所在市等53地域）
     statsDataId: "0004023605"
     merge_keys: [tab, cat01, cat02, area, time]
@@ -168,7 +172,6 @@ tables:
     merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
     incremental: true
   # 地域ブロック別は cat の並びが全国表と違う（cat01=性別・cat02=年齢階級）。
-  # 産業の軸を持たないので merge キーも1つ少ない。
   - name: labor_force_regional_quarterly
     description: 労働力調査 基本集計 就業状態，年齢階級別15歳以上人口（地域別・四半期）
     statsDataId: "0003009572"
@@ -188,6 +191,7 @@ tables:
   # ここでは年齢を総数だけに絞る。年齢区分は 2010〜2013年が3区分しか無いので、
   # 年齢5歳階級の内訳は2014年からの表を下の migration_municipality_age* で別に取る。
   - name: migration_municipality
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 転入者数・転出者数・転入超過数（2020年～）
     statsDataId: "0003419945"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -195,6 +199,7 @@ tables:
     api_params:
       cdCat01: "000"
   - name: migration_municipality_inflow_pre2020
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 他市区町村からの転入者数（2010年～2019年）
     statsDataId: "0003461887"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -202,6 +207,7 @@ tables:
     api_params:
       cdCat03: "000"
   - name: migration_municipality_outflow_pre2020
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 他市区町村への転出者数（2010年～2019年）
     statsDataId: "0003461888"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -209,6 +215,7 @@ tables:
     api_params:
       cdCat03: "000"
   - name: migration_municipality_net_pre2020
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 転入超過数（2010年～2019年）
     statsDataId: "0003461889"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -218,9 +225,10 @@ tables:
 
   # 2020年以降の表は総数（000）と3区分の合計（301 / 302 / 401）も同じ軸に持つが、
   # 2019年以前の表には無いので、両方にある5歳階級（0～4歳 … 85～89歳、90歳以上）だけを取る。
-  # 2020年以降の表は上の migration_municipality と同じ統計表だが、あちらは年齢を総数に絞って
-  # 増分取得しているので、絞りを外すと過去の年が取り直されない。別のテーブルとして取る。
+  # 2020年以降の表は上の migration_municipality と同じ統計表だが、あちらは年齢を総数に絞り、
+  # こちらは年齢階級別の内訳だけを取る。
   - name: migration_municipality_age
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 年齢5歳階級別 転入者数・転出者数・転入超過数（2020年～）
     statsDataId: "0003419945"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -229,6 +237,7 @@ tables:
       cdTab: "21,22,04"
       cdCat01: "201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,402"
   - name: migration_municipality_age_inflow_pre2020
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 年齢5歳階級別 他市区町村からの転入者数（2014年～2019年）
     statsDataId: "0003461890"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -237,6 +246,7 @@ tables:
       cdTab: "11"
       cdCat03: "201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,402"
   - name: migration_municipality_age_outflow_pre2020
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 年齢5歳階級別 他市区町村への転出者数（2014年～2019年）
     statsDataId: "0003461891"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -244,6 +254,7 @@ tables:
     api_params:
       cdCat03: "201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,402"
   - name: migration_municipality_age_net_pre2020
+    refresh_group: migration
     description: 住民基本台帳人口移動報告 市区町村別 年齢5歳階級別 転入超過数（2014年～2019年）
     statsDataId: "0003461892"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -268,7 +279,7 @@ tables:
 
   # 建設総合統計 月別《地域別》出来高（都道府県・地方別、月次）
   # 毎年6月に過去3年分の月次の値が補正率で遡及改定される（訂正時はさらに遡る）ので、
-  # incremental にせず毎回全量を取り直して置き換える（merge_keys を持たないので replace）。
+  # incremental にせず毎回全量を取り直して置き換える。
   # 全量でも1万行ほど。対前年同期比（tab=130）は地方の行にしか無いので取らない。
   - name: construction_prefecture_monthly
     description: 建設総合統計 月別《地域別》出来高
@@ -278,7 +289,7 @@ tables:
 
   # 鉄道輸送統計調査 旅客営業キロ及び旅客数量 業態別（全国、月次）
   # 全量でも1,575行なので incremental にせず毎回全量を取り直して置き換える
-  # （merge_keys を持たないので replace）。営業キロ（tab=100）と前月比・前年同月比は取らない。
+  # 営業キロ（tab=100）と前月比・前年同月比は取らない。
   - name: rail_transport_passengers_monthly
     description: 鉄道輸送統計調査 旅客数量 業態別（月次）
     statsDataId: "0003423105"
@@ -372,7 +383,6 @@ tables:
 
   # 民間給与実態統計調査 全国計表 第9表 業種別及び給与階級別の給与所得者数・給与額
   # 2008年からの同名の表（0003045946）は別系列で、重なる年でも値が一致しないので取らない。
-  # 地域の軸が無い表なので merge キーに area を含めない。
   - name: private_salary_industry
     description: 民間給与実態統計調査 業種別及び給与階級別の給与所得者数・給与額（1年を通じて勤務した給与所得者・2014年～）
     statsDataId: "0004009620"
@@ -407,7 +417,7 @@ tables:
     incremental: true
 
   # 人口推計 各年10月1日現在人口（令和2年国勢調査基準）都道府県、男女別人口－総人口、日本人人口。
-  # 全量でも2,304行なので incremental にせず毎回全量を取り直して置き換える（merge_keys を持たないので replace）。
+  # 全量でも2,304行なので incremental にせず毎回全量を取り直して置き換える。
   # 令和7年国勢調査基準の表が公開されたら、基準が変わるので別の表として足す。
   - name: population_estimates_prefecture
     description: 人口推計 都道府県，男女別人口（総人口・日本人人口、令和2年国勢調査基準）
@@ -467,6 +477,7 @@ tables:
   # 地域は全国と都道府県の全域だけに絞る（人口集中地区・大都市圏・都市階級は取らない）。
   # 次の調査（2026年）の表は statsDataId を足して取る。
   - name: time_use_2006
+    refresh_group: time_use_2006
     description: 社会生活基本調査 行動の種類別総平均時間・行動者平均時間・行動者率（2006年）
     statsDataId: "0003003341"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -474,6 +485,7 @@ tables:
     api_params:
       cdArea: "00000,01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000"
   - name: time_use_sample_2006
+    refresh_group: time_use_2006
     description: 社会生活基本調査 標本数（2006年）
     statsDataId: "0003003333"
     merge_keys: [tab, cat01, cat02, area, time]
@@ -481,6 +493,7 @@ tables:
     api_params:
       cdArea: "00000,01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000"
   - name: time_use_population_2006
+    refresh_group: time_use_2006
     description: 社会生活基本調査 推定人口（2006年）
     statsDataId: "0003003340"
     merge_keys: [tab, cat01, cat02, area, time]
@@ -495,6 +508,7 @@ tables:
     api_params:
       cdArea: "00000,01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000"
   - name: time_use_average_2016
+    refresh_group: time_use_2016
     description: 社会生活基本調査 行動の種類別総平均時間（2016年）
     statsDataId: "0003198750"
     merge_keys: [tab, cat01, cat02, cat03, cat04, cat05, time]
@@ -502,6 +516,7 @@ tables:
     api_params:
       cdCat03: "0"
   - name: time_use_participant_average_2016
+    refresh_group: time_use_2016
     description: 社会生活基本調査 行動の種類別行動者平均時間（2016年）
     statsDataId: "0003198751"
     merge_keys: [tab, cat01, cat02, cat03, cat04, cat05, time]
@@ -509,6 +524,7 @@ tables:
     api_params:
       cdCat03: "0"
   - name: time_use_participation_rate_2016
+    refresh_group: time_use_2016
     description: 社会生活基本調査 行動の種類別行動者率（2016年）
     statsDataId: "0003198752"
     merge_keys: [tab, cat01, cat02, cat03, cat04, cat05, time]
@@ -516,6 +532,7 @@ tables:
     api_params:
       cdCat03: "0"
   - name: time_use_population_2021
+    refresh_group: time_use_2021
     description: 社会生活基本調査 推定人口・サンプルサイズ（2021年）
     statsDataId: "0003457336"
     merge_keys: [tab, cat01, cat02, cat03, area, time]
@@ -523,6 +540,7 @@ tables:
     api_params:
       cdCat02: "99000"
   - name: time_use_average_2021
+    refresh_group: time_use_2021
     description: 社会生活基本調査 行動の種類別総平均時間（2021年）
     statsDataId: "0003457337"
     merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
@@ -530,6 +548,7 @@ tables:
     api_params:
       cdCat02: "99000"
   - name: time_use_participant_average_2021
+    refresh_group: time_use_2021
     description: 社会生活基本調査 行動の種類別行動者平均時間（2021年）
     statsDataId: "0003457339"
     merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
@@ -537,6 +556,7 @@ tables:
     api_params:
       cdCat02: "99000"
   - name: time_use_participation_rate_2021
+    refresh_group: time_use_2021
     description: 社会生活基本調査 行動の種類別行動者率（2021年）
     statsDataId: "0003457341"
     merge_keys: [tab, cat01, cat02, cat03, cat04, area, time]
@@ -554,6 +574,7 @@ tables:
   # 金融業、保険業以外の業種の原数値は全期間で四半期2,300万行・年度750万行あり、初回の
   # 取得だけで Sync の上限を超えるので、金融業、保険業の表がそろう2008年度から取る。
   - name: corporate_finance_nonfinancial_quarterly
+    refresh_group: corporate_finance_quarterly
     description: 法人企業統計調査 時系列データ 金融業、保険業以外の業種（原数値・四半期）
     statsDataId: "0003060191"
     merge_keys: [cat01, cat02, cat03, time]
@@ -566,11 +587,12 @@ tables:
     incremental: true
     initial_time: "20080"
   # 季節調整値は季節指数を見直すたびに過去の期まで改訂されるので、incremental にせず毎回全量を
-  # 取り直して置き換える（merge_keys を持たないので replace）。全量でも2,280行。
+  # 取り直して置き換える。全量でも2,280行。
   - name: corporate_finance_nonfinancial_sa_quarterly
     description: 法人企業統計調査 時系列データ 金融業、保険業以外の業種（季節調整値・四半期）
     statsDataId: "0003066618"
   - name: corporate_finance_all_industries_quarterly
+    refresh_group: corporate_finance_quarterly
     description: 法人企業統計調査 時系列データ 全産業（金融業、保険業を含む）（原数値・四半期）
     statsDataId: "0003061946"
     merge_keys: [cat01, cat02, cat03, time]
@@ -581,6 +603,7 @@ tables:
     merge_keys: [cat01, cat02, cat03, time]
     incremental: true
   - name: corporate_finance_finance_insurance_quarterly
+    refresh_group: corporate_finance_quarterly
     description: 法人企業統計調査 時系列データ 金融業、保険業（集約）（原数値・四半期）
     statsDataId: "0003061948"
     merge_keys: [cat01, cat02, cat03, time]
