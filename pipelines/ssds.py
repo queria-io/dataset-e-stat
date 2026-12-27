@@ -4,6 +4,7 @@ import logging
 
 import dlt
 import pyarrow as pa
+from dlt.pipeline.exceptions import PipelineStepFailed
 from estat_api_dlt_helper import estat_source, estat_table
 from estat_api_dlt_helper.api.client import EstatApiClient
 from estat_api_dlt_helper.parser.response_parser import parse_response
@@ -32,6 +33,10 @@ MAX_REQUESTS = 70
 logger = logging.getLogger(__name__)
 
 
+class _TotalChanged(Exception):
+    """取得中の統計表の総件数が変わり、保存済みの位置を使えない。"""
+
+
 def _page(client, version, start, total=None):
     sid = version["id"]
     try:
@@ -43,6 +48,9 @@ def _page(client, version, start, total=None):
 
     result = response["GET_STATS_DATA"]
     status = result["RESULT"]["STATUS"]
+    if status == 1 and total is not None:
+        # 行数が減り、再開位置に該当する行がなくなった場合。
+        raise _TotalChanged(f"{sid}: {start} 行目がありません")
     if status != 0:
         raise ValueError(f"{sid}: e-Stat API ステータス {status}")
     data = result["STATISTICAL_DATA"]
@@ -51,7 +59,9 @@ def _page(client, version, start, total=None):
         raise ValueError(f"{sid}: 統計表一覧と取得した表の ID または更新日が異なります")
     bounds = data["RESULT_INF"]
     count = int(bounds["TOTAL_NUMBER"])
-    if count < start or (total is not None and count != total):
+    if total is not None and count != total:
+        raise _TotalChanged(f"{sid}: 総件数が {total} から {count} に変わりました")
+    if count < start:
         raise ValueError(f"{sid}: 総件数が不正です ({count})")
     end = min(start + PAGE_SIZE - 1, count)
     batch = drop_stat_inf(parse_response(response))
@@ -106,6 +116,16 @@ def _pages(client, version, first, offset, stop, total):
         yield batch
 
 
+def _discard_pending(pipeline, client, name):
+    # 空の replace と再開位置の削除を同じロードで保存する。
+    @dlt.resource(name=f"pending_{name}", write_disposition="replace")
+    def discard():
+        dlt.current.source_state()["pending"].pop(name)
+        yield from ()
+
+    pipeline.run(estat_source(app_id=client.app_id, tables=[discard])).raise_on_failed_jobs()
+
+
 def _load_group(pipeline, client, group, budget):
     """相互に照合する表は、変更された表がすべてそろうまで前回分を使う。"""
     pending = dlt.current.source_state("estat").get("pending", {})
@@ -119,11 +139,23 @@ def _load_group(pipeline, client, group, budget):
         if offset == total:
             metadata = previous["metadata"]
         else:
-            if not budget:
+            if budget == 0:
                 return 0
-            first, total = _page(client, version, offset + 1, total)
-            stop = min(offset + budget * PAGE_SIZE, total)
-            budget -= (stop - offset + PAGE_SIZE - 1) // PAGE_SIZE
+            try:
+                first, total = _page(client, version, offset + 1, total)
+            except _TotalChanged as error:
+                logger.info("%s。先頭から取得します", error)
+                _discard_pending(pipeline, client, name)
+                if budget is not None:
+                    budget -= 1
+                    if not budget:
+                        return 0
+                offset, resume = 0, False
+                first, total = _page(client, version, 1)
+            stop = total
+            if budget is not None:
+                stop = min(offset + budget * PAGE_SIZE, total)
+                budget -= (stop - offset + PAGE_SIZE - 1) // PAGE_SIZE
             metadata = [c for c in first.column_names if c.endswith("_metadata")]
             rows = _pages(client, version, first, offset, stop, total)
             # DuckDB から読み戻すメタデータは JSON 文字列、API は Arrow struct。
@@ -132,9 +164,21 @@ def _load_group(pipeline, client, group, budget):
             if previous or stop < total or len(group) > 1:
                 progress = {"offset": stop, "total": total, "metadata": metadata}
             resource = _resource(name, version, rows, progress, append=resume, metadata=metadata)
-            pipeline.run(
-                estat_source(app_id=client.app_id, tables=[resource])
-            ).raise_on_failed_jobs()
+            try:
+                pipeline.run(
+                    estat_source(app_id=client.app_id, tables=[resource])
+                ).raise_on_failed_jobs()
+            except PipelineStepFailed as error:
+                # dlt はジェネレーターの例外を ResourceExtractionError で包む。
+                cause = error.exception.__cause__
+                if not isinstance(cause, _TotalChanged):
+                    raise
+                if resume:
+                    _discard_pending(pipeline, client, name)
+                if budget is None:
+                    raise _TotalChanged(str(cause)) from error
+                logger.info("%s。次回は先頭から取得します", cause)
+                return 0
             logger.info("%s: %d〜%d / %d 行", name, offset + 1, stop, total)
             if not progress or stop < total:
                 return budget
@@ -208,8 +252,14 @@ def load_tables(pipeline, app_id: str, tables_config: dict):
     client = EstatApiClient(app_id=app_id)
     try:
         for group in sorted(changed.values(), key=priority):
-            if not budget:
-                break
-            budget = _load_group(pipeline, client, group, budget)
+            if not group.keys() <= existing:
+                # dbt が全表を参照するので、新設表を含む組には上限を設けない。
+                try:
+                    _load_group(pipeline, client, group, None)
+                except _TotalChanged:
+                    # 同じ回に一度だけやり直し、不安定な原典を無限に取得しない。
+                    _load_group(pipeline, client, group, None)
+            elif budget:
+                budget = _load_group(pipeline, client, group, budget)
     finally:
         client.close()

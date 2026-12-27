@@ -1,7 +1,9 @@
+from pathlib import Path
 from types import SimpleNamespace
 
 import dlt
 import pytest
+import yaml
 from dlt.pipeline.exceptions import PipelineStepFailed
 from estat_api_dlt_helper import estat_source, estat_table
 from estat_api_dlt_helper.api.client import EstatApiClient
@@ -295,9 +297,111 @@ def test_invalid_second_page_keeps_previous(sync, monkeypatch, problem):
         return page
 
     monkeypatch.setattr(EstatApiClient, "get_stats_data", invalid)
-    with pytest.raises(PipelineStepFailed):
+    if problem == "total":
         sync.run()
+    else:
+        with pytest.raises(PipelineStepFailed):
+            sync.run()
     assert sync.read() == previous
     monkeypatch.setattr(EstatApiClient, "get_stats_data", original)
     sync.run()
+    assert sync.read() == sync.rows
+
+
+def test_missing_member_exempts_entire_group(sync, monkeypatch):
+    sync.tables[0]["refresh_group"] = "paired"
+    sync.tables.append(dict(sync.tables[0], name="existing", refresh_group="other"))
+    sync.run()
+    sync.date = "2026-02-01"
+    sync.rows[0] = ("2022", "A", 25)
+    sync.tables.append(dict(sync.tables[0], name="new_member"))
+    monkeypatch.setattr(ssds, "MAX_REQUESTS", 2)
+    sync.run()
+    assert sync.read() == sync.read("new_member") == sync.rows
+    assert sync.read("existing") == sync.rows
+    assert len(sync.calls) == 6
+
+
+@pytest.mark.parametrize("new_size", [1, 5])
+def test_total_changed_on_resume(sync, monkeypatch, new_size):
+    sync.run()
+    sync.date = "2026-02-01"
+    monkeypatch.setattr(ssds, "MAX_REQUESTS", 1)
+    sync.run()
+    sync.rows = [("2022", str(i), i) for i in range(new_size)]
+    monkeypatch.setattr(ssds, "MAX_REQUESTS", 4)
+    sync.run()
+    assert [call[1] for call in sync.calls][:2] == [3, 1]
+    assert sync.read() == sync.rows
+    sync.run(restart=True)
+    assert not sync.calls
+
+
+def test_total_changed_inside_resumed_batch(sync, monkeypatch):
+    sync.run()
+    previous = sync.read()
+    sync.date = "2026-02-01"
+    sync.rows = [("2022", str(i), i) for i in range(6)]
+    monkeypatch.setattr(ssds, "MAX_REQUESTS", 1)
+    sync.run()
+    monkeypatch.setattr(ssds, "MAX_REQUESTS", 4)
+    original = EstatApiClient.get_stats_data
+
+    def changed(client, sid, **kwargs):
+        if kwargs["start_position"] == 5:
+            sync.rows[0] = ("2022", "0", 99)
+            sync.rows.insert(1, ("2022", "00", 1))
+        return original(client, sid, **kwargs)
+
+    monkeypatch.setattr(EstatApiClient, "get_stats_data", changed)
+    sync.run()
+    assert sync.read() == previous
+    assert sync.read("pending_city_administration") == []
+    monkeypatch.setattr(EstatApiClient, "get_stats_data", original)
+    sync.run(restart=True)
+    assert sync.calls[0][1] == 1
+    assert sync.read() == sync.rows
+
+
+@pytest.mark.parametrize("year,size", [(2006, 3), (2016, 3), (2021, 4)])
+def test_time_use_group_by_survey_year(year, size):
+    tables = yaml.safe_load((Path(ssds.__file__).parents[1] / "tables.yml").read_text())["tables"]
+    names = {
+        t["name"]
+        for t in tables
+        if t["name"].startswith("time_use_") and t["name"].endswith(str(year))
+    }
+    assert len(names) == size
+    grouped = {t["name"] for t in tables if t.get("refresh_group") == f"time_use_{year}"}
+    assert grouped == names
+
+
+def test_total_changed_on_last_allowed_request(sync, monkeypatch):
+    sync.run()
+    previous = sync.read()
+    sync.date = "2026-02-01"
+    monkeypatch.setattr(ssds, "MAX_REQUESTS", 1)
+    sync.run()
+    sync.rows = [("2022", "X", 42)]
+    sync.run()
+    assert [call[1] for call in sync.calls] == [3]
+    assert sync.read() == previous
+    assert sync.read("pending_city_administration") == []
+    sync.run(restart=True)
+    assert [call[1] for call in sync.calls] == [1]
+    assert sync.read() == sync.rows
+
+
+def test_new_table_retries_total_change_in_same_sync(sync, monkeypatch):
+    original = EstatApiClient.get_stats_data
+
+    def changed(client, sid, **kwargs):
+        if kwargs["start_position"] == 3 and len(sync.rows) == 3:
+            sync.rows[0] = ("2022", "A", 42)
+            sync.rows.append(("2023", "B", 4))
+        return original(client, sid, **kwargs)
+
+    monkeypatch.setattr(EstatApiClient, "get_stats_data", changed)
+    sync.run()
+    assert [call[1] for call in sync.calls] == [1, 3, 1, 3]
     assert sync.read() == sync.rows
