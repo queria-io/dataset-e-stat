@@ -22,6 +22,7 @@ topics:
   - 経常利益
   - 設備投資
   - 見通し
+primary_key: [survey_time, outlook_table, fiscal_year, half, industry_code, item, measure]
 sources:
   - id: dbview-0003326060
     url: https://www.e-stat.go.jp/dbview?sid=0003326060

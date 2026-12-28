@@ -30,6 +30,7 @@ topics:
   - 市区町村
   - 都道府県
 temporal_coverage: {start: "2022", end: "2023"}
+primary_key: [year, area_code, industry_code, organization_code]
 sources:
   - id: intermediate-year-economic-structure-statistics
     title: 年次フレームを活用した中間年経済構造統計（試算値）（総務省統計局）

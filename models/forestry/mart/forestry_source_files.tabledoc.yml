@@ -20,6 +20,7 @@ topics:
   - 木材統計調査
   - 特用林産物生産統計調査
   - 取得ファイル
+primary_key: [source_url, sha256]
 sources: [files-00500217, files-00501004]
 columns:
   - name: source_url

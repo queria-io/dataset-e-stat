@@ -26,6 +26,7 @@ topics:
   - 外来
   - 医療
   - 都道府県
+primary_key: [disease_code, prefecture_code, care_code, facility_type, year]
 sources:
   - id: dbview-0004026105
     url: https://www.e-stat.go.jp/dbview?sid=0004026105

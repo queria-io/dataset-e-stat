@@ -27,6 +27,7 @@ topics:
   - 心疾患
   - 自殺
 temporal_coverage: {start: "2015", end: "2024"}
+primary_key: [year, area_code, cause_code]
 sources: [statistics-00450011]
 columns:
   - name: year

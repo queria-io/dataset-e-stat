@@ -29,6 +29,7 @@ topics:
 temporal_coverage:
   start: '2021'
   end: '2021'
+primary_key: [area_name, sex_code, occupation_code, activity_group, activity_code]
 sources:
   - id: time-use-2021-000032223297
     title: 令和3年社会生活基本調査 生活行動編 学習・自己啓発・訓練（総務省）

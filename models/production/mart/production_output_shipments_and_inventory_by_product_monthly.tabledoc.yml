@@ -26,6 +26,7 @@ topics:
   - 出荷
   - 在庫
   - 月次
+primary_key: [time, form_code, product_code, item_symbol, unit]
 sources:
   - id: files-00550200
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00550200

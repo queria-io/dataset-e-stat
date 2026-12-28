@@ -29,6 +29,7 @@ topics:
   - 求職者数
   - 都道府県
   - 月次
+primary_key: [year, month, basis, is_seasonally_adjusted, area_code]
 sources: [files-00450222]
 columns:
   - name: year

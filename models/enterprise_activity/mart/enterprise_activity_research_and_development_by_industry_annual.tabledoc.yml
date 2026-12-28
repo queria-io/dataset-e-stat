@@ -18,6 +18,7 @@ topics:
   - 企業
   - 研究開発費
   - 能力開発費
+primary_key: [survey_year, fiscal_year, industry_code, measure_code]
 sources:
   - id: database-0003458228
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003458228

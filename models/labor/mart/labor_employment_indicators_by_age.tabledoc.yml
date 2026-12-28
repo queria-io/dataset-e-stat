@@ -20,6 +20,7 @@ topics:
   - 就業率
   - 労働
   - 雇用
+primary_key: [frequency, sex_code, indicator_code, age_class_code, area_code, time]
 sources:
   - id: dbview-0002060004
     url: https://www.e-stat.go.jp/dbview?sid=0002060004

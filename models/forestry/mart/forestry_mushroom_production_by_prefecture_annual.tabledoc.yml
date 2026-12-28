@@ -26,6 +26,7 @@ topics:
   - まつたけ
   - 生産量
   - 都道府県
+primary_key: [year, item, area_code]
 sources: [files-00501004]
 columns:
   - name: year

@@ -25,6 +25,7 @@ topics:
   - 市区町村
   - 都道府県
 temporal_coverage: {start: "2024", end: "2024"}
+primary_key: [area_code, industry_code, organization_code]
 sources:
   - id: economic-census-2024-reference-3
     title: 令和6年経済センサス‐基礎調査 甲調査 参考表 第3表（総務省・経済産業省）

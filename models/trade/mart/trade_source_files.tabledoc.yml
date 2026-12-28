@@ -19,6 +19,7 @@ topics:
   - e-stat
   - 普通貿易統計
   - 取得ファイル
+primary_key: [source_url, sha256]
 sources: [files-00350300]
 columns:
   - name: source_url

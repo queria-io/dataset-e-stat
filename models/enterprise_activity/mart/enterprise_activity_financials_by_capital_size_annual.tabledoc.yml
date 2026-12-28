@@ -21,6 +21,7 @@ topics:
   - 資本金規模
   - 費用の内訳
   - 給与総額
+primary_key: [survey_year, fiscal_year, industry_code, capital_size_code, measure_code]
 sources:
   - id: database-0003458220
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003458220

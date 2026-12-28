@@ -23,6 +23,7 @@ topics:
   - 支出
   - 品目
   - 年齢
+primary_key: [item_code, cat02, age_class_code, area_code, time]
 sources:
   - id: dbview-0004023609
     url: https://www.e-stat.go.jp/dbview?sid=0004023609

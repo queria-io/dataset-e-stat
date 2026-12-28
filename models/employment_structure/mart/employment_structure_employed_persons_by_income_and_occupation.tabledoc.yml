@@ -26,6 +26,7 @@ topics:
 temporal_coverage:
   start: '2022'
   end: '2022'
+primary_key: [area_code, sex_code, employment_status_code, income_class_code, occupation_code]
 sources:
   - id: employment-structure-2022-region-25
     title: 令和4年就業構造基本調査 地域編 第25表（総務省）

@@ -25,6 +25,7 @@ topics:
   - 正規雇用
   - 非正規雇用
 temporal_coverage: {start: "2020", end: "2020"}
+primary_key: [area_code, sex_code, employment_status_code]
 sources: [statistics-00200521]
 columns:
   - name: area_code

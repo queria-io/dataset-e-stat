@@ -25,6 +25,7 @@ topics:
   - HS コード
   - 品目
   - 国別
+primary_key: [flow, year, month, hs_code, country_code]
 sources:
   - id: files-00350300
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00350300

@@ -22,6 +22,7 @@ topics:
   - 従業者
   - GIS
 temporal_coverage: {start: "2016", end: "2016"}
+primary_key: [mesh_code, item_code]
 sources: [e-stat]
 columns:
   - name: mesh_code

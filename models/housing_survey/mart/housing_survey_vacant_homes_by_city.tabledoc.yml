@@ -22,6 +22,7 @@ topics:
   - 腐朽・破損
   - 市区町村
 temporal_coverage: {start: "2023", end: "2023"}
+primary_key: [area_code, vacancy_type_code, decay_code, building_type_code, structure_code]
 sources: [e-stat]
 columns:
   - name: area_code

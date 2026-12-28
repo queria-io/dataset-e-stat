@@ -19,6 +19,7 @@ topics:
   - 子会社
   - 関連会社
   - 海外子会社
+primary_key: [survey_year, fiscal_year, industry_code, subsidiary_industry_code, measure_code]
 sources:
   - id: database-0003458249
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003458249

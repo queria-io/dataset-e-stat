@@ -21,6 +21,7 @@ topics:
   - 死亡数
   - 年齢別
 temporal_coverage: {start: "2015", end: "2024"}
+primary_key: [year, area_code, age_code]
 sources: [statistics-00450011]
 columns:
   - name: year

@@ -28,6 +28,7 @@ topics:
   - 流入人口
   - 流出人口
 temporal_coverage: {start: "2020", end: "2020"}
+primary_key: [area_code, sex_code, location_code, population_base]
 sources: [statistics-00200521]
 columns:
   - name: area_code

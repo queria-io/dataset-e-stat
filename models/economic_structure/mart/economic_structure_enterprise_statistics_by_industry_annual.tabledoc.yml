@@ -30,6 +30,7 @@ topics:
   - 費用
   - 給与総額
   - 産業小分類
+primary_key: [year, industry_code, organization_code, measure_code]
 sources:
   - id: database-0003414933
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003414933

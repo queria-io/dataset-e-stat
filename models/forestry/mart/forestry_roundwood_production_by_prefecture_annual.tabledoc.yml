@@ -27,6 +27,7 @@ topics:
   - すぎ
   - ひのき
   - 都道府県
+primary_key: [year, species, area_code]
 sources: [files-00500217]
 columns:
   - name: year

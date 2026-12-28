@@ -21,6 +21,7 @@ topics:
   - 事業所数
   - 売上
   - 都道府県
+primary_key: [year, area_code, industry_code]
 sources:
   - id: database-0004009880
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004009880

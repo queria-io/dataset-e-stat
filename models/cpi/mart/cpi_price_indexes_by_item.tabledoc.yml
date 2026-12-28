@@ -18,6 +18,7 @@ topics:
   - 消費者物価指数
   - 物価
   - CPI
+primary_key: [tab, item_code, area_code, time]
 sources:
   - id: database-0003427113
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003427113

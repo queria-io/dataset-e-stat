@@ -23,6 +23,7 @@ topics:
   - 高齢者
   - 都道府県
 temporal_coverage: {start: "2023", end: "2023"}
+primary_key: [area_code, household_type_code, distance_code]
 sources: [e-stat]
 columns:
   - name: area_code

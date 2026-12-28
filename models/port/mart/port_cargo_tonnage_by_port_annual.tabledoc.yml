@@ -24,6 +24,7 @@ topics:
   - 移出
   - 移入
   - フェリー
+primary_key: [area_code, flow_code, time]
 sources:
   - id: dbview-0003130803
     url: https://www.e-stat.go.jp/dbview?sid=0003130803

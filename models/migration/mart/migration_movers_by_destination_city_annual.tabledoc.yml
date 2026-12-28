@@ -23,6 +23,7 @@ topics:
   - 転出
   - 年齢階級
   - 市区町村
+primary_key: [year, origin_code, destination_code, sex_code, age_code, nationality_code]
 sources:
   - id: sankouhyo
     url: https://www.stat.go.jp/data/idou/sankouhyo.htm

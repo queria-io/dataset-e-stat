@@ -24,6 +24,7 @@ topics:
   - 児童
   - 生徒
   - 都道府県
+primary_key: [year, age, sex_code, area_code]
 sources:
   - id: files-00400002
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00400002

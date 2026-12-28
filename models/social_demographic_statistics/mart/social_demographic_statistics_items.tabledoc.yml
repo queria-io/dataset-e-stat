@@ -10,6 +10,7 @@ description:
 topics:
   - e-stat
   - 社会・人口統計体系
+primary_key: [stats_data_id, item_code]
 sources:
   - id: ssds-2
     url: https://www.stat.go.jp/data/ssds/2.html

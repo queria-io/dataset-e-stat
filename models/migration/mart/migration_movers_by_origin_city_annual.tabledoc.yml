@@ -23,6 +23,7 @@ topics:
   - 転入
   - 年齢階級
   - 市区町村
+primary_key: [year, origin_code, destination_code, sex_code, age_code, nationality_code]
 sources:
   - sankouhyo
   - id: dbview-0003150300

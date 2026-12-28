@@ -21,6 +21,7 @@ topics:
   - BSI
   - 景況判断
   - 景気
+primary_key: [survey_time, indicator, horizon_code, size_code, industry_code]
 sources:
   - id: dbview-0003325983
     url: https://www.e-stat.go.jp/dbview?sid=0003325983
