@@ -60,6 +60,62 @@ ORDER BY n.population DESC
 
 出典: [令和7年国勢調査 小地域集計](https://www.e-stat.go.jp/stat-search/files?toukei=00200521&tstat=000001230925&tclass1=000001230926&tclass2=000001250569)
 
+### 5年前の常住地と居住期間
+
+市区町村・都道府県の単位で、住んでいる人が5年前にどこにいたかと、今の場所に住んでいる期間を持つ表が2つあります。
+
+| テーブル | 行 | 内容 |
+|---------|------|------|
+| population_by_previous_residence_and_city_2025 | 地域 × 男女 × 年齢（5歳階級） | 5年前の常住地別の人口、転入者数、5年前の常住者の行き先、転出者数 |
+| population_by_residence_duration_and_city_2025 | 地域 × 男女 × 居住期間 | 居住期間別の人口と、5年前の常住地の内訳 |
+
+男女・年齢・居住期間の総数の行は無いので、`area_level` で粒度を1つに絞れば、そのまま合計できます。
+
+```sql
+-- 25〜39歳の国内の転入超過が多い市区町村
+SELECT
+    area_name,
+    SUM(in_migrants - population_moved_from_abroad) AS in_migrants,
+    SUM(out_migrants) AS out_migrants,
+    SUM(in_migrants - population_moved_from_abroad - out_migrants) AS net_migration
+FROM e_stat.census.population_by_previous_residence_and_city_2025
+WHERE area_level IN ('city', 'town_village') AND age_from BETWEEN 25 AND 35
+GROUP BY area_code, area_name
+ORDER BY net_migration DESC
+LIMIT 10
+```
+
+国外へ出た人は国内で調査されないので、`out_migrants` に入りません。`in_migrants` は国外からの人を含むので、差を取るときは上のように `population_moved_from_abroad` を引きます。
+
+`in_migrants` と `out_migrants` が数える範囲は、`area_level` で変わります。都道府県の値は、市区町村の値の合計になりません。
+
+| area_level | in_migrants | out_migrants |
+|-----------|-------------|--------------|
+| ward | 同じ市の他の区・県内他市町村・他県・国外から | 同じ市の他の区・県内他市町村・他県へ |
+| city / town_village | 県内他市町村・他県・国外から | 県内他市町村・他県へ |
+| prefecture | 他県・国外から | 他県へ |
+| national | 国外から | NULL |
+
+#### 不詳の扱い
+
+2つの表は、不詳を補完していない原数値です。移動状況が不詳の人は全国で 1,504万人（12.2%）いて、東京都では 26.0%、岩手県では 3.4% です。移動した人の割合は、不詳を除いた人口で割って計算します。
+
+```sql
+-- 都道府県別の、5年間に移動した人の割合
+SELECT
+    area_name,
+    ROUND(100.0 * (1 - SUM(population_same_address)
+        / SUM(population - population_migration_status_unknown)), 1) AS pct_moved
+FROM e_stat.census.population_by_previous_residence_and_city_2025
+WHERE area_level = 'prefecture'
+GROUP BY area_code, area_name
+ORDER BY pct_moved DESC
+```
+
+総務省の結果の概要の値は、不詳を補完した別の集計（不詳補完値）です。全国の移動した人は、概要では 2,818万人、この表では 2,239万人です（移動前の市区町村が不詳の 6万人を除く）。
+
+出典: [令和7年国勢調査 移動人口の男女・年齢等集計 第1表](https://www.e-stat.go.jp/dbview?sid=0004069856)、[第8-1表](https://www.e-stat.go.jp/dbview?sid=0004069850)、[結果の概要](https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/outline_05.pdf)
+
 以下は令和2年の表の説明です。
 
 ## 地域の粒度は3階層ある
