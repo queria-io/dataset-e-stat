@@ -25,6 +25,7 @@ topics:
   - 業務部門
   - 都道府県
 temporal_coverage: {start: "2009", end: "2024"}
+primary_key: [fiscal_year, area_code, industry_code]
 sources: [files-00551005]
 columns:
   - name: fiscal_year

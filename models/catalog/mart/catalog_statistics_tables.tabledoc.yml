@@ -15,6 +15,7 @@ topics:
   - e-stat
   - 統計表
   - カタログ
+primary_key: [stats_data_id, collect_area]
 sources:
   - id: database
     url: https://www.e-stat.go.jp/stat-search/database

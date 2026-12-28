@@ -31,6 +31,7 @@ topics:
 temporal_coverage:
   start: '2025'
   end: '2025'
+primary_key: [area_code, age_class, sex]
 sources:
 - census-2025-small-area
 columns:

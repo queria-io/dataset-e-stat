@@ -17,6 +17,7 @@ topics:
   - e-stat
   - 社会・人口統計体系
   - 都道府県
+primary_key: [item_code, area_code, year]
 sources: [statistics-00200502]
 columns:
   - name: item_code

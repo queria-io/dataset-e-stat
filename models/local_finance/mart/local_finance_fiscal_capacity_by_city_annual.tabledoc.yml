@@ -23,6 +23,7 @@ topics:
   - 不交付団体
   - 地方財政
   - 市区町村
+primary_key: [fiscal_year, entity_category_code, city_code]
 sources: [files-00200251]
 columns:
   - name: fiscal_year

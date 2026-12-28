@@ -16,6 +16,7 @@ topics:
   - 社会・人口統計体系
   - メタデータ
   - 収録期間
+primary_key: [table_name, item_code]
 sources: [statistics-00200502]
 columns:
   - name: table_name

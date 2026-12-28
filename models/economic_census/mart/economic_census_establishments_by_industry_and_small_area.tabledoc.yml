@@ -27,6 +27,7 @@ topics:
 temporal_coverage:
   start: '2021'
   end: '2021'
+primary_key: [area_code, industry_code, organization_code]
 sources:
   - id: economic-census-2021-small-area
     title: 令和3年経済センサス‐活動調査 事業所に関する集計 事業所数、従業者数（町丁・大字別結果） 第31表（総務省・経済産業省）

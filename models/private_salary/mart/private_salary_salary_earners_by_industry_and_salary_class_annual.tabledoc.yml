@@ -23,6 +23,7 @@ topics:
   - 賞与
   - 給与階級
   - 業種
+primary_key: [year, industry_code, salary_class_code, sex_code]
 sources:
   - id: database-0004009620
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004009620

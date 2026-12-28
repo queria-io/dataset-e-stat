@@ -26,6 +26,7 @@ topics:
   - 求人数
   - 求職者数
   - 都道府県
+primary_key: [period_type, year, basis, area_code]
 sources: [files-00450222]
 columns:
   - name: period_type

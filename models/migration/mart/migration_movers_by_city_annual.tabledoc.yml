@@ -21,6 +21,7 @@ topics:
   - 転出
   - 転入超過
   - 市区町村
+primary_key: [area_code, year, sex_code, nationality_code]
 sources:
   - id: dbview-0003419945
     url: https://www.e-stat.go.jp/dbview?sid=0003419945

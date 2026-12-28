@@ -23,6 +23,7 @@ topics:
   - 等価所得
   - 世帯人員
   - 年次推移
+primary_key: [year]
 sources:
   - id: dbview-0002137112
     url: https://www.e-stat.go.jp/dbview?sid=0002137112

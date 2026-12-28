@@ -25,6 +25,7 @@ topics:
   - 介護
   - 仕事時間
   - 通勤時間
+primary_key: [year, area_code, day_type_code, sex_code, activity_code]
 sources:
   - id: dbview-0003003341
     url: https://www.e-stat.go.jp/dbview?sid=0003003341

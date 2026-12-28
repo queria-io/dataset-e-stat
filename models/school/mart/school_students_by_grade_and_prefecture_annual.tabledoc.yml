@@ -22,6 +22,7 @@ topics:
   - 私立
   - 少子化
   - 都道府県
+primary_key: [year, school_type, founder_code, area_code, grade, sex_code]
 sources:
   - id: files-00400001
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00400001

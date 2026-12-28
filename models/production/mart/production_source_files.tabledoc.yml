@@ -19,6 +19,7 @@ topics:
   - e-stat
   - 経済産業省生産動態統計
   - 取得ファイル
+primary_key: [source_url, sha256]
 sources: [files-00550200]
 columns:
   - name: source_url

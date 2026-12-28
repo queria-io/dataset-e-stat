@@ -25,6 +25,7 @@ topics:
   - 設備投資
   - 財務
   - 付加価値
+primary_key: [scope, item_code, industry_code, size_code, fiscal_year]
 sources:
   - id: database-0003060791
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003060791

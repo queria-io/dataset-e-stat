@@ -22,6 +22,7 @@ topics:
   - 転入超過
   - 年齢階級
   - 市区町村
+primary_key: [area_code, year, sex_code, nationality_code, age_code]
 sources:
   - dbview-0003419945
   - id: dbview-0003461890

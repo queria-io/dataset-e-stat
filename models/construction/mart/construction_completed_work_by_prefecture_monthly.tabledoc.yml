@@ -21,6 +21,7 @@ topics:
   - 建設工事
   - 都道府県
   - 月次
+primary_key: [prefecture_code, time]
 sources:
   - id: dbview-0003458459
     url: https://www.e-stat.go.jp/dbview?sid=0003458459

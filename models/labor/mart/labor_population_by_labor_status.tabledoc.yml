@@ -22,6 +22,7 @@ topics:
   - 就業
   - 雇用
   - 失業
+primary_key: [frequency, industry_code, sex_code, labor_status_code, age_class_code, area_code, time]
 sources:
   - id: dbview-0002060002
     url: https://www.e-stat.go.jp/dbview?sid=0002060002

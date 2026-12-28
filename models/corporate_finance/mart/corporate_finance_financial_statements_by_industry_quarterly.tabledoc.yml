@@ -25,6 +25,7 @@ topics:
   - 設備投資
   - 財務
   - 季節調整
+primary_key: [scope, is_seasonally_adjusted, item_code, industry_code, size_code, time]
 sources:
   - id: database-0003060191
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003060191

@@ -22,6 +22,7 @@ topics:
   - 借家
   - 市区町村
 temporal_coverage: {start: "2023", end: "2023"}
+primary_key: [area_code, tenure_code, income_class_code]
 sources: [e-stat]
 columns:
   - name: area_code

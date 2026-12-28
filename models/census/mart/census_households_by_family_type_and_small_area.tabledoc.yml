@@ -21,6 +21,7 @@ topics:
   - 世帯
   - 家族類型
 temporal_coverage: {start: "2020", end: "2020"}
+primary_key: [area_code, item_code]
 sources: [gis]
 columns:
   - name: area_code

@@ -20,6 +20,7 @@ topics:
   - 企業
   - 総括表
   - 付加価値額
+primary_key: [survey_year, fiscal_year, industry_code, measure_code]
 sources:
   - id: database-0003458218
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003458218

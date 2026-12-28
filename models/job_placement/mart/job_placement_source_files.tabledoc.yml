@@ -19,6 +19,7 @@ topics:
   - e-stat
   - 一般職業紹介状況
   - 取得ファイル
+primary_key: [source_url, sha256]
 sources:
   - id: files-00450222
     url: https://www.e-stat.go.jp/stat-search/files?toukei=00450222

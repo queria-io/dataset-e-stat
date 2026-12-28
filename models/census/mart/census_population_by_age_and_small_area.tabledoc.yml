@@ -23,6 +23,7 @@ topics:
   - 人口
   - 年齢
 temporal_coverage: {start: "2020", end: "2020"}
+primary_key: [area_code, item_code]
 sources: [gis]
 columns:
   - name: area_code

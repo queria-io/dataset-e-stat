@@ -21,6 +21,7 @@ topics:
   - 卸売
   - 小売
   - 月次
+primary_key: [time, business_order]
 sources: [files-00550030]
 columns:
   - name: time

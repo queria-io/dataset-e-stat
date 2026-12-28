@@ -22,6 +22,7 @@ topics:
   - 民鉄
   - 新幹線
   - 月次
+primary_key: [operator_type_code, ticket_type_code, time]
 sources:
   - id: dbview-0003423105
     url: https://www.e-stat.go.jp/dbview?sid=0003423105

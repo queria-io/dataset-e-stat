@@ -21,6 +21,7 @@ topics:
   - 年収
   - 年間収入階級
   - 10大費目
+primary_key: [area_code, year, income_class_code, is_reclassified, item_code]
 sources:
   - id: dbview-0003424577
     url: https://www.e-stat.go.jp/dbview?sid=0003424577

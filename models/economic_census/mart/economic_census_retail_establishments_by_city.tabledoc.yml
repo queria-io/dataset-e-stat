@@ -26,6 +26,7 @@ topics:
   - 市区町村
   - 都道府県
 temporal_coverage: {start: "2020", end: "2021"}
+primary_key: [area_code, industry_code]
 sources: [statistics-00200553]
 columns:
   - name: area_code

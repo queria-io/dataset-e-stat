@@ -29,6 +29,7 @@ topics:
   - 高齢者
   - 事業所数
   - 都道府県
+primary_key: [survey_year, area_code, service_category, service_type]
 sources: [files-00450042]
 columns:
   - name: survey_year

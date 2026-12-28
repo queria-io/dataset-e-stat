@@ -24,6 +24,7 @@ topics:
 temporal_coverage:
   start: '2020'
   end: '2020'
+primary_key: [area_code, sex_code, occupation_code, age_class_code]
 sources:
   - id: census-2020-occupation-age
     title: 令和2年国勢調査 就業状態等基本集計 第9-3表（総務省）

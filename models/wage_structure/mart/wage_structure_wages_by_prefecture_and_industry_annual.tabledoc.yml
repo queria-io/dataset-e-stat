@@ -22,6 +22,7 @@ topics:
   - 賞与
   - 産業
   - 都道府県
+primary_key: [year, area_code, industry_code, sex_code]
 sources: [files-00450091]
 columns:
   - name: year

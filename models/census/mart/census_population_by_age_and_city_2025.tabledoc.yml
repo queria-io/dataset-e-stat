@@ -25,6 +25,7 @@ topics:
   - 年齢
   - 高齢化
 temporal_coverage: {start: "2025", end: "2025"}
+primary_key: [area_code, age_code]
 sources: [statistics-00200521]
 columns:
   - name: area_code

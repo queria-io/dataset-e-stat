@@ -21,6 +21,7 @@ topics:
   - 物価
   - 品目
   - 市区町村
+primary_key: [cat02, area_code, time]
 sources:
   - id: database-0003420453
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003420453

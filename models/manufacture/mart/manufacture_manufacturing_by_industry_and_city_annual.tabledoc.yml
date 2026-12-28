@@ -25,6 +25,7 @@ topics:
   - 産業中分類
   - 市区町村
   - 都道府県
+primary_key: [survey_year, area_code, industry_code]
 sources: [statistics-00550010]
 columns:
   - name: survey_year

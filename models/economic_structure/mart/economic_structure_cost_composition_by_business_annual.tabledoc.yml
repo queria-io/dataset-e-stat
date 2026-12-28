@@ -22,6 +22,7 @@ topics:
   - 原価
   - 外注費
   - 給与総額
+primary_key: [year, business_code, cost_item_code, cost_item]
 sources:
   - id: database-0003414957
     url: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003414957
