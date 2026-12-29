@@ -6,3 +6,4 @@ sources:
     schema: _source
     tables:
       - name: cpi
+      - name: cpi_2025

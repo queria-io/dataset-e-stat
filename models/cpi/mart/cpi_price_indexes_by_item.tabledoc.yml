@@ -8,11 +8,13 @@ description:
 
     - 指数は地域ごとに 2020年 = 100 にしているので、地域どうしで水準を比べられません
     - 表章（tab）に指数と変化率が並んでいます
+    - 2025年基準の指数は price_indexes_by_item_2025_base にあります
   en: |-
     The indexes by item of the Consumer Price Index (2020 base) for the nation, regions, and city size classes, monthly and annually.
 
     - The index is set to 2020 = 100 for each region, so you cannot compare levels between regions.
     - The indexes and the rates of change are in the tab (table display) column.
+    - The 2025-base indexes are in price_indexes_by_item_2025_base.
 topics:
   - e-stat
   - 消費者物価指数
