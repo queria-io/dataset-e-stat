@@ -7,7 +7,7 @@ description:
     令和7年国勢調査の小地域（町丁・字等）別の、男女・年齢（5歳階級と再掲の区分）別人口を持つテーブルです。
 
     - area_code は令和2年の表と同じ体系で、市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）の行があります。area_level で1つの粒度に絞ってから合計してください
-    - 秘匿（cat02 = 3）の地域の value は NULL です。値は合算（cat02 = 2）の地域に含まれます。令和2年の表では 0 が入っています
+    - 秘匿（cat02 = 3）の地域の value は NULL です。値は合算（cat02 = 2）の地域に含まれます。令和2年の表では 0 が入っています。地域ごとの総人口だけを使うときは、population_and_households_by_small_area_2025 の population を使います。秘匿・合算の地域にも、その地域だけの人口が入っています
     - item_code は令和2年の表と同じ項目だけに付け、令和7年にしか無い項目は NULL です。項目は sex・age_from・age_to・age_level で選べます
     - sex を1つに絞り、age_level IN ('five_year', 'unknown') の行を合計すると総人口になります
     - 令和2年の表に無い75歳以上の5歳階級・85歳以上・20〜69歳・年齢不詳の行があります
@@ -15,7 +15,7 @@ description:
     The population by sex and age (5-year groups and broad groups) for each small area (town or similar) in the 2025 Population Census.
 
     - area_code uses the same system as the 2020 tables, with rows for municipalities (5 digits), small areas (9 digits), and their subdivisions (11 digits). Filter to one granularity with area_level before you sum.
-    - value is NULL for suppressed areas (cat02 = 3). Their values are included in the merged areas (cat02 = 2). The 2020 tables hold 0 there.
+    - value is NULL for suppressed areas (cat02 = 3). Their values are included in the merged areas (cat02 = 2). The 2020 tables hold 0 there. For the total population of each area, use population in population_and_households_by_small_area_2025. It has the area's own population even where this table is suppressed or merged.
     - item_code is set only for items that are also in the 2020 table, and is NULL for items new in 2025. Use sex, age_from, age_to, and age_level to pick an item.
     - With one value of sex, the rows with age_level IN ('five_year', 'unknown') sum to the total population.
     - It has rows the 2020 table does not have: 5-year groups aged 75 and over, 85 and over, 20 to 69, and unknown age.

@@ -121,6 +121,14 @@ FROM e_stat.census.population_by_age_and_small_area
 WHERE item_code = '0010' AND area_level = 'small_area'
 ```
 
+総人口だけを使うときは `boundary.small_area_boundaries` の `population` を使ってください。秘匿・合算の地域にも、その地域だけの人口が入っています。無しの地域では、どちらの表も同じ値です。
+
+```sql
+SELECT key_code, area_name, population
+FROM e_stat.boundary.small_area_boundaries
+WHERE city_and_county = '新宿区'
+```
+
 ## 境界データと結合して地図にする
 
 `area_code` は `boundary.small_area_boundaries` の `key_code` と同じ体系です。
