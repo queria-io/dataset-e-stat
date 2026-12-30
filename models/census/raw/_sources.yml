@@ -29,6 +29,9 @@ sources:
       - name: census_2025_small_area_household
       - name: census_2025_small_area_housing
       - name: census_2025_small_area_building_type
+      # 令和7年国勢調査の移動人口の集計。main.py が tables.yml から取り込む
+      - name: census_2025_previous_residence_age
+      - name: census_2025_residence_duration
       # 令和7年国勢調査。手元でだけ取り込む (load_local.py census_2025)。CI の main.py はロードしない
       - name: census_2025_municipality_population
       - name: census_2025_municipality_household

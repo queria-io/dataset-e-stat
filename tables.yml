@@ -130,6 +130,20 @@ tables:
     merge_keys: [tab, cat01, area, time]
     incremental: true
 
+  # 令和7年国勢調査 移動人口の男女・年齢等集計（第1表・第8-1表）。mart のテストで互いに照合する
+  - name: census_2025_previous_residence_age
+    description: 令和7年国勢調査 男女、年齢（5歳階級）、5年前の常住地・現住地別人口
+    statsDataId: "0004069856"
+    merge_keys: [cat01, cat02, cat03, area]
+    incremental: true
+    refresh_group: census_2025_previous_residence
+  - name: census_2025_residence_duration
+    description: 令和7年国勢調査 男女、居住期間、5年前の常住地別人口
+    statsDataId: "0004069850"
+    merge_keys: [cat01, cat02, cat03, area]
+    incremental: true
+    refresh_group: census_2025_previous_residence
+
   # 家計調査 家計収支編 二人以上の世帯（品目分類 2025年改定）
   # 2025年改定の表は 1985年1月まで遡って組み替えられているので、旧改定（平成17/22/27年・
   # 2020年）の表を併せて取る必要はない。月次表と年次表で時間軸コードが衝突しないため、
