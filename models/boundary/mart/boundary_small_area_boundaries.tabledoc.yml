@@ -90,8 +90,8 @@ columns:
       ja: 人口
       en: Population
     description:
-      ja: 当該町丁・字等の人口。元データではKIGO_E=En(n≧2)の場合は0
-      en: Population of the town and block area. 0 in the source data when KIGO_E=En(n≧2)
+      ja: 当該町丁・字等の人口（2020年）。census の表で秘匿・合算になっている地域にも、その地域だけの人口が入っている。元データではKIGO_E=En(n≧2)の場合は0
+      en: Population of the town and block area (2020). Has the area's own population even where the census tables are suppressed or combined. 0 in the source data when KIGO_E=En(n≧2)
   - name: households
     title:
       ja: 世帯数

@@ -7,13 +7,13 @@ description:
     令和2年国勢調査の小地域（町丁・字等）別の男女・年齢（5歳階級）別人口を持つテーブルです。
 
     - area_code は boundary.small_area_boundaries の key_code と同じ体系で、市区町村（5桁）と小地域（9桁・11桁）の行があります
-    - cat02 は秘匿・合算区分です。秘匿の地域の値は合算先の地域に含まれます
+    - cat02 は秘匿・合算区分です。秘匿の地域の値は合算先の地域に含まれます。地域ごとの総人口だけを使うときは、boundary.small_area_boundaries の population を使います。秘匿・合算の地域にも、その地域だけの人口が入っています
     - 男女は item_code の側に入っています
   en: |-
     The population by sex and age (5-year groups) for each small area (town or similar) in the 2020 Population Census.
 
     - area_code uses the same system as key_code in boundary.small_area_boundaries, and has rows for municipalities (5 digits) and small areas (9 and 11 digits).
-    - cat02 is the suppression and merge category. The values of suppressed areas are included in the area they are merged into.
+    - cat02 is the suppression and merge category. The values of suppressed areas are included in the area they are merged into. For the total population of each area, use population in boundary.small_area_boundaries. It has the area's own population even where this table is suppressed or merged.
     - Sex is included in item_code.
 topics:
   - e-stat
