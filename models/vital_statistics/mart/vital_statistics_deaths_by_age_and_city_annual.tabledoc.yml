@@ -4,12 +4,12 @@ title:
   en: Deaths by age (5-year groups) and municipality (Vital Statistics)
 description:
   ja: |-
-    人口動態統計の死亡数を、全国・都道府県・市区町村ごとに年齢別・男女別で2015年から持つテーブルです。
+    人口動態統計の死亡数を、全国・都道府県・市区町村ごとに年齢別・男女別で2014年から持つテーブルです。
 
     - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
     - 政令指定都市の値は vital_events_by_city_annual の designated_city の行を使ってください
   en: |-
-    The number of deaths in the Vital Statistics for the nation, prefectures, and municipalities, by age and sex, since 2015.
+    The number of deaths in the Vital Statistics for the nation, prefectures, and municipalities, by age and sex, since 2014.
 
     - Area granularities are in the same column, so filter by area_kind before you sum.
     - For designated cities, use the designated_city rows of vital_events_by_city_annual.
@@ -20,7 +20,7 @@ topics:
   - 市区町村
   - 死亡数
   - 年齢別
-temporal_coverage: {start: "2015", end: "2024"}
+temporal_coverage: {start: "2014", end: "2024"}
 primary_key: [year, area_code, age_code]
 sources: [statistics-00450011]
 columns:
@@ -29,8 +29,8 @@ columns:
       ja: 年
       en: Year
     description:
-      ja: 事象の起きた年（1月〜12月）。2015〜2024年
-      en: Year in which the event occurred (January to December). 2015 to 2024
+      ja: 事象の起きた年（1月〜12月）。2014〜2024年
+      en: Year in which the event occurred (January to December). 2014 to 2024
   - name: area_code
     title:
       ja: 標準地域コード（5桁）
