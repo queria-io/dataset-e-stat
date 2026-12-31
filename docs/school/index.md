@@ -56,11 +56,11 @@ ORDER BY private_pct DESC
 
 ## 市区町村別の学校数・児童生徒数・教員数（municipality_*）
 
-- `e_stat.school.schools_by_city_annual`: 学校数。設置者（計・国立・公立・私立）× 公立の内訳（市(区)立・町立など）× 本校・分校。417,831行
-- `e_stat.school.students_by_grade_and_city_annual`: 児童生徒数。学年 × 男女（国立・公立・私立の計）。320,661行
-- `e_stat.school.teachers_by_position_and_city_annual`: 本務教員数。職名 × 男女（国立・公立・私立の計）。757,926行
+- `e_stat.school.schools_by_city_annual`: 学校数。設置者（計・国立・公立・私立）× 公立の内訳（市(区)立・町立など）× 本校・分校。501,294行
+- `e_stat.school.students_by_grade_and_city_annual`: 児童生徒数。学年 × 男女（国立・公立・私立の計）。384,714行
+- `e_stat.school.teachers_by_position_and_city_annual`: 本務教員数。職名 × 男女（国立・公立・私立の計）。909,324行
 
-収録は2021〜2025年で、毎年5月1日現在です。
+収録は2021〜2026年で、毎年5月1日現在です。
 
 出典: [文部科学省 学校基本調査（市町村別集計）](https://www.e-stat.go.jp/stat-search/files?toukei=00400001)
 
@@ -79,8 +79,8 @@ ORDER BY private_pct DESC
 ```sql
 SELECT city_code,
     sum(students) FILTER (WHERE year = 2021) AS y2021,
-    sum(students) FILTER (WHERE year = 2025) AS y2025,
-    round(100.0 * sum(students) FILTER (WHERE year = 2025) / sum(students) FILTER (WHERE year = 2021) - 100, 1) AS change_pct
+    sum(students) FILTER (WHERE year = 2026) AS y2026,
+    round(100.0 * sum(students) FILTER (WHERE year = 2026) / sum(students) FILTER (WHERE year = 2021) - 100, 1) AS change_pct
 FROM e_stat.school.students_by_grade_and_city_annual
 WHERE school_type = 'elementary' AND grade = 0 AND sex = '計' AND city_code IS NOT NULL
 GROUP BY city_code
@@ -88,7 +88,7 @@ HAVING sum(students) FILTER (WHERE year = 2021) >= 10000
 ORDER BY change_pct DESC
 ```
 
-児童数が1万人以上の市区町村では、2021年から2025年に流山市（12220）が14.8%、つくば市（08220）が14.5%、文京区（13105）が9.0%増えました。名前は `soumu.code.municipalities` と city_code で結合して付けます。
+児童数が1万人以上の市区町村では、2021年から2026年に流山市（12220）が18.4%、つくば市（08220）が16.3%、文京区（13105）が8.1%増えました。名前は `soumu.code.municipalities` と city_code で結合して付けます。
 
 ### 計と内訳
 
@@ -96,7 +96,7 @@ ORDER BY change_pct DESC
 
 学校数は設置者・公立の内訳・本校分校の計が、児童生徒数は学年の計（grade = 0）と男女の計（sex = '計'）が、教員数は職名の計と男女の計が、内訳と同じ列に並びます。教員数の「市町村費負担の者(再掲)」は計の内数です。小学校の学校数の表には都道府県立の列が無く、都立の小学校（立川市の1校）は公立の計にだけ入ります。
 
-都道府県の計の児童生徒数は students_by_grade_and_prefecture_annual の計と一致します。2025年の全国は、学校数が小学校18,607校・中学校9,827校、本務教員数が小学校424,894人・中学校247,305人です。義務教育学校・中等教育学校・特別支援学校は入りません。
+都道府県の計の児童生徒数は students_by_grade_and_prefecture_annual の計と一致します。2026年の全国は、学校数が小学校18,383校・中学校9,762校、本務教員数が小学校424,389人・中学校249,375人です。義務教育学校・中等教育学校・特別支援学校は入りません。
 
 この3表は毎日の更新（CI）では取らず、手元で1回だけ取り込んでいます（`local_tables.yml` の `school_municipality`）。
 
