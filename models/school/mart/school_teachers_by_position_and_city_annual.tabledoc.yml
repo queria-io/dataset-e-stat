@@ -25,7 +25,7 @@ topics:
   - 校長
   - 教諭
   - 市区町村
-temporal_coverage: {start: "2021", end: "2025"}
+temporal_coverage: {start: "2021", end: "2026"}
 sources: [files-00400001]
 columns:
   - name: year
@@ -33,8 +33,8 @@ columns:
       ja: 調査年
       en: Survey year
     description:
-      ja: 調査年（西暦4桁）。2021〜2025。毎年5月1日現在
-      en: Survey year (4-digit Western year). 2021-2025. As of May 1 each year
+      ja: 調査年（西暦4桁）。2021〜2026。毎年5月1日現在
+      en: Survey year (4-digit Western year). 2021-2026. As of May 1 each year
   - name: school_type
     title:
       ja: 学校種コード
