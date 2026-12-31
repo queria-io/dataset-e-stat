@@ -4,13 +4,13 @@ title:
   en: Births, deaths, stillbirths, marriages, and divorces by municipality (Vital Statistics)
 description:
   ja: |-
-    人口動態統計の出生・死亡・乳児死亡・死産・婚姻・離婚の件数を、都道府県・市区町村ごとに2015年から年1行で持つテーブルです。
+    人口動態統計の出生・死亡・乳児死亡・死産・婚姻・離婚の件数を、都道府県・市区町村ごとに2014年から年1行で持つテーブルです。
 
     - 日本における日本人の事象を住所地で数えます
     - 全国の行はありません。都道府県を合計した出生と死亡は、住所が外国・不詳の分を含まないので、公表されている全国の値より少し小さくなります（2023年の死亡は 1,575,084 と 1,576,016）
     - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください
   en: |-
-    The number of births, deaths, infant deaths, stillbirths, marriages, and divorces in the Vital Statistics by prefecture and municipality, one row per year, since 2015.
+    The number of births, deaths, infant deaths, stillbirths, marriages, and divorces in the Vital Statistics by prefecture and municipality, one row per year, since 2014.
 
     - Events of Japanese people in Japan are counted by place of residence.
     - There is no national row. The sums of births and deaths over the prefectures exclude events whose place of residence is abroad or unknown, so they are slightly smaller than the published national totals (1,575,084 against 1,576,016 deaths for 2023).
@@ -26,7 +26,7 @@ topics:
   - 死産
   - 婚姻
   - 離婚
-temporal_coverage: {start: "2015", end: "2024"}
+temporal_coverage: {start: "2014", end: "2024"}
 primary_key: [year, area_code]
 sources: [statistics-00450011]
 columns:
@@ -35,8 +35,8 @@ columns:
       ja: 年
       en: Year
     description:
-      ja: 事象の起きた年（1月〜12月）。2015〜2024年
-      en: Year in which the event occurred (January to December). 2015 to 2024
+      ja: 事象の起きた年（1月〜12月）。2014〜2024年
+      en: Year in which the event occurred (January to December). 2014 to 2024
   - name: area_code
     title:
       ja: 標準地域コード（5桁）

@@ -2,13 +2,13 @@
 
 出生・死亡・死産・婚姻・離婚の数を、都道府県・市区町村ごとに年で収録します。出生は母の年齢別、死亡は年齢別と死因別にも見られます。
 
-- `e_stat.vital_statistics.vital_events_by_city_annual`: 出生・低体重児の出生・死亡・乳児死亡・新生児死亡・死産・周産期死亡・婚姻・離婚（19,628行）
-- `e_stat.vital_statistics.births_by_mother_age_and_city_annual`: 母の年齢（5歳階級）別の出生数（194,280行）
-- `e_stat.vital_statistics.deaths_by_age_and_city_annual`: 年齢（5歳階級）別の死亡数（428,076行）
-- `e_stat.vital_statistics.deaths_by_cause_and_city_annual`: 死因（選択死因分類）別の死亡数（719,946行）
+- `e_stat.vital_statistics.vital_events_by_city_annual`: 出生・低体重児の出生・死亡・乳児死亡・新生児死亡・死産・周産期死亡・婚姻・離婚（21,592行）
+- `e_stat.vital_statistics.births_by_mother_age_and_city_annual`: 母の年齢（5歳階級）別の出生数（213,720行）
+- `e_stat.vital_statistics.deaths_by_age_and_city_annual`: 年齢（5歳階級）別の死亡数（470,910行）
+- `e_stat.vital_statistics.deaths_by_cause_and_city_annual`: 死因（選択死因分類）別の死亡数（791,985行）
 - `e_stat.vital_statistics.deaths_by_icd10_code_annual`: 全国の ICD-10 のコード別の死亡数（2014〜2024年、152,286行）
 
-市区町村別の4表の収録は2015〜2024年です。日本にいる日本人の出生・死亡などを、住所のある地域で数えます。
+市区町村別の4表の収録は2014〜2024年です。日本にいる日本人の出生・死亡などを、住所のある地域で数えます。
 
 出典: [厚生労働省 人口動態調査](https://www.e-stat.go.jp/statistics/00450011)
 
@@ -29,7 +29,7 @@ WHERE area_code = '01100'
 ORDER BY year
 ```
 
-札幌市の出生数は2015年の14,589人から2024年の9,586人へ減り、死亡数は17,523人から24,576人へ増えています。
+札幌市の出生数は2014年の14,568人から2024年の9,586人へ減り、死亡数は17,668人から24,576人へ増えています。
 
 ## 地域の粒度
 
@@ -46,7 +46,7 @@ births_by_mother_age_and_city_annual・deaths_by_age_and_city_annual・deaths_by
 - 政令指定都市そのものの行はありません。日本全域を1回覆うのは `prefecture` か、`municipality` と `ward` の組です
 - 死亡の2表は `nationwide`（全国）・`foreign`（住所が外国）・`unknown`（住所が不詳）の行も持ち、全国は都道府県・外国・不詳の和です。出生の表は全国の行を持たないので、都道府県を足します
 
-`area_code` は各年の標準地域コード（5桁）のままで、6桁の全国地方公共団体コードとは別体系です。たとえば富谷市は2015年が富谷町（04423）、2016年からが富谷市（04216）です。浜松市の区は2024年の再編で 22138〜22140 になりました。
+`area_code` は各年の標準地域コード（5桁）のままで、6桁の全国地方公共団体コードとは別体系です。たとえば富谷市は2015年までが富谷町（04423）、2016年からが富谷市（04216）です。浜松市の区は2024年の再編で 22138〜22140 になりました。2014年4月に栃木市と合併した岩舟町（09367）は、2014年の行だけがあります。
 
 ## 死因の段
 
@@ -85,8 +85,8 @@ LIMIT 5
 
 ## 補足: 人口動態調査 市区町村別の出生・死亡・死因（vital_statistics スキーマ）
 
-厚生労働省 人口動態調査 人口動態統計（確定数）から作った4表です。収録は2015〜2024年で、
-e-Stat のデータベースにある市区町村別の表がこの10年だけのためです。日本における日本人の
+厚生労働省 人口動態調査 人口動態統計（確定数）から作った4表です。収録は2014〜2024年で、
+e-Stat のデータベースにある市区町村別の表がこの11年だけのためです。日本における日本人の
 事象を住所地で数えます。
 
 | テーブル | 内容 |
@@ -112,11 +112,11 @@ area_code は soumu.code.municipalities と同じ標準地域コード（5桁）
 （01100）に直してあります。
 
 ```sql
--- 市区町村の出生数の 2015年→2024年 の変化（全域を覆い、重複しない）。
+-- 市区町村の出生数の 2014年→2024年 の変化（全域を覆い、重複しない）。
 -- area_code は各年のコードなので、途中でコードが変わった市（富谷市・那珂川市）は
--- 2015年と2024年が別の行に分かれる
+-- 2014年と2024年が別の行に分かれる
 SELECT area_code, area_name,
-       MAX(births) FILTER (WHERE year = 2015) AS births_2015,
+       MAX(births) FILTER (WHERE year = 2014) AS births_2014,
        MAX(births) FILTER (WHERE year = 2024) AS births_2024
 FROM e_stat.vital_statistics.vital_events_by_city_annual
 WHERE area_kind IN ('municipality', 'designated_city')

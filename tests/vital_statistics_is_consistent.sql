@@ -7,7 +7,8 @@
 -- 3. 都道府県の値が、市区町村 (政令指定都市は合計行か区のどちらか) の合計に一致する
 -- 4. 母の年齢別の出生数の合計が vital_events の出生数に、年齢別・死因別の死亡数の
 --    合計 (死因は総数 Se00) が vital_events の死亡数に一致する
--- 5. 2015年から最新年まで年が連続し、最新年が 2024 年より前に下がっていない
+-- 5. 2014年から最新年まで年が連続し、最新年が 2024 年より前に下がっていない。元表は手元で
+--    取り込むので、2014年分を取り込む前のカタログ (2015年から) も通す
 -- 6. 地域が vital_statistics_area に1回だけ出る。4表の地域を名前・階層ごと UNION して
 --    いるので、表によって名前か階層が違うと同じ area が2行になり、結合で行が倍になる
 --    (vital_events の区は 3・4 の検査に入らないので、倍になっても気付けない)
@@ -134,7 +135,7 @@ SELECT 'nationwide != prefecture + foreign + unknown: ' || t, year || ' ' || nat
 FROM nationwide_check WHERE nationwide IS DISTINCT FROM parts
 UNION ALL
 SELECT 'years are not continuous: ' || t, first_year || '-' || last_year || ' ' || n
-FROM years WHERE first_year IS DISTINCT FROM 2015 OR COALESCE(last_year, 0) < 2024
+FROM years WHERE COALESCE(first_year, 0) NOT IN (2014, 2015) OR COALESCE(last_year, 0) < 2024
     OR n <> last_year - first_year + 1
 {% else %}
 SELECT NULL AS failure, NULL AS detail WHERE FALSE
