@@ -1,0 +1,148 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県別・品目別の1世帯当たり消費支出（2024年全国家計構造調査）
+  en: Consumption expenditure per household by item and prefecture (2024 National Survey of Family Income, Consumption and Wealth)
+description:
+  ja: |-
+    2024年全国家計構造調査の、1世帯当たり1か月間の消費支出と品目別の内訳を、全国と都道府県、総世帯・二人以上の世帯・単身世帯で持つテーブルです。
+
+    - 10月と11月の支出の平均で、年間の平均ではありません
+    - 消費支出・10大費目・内訳が同じ列に並びます。足すときは item_level か item_parent で絞ってください
+    - 石川県と全国の値は、奥能登の4市町（輪島市・珠洲市・穴水町・能登町）を含みません
+  en: |-
+    Monthly consumption expenditure per household and its breakdown by item in the 2024 National Survey of Family Income, Consumption and Wealth. Values are for the whole country and prefectures, for all households, households with two or more persons, and one-person households.
+
+    - Values are the average of October and November, not the annual average.
+    - Consumption expenditure, the 10 major categories and their breakdown are in the same column. Filter by item_level or item_parent before you sum.
+    - Values for Ishikawa and the whole country exclude four municipalities in Okunoto (Wajima, Suzu, Anamizu and Noto).
+primary_key: [area_code, household_type_code, item_code]
+topics:
+  - e-stat
+  - 全国家計構造調査
+  - 家計
+  - 消費支出
+  - 品目
+  - 10大費目
+  - 都道府県
+sources:
+  - id: dbview-0004039817
+    url: https://www.e-stat.go.jp/dbview?sid=0004039817
+columns:
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 5桁の標準地域コード。全国 00000、都道府県 01000〜47000
+      en: 5-digit standard area code. 00000 for the whole country, 01000-47000 for prefectures
+    entity: prefecture
+  - name: area_name
+    title:
+      ja: 地域名
+      en: Area name
+  - name: area_level
+    title:
+      ja: 地域の区分
+      en: Area level
+    description:
+      ja: national 全国、prefecture 都道府県
+      en: national or prefecture
+  - name: year
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 西暦4桁（2024）
+      en: 4-digit Western year (2024)
+  - name: household_type_code
+    title:
+      ja: 世帯の種類コード
+      en: Household type code
+    description:
+      ja: 0 総世帯、1 二人以上の世帯、2 単身世帯
+      en: 0 all households, 1 households with two or more persons, 2 one-person households
+  - name: household_type
+    title:
+      ja: 世帯の種類
+      en: Household type
+  - name: item_code
+    title:
+      ja: 収支項目コード
+      en: Item code
+    description:
+      ja: 2101 消費支出、210101〜210110 が10大費目、それより長いコードが内訳
+      en: 2101 consumption expenditure, 210101-210110 the 10 major categories, and longer codes their breakdown
+  - name: item_name
+    title:
+      ja: 収支項目
+      en: Item
+  - name: item_level
+    title:
+      ja: 収支項目の段
+      en: Item level
+    description:
+      ja: 3 消費支出、4 10大費目、5〜8 内訳。上位の項目との段の差は1とは限らない
+      en: 3 consumption expenditure, 4 the 10 major categories, 5-8 their breakdown. The parent may be more than one level above
+  - name: item_parent
+    title:
+      ja: 上位の収支項目コード
+      en: Parent item code
+    description:
+      ja: 内訳を足すと上位の項目の額になる（丸めの差は最大3円）。消費支出の行は NULL
+      en: The items under a parent add up to the parent (within 3 yen, by rounding). NULL for consumption expenditure
+  - name: expenditure_yen
+    title:
+      ja: 1世帯当たり支出額
+      en: Expenditure per household
+    description:
+      ja: 1か月間の額（円）。10月と11月の平均。原典で「該当数字がない」行は NULL。地域をまたいで平均するときは 0 として扱う
+      en: Yen per month, the average of October and November. NULL where the source has no figure; treat it as 0 when averaging across areas
+  - name: sample_households
+    title:
+      ja: 集計世帯数
+      en: Number of tabulated households
+    description:
+      ja: 集計に使った標本の世帯数の概数。すべての項目の行に同じ値が入る
+      en: Approximate number of sample households used in the tabulation. The same value is in the rows of all items
+  - name: households
+    title:
+      ja: 世帯数分布
+      en: Distribution of households
+    description:
+      ja: 地域や世帯の種類をまたいで加重平均するときのウエイト。世帯の数としては使わない。すべての項目の行に同じ値が入る
+      en: Weight for averaging across areas or household types. Do not use it as a number of households. The same value is in the rows of all items
+  - name: household_members
+    title:
+      ja: 世帯人員
+      en: Household members
+    description:
+      ja: 1世帯当たりの平均（人）
+      en: Average per household (persons)
+  - name: members_under_18
+    title:
+      ja: 18歳未満人員
+      en: Members under 18
+    description:
+      ja: 1世帯当たりの平均（人）。単身世帯は NULL
+      en: Average per household (persons). NULL for one-person households
+  - name: members_65_and_over
+    title:
+      ja: 65歳以上人員
+      en: Members aged 65 and over
+    description:
+      ja: 1世帯当たりの平均（人）
+      en: Average per household (persons)
+  - name: earners
+    title:
+      ja: 有業人員
+      en: Number of earners
+    description:
+      ja: 1世帯当たりの平均（人）
+      en: Average per household (persons)
+  - name: head_age
+    title:
+      ja: 世帯主の年齢
+      en: Age of household head
+    description:
+      ja: 平均（歳）
+      en: Average (years)
