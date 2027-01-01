@@ -1,0 +1,200 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 産業別の賃金・労働時間・常用労働者数（月次）
+  en: Earnings, hours worked, and regular employees by industry (monthly)
+description:
+  ja: |-
+    厚生労働省 毎月勤労統計調査（全国調査）の1人平均の賃金・労働時間と常用労働者数を、月・産業・事業所規模・就業形態ごとに持つテーブルです。1960年1月から最新の確報の月まで収録しています。全国の値だけで、都道府県別はありません。
+
+    - 産業・規模・就業形態のそれぞれで計と内訳が同じ列に並ぶので、3つとも絞ってから使ってください
+    - 調査事業所の入れ替えなどで水準が変わる月があります。伸びを見るときは earnings_and_hours_indexes_by_industry_monthly の前年同月比を使ってください
+    - 2004〜2011年は時系列比較のための推計値、2012年1月〜2019年5月は再集計値です
+  en: |-
+    The average earnings and hours worked per employee and the number of regular employees in the Monthly Labour Survey (National Survey) of the Ministry of Health, Labour and Welfare, by month, industry, establishment size, and employment type. It covers January 1960 through the latest month with final results. Values are national only, not by prefecture.
+
+    - Industry, size, and employment type each have totals and breakdowns in the same column, so filter by all three before you use it.
+    - Levels shift in some months because the sampled establishments are replaced. To see growth, use the year-on-year changes in earnings_and_hours_indexes_by_industry_monthly.
+    - Values for 2004 to 2011 are estimates made for time-series comparison, and values for January 2012 to May 2019 are re-tabulated results.
+topics:
+  - e-stat
+  - 毎月勤労統計調査
+  - 厚生労働省
+  - 賃金
+  - 現金給与総額
+  - 所定内給与
+  - 賞与
+  - 労働時間
+  - 残業時間
+  - パートタイム労働者
+  - 月次
+primary_key: [year, month, industry_code, establishment_size_code, employment_type_code]
+sources: [files-00450071]
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 暦年（西暦4桁）
+      en: Calendar year (4-digit Western year)
+  - name: month
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 月（1〜12）
+      en: Month (1 to 12)
+  - name: industry_code
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 原典の産業コード。TL=調査産業計、1文字=大分類、文字と2桁の数字=中分類、E-1 など=中分類をまとめた計。E09・E16・E32・K68・R89 は2つの中分類を合わせた区分
+      en: Industry code in the source. TL=all industries surveyed, one letter=section of the Japan Standard Industrial Classification, letter and two digits=division, E-1 and similar=subtotals of divisions. E09, E16, E32, K68 and R89 each combine two divisions
+  - name: industry
+    title:
+      ja: 産業
+      en: Industry
+    description:
+      ja: 産業名（調査産業計、製造業、医療，福祉 など）
+      en: Industry name in Japanese (調査産業計 (all industries surveyed), 製造業 (manufacturing), and so on)
+  - name: industry_level
+    title:
+      ja: 産業の段
+      en: Industry level
+    description:
+      ja: total=調査産業計、section=大分類、subtotal=中分類をまとめた計（消費関連製造業、卸売業など）、division=中分類。段の違う行が同じ列に並ぶので、段で絞ってから使う
+      en: total=all industries surveyed, section=section, subtotal=subtotal of divisions (such as consumer-related manufacturing and wholesale trade), division=division. Rows of different levels are in the same column, so filter by level first
+  - name: establishment_size_code
+    title:
+      ja: 事業所規模コード
+      en: Establishment size code
+    description:
+      ja: T=5人以上、0=30人以上、4=500人以上、5=100〜499人、7=30〜99人、9=5〜29人。T は 4・5・7・9 の計、0 は 4・5・7 の計
+      en: T=5 or more employees, 0=30 or more, 4=500 or more, 5=100 to 499, 7=30 to 99, 9=5 to 29. T is the total of 4, 5, 7 and 9, and 0 is the total of 4, 5 and 7
+  - name: establishment_size
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 事業所の常用労働者数の区分（5人以上、30人以上 など）
+      en: Class of the number of regular employees of the establishment, in Japanese (5人以上 (5 or more), 30人以上 (30 or more), and so on)
+  - name: employment_type_code
+    title:
+      ja: 就業形態コード
+      en: Employment type code
+    description:
+      ja: 0=就業形態計、1=一般労働者、2=パートタイム労働者
+      en: 0=all employment types, 1=full-time employees, 2=part-time employees
+  - name: employment_type
+    title:
+      ja: 就業形態
+      en: Employment type
+    description:
+      ja: 就業形態計、一般労働者、パートタイム労働者。計と内訳が同じ列に並ぶ
+      en: 就業形態計 (all), 一般労働者 (full-time employees) or パートタイム労働者 (part-time employees). The total and its breakdown are in the same column
+  - name: total_cash_earnings_yen
+    title:
+      ja: 現金給与総額
+      en: Total cash earnings
+    description:
+      ja: 常用労働者1人の1か月の平均（円）。きまって支給する給与と特別給与の計。所得税や社会保険料を引く前の額
+      en: Monthly average per regular employee (yen). Sum of contractual cash earnings and special cash earnings, before income tax and social insurance premiums are deducted
+  - name: contractual_cash_earnings_yen
+    title:
+      ja: きまって支給する給与
+      en: Contractual cash earnings
+    description:
+      ja: 1人の1か月の平均（円）。所定内給与と所定外給与の計
+      en: Monthly average per employee (yen). Sum of scheduled and non-scheduled cash earnings
+  - name: scheduled_cash_earnings_yen
+    title:
+      ja: 所定内給与
+      en: Scheduled cash earnings
+    description:
+      ja: きまって支給する給与のうち所定外給与を除いた額（円）
+      en: Contractual cash earnings excluding non-scheduled cash earnings (yen)
+  - name: non_scheduled_cash_earnings_yen
+    title:
+      ja: 所定外給与
+      en: Non-scheduled cash earnings
+    description:
+      ja: 残業などの所定外労働に支給する額（円）。パートタイム労働者で原典が空欄、きまって支給する給与と所定内給与が同じ額の行は 0
+      en: Amount paid for non-scheduled work such as overtime (yen). 0 for part-time rows where the source is blank and contractual and scheduled cash earnings are equal
+  - name: special_cash_earnings_yen
+    title:
+      ja: 特別給与
+      en: Special cash earnings
+    description:
+      ja: 賞与など特別に支払われた額（円）。原典が空欄で、現金給与総額ときまって支給する給与が同じ額の行は 0
+      en: Bonuses and other special payments (yen). 0 where the source is blank and total and contractual cash earnings are equal
+  - name: total_hours_worked
+    title:
+      ja: 総実労働時間
+      en: Total hours worked
+    description:
+      ja: 1人の1か月の平均（時間）。所定内労働時間と所定外労働時間の計
+      en: Monthly average per employee (hours). Sum of scheduled and non-scheduled hours worked
+  - name: scheduled_hours_worked
+    title:
+      ja: 所定内労働時間
+      en: Scheduled hours worked
+    description:
+      ja: 1人の1か月の平均（時間）
+      en: Monthly average per employee (hours)
+  - name: non_scheduled_hours_worked
+    title:
+      ja: 所定外労働時間
+      en: Non-scheduled hours worked
+    description:
+      ja: 1人の1か月の平均（時間）。早出・残業・休日出勤など。パートタイム労働者で原典が空欄、総実労働時間と所定内労働時間が同じ行は 0
+      en: Monthly average per employee (hours), such as early starts, overtime, and work on days off. 0 for part-time rows where the source is blank and total and scheduled hours are equal
+  - name: days_worked
+    title:
+      ja: 出勤日数
+      en: Days worked
+    description:
+      ja: 1人の1か月の平均（日）
+      en: Monthly average per employee (days)
+  - name: employees_at_previous_month_end
+    title:
+      ja: 前月末労働者数
+      en: Employees at the end of the previous month
+    description:
+      ja: 前月末の常用労働者の推計数（人）
+      en: Estimated number of regular employees at the end of the previous month (persons)
+  - name: employees_added
+    title:
+      ja: 増加労働者数
+      en: Employees added
+    description:
+      ja: その月に増えた常用労働者の推計数（人）。採用のほか、同じ企業の別の事業所からの転入を含む
+      en: Estimated number of regular employees added during the month (persons), including transfers from other establishments of the same enterprise as well as hires
+  - name: employees_removed
+    title:
+      ja: 減少労働者数
+      en: Employees removed
+    description:
+      ja: その月に減った常用労働者の推計数（人）。退職・解雇のほか、同じ企業の別の事業所への転出を含む
+      en: Estimated number of regular employees removed during the month (persons), including transfers to other establishments of the same enterprise as well as separations
+  - name: employees_at_month_end
+    title:
+      ja: 本月末労働者数
+      en: Employees at the end of the month
+    description:
+      ja: その月の末の常用労働者の推計数（人）
+      en: Estimated number of regular employees at the end of the month (persons)
+  - name: part_time_employees_at_month_end
+    title:
+      ja: パートタイム労働者数
+      en: Part-time employees at the end of the month
+    description:
+      ja: 本月末労働者数のうちパートタイム労働者の数（人）。就業形態計の行だけにある
+      en: Part-time employees among the employees at the end of the month (persons). Only in rows for all employment types
+  - name: source_sha256
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: この行を作った CSV ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる
+      en: sha256 of the CSV file that produced this row. Joining with sha256 in source_files gives the URL and the time of retrieval

@@ -1,0 +1,27 @@
+SELECT
+    year,
+    month,
+    industry_code,
+    industry,
+    industry_level,
+    establishment_size_code,
+    establishment_size,
+    employment_type_code,
+    employment_type,
+    total_cash_earnings_yen,
+    contractual_cash_earnings_yen,
+    scheduled_cash_earnings_yen,
+    non_scheduled_cash_earnings_yen,
+    special_cash_earnings_yen,
+    total_hours_worked,
+    scheduled_hours_worked,
+    non_scheduled_hours_worked,
+    days_worked,
+    employees_at_previous_month_end,
+    employees_added,
+    employees_removed,
+    employees_at_month_end,
+    part_time_employees_at_month_end,
+    source_sha256
+FROM {{ ref('stg_monthly_labor_earnings_and_hours') }}
+ORDER BY industry_code, establishment_size_code, employment_type_code, year, month

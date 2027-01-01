@@ -59,6 +59,9 @@ topics:
     - 賃金構造基本統計調査
     - 賃金
     - 所定内給与額
+    - 毎月勤労統計調査
+    - 実質賃金
+    - 労働時間
     - 学校基本調査
     - 小学校
     - 中学校
@@ -213,6 +216,9 @@ topics:
     - Basic Survey on Wage Structure
     - wages
     - scheduled earnings
+    - Monthly Labour Survey
+    - real wages
+    - hours worked
     - School Basic Survey
     - elementary schools
     - junior high schools
@@ -641,6 +647,12 @@ schemas:
     title:
       ja: 就業構造基本調査
       en: Employment Status Survey
+  - name: monthly_labor
+    title:
+      ja: 毎月勤労統計調査
+      en: Monthly Labour Survey
+    documents:
+      - docs/monthly_labor/index.md
   - name: wage_structure
     title:
       ja: 賃金構造基本統計調査

@@ -1,0 +1,292 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 産業別の賃金・労働時間・雇用の指数と前年同月比（月次）
+  en: Indexes and year-on-year changes of earnings, hours worked, and employment by industry (monthly)
+description:
+  ja: |-
+    厚生労働省 毎月勤労統計調査（全国調査）の賃金・実質賃金・労働時間・常用雇用の指数と前年同月比を、月・産業・事業所規模・就業形態ごとに持つテーブルです。1952年1月から最新の確報の月まで収録しています。
+
+    - 事業所規模は5人以上と30人以上の2区分です。産業・規模・就業形態の3つとも絞ってから使ってください
+    - 前年同月比は原典が公表した値です。2024年など、指数から計算した値と一致しない年があります
+    - 実質賃金は調査産業計と製造業だけにあります
+  en: |-
+    The indexes and year-on-year changes of earnings, real earnings, hours worked, and regular employment in the Monthly Labour Survey (National Survey) of the Ministry of Health, Labour and Welfare, by month, industry, establishment size, and employment type. It covers January 1952 through the latest month with final results.
+
+    - Establishment size has two classes, 5 or more and 30 or more employees. Filter by industry, size, and employment type before you use it.
+    - Year-on-year changes are the values published in the source. In some years, such as 2024, they differ from values calculated from the indexes.
+    - Real earnings exist only for all industries surveyed and manufacturing.
+topics:
+  - e-stat
+  - 毎月勤労統計調査
+  - 厚生労働省
+  - 賃金指数
+  - 実質賃金
+  - 名目賃金
+  - 労働時間指数
+  - 常用雇用指数
+  - 入職率
+  - 離職率
+  - 前年同月比
+  - 月次
+primary_key: [year, month, industry_code, establishment_size_code, employment_type_code]
+sources: [files-00450071]
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 暦年（西暦4桁）
+      en: Calendar year (4-digit Western year)
+  - name: month
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 月（1〜12）
+      en: Month (1 to 12)
+  - name: industry_code
+    title:
+      ja: 産業コード
+      en: Industry code
+    description:
+      ja: 原典の産業コード。TL=調査産業計、1文字=大分類、文字と2桁の数字=中分類、E-1 など=中分類をまとめた計。E09・E16・E32・K68・R89 は2つの中分類を合わせた区分
+      en: Industry code in the source. TL=all industries surveyed, one letter=section of the Japan Standard Industrial Classification, letter and two digits=division, E-1 and similar=subtotals of divisions. E09, E16, E32, K68 and R89 each combine two divisions
+  - name: industry
+    title:
+      ja: 産業
+      en: Industry
+    description:
+      ja: 産業名（調査産業計、製造業、医療，福祉 など）
+      en: Industry name in Japanese (調査産業計 (all industries surveyed), 製造業 (manufacturing), and so on)
+  - name: industry_level
+    title:
+      ja: 産業の段
+      en: Industry level
+    description:
+      ja: total=調査産業計、section=大分類、subtotal=中分類をまとめた計（消費関連製造業、卸売業など）、division=中分類。段の違う行が同じ列に並ぶので、段で絞ってから使う
+      en: total=all industries surveyed, section=section, subtotal=subtotal of divisions (such as consumer-related manufacturing and wholesale trade), division=division. Rows of different levels are in the same column, so filter by level first
+  - name: establishment_size_code
+    title:
+      ja: 事業所規模コード
+      en: Establishment size code
+    description:
+      ja: T=5人以上、0=30人以上、4=500人以上、5=100〜499人、7=30〜99人、9=5〜29人。T は 4・5・7・9 の計、0 は 4・5・7 の計
+      en: T=5 or more employees, 0=30 or more, 4=500 or more, 5=100 to 499, 7=30 to 99, 9=5 to 29. T is the total of 4, 5, 7 and 9, and 0 is the total of 4, 5 and 7
+  - name: establishment_size
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 事業所の常用労働者数の区分（5人以上、30人以上 など）
+      en: Class of the number of regular employees of the establishment, in Japanese (5人以上 (5 or more), 30人以上 (30 or more), and so on)
+  - name: employment_type_code
+    title:
+      ja: 就業形態コード
+      en: Employment type code
+    description:
+      ja: 0=就業形態計、1=一般労働者、2=パートタイム労働者
+      en: 0=all employment types, 1=full-time employees, 2=part-time employees
+  - name: employment_type
+    title:
+      ja: 就業形態
+      en: Employment type
+    description:
+      ja: 就業形態計、一般労働者、パートタイム労働者。計と内訳が同じ列に並ぶ
+      en: 就業形態計 (all), 一般労働者 (full-time employees) or パートタイム労働者 (part-time employees). The total and its breakdown are in the same column
+  - name: total_cash_earnings_index
+    title:
+      ja: 現金給与総額の指数
+      en: Total cash earnings index
+    description:
+      ja: 基準年の平均を100とする指数
+      en: Index with the base-year average as 100
+  - name: total_cash_earnings_yoy_percent
+    title:
+      ja: 現金給与総額の前年同月比
+      en: Total cash earnings, year-on-year change
+    description:
+      ja: 現金給与総額の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: contractual_cash_earnings_index
+    title:
+      ja: きまって支給する給与の指数
+      en: Contractual cash earnings index
+    description:
+      ja: 基準年の平均を100とする指数
+      en: Index with the base-year average as 100
+  - name: contractual_cash_earnings_yoy_percent
+    title:
+      ja: きまって支給する給与の前年同月比
+      en: Contractual cash earnings, year-on-year change
+    description:
+      ja: きまって支給する給与の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: scheduled_cash_earnings_index
+    title:
+      ja: 所定内給与の指数
+      en: Scheduled cash earnings index
+    description:
+      ja: 基準年の平均を100とする指数
+      en: Index with the base-year average as 100
+  - name: scheduled_cash_earnings_yoy_percent
+    title:
+      ja: 所定内給与の前年同月比
+      en: Scheduled cash earnings, year-on-year change
+    description:
+      ja: 所定内給与の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: non_scheduled_cash_earnings_yoy_percent
+    title:
+      ja: 所定外給与の前年同月比
+      en: Non-scheduled cash earnings, year-on-year change
+    description:
+      ja: 所定外給与の前年同月からの増減率（%）。指数は原典に無い
+      en: Change from the same month of the previous year (%). The source has no index
+  - name: special_cash_earnings_yoy_percent
+    title:
+      ja: 特別給与の前年同月比
+      en: Special cash earnings, year-on-year change
+    description:
+      ja: 特別給与の前年同月からの増減率（%）。指数は原典に無い
+      en: Change from the same month of the previous year (%). The source has no index
+  - name: real_total_cash_earnings_index
+    title:
+      ja: 総額の実質賃金の指数
+      en: Real total cash earnings index
+    description:
+      ja: 現金給与総額の指数を消費者物価指数（持家の帰属家賃を除く総合）で割った指数。調査産業計と製造業だけにある
+      en: Total cash earnings index divided by the consumer price index (all items, less imputed rent). Only for all industries surveyed and manufacturing
+  - name: real_total_cash_earnings_yoy_percent
+    title:
+      ja: 総額の実質賃金の前年同月比
+      en: Real total cash earnings, year-on-year change
+    description:
+      ja: 総額の実質賃金の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: real_contractual_cash_earnings_index
+    title:
+      ja: 定期給与の実質賃金の指数
+      en: Real contractual cash earnings index
+    description:
+      ja: きまって支給する給与の指数を消費者物価指数（持家の帰属家賃を除く総合）で割った指数。調査産業計と製造業だけにある
+      en: Contractual cash earnings index divided by the consumer price index (all items, less imputed rent). Only for all industries surveyed and manufacturing
+  - name: real_contractual_cash_earnings_yoy_percent
+    title:
+      ja: 定期給与の実質賃金の前年同月比
+      en: Real contractual cash earnings, year-on-year change
+    description:
+      ja: 定期給与の実質賃金の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: total_hours_worked_index
+    title:
+      ja: 総実労働時間の指数
+      en: Total hours worked index
+    description:
+      ja: 基準年の平均を100とする指数
+      en: Index with the base-year average as 100
+  - name: total_hours_worked_yoy_percent
+    title:
+      ja: 総実労働時間の前年同月比
+      en: Total hours worked, year-on-year change
+    description:
+      ja: 総実労働時間の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: scheduled_hours_worked_index
+    title:
+      ja: 所定内労働時間の指数
+      en: Scheduled hours worked index
+    description:
+      ja: 基準年の平均を100とする指数
+      en: Index with the base-year average as 100
+  - name: scheduled_hours_worked_yoy_percent
+    title:
+      ja: 所定内労働時間の前年同月比
+      en: Scheduled hours worked, year-on-year change
+    description:
+      ja: 所定内労働時間の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: non_scheduled_hours_worked_index
+    title:
+      ja: 所定外労働時間の指数
+      en: Non-scheduled hours worked index
+    description:
+      ja: 基準年の平均を100とする指数
+      en: Index with the base-year average as 100
+  - name: non_scheduled_hours_worked_yoy_percent
+    title:
+      ja: 所定外労働時間の前年同月比
+      en: Non-scheduled hours worked, year-on-year change
+    description:
+      ja: 所定外労働時間の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: days_worked_yoy_days
+    title:
+      ja: 出勤日数の前年同月差
+      en: Days worked, year-on-year difference
+    description:
+      ja: 出勤日数の前年同月との差（日）
+      en: Difference from the same month of the previous year (days)
+  - name: regular_employment_index
+    title:
+      ja: 常用雇用の指数
+      en: Regular employment index
+    description:
+      ja: 常用労働者数の指数。基準年の平均が100。労働者数の更新のときに過去の値も改訂される
+      en: Index of the number of regular employees, with the base-year average as 100. Past values are also revised when the employee counts are updated
+  - name: regular_employment_yoy_percent
+    title:
+      ja: 常用雇用の前年同月比
+      en: Regular employment, year-on-year change
+    description:
+      ja: 常用雇用の前年同月からの増減率（%）。原典が公表した値
+      en: Change from the same month of the previous year (%), as published in the source
+  - name: part_time_ratio_percent
+    title:
+      ja: パートタイム労働者比率
+      en: Part-time employment ratio
+    description:
+      ja: 本月末労働者数に占めるパートタイム労働者の割合（%）。就業形態計の行だけにある
+      en: Share of part-time employees in the employees at the end of the month (%). Only in rows for all employment types
+  - name: part_time_ratio_yoy_points
+    title:
+      ja: パートタイム労働者比率の前年同月差
+      en: Part-time employment ratio, year-on-year difference
+    description:
+      ja: 前年同月との差（ポイント）
+      en: Difference from the same month of the previous year (percentage points)
+  - name: accession_rate_percent
+    title:
+      ja: 入職率
+      en: Accession rate
+    description:
+      ja: 増加労働者数 ÷ 前月末労働者数（%）
+      en: Employees added divided by employees at the end of the previous month (%)
+  - name: accession_rate_yoy_points
+    title:
+      ja: 入職率の前年同月差
+      en: Accession rate, year-on-year difference
+    description:
+      ja: 前年同月との差（ポイント）
+      en: Difference from the same month of the previous year (percentage points)
+  - name: separation_rate_percent
+    title:
+      ja: 離職率
+      en: Separation rate
+    description:
+      ja: 減少労働者数 ÷ 前月末労働者数（%）
+      en: Employees removed divided by employees at the end of the previous month (%)
+  - name: separation_rate_yoy_points
+    title:
+      ja: 離職率の前年同月差
+      en: Separation rate, year-on-year difference
+    description:
+      ja: 前年同月との差（ポイント）
+      en: Difference from the same month of the previous year (percentage points)
+  - name: source_sha256
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: この行を作った CSV ファイルの sha256。source_files の sha256 と結合すると、取得した URL と日時を確認できる
+      en: sha256 of the CSV file that produced this row. Joining with sha256 in source_files gives the URL and the time of retrieval
