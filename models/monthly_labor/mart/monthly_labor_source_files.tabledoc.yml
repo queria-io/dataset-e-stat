@@ -1,0 +1,70 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 毎月勤労統計調査の取得ファイル
+  en: Source files of the Monthly Labour Survey
+description:
+  ja: |-
+    e-Stat から取得した毎月勤労統計調査の長期時系列表の CSV の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
+
+    - earnings_and_hours_by_industry_monthly と earnings_and_hours_indexes_by_industry_monthly の source_sha256 列とこのテーブルの sha256 列で、各行をどのファイルから作ったかを確認できます
+    - 同じファイルを取得し直して中身が変わったときは、sha256 ごとに行が分かれます
+    - ファイル本体は保存していません。source_url から取得し直せます
+  en: |-
+    A list of the CSV files of the long-term time series of the Monthly Labour Survey fetched from e-Stat. One row is one file, with the URL it was fetched from, the page that lists it, the retrieval time, and the sha256 of the file.
+
+    - Match the source_sha256 column of earnings_and_hours_by_industry_monthly or earnings_and_hours_indexes_by_industry_monthly with the sha256 column of this table to see which file each row was built from.
+    - When a file is fetched again and its content has changed, the rows are separated by sha256.
+    - The files themselves are not stored. You can fetch them again from source_url.
+topics:
+  - e-stat
+  - 毎月勤労統計調査
+  - 取得ファイル
+primary_key: [source_url, sha256]
+sources:
+  - id: files-00450071
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00450071
+columns:
+  - name: source_url
+    title:
+      ja: ファイルの URL
+      en: File URL
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
+    description:
+      ja: e-Stat でファイルが掲載されていたページの URL。取得できなかったときは NULL
+      en: URL of the e-Stat page where the file was posted. NULL if it could not be obtained
+  - name: sha256
+    title: sha256
+    description:
+      ja: ファイルの sha256
+      en: File sha256
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+    description:
+      ja: 取得したときの応答の Content-Type
+      en: Content-Type of the response at retrieval
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieval date and time
+    description:
+      ja: ファイルを取得した日時（UTC）
+      en: Date and time the file was obtained (UTC)
+  - name: etag
+    title: ETag
+    description:
+      ja: 取得したときの応答の ETag ヘッダー。無ければ NULL
+      en: ETag header of the response at retrieval. NULL if none
+  - name: last_modified
+    title: Last-Modified
+    description:
+      ja: 取得したときの応答の Last-Modified ヘッダー。無ければ NULL
+      en: Last-Modified header of the response at retrieval. NULL if none

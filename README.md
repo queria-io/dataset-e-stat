@@ -42,6 +42,7 @@ e-Stat提供のデータには[政府標準利用規約（第2.0版）](https://
 | `long_term_care_insurance` | 介護保険事業状況報告 | [説明](docs/kaigo_insurance/index.md) |
 | `medical_facility` | 医療施設調査 | [説明](models/medical_facility/mart/medical_facility_medical_facilities_by_city_annual.md) |
 | `employment_structure` | 就業構造基本調査 | [説明](models/employment_structure/mart/employment_structure_population_by_employment_status.md) |
+| `monthly_labor` | 毎月勤労統計調査（全国・産業別の賃金・労働時間・雇用） | [説明](docs/monthly_labor/index.md) |
 | `wage_structure` | 賃金構造基本統計調査 | [説明](docs/wage_structure/index.md) |
 | `private_salary` | 民間給与実態統計調査 | [説明](models/private_salary/mart/private_salary_salary_earners_by_industry_and_salary_class_annual.md) |
 | `school` | 学校基本調査 | [説明](docs/school/index.md) |
