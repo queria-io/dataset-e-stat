@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: retail_price
+title:
+  ja: 小売物価統計調査
+  en: Retail Price Survey

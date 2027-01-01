@@ -1,0 +1,182 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: census.population_by_age_and_small_area_2025
+title:
+  ja: 小地域別 男女・年齢別人口（令和7年国勢調査）
+  en: Population by sex, age, and small area (2025 Population Census)
+description:
+  ja: '令和7年国勢調査の小地域（町丁・字等）別の、男女・年齢（5歳階級と再掲の区分）別人口を持つテーブルです。
+
+
+    - area_code は令和2年の表と同じ体系で、市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）の行があります。area_level で1つの粒度に絞ってから合計してください
+
+    - 秘匿（cat02 = 3）の地域の value は NULL です。値は合算（cat02 = 2）の地域に含まれます。令和2年の表では 0 が入っています。地域ごとの総人口だけを使うときは、population_and_households_by_small_area_2025
+    の population を使います。秘匿・合算の地域にも、その地域だけの人口が入っています
+
+    - item_code は令和2年の表と同じ項目だけに付け、令和7年にしか無い項目は NULL です。項目は sex・age_from・age_to・age_level
+    で選べます
+
+    - sex を1つに絞り、age_level IN (''five_year'', ''unknown'') の行を合計すると総人口になります
+
+    - 令和2年の表に無い75歳以上の5歳階級・85歳以上・20〜69歳・年齢不詳の行があります'
+  en: 'The population by sex and age (5-year groups and broad groups) for each small
+    area (town or similar) in the 2025 Population Census.
+
+
+    - area_code uses the same system as the 2020 tables, with rows for municipalities
+    (5 digits), small areas (9 digits), and their subdivisions (11 digits). Filter
+    to one granularity with area_level before you sum.
+
+    - value is NULL for suppressed areas (cat02 = 3). Their values are included in
+    the merged areas (cat02 = 2). The 2020 tables hold 0 there. For the total population
+    of each area, use population in population_and_households_by_small_area_2025.
+    It has the area''s own population even where this table is suppressed or merged.
+
+    - item_code is set only for items that are also in the 2020 table, and is NULL
+    for items new in 2025. Use sex, age_from, age_to, and age_level to pick an item.
+
+    - With one value of sex, the rows with age_level IN (''five_year'', ''unknown'')
+    sum to the total population.
+
+    - It has rows the 2020 table does not have: 5-year groups aged 75 and over, 85
+    and over, 20 to 69, and unknown age.'
+topics:
+- e-stat
+- 国勢調査
+- 令和7年
+- 小地域
+- 町丁字
+- 人口
+- 年齢
+- 高齢化
+temporal_coverage:
+  start: '2025'
+  end: '2025'
+primary_key:
+- area_code
+- age_class
+- sex
+sources:
+- census-2025-small-area
+columns:
+- name: area_code
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 地域コード。市区町村（5桁）・町丁・字等（9桁）・丁目など（11桁）が同じ列に並び、5桁は9桁の合計、9桁は11桁の合計にあたる。令和2年の表・boundary.small_area_boundaries
+      の key_code と同じ体系だが、令和7年の区域のコードなので、2020年の後に区域やコードが変わった地域は一致しない
+    en: Area code. Municipalities (5 digits), town and block areas (9 digits), chome
+      etc. (11 digits) are in the same column; 5 digits is the total of 9 digits,
+      and 9 digits is the total of 11 digits. Same scheme as the 2020 (Reiwa 2) tables
+      and key_code of boundary.small_area_boundaries, but these are codes for the
+      Reiwa 7 areas, so areas whose boundaries or codes changed after 2020 do not
+      match
+  entity: jp.small_area
+- name: area_name
+  title:
+    ja: 町丁・字等名称
+    en: Town and block area name
+  description:
+    ja: 地域の名称。5桁の行は市区町村名（札幌市中央区）、9桁・11桁の行は市区町村名に町丁・字等名を続けた表記（札幌市中央区円山）
+    en: Name of the area. 5-digit rows are municipality names ("札幌市中央区" (Chuo Ward,
+      Sapporo)); 9-digit and 11-digit rows are the municipality name followed by the
+      town and block area name ("札幌市中央区円山" (Maruyama, Chuo Ward, Sapporo))
+- name: area_level
+  title:
+    ja: 地域の粒度
+    en: Area granularity
+  description:
+    ja: area_code の粒度。municipality=市区町村（5桁）、small_area=町丁・字等（9桁）、small_area_detail=丁目など町丁・字等の内訳（11桁）。municipality
+      と small_area はどちらも全域を覆う。small_area_detail は丁目などに分かれている地域にしか無く、全域を覆わない
+    en: Granularity of area_code. municipality=municipality (5 digits), small_area=town
+      and block area (9 digits), small_area_detail=subdivisions of town and block
+      areas such as chome (11 digits). municipality and small_area each cover the
+      whole area. small_area_detail exists only in areas divided into chome and the
+      like, and does not cover the whole area
+- name: item_code
+  title:
+    ja: 男女・年齢区分コード
+    en: Sex and age category code
+  description:
+    ja: 男女・年齢区分のコード（4桁）。総数は 0010=総数、0020〜0160=0〜4歳から70〜74歳までの5歳階級、0170=15歳未満、0180=15〜64歳、0190=65歳以上、0200=75歳以上。男は
+      0200、女は 0400 を足したコード。令和2年の表に無い区分は NULL
+    en: 'Sex and age group code (4 digits). For total: 0010=total, 0020 to 0160=5-year
+      groups from 0 to 4 through 70 to 74, 0170=under 15, 0180=15 to 64, 0190=65 and
+      over, 0200=75 and over. Male codes add 0200 and female codes add 0400. NULL
+      for categories not in the Reiwa 2 tables'
+  dimension: categorical
+- name: age_class
+  title:
+    ja: 男女・年齢区分名
+    en: Sex and age category name
+  description:
+    ja: 男女と年齢区分をつないだ名称（「　男０～４歳」など）。令和2年の表と同じ表記
+    en: Name joining sex and age group ("　男０～４歳" (male aged 0 to 4), etc.). Same notation
+      as the Reiwa 2 tables
+  dimension: categorical
+- name: sex
+  title:
+    ja: 男女
+    en: Sex
+  description:
+    ja: total=総数、male=男、female=女
+    en: total=total, male=male, female=female
+  dimension: categorical
+- name: age_level
+  title:
+    ja: 年齢区分の種類
+    en: Type of age category
+  description:
+    ja: total=総数、five_year=5歳階級（100歳以上を含む）、unknown=年齢不詳、broad=5歳階級をまとめた再掲（15歳未満・65歳以上など）
+    en: total=total, five_year=5-year age groups (including 100 and over), unknown=age
+      unknown, broad=restatements combining 5-year age groups (under 15, 65 and over,
+      etc.)
+  dimension: categorical
+- name: age_from
+  title:
+    ja: 年齢の下限
+    en: Lower age limit
+  description:
+    ja: 区分の下限の年齢（歳）。総数と年齢不詳は NULL
+    en: Lower age limit of the category (years). NULL for totals and age unknown
+- name: age_to
+  title:
+    ja: 年齢の上限
+    en: Upper age limit
+  description:
+    ja: 区分の上限の年齢（歳、その歳を含む）。上限の無い区分・総数・年齢不詳は NULL
+    en: Upper age limit of the category (years, inclusive). NULL for categories without
+      an upper limit, totals and age unknown
+- name: cat02
+  title:
+    ja: 秘匿・合算区分コード
+    en: Suppression/aggregation category code
+  description:
+    ja: 秘匿・合算区分のコード。1=無し、2=合算、3=秘匿
+    en: Suppression and aggregation category code. 1=none, 2=aggregation, 3=suppressed
+  dimension: categorical
+- name: secrecy
+  title:
+    ja: 秘匿・合算区分名（無し/合算/秘匿）
+    en: Suppression/aggregation category name (none/aggregated/suppressed)
+  description:
+    ja: cat02 に対応する区分名。合算はほかの地域の値を含む地域、秘匿は値が公表されず合算の地域に含まれる地域
+    en: Category name corresponding to cat02. "合算" (combined) means an area whose
+      value includes other areas; "秘匿" (suppressed) means an area whose value is not
+      published and is included in the combined area
+  dimension: categorical
+- name: unit
+  title:
+    ja: 単位
+    en: Unit
+  description:
+    ja: 単位。この表では常に「人」
+    en: Unit. Always "人" (persons) in this table
+- name: value
+  title:
+    ja: 人口
+    en: Population
+  description:
+    ja: 人口（人）。日本人・外国人・国籍不詳の合計。秘匿の地域は NULL
+    en: Population (persons). Sum of Japanese, foreign nationals and nationality unknown.
+      NULL for suppressed areas

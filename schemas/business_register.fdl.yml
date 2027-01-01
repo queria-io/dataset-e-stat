@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: business_register
+title:
+  ja: 中間年経済構造統計（試算値）
+  en: Economic structure statistics for years between Economic Censuses (trial estimates)
+documents:
+- docs/business_register/index.md

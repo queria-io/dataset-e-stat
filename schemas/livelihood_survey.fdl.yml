@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: livelihood_survey
+title:
+  ja: 国民生活基礎調査
+  en: Comprehensive Survey of Living Conditions

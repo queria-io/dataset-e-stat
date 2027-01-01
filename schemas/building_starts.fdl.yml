@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: building_starts
+title:
+  ja: 建築着工統計調査
+  en: Building Starts

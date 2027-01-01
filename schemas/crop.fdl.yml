@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: crop
+title:
+  ja: 作物統計調査
+  en: Statistics on Crop

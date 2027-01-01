@@ -5,7 +5,6 @@ description = "e-Stat dataset for Queria"
 requires-python = ">=3.13"
 dependencies = [
     "dbt-core>=1.10.0",
-    "fdl-cli>=0.19.0",
     "dbt-duckdb>=1.12.0",
     "dlt[ducklake,s3]>=1.17.0",
     "estat-api-dlt-helper>=0.3.0",
@@ -14,5 +13,4 @@ dependencies = [
     "pandas>=2.0",
     "xlrd>=2.0",
     "openpyxl>=3.1",
-    "fdl-cli>=0.19.0",
 ]

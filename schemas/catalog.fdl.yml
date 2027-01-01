@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: catalog
+title:
+  ja: 統計表カタログ
+  en: Statistical table catalog

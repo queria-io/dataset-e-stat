@@ -1,0 +1,88 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: economic_census.establishments_by_industry_and_mesh_1km
+title:
+  ja: 1kmメッシュ別 産業大分類別の事業所数・従業者数（平成28年経済センサス）
+  en: Establishments and employees by industry (major group) and 1 km mesh (2016 Economic
+    Census)
+description:
+  ja: '平成28年経済センサス‐活動調査の1kmメッシュ別の産業大分類別の事業所数と従業者数を持つテーブルです。
+
+
+    - 公務（S）は含みません
+
+    - mesh_code で boundary.mesh_1km_boundaries と結合します'
+  en: 'The number of establishments and employees by industry (major group) for each
+    1 km mesh in the 2016 Economic Census for Business Activity.
+
+
+    - Public services (S) are not included.
+
+    - Join with boundary.mesh_1km_boundaries on mesh_code.'
+topics:
+- e-stat
+- 経済センサス
+- メッシュ
+- 地域メッシュ統計
+- 事業所
+- 従業者
+- GIS
+temporal_coverage:
+  start: '2016'
+  end: '2016'
+primary_key:
+- mesh_code
+- item_code
+sources:
+- e-stat
+columns:
+- name: mesh_code
+  title:
+    ja: 3次メッシュコード（8桁）
+    en: 3rd-level mesh code (8 digits)
+  description:
+    ja: 境界データ mesh_1km の mesh_code と同じ体系
+    en: Same scheme as mesh_code of the boundary data mesh_1km
+  entity: jp.mesh
+- name: mesh_80km_code
+  title:
+    ja: 1次メッシュコード（4桁）
+    en: 1st-level mesh code (4 digits)
+  description:
+    ja: mesh_code の上4桁。統計表の配布単位で、約80km四方
+    en: First 4 digits of mesh_code. Distribution unit of the statistical tables,
+      about 80km square
+  entity: jp.mesh
+- name: item_code
+  title:
+    ja: 区分コード
+    en: Category code
+  description:
+    ja: 産業大分類×事業所数／従業者数の区分コード。0010 全産業の事業所数、0200 全産業の従業者数。総数と内訳が同じ列に並ぶので、item_code
+      を絞らずに value を合計すると重複する
+    en: Category code of industry major group × number of establishments / number
+      of persons employed. 0010 number of establishments of all industries, 0200 number
+      of persons employed of all industries. Totals and breakdowns are in the same
+      column, so summing value without filtering item_code duplicates
+  dimension: categorical
+- name: category
+  title:
+    ja: 区分名
+    en: Category name
+  description:
+    ja: item_code に対応する区分名
+    en: Category name corresponding to item_code
+  dimension: categorical
+- name: unit
+  title:
+    ja: 単位
+    en: Unit
+  description:
+    ja: 事業所または人
+    en: Establishment or person
+- name: value
+  title:
+    ja: 値
+    en: Value
+  description:
+    ja: 事業所数または従業者数
+    en: Number of establishments or number of persons employed

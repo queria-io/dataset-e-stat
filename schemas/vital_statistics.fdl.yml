@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: vital_statistics
+title:
+  ja: 人口動態調査
+  en: Vital Statistics
+documents:
+- docs/vital_statistics/index.md

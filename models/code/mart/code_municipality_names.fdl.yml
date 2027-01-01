@@ -1,0 +1,167 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: code.municipality_names
+title:
+  ja: 市区町村名と標準地域コードの対応（1970年4月以降の履歴）
+  en: Municipality names and standard area codes (history since April 1970)
+description:
+  ja: "市区町村の名前から、その名前が使われていた期間の標準地域コードと全国地方公共団体コードを引くテーブルです。1 行が 1 つのコードの 1 つの名前の有効期間です。e-Stat\
+    \ の「市区町村を探す」の一覧を、1970年4月1日と廃置分合等の施行日ごとに取得し、Queria が名前の有効期間にまとめました。\n\n使い方: 年度や日付と市区町村名を持つテーブルは、都道府県名・名前と、その日付が\
+    \ valid_from 以上 valid_to 未満の行で結合します。合併前の名前でも、その時点のコードと、合併後の今のコード（current_area_code）が引けます。\n\
+    \n```sql\nSELECT t.*, m.local_government_code, m.current_area_code\nFROM my_table\
+    \ t\nJOIN e_stat.code.municipality_names m\n  ON m.prefecture = t.pref_name AND\
+    \ m.name = t.city_name\n AND t.as_of >= m.valid_from AND (m.valid_to IS NULL OR\
+    \ t.as_of < m.valid_to)\n```\n\n- 有効期間の境目は廃置分合等の施行日です。valid_from が 1970-04-01\
+    \ の行は、それより前から使われていた名前を含みます\n- 同じ都道府県に同じ名前の町村（郡が違う）や区（政令指定都市が違う。大阪府の大阪市北区と堺市北区など）が\
+    \ 2 つある期間があります。そのときは qualified_name（郡名・政令指定都市名を付けた名前）で結合します\n- 北海道の町村は振興局・支庁で括られ、郡名を持たないので、qualified_name\
+    \ は名前だけです\n- 「ヶ」と「ケ」、旧字体などの書き分けは原典のままで、正規化していません\n- 政令指定都市は市の行（area_kind = designated_city）と区の行（ward）の両方があります"
+  en: "A table for looking up the standard area code and national local government\
+    \ code that a municipality name had in the period when the name was used. One\
+    \ row is the validity period of one name of one code. The lists of the e-Stat\
+    \ \"Find municipalities\" page were fetched for April 1, 1970 and for each effective\
+    \ date of abolition, establishment, division, or merger, and Queria combined them\
+    \ into the validity periods of names.\n\nHow to use: for a table that has a date\
+    \ or fiscal year and a municipality name, join on the prefecture name and the\
+    \ name, and on the rows where the date is on or after valid_from and before valid_to.\
+    \ Even for a name from before a merger, you get the code at that time and the\
+    \ current code after the merger (current_area_code).\n\n```sql\nSELECT t.*, m.local_government_code,\
+    \ m.current_area_code\nFROM my_table t\nJOIN e_stat.code.municipality_names m\n\
+    \  ON m.prefecture = t.pref_name AND m.name = t.city_name\n AND t.as_of >= m.valid_from\
+    \ AND (m.valid_to IS NULL OR t.as_of < m.valid_to)\n```\n\n- The boundaries of\
+    \ validity periods are the effective dates of abolition, establishment, division,\
+    \ or merger. A row whose valid_from is 1970-04-01 includes names that were in\
+    \ use before that date.\n- In some periods, the same prefecture has 2 towns or\
+    \ villages (in different counties) or wards (in different designated cities, such\
+    \ as Kita Ward of Osaka City and Kita Ward of Sakai City in Osaka Prefecture)\
+    \ with the same name. In that case, join on qualified_name (the name with the\
+    \ county name or designated city name added).\n- Towns and villages in Hokkaido\
+    \ are grouped under subprefectures and have no county names, so qualified_name\
+    \ is only the name.\n- Variants such as \"ヶ\" and \"ケ\" and old character forms\
+    \ are kept as in the source and are not normalized.\n- Designated cities have\
+    \ both a city row (area_kind = designated_city) and ward rows (ward)."
+topics:
+- e-stat
+- 標準地域コード
+- 全国地方公共団体コード
+- 市区町村名
+- 市町村合併
+- 廃置分合
+- 旧市町村
+- 名寄せ
+primary_key:
+- area_code
+- valid_from
+sources:
+- cities
+columns:
+- name: name
+  title:
+    ja: 市区町村名
+    en: Municipality name
+  description:
+    ja: 市区町村名。政令指定都市の市の行は市の名前、区の行は区の名前（「中央区」）
+    en: Municipality name. Designated city rows have the city name; ward rows have
+      the ward name ("中央区" (Chuo Ward))
+- name: kana
+  title:
+    ja: 市区町村名のよみがな
+    en: Municipality name reading
+  description:
+    ja: 市区町村名のよみがな。ひらがな
+    en: Reading of the municipality name. Hiragana
+- name: parent_name
+  title:
+    ja: 郡名・政令指定都市名（無い場合は NULL）
+    en: County or designated city name (NULL if none)
+  description:
+    ja: 町村が属する郡の名前、または区が属する政令指定都市の名前。北海道の振興局・支庁、郡に属さない市、東京の特別区、政令指定都市の市の行では NULL
+    en: Name of the district to which the town or village belongs, or of the designated
+      city to which the ward belongs. NULL for rows of Hokkaido general and subprefectural
+      bureaus, cities not belonging to a district, Tokyo special wards and designated
+      cities' city rows
+- name: parent_kana
+  title:
+    ja: 郡名・政令指定都市名のよみがな
+    en: Reading of county or designated city name
+  description:
+    ja: parent_name のよみがな。ひらがな
+    en: Reading of parent_name. Hiragana
+- name: qualified_name
+  title:
+    ja: 郡名・政令指定都市名を付けた市区町村名
+    en: Municipality name with county or designated city name
+  description:
+    ja: parent_name と name を連結した名前（「那珂郡大宮町」「札幌市中央区」）。parent_name が無い行は name と同じ。同じ都道府県に同じ名前の町村や区があるときの結合に使う
+    en: Name concatenating parent_name and name ("那珂郡大宮町" (Omiya Town, Naka District),
+      "札幌市中央区" (Chuo Ward, Sapporo City)). Same as name for rows without parent_name.
+      Used for joins when the same prefecture has towns, villages or wards with the
+      same name
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+  description:
+    ja: 都道府県名
+    en: Prefecture name
+- name: prefecture_code
+  title:
+    ja: 都道府県コード（2桁）
+    en: Prefecture code (2 digits)
+  description:
+    ja: area_code の先頭 2 桁
+    en: First 2 digits of area_code
+  entity: jp.prefecture
+- name: area_code
+  title:
+    ja: 標準地域コード（5桁）
+    en: Standard area code (5 digits)
+  description:
+    ja: その期間の標準地域コード（5桁）。合併で使われなくなったコードも含む。soumu.code.municipalities の area_code と同じ体系
+    en: Standard area code (5 digits) for the period. Includes codes retired by mergers.
+      Same system as area_code in soumu.code.municipalities
+  entity: jp.city
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード（6桁）
+    en: Local government code (6 digits)
+  description:
+    ja: area_code に検査数字を付けた全国地方公共団体コード（6桁）
+    en: Local government code (6 digits) of area_code with a check digit added
+  entity: jp.city
+- name: area_kind
+  title:
+    ja: 区分（municipality / designated_city / ward / district）
+    en: Category (municipality / designated_city / ward / district)
+  description:
+    ja: municipality=市町村と東京の特別区、designated_city=政令指定都市の市の行、ward=政令指定都市の区、district=東京都の特別区部（13100。23
+      区をまとめた集計の行）
+    en: municipality=cities, towns, villages and Tokyo special wards, designated_city=city
+      rows of designated cities, ward=wards of designated cities, district=Tokyo special
+      ward area (13100, a row aggregating the 23 wards)
+- name: valid_from
+  title:
+    ja: 有効期間の開始日
+    en: Start date of validity period
+  description:
+    ja: この名前とコードの組が使われ始めた日。1970-04-01 は収録の始まりで、それより前から使われていた組を含む
+    en: Date this name-code pair came into use. 1970-04-01 is the start of coverage
+      and includes pairs used before then
+- name: valid_to
+  title:
+    ja: 有効期間の終了日（この日を含まない。今も有効なら NULL）
+    en: End date of validity period (exclusive; NULL if still valid)
+  description:
+    ja: この名前とコードの組が使われなくなった日（廃置分合等の施行日）。この日は含まない。今も使われている組は NULL
+    en: Date this name-code pair ceased to be used (effective date of the abolition,
+      merger, etc.). This date is not included. NULL for pairs still in use
+- name: current_area_code
+  title:
+    ja: 今の標準地域コード（合併後のコード）
+    en: Current standard area code (code after merger)
+  description:
+    ja: このコードの今の標準地域コード。今も使われているコードは自分自身、合併・編入で使われなくなったコードは引き継いだ団体を今までたどったコード。分割などで引き継ぎ先が
+      1 つに決まらないときは NULL
+    en: The current standard area code for this code. For codes still in use, the
+      code itself; for codes retired by merger or absorption, the code of the successor
+      government traced to the present. NULL when the successor cannot be determined
+      as 1, such as in a division
+  entity: jp.city

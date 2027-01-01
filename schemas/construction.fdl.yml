@@ -1,0 +1,8 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: construction
+title:
+  ja: 建設総合統計・建設工事受注動態統計調査
+  en: Integrated Statistics on Construction Works and Current Survey on Orders Received
+    for Construction
+documents:
+- docs/construction/index.md

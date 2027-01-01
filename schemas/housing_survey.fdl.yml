@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: housing_survey
+title:
+  ja: 住宅・土地統計調査
+  en: Housing and Land Survey

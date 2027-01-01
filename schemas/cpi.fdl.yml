@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: cpi
+title:
+  ja: 消費者物価指数
+  en: Consumer Price Index

@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: enterprise_activity
+title:
+  ja: 経済産業省企業活動基本調査
+  en: Basic Survey of Japanese Business Structure and Activities
+documents:
+- docs/enterprise_activity/index.md

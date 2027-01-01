@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: boundary
+title:
+  ja: 境界データ
+  en: Boundary data
+documents:
+- docs/boundary/index.md

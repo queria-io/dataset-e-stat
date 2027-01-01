@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: household_structure
+title:
+  ja: 全国家計構造調査
+  en: National Survey of Family Income, Consumption and Wealth

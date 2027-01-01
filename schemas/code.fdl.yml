@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: code
+title:
+  ja: 市区町村名と標準地域コード・統計分類
+  en: Municipality names, standard area codes, and statistical classifications
+documents:
+- docs/code/index.md
