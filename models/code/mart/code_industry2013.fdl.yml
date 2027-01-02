@@ -1,0 +1,28 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: code.industry2013
+title:
+  ja: 日本標準産業分類の中分類・細分類の表示名（平成25年改定）
+  en: Display names of middle and detailed categories in the 2013 Japan Standard Industrial Classification
+description:
+  ja: code.industries から平成25年改定の中分類と細分類を取り出した表です。同名の項目は細分類に中分類名を添え、中分類と名称が同じ場合は「細分類」を添えます。
+  en: Middle and detailed categories from the 2013 revision in code.industries. For duplicate names, the detailed category includes its middle category name or 細分類 if the names match.
+primary_key: [id]
+queria:register:
+  column: id
+  label: title
+sources: [terms-10]
+columns:
+  - name: id
+    title:
+      ja: 産業分類コード
+      en: Industry code
+    description:
+      ja: 先頭のゼロを含む中分類2桁または細分類4桁の文字列です。
+      en: Two digits for a middle category or four for a detailed category, including leading zeros.
+  - name: title
+    title:
+      ja: 産業の表示名
+      en: Industry display name
+    description:
+      ja: 同名の項目を区別できるようにした日本語の名称です。
+      en: Japanese name with a qualifier to distinguish duplicate names.

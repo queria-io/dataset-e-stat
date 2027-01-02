@@ -1,0 +1,39 @@
+version: 0.3.0.dev0
+name: municipalities
+datasets:
+  - name: population
+    source:
+      kind: table
+      identifier: [resident_registry, population_by_city_annual]
+    fields:
+      - name: area_code
+        expression: {sql: area_code}
+      - name: local_government_code
+        expression: {sql: local_government_code}
+  - name: municipalities_5
+    source:
+      kind: table
+      identifier: [lg_code, main, cities5]
+    fields:
+      - name: id
+        expression: {sql: id}
+  - name: municipalities_6
+    source:
+      kind: table
+      identifier: [lg_code, main, cities6]
+    fields:
+      - name: id
+        expression: {sql: id}
+relationships:
+  - name: area_to_municipality
+    from: population
+    to: municipalities_5
+    from_columns: [area_code]
+    to_columns: [id]
+    cardinality: ManyToOne
+  - name: local_government_to_municipality
+    from: population
+    to: municipalities_6
+    from_columns: [local_government_code]
+    to_columns: [id]
+    cardinality: ManyToOne
