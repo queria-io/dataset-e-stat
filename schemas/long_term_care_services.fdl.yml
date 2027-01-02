@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: long_term_care_services
+title:
+  ja: 介護サービス施設・事業所調査
+  en: Survey of Institutions and Establishments for Long-term Care
+documents:
+- docs/kaigo_service/index.md

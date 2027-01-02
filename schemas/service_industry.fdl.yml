@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: service_industry
+title:
+  ja: サービス産業動態統計調査
+  en: Monthly Survey on Service Industries

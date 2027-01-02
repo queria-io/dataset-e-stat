@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: job_placement
+title:
+  ja: 一般職業紹介状況（職業安定業務統計）
+  en: Report on Employment Service (Employment Security Bureau statistics)
+documents:
+- docs/job_placement/index.md

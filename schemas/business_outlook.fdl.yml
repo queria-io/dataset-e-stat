@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: business_outlook
+title:
+  ja: 法人企業景気予測調査
+  en: Business Outlook Survey
+documents:
+- docs/business_outlook/index.md

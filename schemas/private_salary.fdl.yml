@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: private_salary
+title:
+  ja: 民間給与実態統計調査
+  en: Statistical Survey of Actual Status for Salary in the Private Sector

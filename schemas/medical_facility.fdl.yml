@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: medical_facility
+title:
+  ja: 医療施設調査
+  en: Survey of Medical Institutions

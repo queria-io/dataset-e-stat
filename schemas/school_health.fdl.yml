@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: school_health
+title:
+  ja: 学校保健統計調査
+  en: School Health Survey

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: employment_structure
+title:
+  ja: 就業構造基本調査
+  en: Employment Status Survey

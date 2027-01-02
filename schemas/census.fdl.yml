@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: census
+title:
+  ja: 国勢調査
+  en: Population Census
+documents:
+- docs/census/index.md

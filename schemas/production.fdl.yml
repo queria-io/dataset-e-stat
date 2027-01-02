@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: production
+title:
+  ja: 経済産業省生産動態統計
+  en: Current Survey of Production

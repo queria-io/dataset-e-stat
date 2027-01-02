@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: social_demographic_statistics
+title:
+  ja: 社会・人口統計体系
+  en: System of Social and Demographic Statistics
+documents:
+- docs/ssds/index.md

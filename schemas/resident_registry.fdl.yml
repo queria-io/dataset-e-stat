@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: resident_registry
+title:
+  ja: 住民基本台帳に基づく人口・世帯数
+  en: Population and households based on the Basic Resident Register

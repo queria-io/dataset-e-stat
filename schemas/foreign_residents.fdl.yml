@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: foreign_residents
+title:
+  ja: 在留外国人統計
+  en: Statistics on Foreign Residents
+documents:
+- docs/foreign_residents/index.md

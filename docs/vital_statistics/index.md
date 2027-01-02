@@ -14,7 +14,7 @@
 
 ## ほかの表との違い
 
-[SSDS の市区町村の表](../../models/social_demographic_statistics/mart/pref/social_demographic_statistics_population_and_households_by_prefecture_annual.md)にも出生数・死亡数・婚姻件数・離婚件数がありますが、2023年までです。乳児死亡や死産、年齢別・死因別の死亡数はありません。住民基本台帳（`resident_registry`）の出生・死亡は外国人を含む届出の数で、この表とは数え方が違います。
+[SSDS の市区町村の表](../../models/social_demographic_statistics/mart/pref/social_demographic_statistics_population_and_households_by_prefecture_annual.fdl.md)にも出生数・死亡数・婚姻件数・離婚件数がありますが、2023年までです。乳児死亡や死産、年齢別・死因別の死亡数はありません。住民基本台帳（`resident_registry`）の出生・死亡は外国人を含む届出の数で、この表とは数え方が違います。
 
 ## 列の使い方
 

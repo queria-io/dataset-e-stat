@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: migration
+title:
+  ja: 住民基本台帳人口移動報告
+  en: Report on Internal Migration in Japan
+documents:
+- docs/migration/index.md

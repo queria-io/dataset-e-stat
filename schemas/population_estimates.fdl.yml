@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: population_estimates
+title:
+  ja: 人口推計
+  en: Population Estimates

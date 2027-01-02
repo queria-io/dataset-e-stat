@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: labor
+title:
+  ja: 労働力調査
+  en: Labour Force Survey
+documents:
+- docs/labor/index.md

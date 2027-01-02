@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: wage_structure
+title:
+  ja: 賃金構造基本統計調査
+  en: Basic Survey on Wage Structure
+documents:
+- docs/wage_structure/index.md

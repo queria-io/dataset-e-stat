@@ -1,0 +1,183 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: vital_statistics.vital_events_by_city_annual
+title:
+  ja: 市区町村別 出生・死亡・死産・婚姻・離婚の数（人口動態統計）
+  en: Births, deaths, stillbirths, marriages, and divorces by municipality (Vital
+    Statistics)
+description:
+  ja: '人口動態統計の出生・死亡・乳児死亡・死産・婚姻・離婚の件数を、都道府県・市区町村ごとに2014年から年1行で持つテーブルです。
+
+
+    - 日本における日本人の事象を住所地で数えます
+
+    - 全国の行はありません。都道府県を合計した出生と死亡は、住所が外国・不詳の分を含まないので、公表されている全国の値より少し小さくなります（2023年の死亡は
+    1,575,084 と 1,576,016）
+
+    - 地域の粒度が同じ列に並ぶので、area_kind で絞ってから合計してください'
+  en: 'The number of births, deaths, infant deaths, stillbirths, marriages, and divorces
+    in the Vital Statistics by prefecture and municipality, one row per year, since
+    2014.
+
+
+    - Events of Japanese people in Japan are counted by place of residence.
+
+    - There is no national row. The sums of births and deaths over the prefectures
+    exclude events whose place of residence is abroad or unknown, so they are slightly
+    smaller than the published national totals (1,575,084 against 1,576,016 deaths
+    for 2023).
+
+    - Area granularities are in the same column, so filter by area_kind before you
+    sum.'
+topics:
+- e-stat
+- 人口動態調査
+- 人口動態統計
+- 市区町村
+- 出生数
+- 死亡数
+- 乳児死亡
+- 死産
+- 婚姻
+- 離婚
+temporal_coverage:
+  start: '2014'
+  end: '2024'
+primary_key:
+- year
+- area_code
+sources:
+- statistics-00450011
+columns:
+- name: year
+  title:
+    ja: 年
+    en: Year
+  description:
+    ja: 事象の起きた年（1月〜12月）。2014〜2024年
+    en: Year in which the event occurred (January to December). 2014 to 2024
+- name: area_code
+  title:
+    ja: 標準地域コード（5桁）
+    en: Standard area code (5 digits)
+  description:
+    ja: 標準地域コード。都道府県は 13000 のように市区町村部が 000。soumu.code.municipalities の area_code と同じ体系で、各年のコードのまま入る。全国地方公共団体コード（6桁）とは別体系
+    en: Standard area code. Prefectures have 000 in the municipality part, like 13000.
+      Same system as area_code in soumu.code.municipalities; the code of each year
+      is used as is. A different system from the local government code (6 digits)
+  entity: jp.city
+- name: area_name
+  title:
+    ja: 地域名
+    en: Area name
+  description:
+    ja: 地域の名称（東京都／新宿区／札幌市／札幌市中央区 など）
+    en: Name of the area ("東京都" (Tokyo) / "新宿区" (Shinjuku City) / "札幌市" (Sapporo City)
+      / "札幌市中央区" (Chuo Ward, Sapporo), etc.)
+- name: area_kind
+  title:
+    ja: 地域の粒度
+    en: Area granularity
+  description:
+    ja: prefecture=都道府県、designated_city=政令指定都市、municipality=政令指定都市以外の市町村と東京都の特別区、ward=政令指定都市の区。日本全域をちょうど1回覆うのは
+      prefecture だけ、または municipality と designated_city の組だけ。ward は designated_city
+      の内訳
+    en: prefecture=prefecture, designated_city=designated city, municipality=cities,
+      towns and villages other than designated cities, and Tokyo special wards, ward=ward
+      of a designated city. Only prefecture, or only the combination of municipality
+      and designated_city, covers all of Japan exactly once. ward is a breakdown of
+      designated_city
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: area_code の上2桁
+    en: Upper 2 digits of area_code
+  entity: jp.prefecture
+- name: births
+  title:
+    ja: 出生数
+    en: Number of births
+  description:
+    ja: 出生数（人）
+    en: Number of births (persons)
+- name: low_birth_weight_births
+  title:
+    ja: 低体重児の出生数
+    en: Number of low-birth-weight births
+  description:
+    ja: 出生時の体重が2,500g未満の出生数（人）。births の内数
+    en: Number of births with a birth weight under 2,500g (persons). A subset of births
+- name: deaths
+  title:
+    ja: 死亡数
+    en: Number of deaths
+  description:
+    ja: 死亡数（人）
+    en: Number of deaths (persons)
+- name: infant_deaths
+  title:
+    ja: 乳児死亡数
+    en: Number of infant deaths
+  description:
+    ja: 生後1年未満の死亡数（人）。deaths の内数
+    en: Number of deaths under 1 year of age (persons). Included in deaths
+- name: neonatal_deaths
+  title:
+    ja: 新生児死亡数
+    en: Number of neonatal deaths
+  description:
+    ja: 生後4週未満の死亡数（人）。infant_deaths の内数
+    en: Number of deaths under 4 weeks of age (persons). Included in infant_deaths
+- name: early_neonatal_deaths
+  title:
+    ja: 早期新生児死亡数
+    en: Number of early neonatal deaths
+  description:
+    ja: 生後1週未満の死亡数（人）。neonatal_deaths の内数
+    en: Number of deaths under 1 week of age (persons). Included in neonatal_deaths
+- name: spontaneous_fetal_deaths
+  title:
+    ja: 自然死産数
+    en: Number of spontaneous fetal deaths
+  description:
+    ja: 妊娠満12週以後の自然死産の数（胎）
+    en: Number of spontaneous fetal deaths at 12 completed weeks of pregnancy or later
+      (fetuses)
+- name: induced_fetal_deaths
+  title:
+    ja: 人工死産数
+    en: Number of artificial fetal deaths
+  description:
+    ja: 妊娠満12週以後の人工死産の数（胎）。spontaneous_fetal_deaths との和が死産数
+    en: Number of artificial fetal deaths at 12 completed weeks of pregnancy or later
+      (fetuses). The sum with spontaneous_fetal_deaths is the number of fetal deaths
+- name: late_fetal_deaths
+  title:
+    ja: 妊娠満22週以後の死産数
+    en: Number of fetal deaths at 22 weeks of pregnancy or later
+  description:
+    ja: 妊娠満22週以後の死産の数（胎）。死産数の内数
+    en: Number of fetal deaths at 22 completed weeks of pregnancy or later (fetuses).
+      A subset of fetal deaths
+- name: perinatal_deaths
+  title:
+    ja: 周産期死亡数
+    en: Number of perinatal deaths
+  description:
+    ja: late_fetal_deaths と early_neonatal_deaths の和
+    en: Sum of late_fetal_deaths and early_neonatal_deaths
+- name: marriages
+  title:
+    ja: 婚姻件数
+    en: Number of marriages
+  description:
+    ja: 婚姻件数（組）。夫の住所で数える
+    en: Number of marriages (couples). Counted by the husband's address
+- name: divorces
+  title:
+    ja: 離婚件数
+    en: Number of divorces
+  description:
+    ja: 離婚件数（組）。別居する前の住所で数える
+    en: Number of divorces (couples). Counted by address before separation

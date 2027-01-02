@@ -1,0 +1,7 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: long_term_care_insurance
+title:
+  ja: 介護保険事業状況報告
+  en: Status Report on Long-term Care Insurance
+documents:
+- docs/kaigo_insurance/index.md
