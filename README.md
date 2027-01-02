@@ -85,6 +85,8 @@ ORDER BY value DESC;
 ## 注意
 
 - 多くのテーブルは全国・都道府県・市区町村・政令指定都市の区などの行を同じ列に持ちます。絞らずに合計すると何重にも数えるので、地域の階層で絞ってから集計してください。
+- `code.industry2013` は平成25年改定の日本標準産業分類の中分類と細分類について、コードから表示名を引ける表です。
+- [住民基本台帳の市区町村コードの参照先](semantics/municipalities.ossie.yaml)を Ossie で記述しています。`resident_registry.population_by_city_annual` の `area_code` は `lg_code.main.cities5.id`、`local_government_code` は `lg_code.main.cities6.id` を参照します。今の市区町村・行政区を対象とするため、全国・郡などの集計行や過去の廃止コードには対応する行がない場合があります。過去の名称は `code.municipality_names` で調べられます。
 - `soumu.code.municipalities` などの 5 桁の地域コードは、全国地方公共団体コード（6 桁、チェックディジット付き）とは別の体系です。`lg_code` や `address_br` と結合するときは桁と体系を統一してください。
 - 令和2年国勢調査の小地域の `area_code` は `boundary.small_area_boundaries` の `key_code` と同じ体系です。平成27年の `population_by_age_and_small_area_2015` は平成27年のコードで、境界やコードが変わった地域では一致しません。平成27年の境界は `boundary.small_area_boundary_parts_2015` にあります。令和7年の `_and_small_area_2025`・`_by_small_area_2025` の表も令和7年のコードで、浜松市の区などは一致しません。小地域の統計を地図に載せるときはこの列で結合します。
 - 飛び地や島を含めて位置から町丁・字等を検索するときは、[`boundary.small_area_boundary_parts`](docs/boundary/index.md) を使います。

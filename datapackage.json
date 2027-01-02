@@ -625,11 +625,18 @@
   ],
   "update_frequency": "daily",
   "documents": [
-    "docs/catalog.md"
+    "docs/catalog.md",
+    "semantics/municipalities.ossie.yaml"
   ],
   "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
   "fdl:id": "01a2b2b1-201a-765c-92a6-7f862ef7a239",
   "repository": "https://github.com/queria-io/dataset-e-stat",
+  "fdl:dependencies": {
+    "lg_code": {
+      "url": "https://data.queria.io/datasets/queria/lg_code/",
+      "version": "=1.4.0"
+    }
+  },
   "fdl:undescribed": "hidden",
   "fdl:dbt": {
     "manifest": "target/manifest.json",
